@@ -415,7 +415,7 @@ Supported modes in profile (case-insensitive):
 | --- |-----------------------------------------------------------------|
 | `ak` / empty | Static AK/SK from profile                                       |
 | `sso` | Reads STS credentials from the CLI sso cache (SDK refreshes the access token in memory by default; `RefreshCliCredentials` refreshes and writes back to the cache) |
-| `ramrolearn` | STS AssumeRole (delegates to `StsProvider`)                     |
+| `iamrole` | STS AssumeRole (delegates to `StsProvider`)                     |
 | `oidc` | STS AssumeRoleWithOIDC (delegates to `OIDCCredentialsProvider`) |
 | `ecsrole` | ECS IMDS (delegates to `EcsRoleProvider`)                       |
 | `console-login` | Reads STS credentials from the CLI console-login cache (SDK refreshes via OAuth `refresh_token` in memory by default; `RefreshCliCredentials` refreshes and writes back to the cache) |

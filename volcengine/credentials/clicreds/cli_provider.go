@@ -21,6 +21,7 @@ const (
 	modeSSO                = "sso"
 	modeAK                 = "ak"
 	modeRamRoleArn         = "ramrolearn"
+	modeIamRole            = "iamrole"
 	modeOIDC               = "oidc"
 	modeEcsRole            = "ecsrole"
 	modeConsoleLogin       = "console-login"
@@ -120,7 +121,7 @@ type CliProvider struct {
 	persist bool
 
 	// delegate is a long-lived provider for modes that delegate credential
-	// retrieval (SSO, console-login, RamRoleArn, OIDC, EcsRole). Once created
+	// retrieval (SSO, console-login, IAM role, OIDC, EcsRole). Once created
 	// on first Retrieve(), subsequent calls forward to delegate.Retrieve();
 	// the delegate manages its own expiry and in-memory refresh internally.
 	delegate credentials.Provider
@@ -221,7 +222,7 @@ func (p *CliProvider) Retrieve() (credentials.Value, error) {
 		return p.retrieveAK(profile, profileName, p.configPath)
 	case modeSSO:
 		return p.retrieveSSO(profile, profileName, p.configPath, cfg)
-	case modeRamRoleArn:
+	case modeRamRoleArn, modeIamRole:
 		return p.retrieveRamRoleArn(profile, profileName, p.configPath)
 	case modeOIDC:
 		return p.retrieveOIDC(profile, profileName, p.configPath)
@@ -408,28 +409,28 @@ func (p *CliProvider) retrieveRamRoleArn(profile *cliProfile, profileName, confi
 		if len(profile.AccessKey) == 0 {
 			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
 				"CliConfigAccessKey",
-				fmt.Sprintf("cli config profile %s in %s did not contain access-key (required for RamRoleArn mode)", profileName, configPath),
+				fmt.Sprintf("cli config profile %s in %s did not contain access-key (required for iamrole mode)", profileName, configPath),
 				nil,
 			)
 		}
 		if len(profile.SecretKey) == 0 {
 			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
 				"CliConfigSecretKey",
-				fmt.Sprintf("cli config profile %s in %s did not contain secret-key (required for RamRoleArn mode)", profileName, configPath),
+				fmt.Sprintf("cli config profile %s in %s did not contain secret-key (required for iamrole mode)", profileName, configPath),
 				nil,
 			)
 		}
 		if len(strings.TrimSpace(profile.RoleName)) == 0 {
 			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
 				"CliConfigRoleNameMissing",
-				fmt.Sprintf("cli config profile %s in %s did not contain role-name (required for RamRoleArn mode)", profileName, configPath),
+				fmt.Sprintf("cli config profile %s in %s did not contain role-name (required for iamrole mode)", profileName, configPath),
 				nil,
 			)
 		}
 		if len(strings.TrimSpace(profile.AccountId)) == 0 {
 			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
 				"CliConfigAccountIDMissing",
-				fmt.Sprintf("cli config profile %s in %s did not contain account-id (required for RamRoleArn mode)", profileName, configPath),
+				fmt.Sprintf("cli config profile %s in %s did not contain account-id (required for iamrole mode)", profileName, configPath),
 				nil,
 			)
 		}

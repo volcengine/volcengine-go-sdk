@@ -378,7 +378,7 @@ func main() {
 | --- |-------------------------------------------------------|
 | `ak` / 空 | 从 profile 中读取静态 AK/SK                                 |
 | `sso` | 从 CLI sso 缓存读取 STS 凭证（SDK 默认在内存中刷新 access token；`RefreshCliCredentials` 可刷新并写回缓存） |
-| `ramrolearn` | STS AssumeRole（委托给 `StsProvider`）                     |
+| `iamrole` | STS AssumeRole（委托给 `StsProvider`）                     |
 | `oidc` | STS AssumeRoleWithOIDC（委托给 `OIDCCredentialsProvider`） |
 | `ecsrole` | ECS IMDS（委托给 `EcsRoleProvider`）                       |
 | `console-login` | 从 CLI console-login 缓存读取 STS 凭证（SDK 默认通过 OAuth `refresh_token` 在内存中刷新；`RefreshCliCredentials` 可刷新并写回缓存） |
