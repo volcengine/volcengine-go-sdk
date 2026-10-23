@@ -72,6 +72,7 @@ setx VOLCENGINE_SESSION_TOKEN your-session-token /M
 | `VOLCENGINE_CLI_CONFIG_FILE` | 配置文件路径，默认 `~/.volcengine/config.json` |
 | `VOLCENGINE_PROFILE` | 使用的 profile 名 |
 | `VOLCENGINE_LOGIN_CACHE_DIRECTORY` | 可选的 console-login 缓存目录，默认 `<配置文件目录>/login/cache` |
+| `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` | 仅 `defaults.NewCliOrDefaultCredentials` 读取：值恰好为 `true` 且未选中 CLI profile 时返回错误，不使用默认凭证链 |
 
 #### 历史兼容变量（`VOLCSTACK_*`）
 
@@ -101,6 +102,7 @@ setx VOLCENGINE_SESSION_TOKEN your-session-token /M
 |---|---|
 | CLI 配置文件路径 | 构造参数 > `VOLCENGINE_CLI_CONFIG_FILE` > `~/.volcengine/config.json` |
 | Profile | 构造参数 > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE`（仅 Go/PHP）> 配置中的 `current` > `default` |
+| Profile（`defaults.NewCliOrDefaultCredentials`，与 `ve` 一致） | `Profile` 选项 > 配置中的 `current` > `VOLCENGINE_PROFILE` > `VOLCSTACK_PROFILE` > 默认凭证链 |
 | ECS Role 名称 | 构造参数 > `VOLCENGINE_ECS_METADATA` > IMDS 自动探测 |
 
 ### 相关文档
