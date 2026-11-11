@@ -312,10 +312,19 @@ type StreamSession struct {
 	ReqDataChan *streamReader
 	RspDataChan chan *ModerateV2Response
 	IsSync      bool
-	Started     bool
-	Role        string //方向：user或assistant
-	once        sync.Once
-	Connected   chan bool // 信号：连接已建立
+	// Debug 为 true 时，SDK 内部打印当前增量、当前响应、实际送审内容和返回给调用方的增量内容。
+	Debug     bool
+	Started   bool
+	Role      string //方向：user或assistant
+	once      sync.Once
+	Connected chan bool // 信号：连接已建立
+	// 记录上次累计响应，用于对外裁剪成增量返回。
+	LastContentInfo        string
+	LastReplacementContent string
+	// 流式长连接也沿用相同的端侧缓存语义，默认关闭。
+	CacheWindowBytes       int
+	PendingContentTail     string
+	PendingReplacementTail string
 }
 
 type ModerateV2StreamSession struct {
@@ -323,14 +332,32 @@ type ModerateV2StreamSession struct {
 	Request *ModerateV2Request
 	// 未发送的长度
 	StreamSendLen int64
+	// 触发一次实际送审所需的新增长度，默认 10 字节
+	SendWindowBytes int64
+	// 返回端保留的滑动缓存，默认 0
+	CacheWindowBytes int
+	// Debug 为 true 时，SDK 内部打印当前增量、当前响应、实际送审内容和返回给调用方的增量内容。
+	Debug bool
 	// 存储默认响应体
-	DefaultBody       *ModerateV2Response
-	currentSendWindow int64
+	DefaultBody *ModerateV2Response
+	// 记录上次累计响应，用于对外裁剪成增量返回。
+	LastContentInfo        string
+	LastReplacementContent string
+	// 记录上次未对外返回的尾部缓存，等待下一次结果到来后再释放。
+	PendingContentTail     string
+	PendingReplacementTail string
 }
 
 // ModerateV2StreamSession
 func (s *ModerateV2StreamSession) isNeedSend() bool {
-	if s.StreamSendLen >= s.currentSendWindow || s.Request.MsgID == "" || s.Request.UseStream == 2 {
+	if s == nil || s.Request == nil {
+		return false
+	}
+	sendWindow := s.SendWindowBytes
+	if sendWindow <= 0 {
+		sendWindow = LLM_STREAM_SEND_BASE_WINDOW_V2
+	}
+	if s.StreamSendLen >= sendWindow || s.Request.MsgID == "" || s.Request.UseStream == 2 {
 		return true
 	}
 	return false
