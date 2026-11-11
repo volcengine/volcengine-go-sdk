@@ -416,15 +416,24 @@ func (c *Client) ModerateStreamOld(request *ModerateV2Request, session *Moderate
 	}
 
 	session.StreamSendLen += int64(len(request.Message.Content))
-	if session.SendWindowBytes <= 0 {
+	if session.useFixedSendWindow() && session.SendWindowBytes <= 0 {
 		session.SendWindowBytes = LLM_STREAM_SEND_BASE_WINDOW_V2
 	}
 
 	if session.isNeedSend() != true {
 		debugLogModerateStreamResult(session.Debug, "returned_incremental", nil)
-		return nil, nil
+		if session.useNilOnNotSend() {
+			return nil, nil
+		}
+		if session.useIncrementalReturn() {
+			return emptyIncrementalModerateStreamResponse(session.DefaultBody), nil
+		}
+		return session.DefaultBody, nil
 	}
 	session.StreamSendLen = 0
+	if !session.useFixedSendWindow() && session.currentSendWindow > 0 {
+		session.currentSendWindow = session.currentSendWindow * LLM_STREAM_SEND_EXPONENT_V2
+	}
 
 	debugLogModerateStreamMessage(session.Debug, "actual_submit", session.Request.Message)
 
@@ -474,15 +483,21 @@ func (c *Client) ModerateStreamOld(request *ModerateV2Request, session *Moderate
 		session.Request.MsgID = response.Result.MsgID
 	}
 	debugLogModerateStreamResult(session.Debug, "current_response", response)
-	response = trimModerateStreamResponseIncrement(
-		response,
-		&session.LastContentInfo,
-		&session.LastReplacementContent,
-		&session.PendingContentTail,
-		&session.PendingReplacementTail,
-		session.CacheWindowBytes,
-		request.UseStream == 2,
-	)
+	if session.useIncrementalReturn() {
+		cacheWindowBytes := 0
+		if session.useResponseCache() {
+			cacheWindowBytes = session.CacheWindowBytes
+		}
+		response = trimModerateStreamResponseIncrement(
+			response,
+			&session.LastContentInfo,
+			&session.LastReplacementContent,
+			&session.PendingContentTail,
+			&session.PendingReplacementTail,
+			cacheWindowBytes,
+			request.UseStream == 2,
+		)
+	}
 	debugLogModerateStreamResult(session.Debug, "returned_incremental", response)
 	session.DefaultBody = response
 
@@ -879,6 +894,24 @@ func splitModerateStreamTail(content string, cacheWindowBytes int) (string, stri
 	}
 
 	return content[:idx], content[idx:]
+}
+
+func emptyIncrementalModerateStreamResponse(base *ModerateV2Response) *ModerateV2Response {
+	if base == nil {
+		return nil
+	}
+
+	empty := cloneModerateV2Response(base)
+	if empty == nil {
+		return nil
+	}
+
+	empty.Result.ContentInfo = ""
+	if replacement := getModerateReplacementMessage(empty); replacement != nil {
+		replacement.Content = ""
+	}
+
+	return empty
 }
 
 func debugLogModerateStreamMessage(enabled bool, stage string, message *MessageV2) {

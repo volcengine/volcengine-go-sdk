@@ -51,7 +51,109 @@ func TestTrimModerateStreamResponseIncrementWithCacheWindow(t *testing.T) {
 	assertIncrementContent(t, resp3, "ijkl", "ijkl")
 }
 
-func TestModerateStreamOldUsesFixedSendWindowAndEmptyNoSendResponse(t *testing.T) {
+func TestModerateStreamOldDefaultsToOriginalBehavior(t *testing.T) {
+	var (
+		mu       sync.Mutex
+		contents []string
+	)
+
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			t.Fatalf("read body: %v", err)
+		}
+
+		var payload map[string]json.RawMessage
+		if err := json.Unmarshal(body, &payload); err != nil {
+			t.Fatalf("unmarshal request body: %v", err)
+		}
+
+		rawMessage, ok := payload["Message"]
+		if !ok {
+			t.Fatalf("request body missing Message field: %s", string(body))
+		}
+
+		var message map[string]interface{}
+		if err := json.Unmarshal(rawMessage, &message); err != nil {
+			t.Fatalf("unmarshal message: %v", err)
+		}
+
+		content, _ := message["Content"].(string)
+		mu.Lock()
+		contents = append(contents, content)
+		mu.Unlock()
+
+		response := buildModerateStreamTestResponse(content, content)
+		response.Result.MsgID = "msg-test"
+		raw, err := json.Marshal(response)
+		if err != nil {
+			t.Fatalf("marshal response: %v", err)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(raw)
+	}))
+	defer server.Close()
+
+	client := &Client{
+		url:        server.URL,
+		httpClient: server.Client(),
+		ak:         "ak",
+		sk:         "sk",
+		region:     "cn-beijing",
+	}
+
+	session := &ModerateV2StreamSession{}
+
+	res1, err := client.ModerateStreamOld(buildModerateStreamTestRequest("ab", 1), session)
+	if err != nil {
+		t.Fatalf("first call failed: %v", err)
+	}
+	assertIncrementContent(t, res1, "ab", "ab")
+
+	res2, err := client.ModerateStreamOld(buildModerateStreamTestRequest("c", 1), session)
+	if err != nil {
+		t.Fatalf("second call failed: %v", err)
+	}
+	if res2 == nil {
+		t.Fatalf("second call returned nil response")
+	}
+	assertIncrementContent(t, res2, "ab", "ab")
+
+	res3, err := client.ModerateStreamOld(buildModerateStreamTestRequest("de", 1), session)
+	if err != nil {
+		t.Fatalf("third call failed: %v", err)
+	}
+	assertIncrementContent(t, res3, "ab", "ab")
+
+	res4, err := client.ModerateStreamOld(buildModerateStreamTestRequest("f", 1), session)
+	if err != nil {
+		t.Fatalf("fourth call failed: %v", err)
+	}
+	if res4 == nil {
+		t.Fatalf("fourth call returned nil response")
+	}
+	assertIncrementContent(t, res4, "ab", "ab")
+
+	res5, err := client.ModerateStreamOld(buildModerateStreamTestRequest("gh", 2), session)
+	if err != nil {
+		t.Fatalf("final call failed: %v", err)
+	}
+	assertIncrementContent(t, res5, "abcdefgh", "abcdefgh")
+
+	mu.Lock()
+	defer mu.Unlock()
+	expectedContents := []string{"ab", "abcdefgh"}
+	if len(contents) != len(expectedContents) {
+		t.Fatalf("request count mismatch, got %d want %d, contents=%v", len(contents), len(expectedContents), contents)
+	}
+	for idx, expected := range expectedContents {
+		if contents[idx] != expected {
+			t.Fatalf("request content[%d]=%q want %q", idx, contents[idx], expected)
+		}
+	}
+}
+
+func TestModerateStreamOldAdvancedModeUsesFixedWindowAndIncrementalReturn(t *testing.T) {
 	var (
 		mu       sync.Mutex
 		contents []string
@@ -103,7 +205,8 @@ func TestModerateStreamOldUsesFixedSendWindowAndEmptyNoSendResponse(t *testing.T
 	}
 
 	session := &ModerateV2StreamSession{
-		SendWindowBytes: 3,
+		EnableAdvancedMode: true,
+		SendWindowBytes:    3,
 	}
 
 	res1, err := client.ModerateStreamOld(buildModerateStreamTestRequest("ab", 1), session)
@@ -117,7 +220,7 @@ func TestModerateStreamOldUsesFixedSendWindowAndEmptyNoSendResponse(t *testing.T
 		t.Fatalf("second call failed: %v", err)
 	}
 	if res2 != nil {
-		t.Fatalf("second call should return nil when no review is sent, got %#v", res2)
+		t.Fatalf("second call got non-nil response: %+v", res2)
 	}
 
 	res3, err := client.ModerateStreamOld(buildModerateStreamTestRequest("de", 1), session)
@@ -131,7 +234,7 @@ func TestModerateStreamOldUsesFixedSendWindowAndEmptyNoSendResponse(t *testing.T
 		t.Fatalf("fourth call failed: %v", err)
 	}
 	if res4 != nil {
-		t.Fatalf("fourth call should return nil when no review is sent, got %#v", res4)
+		t.Fatalf("fourth call got non-nil response: %+v", res4)
 	}
 
 	res5, err := client.ModerateStreamOld(buildModerateStreamTestRequest("gh", 1), session)
@@ -156,6 +259,64 @@ func TestModerateStreamOldUsesFixedSendWindowAndEmptyNoSendResponse(t *testing.T
 		if contents[idx] != expected {
 			t.Fatalf("request content[%d]=%q want %q", idx, contents[idx], expected)
 		}
+	}
+}
+
+func TestModerateStreamOldReturnsNilWhenOptedIn(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			t.Fatalf("read body: %v", err)
+		}
+
+		var payload map[string]json.RawMessage
+		if err := json.Unmarshal(body, &payload); err != nil {
+			t.Fatalf("unmarshal request body: %v", err)
+		}
+
+		rawMessage := payload["Message"]
+		var message map[string]interface{}
+		if err := json.Unmarshal(rawMessage, &message); err != nil {
+			t.Fatalf("unmarshal message: %v", err)
+		}
+
+		content, _ := message["Content"].(string)
+		response := buildModerateStreamTestResponse(content, content)
+		response.Result.MsgID = "msg-test"
+		raw, err := json.Marshal(response)
+		if err != nil {
+			t.Fatalf("marshal response: %v", err)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(raw)
+	}))
+	defer server.Close()
+
+	client := &Client{
+		url:        server.URL,
+		httpClient: server.Client(),
+		ak:         "ak",
+		sk:         "sk",
+		region:     "cn-beijing",
+	}
+
+	session := &ModerateV2StreamSession{
+		EnableAdvancedMode: true,
+		SendWindowBytes:    4,
+	}
+
+	res1, err := client.ModerateStreamOld(buildModerateStreamTestRequest("ab", 1), session)
+	if err != nil {
+		t.Fatalf("first call failed: %v", err)
+	}
+	assertIncrementContent(t, res1, "ab", "ab")
+
+	res2, err := client.ModerateStreamOld(buildModerateStreamTestRequest("c", 1), session)
+	if err != nil {
+		t.Fatalf("second call failed: %v", err)
+	}
+	if res2 != nil {
+		t.Fatalf("second call got non-nil response: %+v", res2)
 	}
 }
 
