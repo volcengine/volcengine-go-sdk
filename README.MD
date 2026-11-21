@@ -2,9 +2,8 @@
 
 ### Volcengine SDK for Go
 
-> 火山引擎统一 Go SDK（`volcengine-go-sdk`），基于 OpenAPI 生成、覆盖 136 个云服务。**Go 新项目请优先使用本 module**；旧体系 `volc-sdk-golang` 继续维护，供存量集成沿用。TOS 等未覆盖产品请使用对应产品专属 SDK。
+> 火山引擎统一 Go SDK（`volcengine-go-sdk`），基于 OpenAPI 生成。**Go 新项目请优先使用本 module**；旧体系 `volc-sdk-golang` 继续维护，供存量集成沿用。TOS 等未覆盖产品请使用对应产品专属 SDK。
 >
-> - 当前版本：v1.2.64（见 [GitHub Releases](https://github.com/volcengine/volcengine-go-sdk/releases)）
 > - 安装：`go get github.com/volcengine/volcengine-go-sdk`
 > - 官方文档：[SDK 接入文档（中文）](./docs/0-Overview-zh.md) | [English](./docs/0-Overview.md)
 

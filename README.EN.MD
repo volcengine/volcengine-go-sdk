@@ -2,9 +2,8 @@ English | [中文](README.MD)
 
 ### Volcengine SDK for Go
 
-> Volcengine unified Go SDK (`volcengine-go-sdk`), generated from OpenAPI and covering 136 cloud services. **New Go projects should use this module.** The legacy `volc-sdk-golang` remains supported for existing integrations. For products not covered here (e.g. TOS), use the product-specific SDK.
+> Volcengine unified Go SDK (`volcengine-go-sdk`), generated from OpenAPI. **New Go projects should use this module.** The legacy `volc-sdk-golang` remains supported for existing integrations. For products not covered here (e.g. TOS), use the product-specific SDK.
 >
-> - Current version: v1.2.64 (see [GitHub Releases](https://github.com/volcengine/volcengine-go-sdk/releases))
 > - Install: `go get github.com/volcengine/volcengine-go-sdk`
 > - Official docs: [SDK Guide (English)](./docs/0-Overview.md) | [中文](./docs/0-Overview-zh.md)
 
