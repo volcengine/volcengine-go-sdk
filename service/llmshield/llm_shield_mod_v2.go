@@ -362,23 +362,18 @@ type ModerateV2StreamSession struct {
 	// 未发送的长度
 	StreamSendLen int64
 	// 是否启用高级模式；默认 false 保持原老流式审核行为。
-	// 开启后统一启用固定送审窗口、增量返回、未送审返回 nil，以及可选的尾部缓存。
+	// 开启后统一启用固定送审窗口、增量返回、未送审返回 nil。
 	EnableAdvancedMode bool
 	// 触发一次实际送审所需的新增长度，默认 10 字节
 	SendWindowBytes int64
-	// 返回端保留的滑动缓存，默认 0
-	CacheWindowBytes int
 	// Debug 为 true 时，SDK 内部打印当前增量、当前响应、实际送审内容和返回给调用方的增量内容。
 	Debug bool
 	// 存储默认响应体
 	DefaultBody       *ModerateV2Response
 	currentSendWindow int64
-	// 记录上次累计响应，用于对外裁剪成增量返回。
-	LastContentInfo        string
-	LastReplacementContent string
-	// 记录上次未对外返回的尾部缓存，等待下一次结果到来后再释放。
-	PendingContentTail     string
-	PendingReplacementTail string
+	// 上次服务端返回的完整 Replacement 和已交付给调用方的确认前缀。
+	LastReplacementContent      string
+	DeliveredReplacementContent string
 }
 
 func (s *ModerateV2StreamSession) isAdvancedModeEnabled() bool {
@@ -391,10 +386,6 @@ func (s *ModerateV2StreamSession) useFixedSendWindow() bool {
 
 func (s *ModerateV2StreamSession) useIncrementalReturn() bool {
 	return s.isAdvancedModeEnabled()
-}
-
-func (s *ModerateV2StreamSession) useResponseCache() bool {
-	return s.isAdvancedModeEnabled() && s.CacheWindowBytes > 0
 }
 
 func (s *ModerateV2StreamSession) useNilOnNotSend() bool {
