@@ -11,48 +11,6 @@ import (
 	"testing"
 )
 
-func TestTrimModerateStreamResponseIncrementWithCacheWindow(t *testing.T) {
-	var (
-		lastContentInfo        string
-		lastReplacementContent string
-		pendingContentTail     string
-		pendingReplacementTail string
-	)
-
-	resp1 := trimModerateStreamResponseIncrement(
-		buildModerateStreamTestResponse("abcdef", "abcdef"),
-		&lastContentInfo,
-		&lastReplacementContent,
-		&pendingContentTail,
-		&pendingReplacementTail,
-		2,
-		false,
-	)
-	assertIncrementContent(t, resp1, "abcd", "abcd")
-
-	resp2 := trimModerateStreamResponseIncrement(
-		buildModerateStreamTestResponse("abcdefghij", "abcdefghij"),
-		&lastContentInfo,
-		&lastReplacementContent,
-		&pendingContentTail,
-		&pendingReplacementTail,
-		2,
-		false,
-	)
-	assertIncrementContent(t, resp2, "efgh", "efgh")
-
-	resp3 := trimModerateStreamResponseIncrement(
-		buildModerateStreamTestResponse("abcdefghijkl", "abcdefghijkl"),
-		&lastContentInfo,
-		&lastReplacementContent,
-		&pendingContentTail,
-		&pendingReplacementTail,
-		2,
-		true,
-	)
-	assertIncrementContent(t, resp3, "ijkl", "ijkl")
-}
-
 func TestTrimModerateStreamReplacement(t *testing.T) {
 	tests := []struct {
 		name     string

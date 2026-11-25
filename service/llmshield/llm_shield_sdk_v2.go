@@ -544,8 +544,6 @@ func (c *Client) ModerateStream(request *ModerateV2Request, ssn interface{}) (*M
 			startErr = fmt.Errorf("ModerateStream request cannot be nil")
 			return
 		}
-		debugLogModerateStreamMessage(session.Debug, "current_increment", request.Message)
-		debugLogModerateStreamMessage(session.Debug, "actual_submit", request.Message)
 
 		// 准备初始请求体并塞入通道
 		requestBody, err := json.Marshal(request)
@@ -638,9 +636,7 @@ func (c *Client) ModerateStream(request *ModerateV2Request, ssn interface{}) (*M
 
 	// 2. 如果不是第一次进入此函数的调用，且有新数据，则写入数据通道发送给服务端
 	if !isFirstCall && request != nil && request.Message != nil {
-		debugLogModerateStreamMessage(session.Debug, "current_increment", request.Message)
 		if request.Message.Content != "" || len(request.Message.MultiPart) > 0 {
-			debugLogModerateStreamMessage(session.Debug, "actual_submit", request.Message)
 			requestBody, err := json.Marshal(request)
 			if err == nil {
 				session.ReqDataChan.Send(requestBody)
@@ -665,11 +661,9 @@ func (c *Client) ModerateStream(request *ModerateV2Request, ssn interface{}) (*M
 		}
 
 		// 整合 Result 中的字段
-		// 兼容服务端可能回累计快照，也兼容纯增量片段。
-		base.Result.ContentInfo += incrementalStreamString(base.Result.ContentInfo, next.Result.ContentInfo)
-		if next.Result.DegradeReason != "" {
-			base.Result.DegradeReason = next.Result.DegradeReason
-		}
+		// 字符串直接拼接
+		base.Result.ContentInfo += next.Result.ContentInfo
+		base.Result.DegradeReason += next.Result.DegradeReason
 
 		// 列表 append
 		if next.Result.RiskInfo != nil {
@@ -710,11 +704,8 @@ func (c *Client) ModerateStream(request *ModerateV2Request, ssn interface{}) (*M
 						if base.Result.Decision.Detail.ReplaceDetail.Replacement == nil {
 							base.Result.Decision.Detail.ReplaceDetail.Replacement = next.Result.Decision.Detail.ReplaceDetail.Replacement
 						} else {
-							// 兼容服务端可能回累计快照，也兼容纯增量片段。
-							base.Result.Decision.Detail.ReplaceDetail.Replacement.Content += incrementalStreamString(
-								base.Result.Decision.Detail.ReplaceDetail.Replacement.Content,
-								next.Result.Decision.Detail.ReplaceDetail.Replacement.Content,
-							)
+							// 字符串拼接
+							base.Result.Decision.Detail.ReplaceDetail.Replacement.Content += next.Result.Decision.Detail.ReplaceDetail.Replacement.Content
 							// 列表 append
 							base.Result.Decision.Detail.ReplaceDetail.Replacement.MultiPart = append(base.Result.Decision.Detail.ReplaceDetail.Replacement.MultiPart, next.Result.Decision.Detail.ReplaceDetail.Replacement.MultiPart...)
 						}
@@ -741,32 +732,17 @@ func (c *Client) ModerateStream(request *ModerateV2Request, ssn interface{}) (*M
 			select {
 			case resp, ok := <-session.RspDataChan:
 				if !ok {
-					debugLogModerateStreamResult(session.Debug, "current_response", mergedResponse)
-					debugLogModerateStreamResult(session.Debug, "returned_incremental", nil)
 					return mergedResponse, nil
 				}
 				mergedResponse = mergeFunc(mergedResponse, resp)
 			default:
 				// 无更多可用数据，立即返回
-				debugLogModerateStreamResult(session.Debug, "current_response", mergedResponse)
-				debugLogModerateStreamResult(session.Debug, "returned_incremental", nil)
 				return mergedResponse, nil
 			}
 		}
 	}
 
-	debugLogModerateStreamResult(session.Debug, "current_response", mergedResponse)
-	trimmedResponse := trimModerateStreamResponseIncrement(
-		mergedResponse,
-		&session.LastContentInfo,
-		&session.LastReplacementContent,
-		&session.PendingContentTail,
-		&session.PendingReplacementTail,
-		session.CacheWindowBytes,
-		request != nil && request.UseStream == 2,
-	)
-	debugLogModerateStreamResult(session.Debug, "returned_incremental", trimmedResponse)
-	return trimmedResponse, nil
+	return mergedResponse, nil
 }
 
 func confirmModerateStreamReplacement(content string, session *ModerateV2StreamSession, flushTail bool) (string, error) {
@@ -811,47 +787,6 @@ func trimModerateStreamReplacement(response *ModerateV2Response, session *Modera
 	return trimmed, nil
 }
 
-func trimModerateStreamResponseIncrement(
-	response *ModerateV2Response,
-	lastContentInfo *string,
-	lastReplacementContent *string,
-	pendingContentTail *string,
-	pendingReplacementTail *string,
-	cacheWindowBytes int,
-	flushTail bool,
-) *ModerateV2Response {
-	if response == nil {
-		return nil
-	}
-
-	trimmed := cloneModerateV2Response(response)
-	if trimmed == nil {
-		return response
-	}
-
-	trimmed.Result.ContentInfo, *pendingContentTail = applyModerateStreamCacheWindow(
-		*pendingContentTail,
-		incrementalStreamString(*lastContentInfo, response.Result.ContentInfo),
-		cacheWindowBytes,
-		flushTail,
-	)
-	*lastContentInfo = response.Result.ContentInfo
-
-	replacement := getModerateReplacementMessage(trimmed)
-	fullReplacement := getModerateReplacementMessage(response)
-	if replacement != nil && fullReplacement != nil {
-		replacement.Content, *pendingReplacementTail = applyModerateStreamCacheWindow(
-			*pendingReplacementTail,
-			incrementalStreamString(*lastReplacementContent, fullReplacement.Content),
-			cacheWindowBytes,
-			flushTail,
-		)
-		*lastReplacementContent = fullReplacement.Content
-	}
-
-	return trimmed
-}
-
 func getModerateReplacementMessage(response *ModerateV2Response) *MessageV2 {
 	if response == nil ||
 		response.Result.Decision == nil ||
@@ -878,57 +813,6 @@ func cloneModerateV2Response(response *ModerateV2Response) *ModerateV2Response {
 	}
 
 	return cloned
-}
-
-func incrementalStreamString(previous string, current string) string {
-	if current == "" {
-		return ""
-	}
-	if previous == "" {
-		return current
-	}
-
-	prefixLen := commonPrefixLen(previous, current)
-	if prefixLen >= len(current) {
-		return ""
-	}
-
-	return current[prefixLen:]
-}
-
-func applyModerateStreamCacheWindow(previousTail string, delta string, cacheWindowBytes int, flushTail bool) (string, string) {
-	combined := previousTail + delta
-	if combined == "" {
-		return "", ""
-	}
-	if flushTail || cacheWindowBytes <= 0 {
-		return combined, ""
-	}
-
-	stable, tail := splitModerateStreamTail(combined, cacheWindowBytes)
-	return stable, tail
-}
-
-func splitModerateStreamTail(content string, cacheWindowBytes int) (string, string) {
-	if content == "" || cacheWindowBytes <= 0 {
-		return content, ""
-	}
-
-	idx := len(content)
-	heldBytes := 0
-	for idx > 0 && heldBytes < cacheWindowBytes {
-		_, size := utf8.DecodeLastRuneInString(content[:idx])
-		if size <= 0 {
-			break
-		}
-		idx -= size
-		heldBytes += size
-	}
-	if idx < 0 {
-		idx = 0
-	}
-
-	return content[:idx], content[idx:]
 }
 
 func debugLogModerateStreamMessage(enabled bool, stage string, message *MessageV2) {

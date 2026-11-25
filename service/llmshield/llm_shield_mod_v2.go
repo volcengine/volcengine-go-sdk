@@ -341,19 +341,10 @@ type StreamSession struct {
 	ReqDataChan *streamReader
 	RspDataChan chan *ModerateV2Response
 	IsSync      bool
-	// Debug 为 true 时，SDK 内部打印当前增量、当前响应、实际送审内容和返回给调用方的增量内容。
-	Debug     bool
-	Started   bool
-	Role      string //方向：user或assistant
-	once      sync.Once
-	Connected chan bool // 信号：连接已建立
-	// 记录上次累计响应，用于对外裁剪成增量返回。
-	LastContentInfo        string
-	LastReplacementContent string
-	// 流式长连接也沿用相同的端侧缓存语义，默认关闭。
-	CacheWindowBytes       int
-	PendingContentTail     string
-	PendingReplacementTail string
+	Started     bool
+	Role        string //方向：user或assistant
+	once        sync.Once
+	Connected   chan bool // 信号：连接已建立
 }
 
 type ModerateV2StreamSession struct {
