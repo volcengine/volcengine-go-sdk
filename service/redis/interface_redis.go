@@ -342,6 +342,14 @@ type REDISAPI interface {
 	DescribeDBInstanceParamsWithContext(volcengine.Context, *DescribeDBInstanceParamsInput, ...request.Option) (*DescribeDBInstanceParamsOutput, error)
 	DescribeDBInstanceParamsRequest(*DescribeDBInstanceParamsInput) (*request.Request, *DescribeDBInstanceParamsOutput)
 
+	DescribeDBInstanceSSLCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeDBInstanceSSLCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeDBInstanceSSLCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeDBInstanceSSL(*DescribeDBInstanceSSLInput) (*DescribeDBInstanceSSLOutput, error)
+	DescribeDBInstanceSSLWithContext(volcengine.Context, *DescribeDBInstanceSSLInput, ...request.Option) (*DescribeDBInstanceSSLOutput, error)
+	DescribeDBInstanceSSLRequest(*DescribeDBInstanceSSLInput) (*request.Request, *DescribeDBInstanceSSLOutput)
+
 	DescribeDBInstanceShardsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DescribeDBInstanceShardsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DescribeDBInstanceShardsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -518,6 +526,14 @@ type REDISAPI interface {
 	DescribeZonesWithContext(volcengine.Context, *DescribeZonesInput, ...request.Option) (*DescribeZonesOutput, error)
 	DescribeZonesRequest(*DescribeZonesInput) (*request.Request, *DescribeZonesOutput)
 
+	DisableDBInstanceSSLCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DisableDBInstanceSSLCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DisableDBInstanceSSLCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DisableDBInstanceSSL(*DisableDBInstanceSSLInput) (*DisableDBInstanceSSLOutput, error)
+	DisableDBInstanceSSLWithContext(volcengine.Context, *DisableDBInstanceSSLInput, ...request.Option) (*DisableDBInstanceSSLOutput, error)
+	DisableDBInstanceSSLRequest(*DisableDBInstanceSSLInput) (*request.Request, *DisableDBInstanceSSLOutput)
+
 	DisassociateAllowListCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DisassociateAllowListCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DisassociateAllowListCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -526,6 +542,14 @@ type REDISAPI interface {
 	DisassociateAllowListWithContext(volcengine.Context, *DisassociateAllowListInput, ...request.Option) (*DisassociateAllowListOutput, error)
 	DisassociateAllowListRequest(*DisassociateAllowListInput) (*request.Request, *DisassociateAllowListOutput)
 
+	DownloadDBInstanceSSLCertificateCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DownloadDBInstanceSSLCertificateCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DownloadDBInstanceSSLCertificateCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DownloadDBInstanceSSLCertificate(*DownloadDBInstanceSSLCertificateInput) (*DownloadDBInstanceSSLCertificateOutput, error)
+	DownloadDBInstanceSSLCertificateWithContext(volcengine.Context, *DownloadDBInstanceSSLCertificateInput, ...request.Option) (*DownloadDBInstanceSSLCertificateOutput, error)
+	DownloadDBInstanceSSLCertificateRequest(*DownloadDBInstanceSSLCertificateInput) (*request.Request, *DownloadDBInstanceSSLCertificateOutput)
+
 	EnableDBInstanceHACommon(*map[string]interface{}) (*map[string]interface{}, error)
 	EnableDBInstanceHACommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	EnableDBInstanceHACommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -533,6 +557,14 @@ type REDISAPI interface {
 	EnableDBInstanceHA(*EnableDBInstanceHAInput) (*EnableDBInstanceHAOutput, error)
 	EnableDBInstanceHAWithContext(volcengine.Context, *EnableDBInstanceHAInput, ...request.Option) (*EnableDBInstanceHAOutput, error)
 	EnableDBInstanceHARequest(*EnableDBInstanceHAInput) (*request.Request, *EnableDBInstanceHAOutput)
+
+	EnableDBInstanceSSLCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	EnableDBInstanceSSLCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	EnableDBInstanceSSLCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	EnableDBInstanceSSL(*EnableDBInstanceSSLInput) (*EnableDBInstanceSSLOutput, error)
+	EnableDBInstanceSSLWithContext(volcengine.Context, *EnableDBInstanceSSLInput, ...request.Option) (*EnableDBInstanceSSLOutput, error)
+	EnableDBInstanceSSLRequest(*EnableDBInstanceSSLInput) (*request.Request, *EnableDBInstanceSSLOutput)
 
 	EnableShardedClusterCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	EnableShardedClusterCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -718,6 +750,14 @@ type REDISAPI interface {
 	ModifyDBInstanceSubnetWithContext(volcengine.Context, *ModifyDBInstanceSubnetInput, ...request.Option) (*ModifyDBInstanceSubnetOutput, error)
 	ModifyDBInstanceSubnetRequest(*ModifyDBInstanceSubnetInput) (*request.Request, *ModifyDBInstanceSubnetOutput)
 
+	ModifyDBInstanceTLSMinVersionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ModifyDBInstanceTLSMinVersionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ModifyDBInstanceTLSMinVersionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ModifyDBInstanceTLSMinVersion(*ModifyDBInstanceTLSMinVersionInput) (*ModifyDBInstanceTLSMinVersionOutput, error)
+	ModifyDBInstanceTLSMinVersionWithContext(volcengine.Context, *ModifyDBInstanceTLSMinVersionInput, ...request.Option) (*ModifyDBInstanceTLSMinVersionOutput, error)
+	ModifyDBInstanceTLSMinVersionRequest(*ModifyDBInstanceTLSMinVersionInput) (*request.Request, *ModifyDBInstanceTLSMinVersionOutput)
+
 	ModifyDBInstanceVisitAddressCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ModifyDBInstanceVisitAddressCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ModifyDBInstanceVisitAddressCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -781,6 +821,14 @@ type REDISAPI interface {
 	RemoveTagsFromResource(*RemoveTagsFromResourceInput) (*RemoveTagsFromResourceOutput, error)
 	RemoveTagsFromResourceWithContext(volcengine.Context, *RemoveTagsFromResourceInput, ...request.Option) (*RemoveTagsFromResourceOutput, error)
 	RemoveTagsFromResourceRequest(*RemoveTagsFromResourceInput) (*request.Request, *RemoveTagsFromResourceOutput)
+
+	RenewDBInstanceSSLCertificateCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	RenewDBInstanceSSLCertificateCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	RenewDBInstanceSSLCertificateCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	RenewDBInstanceSSLCertificate(*RenewDBInstanceSSLCertificateInput) (*RenewDBInstanceSSLCertificateOutput, error)
+	RenewDBInstanceSSLCertificateWithContext(volcengine.Context, *RenewDBInstanceSSLCertificateInput, ...request.Option) (*RenewDBInstanceSSLCertificateOutput, error)
+	RenewDBInstanceSSLCertificateRequest(*RenewDBInstanceSSLCertificateInput) (*request.Request, *RenewDBInstanceSSLCertificateOutput)
 
 	RestartDBInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RestartDBInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

@@ -184,6 +184,8 @@ type ModifyDBInstanceAZConfigureInput struct {
 
 	// MultiAZ is a required field
 	MultiAZ *string `type:"string" json:",omitempty" required:"true"`
+
+	RetentionDays *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -254,6 +256,12 @@ func (s *ModifyDBInstanceAZConfigureInput) SetInstanceId(v string) *ModifyDBInst
 // SetMultiAZ sets the MultiAZ field's value.
 func (s *ModifyDBInstanceAZConfigureInput) SetMultiAZ(v string) *ModifyDBInstanceAZConfigureInput {
 	s.MultiAZ = &v
+	return s
+}
+
+// SetRetentionDays sets the RetentionDays field's value.
+func (s *ModifyDBInstanceAZConfigureInput) SetRetentionDays(v int32) *ModifyDBInstanceAZConfigureInput {
+	s.RetentionDays = &v
 	return s
 }
 
