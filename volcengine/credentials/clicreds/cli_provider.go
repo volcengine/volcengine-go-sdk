@@ -20,7 +20,6 @@ const (
 	CliProviderName        = "CliProvider"
 	modeSSO                = "sso"
 	modeAK                 = "ak"
-	modeRamRoleArn         = "ramrolearn"
 	modeIamRole            = "iamrole"
 	modeOIDC               = "oidc"
 	modeEcsRole            = "ecsrole"
@@ -28,6 +27,10 @@ const (
 	defaultRegion          = "cn-beijing"
 	loginCacheDirectoryEnv = "VOLCENGINE_LOGIN_CACHE_DIRECTORY"
 )
+
+// modeLegacyRamRoleArn is the earlier name of modeIamRole. It is still accepted
+// so that existing CLI profiles keep working, but it is no longer documented.
+const modeLegacyRamRoleArn = "ramrolearn"
 
 type cliConfigure struct {
 	Current     string                 `json:"current"`
@@ -216,14 +219,13 @@ func (p *CliProvider) Retrieve() (credentials.Value, error) {
 		)
 	}
 
-	mode := strings.ToLower(strings.TrimSpace(profile.Mode))
-	switch mode {
+	switch normalizeMode(profile.Mode) {
 	case "", modeAK:
 		return p.retrieveAK(profile, profileName, p.configPath)
 	case modeSSO:
 		return p.retrieveSSO(profile, profileName, p.configPath, cfg)
-	case modeRamRoleArn, modeIamRole:
-		return p.retrieveRamRoleArn(profile, profileName, p.configPath)
+	case modeIamRole:
+		return p.retrieveIamRole(profile, profileName, p.configPath)
 	case modeOIDC:
 		return p.retrieveOIDC(profile, profileName, p.configPath)
 	case modeEcsRole:
@@ -404,60 +406,83 @@ func (p *CliProvider) resolveTokenCachePath(startURL, sessionName, profileName, 
 	return tokenPath, nil
 }
 
-func (p *CliProvider) retrieveRamRoleArn(profile *cliProfile, profileName, configPath string) (credentials.Value, error) {
+// normalizeMode returns the trimmed, lower-case profile mode and maps the
+// legacy name of the IAM role mode to modeIamRole.
+func normalizeMode(mode string) string {
+	mode = strings.ToLower(strings.TrimSpace(mode))
+	switch mode {
+	case modeLegacyRamRoleArn:
+		return modeIamRole
+	}
+	return mode
+}
+
+// retrieveIamRole assumes trn:iam::<account-id>:role/<role-name> with the
+// profile's AK/SK (and optional session token) through STS AssumeRole.
+func (p *CliProvider) retrieveIamRole(profile *cliProfile, profileName, configPath string) (credentials.Value, error) {
 	if p.delegate == nil {
-		if len(profile.AccessKey) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigAccessKey",
-				fmt.Sprintf("cli config profile %s in %s did not contain access-key (required for iamrole mode)", profileName, configPath),
-				nil,
-			)
-		}
-		if len(profile.SecretKey) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigSecretKey",
-				fmt.Sprintf("cli config profile %s in %s did not contain secret-key (required for iamrole mode)", profileName, configPath),
-				nil,
-			)
-		}
-		if len(strings.TrimSpace(profile.RoleName)) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigRoleNameMissing",
-				fmt.Sprintf("cli config profile %s in %s did not contain role-name (required for iamrole mode)", profileName, configPath),
-				nil,
-			)
-		}
-		if len(strings.TrimSpace(profile.AccountId)) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigAccountIDMissing",
-				fmt.Sprintf("cli config profile %s in %s did not contain account-id (required for iamrole mode)", profileName, configPath),
-				nil,
-			)
-		}
-		region := strings.TrimSpace(profile.Region)
-		if region == "" {
-			region = defaultRegion
-		}
-		schema := "https"
-		if profile.DisableSSL {
-			schema = "http"
-		}
-		stsProvider := &credentials.StsProvider{
-			StsValue: credentials.StsValue{
-				AccessKey:       profile.AccessKey,
-				SecurityKey:     profile.SecretKey,
-				SessionToken:    profile.SessionToken,
-				RoleName:        profile.RoleName,
-				AccountId:       profile.AccountId,
-				Region:          region,
-				Schema:          schema,
-				Timeout:         5 * time.Second,
-				DurationSeconds: 3600,
-			},
+		stsProvider, err := newIamRoleProvider(profile, profileName, configPath)
+		if err != nil {
+			return credentials.Value{ProviderName: CliProviderName}, err
 		}
 		p.delegate = stsProvider
 	}
 	return p.delegate.Retrieve()
+}
+
+// newIamRoleProvider validates an IAM role profile and builds the STS
+// AssumeRole provider for it.
+func newIamRoleProvider(profile *cliProfile, profileName, configPath string) (*credentials.StsProvider, error) {
+	if len(profile.AccessKey) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigAccessKey",
+			fmt.Sprintf("cli config profile %s in %s did not contain access-key (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	if len(profile.SecretKey) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigSecretKey",
+			fmt.Sprintf("cli config profile %s in %s did not contain secret-key (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	if len(strings.TrimSpace(profile.RoleName)) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigRoleNameMissing",
+			fmt.Sprintf("cli config profile %s in %s did not contain role-name (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	if len(strings.TrimSpace(profile.AccountId)) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigAccountIDMissing",
+			fmt.Sprintf("cli config profile %s in %s did not contain account-id (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	region := strings.TrimSpace(profile.Region)
+	if region == "" {
+		region = defaultRegion
+	}
+	schema := "https"
+	if profile.DisableSSL {
+		schema = "http"
+	}
+	stsProvider := &credentials.StsProvider{
+		StsValue: credentials.StsValue{
+			AccessKey:       profile.AccessKey,
+			SecurityKey:     profile.SecretKey,
+			SessionToken:    profile.SessionToken,
+			RoleName:        profile.RoleName,
+			AccountId:       profile.AccountId,
+			Region:          region,
+			Schema:          schema,
+			Timeout:         5 * time.Second,
+			DurationSeconds: 3600,
+		},
+	}
+	return stsProvider, nil
 }
 
 func (p *CliProvider) retrieveOIDC(profile *cliProfile, profileName, configPath string) (credentials.Value, error) {
