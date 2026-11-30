@@ -183,6 +183,8 @@ type EnableDBInstanceHAInput struct {
 	// NodeNumber is a required field
 	NodeNumber *int32 `type:"int32" json:",omitempty" required:"true"`
 
+	RetentionDays *int32 `type:"int32" json:",omitempty"`
+
 	ShardCapacity *int32 `type:"int32" json:",omitempty"`
 
 	ShardNumber *int32 `type:"int32" json:",omitempty"`
@@ -256,6 +258,12 @@ func (s *EnableDBInstanceHAInput) SetMultiAZ(v string) *EnableDBInstanceHAInput 
 // SetNodeNumber sets the NodeNumber field's value.
 func (s *EnableDBInstanceHAInput) SetNodeNumber(v int32) *EnableDBInstanceHAInput {
 	s.NodeNumber = &v
+	return s
+}
+
+// SetRetentionDays sets the RetentionDays field's value.
+func (s *EnableDBInstanceHAInput) SetRetentionDays(v int32) *EnableDBInstanceHAInput {
+	s.RetentionDays = &v
 	return s
 }
 

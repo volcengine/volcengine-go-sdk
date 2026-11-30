@@ -151,6 +151,8 @@ type DescribeHotKeysInput struct {
 
 	KeyType *string `type:"string" json:",omitempty"`
 
+	MinQueryCount *int64 `type:"int64" json:",omitempty"`
+
 	// PageSize is a required field
 	PageSize *int32 `type:"int32" json:",omitempty" required:"true"`
 
@@ -196,6 +198,12 @@ func (s *DescribeHotKeysInput) SetInstanceId(v string) *DescribeHotKeysInput {
 // SetKeyType sets the KeyType field's value.
 func (s *DescribeHotKeysInput) SetKeyType(v string) *DescribeHotKeysInput {
 	s.KeyType = &v
+	return s
+}
+
+// SetMinQueryCount sets the MinQueryCount field's value.
+func (s *DescribeHotKeysInput) SetMinQueryCount(v int64) *DescribeHotKeysInput {
+	s.MinQueryCount = &v
 	return s
 }
 
