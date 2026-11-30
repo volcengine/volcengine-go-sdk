@@ -377,11 +377,11 @@ func main() {
 | 模式 | 说明                                                    |
 | --- |-------------------------------------------------------|
 | `ak` / 空 | 从 profile 中读取静态 AK/SK                                 |
-| `sso` | 从 CLI sso 缓存读取 STS 凭证（SDK 自动在内存中刷新 access token，永不写入缓存文件） |
-| `ramrolearn` | STS AssumeRole（委托给 `StsProvider`）                     |
+| `sso` | 从 CLI sso 缓存读取 STS 凭证（SDK 默认在内存中刷新 access token；`RefreshCliCredentials` 可刷新并写回缓存） |
+| `iamrole` | STS AssumeRole（委托给 `StsProvider`）                     |
 | `oidc` | STS AssumeRoleWithOIDC（委托给 `OIDCCredentialsProvider`） |
 | `ecsrole` | ECS IMDS（委托给 `EcsRoleProvider`）                       |
-| `console-login` | 从 CLI console-login 缓存读取 STS 凭证（SDK 通过 OAuth `refresh_token` 在内存中自动刷新，永不写入缓存文件） |
+| `console-login` | 从 CLI console-login 缓存读取 STS 凭证（SDK 默认通过 OAuth `refresh_token` 在内存中刷新；`RefreshCliCredentials` 可刷新并写回缓存） |
 
 ```go
 package main
@@ -410,26 +410,62 @@ func main() {
 
 #### 运行时刷新行为（sso / console-login）
 
-`sso` 与 `console-login` 模式下，SDK 自管理刷新，且**永不写入任何本地文件**：
+`sso` 与 `console-login` 模式下，SDK 提供两种刷新方式：
 
-- **只读磁盘**：`config.json`、`~/.volcengine/sso/cache/*.json` 与
-  `~/.volcengine/login/cache/*.json` 仅在 bootstrap 时读取一次；sso 与
-  console-login 在服务端返回 `invalid_grant` 时会再读一次磁盘 fallback。
-  SDK 永不写入。
-- **内存刷新**：缓存的 `access_token` 进入到期窗口（60 秒）后，SDK 用内存中
-  的 `refresh_token` 调 OAuth `/token` 端点续期，仅更新内存状态。SSO 模式还
-  会接着调 Portal `GetRoleCredentials` 拿 STS 三元组。
-- **invalid_grant fallback**（sso 与 console-login 均适用）：当服务端返回
-  HTTP 400 `invalid_grant` 时，SDK 重新读取一次磁盘 cache。若磁盘上的
-  `refresh_token` 与内存不同（说明 `ve login` / `ve sso login` 在期间更新
-  过），则用磁盘 RT 再尝试一次刷新；否则报错并提示用户重跑 `ve login`
-  （console-login）或 `ve sso login`（SSO）。
-- **refresh_token 过期**：当内存与磁盘上的 refresh_token 都被服务端拒绝时，
-  SDK 抛出明确错误，提示用户重跑 `ve login`（console-login）或 `ve sso login`
-  （SSO）。
-- **并发**：每进程加锁，保证多个调用方共享单次 in-flight refresh。
+- **默认（`NewCliProvider` / `NewCliCredentials` / 默认凭证链）：只在内存中刷新**。
+  每次需要续期时，SDK 都会重新读取 `~/.volcengine/login/cache/*.json`
+  （console-login）或 `~/.volcengine/sso/cache/*.json`（SSO）；缓存中的
+  `access_token` 尚未进入到期窗口（60 秒）时直接使用，否则用缓存中的
+  `refresh_token` 调 OAuth `/token` 续期，结果只保存在内存中，不写任何文件。
+  SSO 模式续期后再调 Portal `GetRoleCredentials` 获取 STS 三元组。
+- **主动刷新（`clicreds.RefreshCliCredentials`）：刷新并写回缓存**。适用于 ve
+  及其他接入 CLI 凭证的命令行工具：在每次命令开始时调用，`access_token` 过期
+  时续期并写回缓存，后续进程（包括默认方式）直接复用，不必每次都刷新。返回值
+  `RefreshResult` 包含凭证以及 `Refreshed`、`Persisted`、`PersistErr`。
 
-完整契约见 [`cli-console-login-credential-plan.md`](./cli-console-login-credential-plan.md)。
+主动刷新遵循 ve 与各语言 SDK 共用的共享缓存协议（实现见
+[`token_cache_store.go`](https://github.com/volcengine/volcengine-go-sdk/blob/master/volcengine/credentials/clicreds/token_cache_store.go)、
+[`refresh.go`](https://github.com/volcengine/volcengine-go-sdk/blob/master/volcengine/credentials/clicreds/refresh.go)）：
+
+- 刷新 OAuth token 不加锁；写回时持有 `<缓存文件>.lock`（以 O_EXCL 原子创建）。
+  锁已存在时跳过写回；锁文件超过 10 秒（按修改时间）视为残留，删除后再试一次。
+  持锁后重读缓存。
+- 缓存已被删除（`ve logout` / `ve sso logout`）则不重建；缓存已被其他进程更新
+  则放弃写回。这两种情况下 `Persisted` 为 `false`，`PersistErr` 为 `nil`。
+- 写回以磁盘上的最新内容为基底，只覆盖本次更新的字段，保留其他字段，并通过
+  临时文件 + rename 原子替换。
+- rename 之前再次确认锁文件仍存在且仍属于自己、缓存文件与持锁重读的内容逐字节
+  一致；否则（期间发生了 login、logout 或其他写入）删除临时文件并跳过写回（凭证照常
+  返回）。这只能缩小、不能完全消除与 login/logout 并发时的窗口：极端时序下，logout
+  后缓存可能被写回一次，或一次新的 login 被覆盖；重新执行 `ve logout` / `ve login`
+  即可。
+- 目录不可写、磁盘已满等写回失败时，`PersistErr` 给出原因；返回的凭证仍然
+  可用，缓存文件保持原样，下一个进程会重新刷新。其他进程正在写回时静默跳过。
+- 写回是“临时文件 + rename”的整文件原子替换，多个进程并发写入时文件始终
+  完整，最后一次替换生效。
+- `ve login` / `ve logout` 优先级最高：先删除锁文件，再写入或删除缓存。
+- 需要长期复用同一凭证对象（如长时间运行的进程）时，可使用
+  `clicreds.NewPersistentCliProvider`，后续到期续期同样会写回缓存。
+- SDK 不写 `config.json`；SSO 的角色 STS 只保存在内存中。
+
+两种方式的共同行为：
+
+- **登出**：缓存被删除后，SDK 不会再用内存中的 `refresh_token` 续期；已经取得
+  的 STS 在到期前仍可使用。
+- **refresh_token 失效**：服务端拒绝 `refresh_token` 时，SDK 报错并提示重跑
+  `ve login`（console-login）或 `ve sso login`（SSO）。
+- **并发**：进程内加锁串行化刷新。
+
+```go
+result, err := clicreds.RefreshCliCredentials("", "") // 默认配置文件；profile 依次取 VOLCENGINE_PROFILE、VOLCSTACK_PROFILE、current、"default"
+if err != nil {
+	panic(err)
+}
+if result.PersistErr != nil {
+	// 凭证可用，只是未能写回缓存
+}
+fmt.Println(result.Value.AccessKeyID)
+```
 
 ### ECS 实例角色凭证提供者
 
@@ -561,6 +597,52 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+}
+```
+
+### CLI profile 或默认凭证链
+
+`defaults.NewCliOrDefaultCredentials` 按与 `ve` 相同的规则选择凭证：选中了 CLI profile 时使用该 profile，否则回落到默认凭证链。适用于需要与 `ve` 行为一致的工具（例如支持 `--profile` 参数的命令行工具）。
+
+选择顺序：
+
+1. 选项中的 `Profile`（去除首尾空白）。该 profile 必须存在于配置文件中，否则返回错误 `profile "<name>" not found`。`Source` 为 `explicit`。
+2. 否则依次取配置中的 `current`、环境变量 `VOLCENGINE_PROFILE`、`VOLCSTACK_PROFILE`（`current` 优先于环境变量），只使用第一个非空的名称；`Source` 分别为 `current`、`env:VOLCENGINE_PROFILE`、`env:VOLCSTACK_PROFILE`。该 profile 不存在时不选中任何 profile，也不报错。
+3. 选中 profile 时，以显式传入的 profile 名创建 `CliProvider`，环境变量（`VOLCENGINE_PROFILE`、`VOLCENGINE_ACCESS_KEY` 等）不会覆盖该 profile。
+4. 未选中 profile 时：`VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS` 的值恰好为 `true` 则返回错误；否则使用 `defaults.NewDefaultCredentialProvider()`（`DefaultChain` 为 `true`，`Source` 为 `default-chain`）。
+
+配置文件依次取 `ConfigPath`、环境变量 `VOLCENGINE_CLI_CONFIG_FILE`、`~/.volcengine/config.json`。配置文件不存在、无法读取、为空或 JSON 格式错误时，按没有任何 profile 处理，与 `ve` 一致。设置 `SelectionConfigPath` 时改为从该文件选择 profile，`CliProvider` 仍使用 `ConfigPath`（为空时按上述默认规则解析）；`ve` 以此从自己的 `~/.volcengine/config.json` 选择 profile。
+
+`Persist: true` 使用 `clicreds.NewPersistentCliProvider`，`console-login` / `sso` profile 刷新后会把 token 写回共享缓存（见[运行时刷新行为](#运行时刷新行为sso--console-login)），仅建议命令行工具使用；默认值 `false` 只在内存中刷新。`defaults.SelectCliProfile` 返回相同的选择结果，但不创建 provider，也不检查 `VOLCENGINE_DISABLE_DEFAULT_CREDENTIALS`。
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/volcengine/volcengine-go-sdk/volcengine"
+	"github.com/volcengine/volcengine-go-sdk/volcengine/defaults"
+	"github.com/volcengine/volcengine-go-sdk/volcengine/session"
+)
+
+func main() {
+	creds, sel, err := defaults.NewCliOrDefaultCredentials(defaults.CliOrDefaultOptions{
+		Profile: "", // 例如 --profile 参数的值；为空时按 current / 环境变量 / 默认凭证链选择
+	})
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(sel.ProfileName, sel.Source, sel.DefaultChain)
+
+	config := volcengine.NewConfig().
+		WithRegion("cn-beijing").
+		WithCredentials(creds)
+	sess, err := session.NewSession(config)
+	if err != nil {
+		panic(err)
+	}
+	_ = sess
 }
 ```
 

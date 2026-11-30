@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io/ioutil"
 	"os"
-	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -16,26 +15,35 @@ import (
 	"github.com/volcengine/volcengine-go-sdk/volcengine/volcengineerr"
 )
 
+// consoleLoginBaselineKeys 是写回前用于判断 cache 是否已被其他进程更新的字段。
+var consoleLoginBaselineKeys = []string{
+	"login_session", "client_id", "endpoint_url",
+	"access_token", "refresh_token", "issued_at", "expires_in",
+}
+
 // ConsoleLoginRefreshableProvider 提供 console-login 模式的凭证解析与续期。
 //
 // 契约：
-//   - 永不写磁盘。读 login cache 文件只发生在 (a) bootstrap 第一次解析；
-//     (b) refresh_token 被服务端判定为 invalid_grant 时触发的 fallback。
-//   - access_token 内含 STS 三元组，未过期时直接返回；过期时用 cache 中的
-//     refresh_token 调 OAuth refresh，更新内存里的 cache + STS。
-//   - refresh_token 失效（服务端 400 invalid_grant）时按 fallback 流程：
-//     重读磁盘 cache → 若磁盘 RT 与内存不同则用磁盘 RT 重试一次 →
-//     仍失败抛错并提示 've login'。
-//   - 进程内并发使用 mu 串行化 refresh，避免重复刷新或竞态。
+//   - 每次需要续期时都从磁盘读取 login cache，不在内存中保留 refresh_token；
+//     cache 已被删除（ve logout）时直接报错，不会用旧 refresh_token 续期。
+//   - cache 中的 access_token 未过期时直接使用（其他进程刷新后写回的结果）。
+//   - 已过期时用 cache 中的 refresh_token 调 OAuth refresh。默认只更新内存；
+//     persist 为 true 时（RefreshCliCredentials / RefreshConsoleLoginToken）再按
+//     共享 cache 协议写回（见 token_cache_store.go），供 ve 及其他进程复用。
+//   - 写回失败不影响本次返回的凭证，结果记录在 outcome 中。
+//   - 进程内并发使用 mu 串行化 refresh。
 type ConsoleLoginRefreshableProvider struct {
 	loginSession string
 	cacheDir     string
 	// oauthClientFactory 接收 endpoint URL 返回 OAuth 客户端，便于在测试中
 	// 注入 httptest.Server。生产路径使用 defaultConsoleLoginOAuthFactory。
 	oauthClientFactory func(endpointURL string) ConsoleLoginOAuthClientAPI
+	// persist 为 true 时把刷新结果写回 cache。
+	persist bool
+	// outcome 记录最近一次 refreshLocked 的刷新 / 写回结果。
+	outcome refreshOutcome
 
 	mu          sync.Mutex
-	cached      *LoginTokenCache
 	creds       credentials.Value
 	expiration  time.Time
 	initialized bool
@@ -92,136 +100,110 @@ func (p *ConsoleLoginRefreshableProvider) isExpiredLocked() bool {
 // refreshLocked 是核心刷新流程；调用方必须已持有 p.mu。
 //
 // 流程：
-//  1. 若内存 cache 不存在，从磁盘 bootstrap 一份；磁盘读取失败直接报错。
-//  2. 若内存 cache 中的 access_token 仍未过期，直接解析复用，不调网络。
-//  3. 否则用 RT 调 OAuth refresh。
-//  4. refresh 因 invalid_grant 失败时触发 fallback：重读磁盘 → 若 RT 不同
-//     则用磁盘 RT 重试一次；磁盘 RT 与内存相同则直接报错。
+//  1. 从磁盘读取 cache；读取失败（含已 logout）直接报错。
+//  2. cache 中的 access_token 尚未过期则直接使用，不调网络。
+//  3. 否则用 cache 中的 refresh_token 调 OAuth refresh，并写回 cache。
 func (p *ConsoleLoginRefreshableProvider) refreshLocked() error {
-	if p.cached == nil {
-		cache, err := p.loadCacheFromDisk()
-		if err != nil {
-			return err
-		}
-		p.cached = cache
-	}
-
-	// 快速路径：access_token 尚未过期。
-	if exp, ok := tryParseConsoleLoginAccessTokenAndExpiration(p.cached); ok {
-		p.applyCredentials(exp)
-		return nil
-	}
-
-	// 慢路径：调 OAuth refresh。
-	err := p.refreshTokenWithCachedRT(context.Background())
-	if err == nil {
-		return nil
-	}
-
-	// fallback：仅在"RT 被服务端拒绝"时触发，避免网络抖动误判。
-	if !isRefreshTokenInvalidErr(err) {
+	p.outcome = refreshOutcome{}
+	cachePath, err := p.cachePath()
+	if err != nil {
 		return err
 	}
-	diskCache, diskErr := p.loadCacheFromDisk()
-	if diskErr != nil {
-		return wrapConsoleLoginRefreshErr(err, diskErr)
+	cache, raw, err := p.loadCacheFromDisk(cachePath)
+	if err != nil {
+		return err
 	}
-	if strings.TrimSpace(diskCache.RefreshToken) == "" ||
-		diskCache.RefreshToken == p.cached.RefreshToken {
-		// 磁盘上的 RT 与内存相同（或更糟），CLI 没刷过，确实只能让用户重登。
+
+	if exp, ok := tryParseConsoleLoginAccessTokenAndExpiration(cache); ok {
+		return p.applyCredentials(cache.AccessToken, exp)
+	}
+
+	issuedAt := time.Now().UTC()
+	resp, err := p.requestRefresh(context.Background(), cache)
+	if err != nil {
+		return err
+	}
+
+	accessToken := consoleLoginAccessTokenJSON(resp.AccessToken)
+	exp := issuedAt.Add(time.Duration(resp.ExpiresIn) * time.Second)
+	if _, err := parseConsoleLoginAccessToken(accessToken); err != nil {
 		return volcengineerr.New(
-			"CliConsoleLoginRefreshTokenExpired",
-			"console-login refresh token has been rejected by signin service; please run 've login' to re-authenticate",
+			"CliConsoleLoginAccessTokenInvalid",
+			"console-login refresh succeeded but the new access_token could not be parsed into STS credentials",
 			err,
 		)
 	}
-	// 用磁盘 RT 整体替换内存 cache，再试一次。
-	p.cached = diskCache
-	if exp, ok := tryParseConsoleLoginAccessTokenAndExpiration(p.cached); ok {
-		p.applyCredentials(exp)
+	if err := p.applyCredentials(accessToken, exp); err != nil {
+		return err
+	}
+	p.outcome.refreshed = true
+	if !p.persist {
 		return nil
 	}
-	if err2 := p.refreshTokenWithCachedRT(context.Background()); err2 != nil {
-		return volcengineerr.New(
-			"CliConsoleLoginRefreshTokenExpired",
-			"console-login refresh token rejected; reloaded cache from disk but new refresh token also failed; please run 've login'",
-			err2,
-		)
+
+	patch := map[string]json.RawMessage{
+		"access_token": accessToken,
+		"issued_at":    mustMarshalJSON(issuedAt.Format(time.RFC3339)),
+		"expires_in":   mustMarshalJSON(resp.ExpiresIn),
 	}
+	// refresh_token 等字段仅当服务端返回新值时更新（与 ve cli 行为对齐）。
+	setIfNotEmpty(patch, "refresh_token", resp.RefreshToken)
+	setIfNotEmpty(patch, "token_type", resp.TokenType)
+	setIfNotEmpty(patch, "id_token", resp.IDToken)
+	setIfNotEmpty(patch, "scope", resp.Scope)
+	p.outcome.persisted, p.outcome.persistErr = persistRefreshedToken(cachePath, raw, consoleLoginBaselineKeys, patch, "CliConsoleLoginCachePersist")
 	return nil
 }
 
-// refreshTokenWithCachedRT 持锁调用 OAuth /token 续期；成功时更新内存 cache 与 STS。
-func (p *ConsoleLoginRefreshableProvider) refreshTokenWithCachedRT(ctx context.Context) error {
-	if p.cached == nil || strings.TrimSpace(p.cached.RefreshToken) == "" {
-		return volcengineerr.New(
+// requestRefresh 调 OAuth /token 续期。
+func (p *ConsoleLoginRefreshableProvider) requestRefresh(ctx context.Context, cache *LoginTokenCache) (*ConsoleLoginTokenResponse, error) {
+	if strings.TrimSpace(cache.RefreshToken) == "" {
+		return nil, volcengineerr.New(
 			"CliConsoleLoginRefreshTokenMissing",
-			fmt.Sprintf("console-login cache for login_session %q does not contain refresh_token; please run 've login' first", p.loginSession),
+			fmt.Sprintf("console-login cache for login_session %q has expired and does not contain refresh_token; please run 've login' first", p.loginSession),
 			nil,
 		)
 	}
-	if strings.TrimSpace(p.cached.ClientID) == "" {
-		return volcengineerr.New(
+	if strings.TrimSpace(cache.ClientID) == "" {
+		return nil, volcengineerr.New(
 			"CliConsoleLoginClientIDMissing",
 			fmt.Sprintf("console-login cache for login_session %q does not contain client_id; please run 've login' to regenerate", p.loginSession),
 			nil,
 		)
 	}
 
-	client := p.oauthClientFactory(p.cached.EndpointURL)
+	client := p.oauthClientFactory(cache.EndpointURL)
 	resp, err := client.RefreshToken(ctx, &ConsoleLoginRefreshTokenRequest{
-		ClientID:     p.cached.ClientID,
-		Scope:        p.cached.Scope,
-		RefreshToken: p.cached.RefreshToken,
+		ClientID:     cache.ClientID,
+		Scope:        cache.Scope,
+		RefreshToken: cache.RefreshToken,
 	})
 	if err != nil {
-		// Pass invalid_grant through verbatim so refreshLocked can detect it
-		// and trigger the disk-reload fallback. Wrap all other errors with a
-		// stable error code and the actionable hint.
 		if isRefreshTokenInvalidErr(err) {
-			return err
+			return nil, volcengineerr.New(
+				"CliConsoleLoginRefreshTokenExpired",
+				"console-login refresh token has been rejected by signin service; please run 've login' to re-authenticate",
+				err,
+			)
 		}
-		return volcengineerr.New(
+		return nil, volcengineerr.New(
 			"CliConsoleLoginRefreshTokenFailed",
 			"failed to refresh console-login access token; please run 've login' to re-authenticate",
 			err,
 		)
 	}
-
-	// 更新内存 cache：access_token 必更，refresh_token 仅当服务端返回新值时
-	// 更新（与 ve cli EnsureValidLoginToken 行为对齐）。
-	p.cached.AccessToken = json.RawMessage(resp.AccessToken)
-	if strings.TrimSpace(resp.RefreshToken) != "" {
-		p.cached.RefreshToken = resp.RefreshToken
-	}
-	p.cached.IssuedAt = time.Now().UTC().Format(time.RFC3339)
-	p.cached.ExpiresIn = int64(resp.ExpiresIn)
-	if strings.TrimSpace(resp.TokenType) != "" {
-		p.cached.TokenType = resp.TokenType
-	}
-
-	exp, ok := tryParseConsoleLoginAccessTokenAndExpiration(p.cached)
-	if !ok {
-		return volcengineerr.New(
-			"CliConsoleLoginAccessTokenInvalid",
-			"console-login refresh succeeded but the new access_token could not be parsed into STS credentials",
-			nil,
-		)
-	}
-	p.applyCredentials(exp)
-	return nil
+	return resp, nil
 }
 
 // applyCredentials 把解析后的 STS 写入 p.creds 并设置 expiration。
-func (p *ConsoleLoginRefreshableProvider) applyCredentials(exp time.Time) {
-	creds, err := parseConsoleLoginAccessToken(p.cached.AccessToken)
+func (p *ConsoleLoginRefreshableProvider) applyCredentials(accessToken json.RawMessage, exp time.Time) error {
+	creds, err := parseConsoleLoginAccessToken(accessToken)
 	if err != nil {
-		// 调用方已经在 tryParseConsoleLoginAccessTokenAndExpiration 校验过，
-		// 不应该走到这里；写空值返回让上层报错而非 panic。
-		p.creds = credentials.Value{ProviderName: CliProviderName}
-		p.expiration = time.Time{}
-		p.initialized = true
-		return
+		return volcengineerr.New(
+			"CliConsoleLoginAccessTokenInvalid",
+			"console-login access_token could not be parsed into STS credentials",
+			err,
+		)
 	}
 	p.creds = credentials.Value{
 		AccessKeyID:     creds.AccessKeyID,
@@ -231,52 +213,47 @@ func (p *ConsoleLoginRefreshableProvider) applyCredentials(exp time.Time) {
 	}
 	p.expiration = exp
 	p.initialized = true
+	return nil
 }
 
-// loadCacheFromDisk 从 cacheDir 读取 login cache 文件并解码。
-func (p *ConsoleLoginRefreshableProvider) loadCacheFromDisk() (*LoginTokenCache, error) {
-	cachePath, err := p.cachePath()
+// loadCacheFromDisk 读取 login cache 文件，同时返回解码结果和原始 JSON 对象。
+func (p *ConsoleLoginRefreshableProvider) loadCacheFromDisk(cachePath string) (*LoginTokenCache, map[string]json.RawMessage, error) {
+	data, err := ioutil.ReadFile(cachePath)
 	if err != nil {
-		return nil, err
-	}
-	if _, err := os.Stat(cachePath); err != nil {
 		if os.IsNotExist(err) {
-			return nil, volcengineerr.New(
+			return nil, nil, volcengineerr.New(
 				"CliConsoleLoginCacheMissing",
 				fmt.Sprintf("console-login token cache file %s does not exist; please run 've login' first", cachePath),
 				err,
 			)
 		}
-		return nil, volcengineerr.New(
-			"CliConsoleLoginCacheStat",
-			fmt.Sprintf("failed to stat console-login token cache file %s", cachePath),
-			err,
-		)
-	}
-	data, err := ioutil.ReadFile(cachePath)
-	if err != nil {
-		return nil, volcengineerr.New(
+		return nil, nil, volcengineerr.New(
 			"CliConsoleLoginCacheLoad",
 			fmt.Sprintf("failed to load console-login token cache file %s", cachePath),
 			err,
 		)
 	}
 	if len(strings.TrimSpace(string(data))) == 0 {
-		return nil, volcengineerr.New(
+		return nil, nil, volcengineerr.New(
 			"CliConsoleLoginCacheEmpty",
 			fmt.Sprintf("console-login token cache file %s was empty", cachePath),
 			nil,
 		)
 	}
 	var cache LoginTokenCache
-	if err := json.Unmarshal(data, &cache); err != nil {
-		return nil, volcengineerr.New(
+	var raw map[string]json.RawMessage
+	err = json.Unmarshal(data, &raw)
+	if err == nil {
+		err = json.Unmarshal(data, &cache)
+	}
+	if err != nil || raw == nil {
+		return nil, nil, volcengineerr.New(
 			"CliConsoleLoginCacheUnmarshal",
 			fmt.Sprintf("failed to unmarshal console-login token cache file %s", cachePath),
 			err,
 		)
 	}
-	return &cache, nil
+	return &cache, raw, nil
 }
 
 // cachePath 复用 sha1(login_session) 命名规则，与 ve cli 保持一致。
@@ -288,8 +265,31 @@ func (p *ConsoleLoginRefreshableProvider) cachePath() (string, error) {
 			nil,
 		)
 	}
-	hash := sha1.Sum([]byte(p.loginSession))
-	return filepath.Join(p.cacheDir, fmt.Sprintf("%x.json", hash)), nil
+	return LoginTokenCachePath(p.cacheDir, p.loginSession), nil
+}
+
+func loginCacheFileName(loginSession string) string {
+	return fmt.Sprintf("%x.json", sha1.Sum([]byte(loginSession)))
+}
+
+// consoleLoginAccessTokenJSON 按 ve cli 的存储方式保存 access_token：内容本身
+// 是 JSON 时原样保存，否则保存为 JSON 字符串。
+func consoleLoginAccessTokenJSON(accessToken string) json.RawMessage {
+	if json.Valid([]byte(accessToken)) {
+		return json.RawMessage(accessToken)
+	}
+	return mustMarshalJSON(accessToken)
+}
+
+func mustMarshalJSON(v interface{}) json.RawMessage {
+	b, _ := json.Marshal(v)
+	return b
+}
+
+func setIfNotEmpty(patch map[string]json.RawMessage, key, value string) {
+	if strings.TrimSpace(value) != "" {
+		patch[key] = mustMarshalJSON(value)
+	}
 }
 
 // tryParseConsoleLoginAccessTokenAndExpiration 尝试解析 cache 的 access_token
@@ -331,14 +331,4 @@ func isRefreshTokenInvalidErr(err error) bool {
 		cur = uw.Unwrap()
 	}
 	return false
-}
-
-// wrapConsoleLoginRefreshErr 把"refresh 失败 + 重读磁盘也失败"的双重错误整合成
-// 一条可观测的提示。
-func wrapConsoleLoginRefreshErr(refreshErr, diskErr error) error {
-	return volcengineerr.New(
-		"CliConsoleLoginRefreshTokenExpired",
-		fmt.Sprintf("console-login refresh token rejected (%v); failed to reload cache from disk: %v; please run 've login'", refreshErr, diskErr),
-		refreshErr,
-	)
 }

@@ -1,6 +1,12 @@
 中文 | [English](README.EN.MD)
 
 ### Volcengine SDK for Go
+
+> 火山引擎统一 Go SDK（`volcengine-go-sdk`），基于 OpenAPI 生成。**Go 新项目请优先使用本 module**；旧体系 `volc-sdk-golang` 继续维护，供存量集成沿用。TOS 等未覆盖产品请使用对应产品专属 SDK。
+>
+> - 安装：`go get github.com/volcengine/volcengine-go-sdk`
+> - 官方文档：[SDK 接入文档（中文）](./docs/0-Overview-zh.md) | [English](./docs/0-Overview.md)
+
 ####  概述
 1. 火山引擎-云计算-Go语言SDK
 2. Go版本最低1.14+，如使用方舟服务(service/arkruntime)，需要使用go1.18+
