@@ -2,6 +2,7 @@ package clicreds
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"strings"
 	"sync"
@@ -12,20 +13,18 @@ import (
 	"github.com/volcengine/volcengine-go-sdk/volcengine/volcengineerr"
 )
 
-// SsoRefreshableProvider handles SSO credential retrieval and in-memory refresh.
+// SsoRefreshableProvider handles SSO credential retrieval and refresh.
 //
 // Contract:
-//   - Never writes to disk. The SSO token cache file is read on bootstrap and
-//     once more as a fallback when the OAuth server rejects the in-memory
-//     refresh token with invalid_grant.
-//   - Fast path: if the in-memory access_token is still within TTL, the OAuth
+//   - The SSO token cache file is reloaded from disk on every refresh, so
+//     tokens refreshed by ve or other processes are reused.
+//   - Fast path: if the cached access_token is still within TTL, the OAuth
 //     refresh call is skipped; Portal GetRoleCredentials is still called to
 //     obtain the STS triple.
-//   - Slow path: calls OAuth refresh then Portal GetRoleCredentials; updates
-//     in-memory snapshot only.
-//   - On refresh_token rejection (invalid_grant), re-reads the disk cache once;
-//     if the disk RT differs, retries once with the disk state; otherwise errors
-//     with a "please run 've sso login'" hint.
+//   - Slow path: calls OAuth refresh; when persist is set (RefreshCliCredentials)
+//     the new token is written back to the cache file per the shared cache
+//     protocol before Portal GetRoleCredentials is called. Role STS
+//     credentials are kept in memory only.
 //   - Concurrent Retrieve calls are serialized with sync.Mutex.
 type SsoRefreshableProvider struct {
 	tokenPath   string
@@ -33,6 +32,11 @@ type SsoRefreshableProvider struct {
 	profileName string
 	configPath  string
 	region      string
+
+	// persist enables writing refreshed tokens back to the cache file.
+	persist bool
+	// outcome records the result of the latest refreshLocked call.
+	outcome refreshOutcome
 
 	mu          sync.Mutex
 	cached      *SsoTokenCache
@@ -97,13 +101,21 @@ func (p *SsoRefreshableProvider) isExpiredLocked() bool {
 	return !time.Now().Before(p.expiration.Add(-time.Minute))
 }
 
+// ssoBaselineKeys 是写回前用于判断 cache 是否已被其他进程更新的字段。
+var ssoBaselineKeys = []string{
+	"start_url", "session_name", "client_id", "client_secret",
+	"access_token", "refresh_token", "expires_at",
+}
+
 // refreshLocked is the core refresh flow; caller must hold p.mu.
 //
 // Flow:
-//  1. Bootstrap from disk on first call.
-//  2. Fast path: if the in-memory access_token is still valid, use it.
-//  3. Slow path: OAuth refresh + Portal GetRoleCredentials.
-//  4. On invalid_grant, re-read disk once; if disk RT differs, retry once.
+//  1. Reload the token cache from disk; a missing cache (after 've sso logout')
+//     is an error, the in-memory refresh_token is never reused.
+//  2. Fast path: if the cached access_token is still valid, use it.
+//  3. Slow path: OAuth refresh, optionally persist the new token per the
+//     shared cache protocol (token_cache_store.go), then Portal
+//     GetRoleCredentials.
 func (p *SsoRefreshableProvider) refreshLocked() error {
 	// The region is spliced into the OAuth/Portal host names. Validate it
 	// before any network call so a crafted region (e.g. "@host:port/#") cannot
@@ -113,13 +125,12 @@ func (p *SsoRefreshableProvider) refreshLocked() error {
 		return err
 	}
 
-	if p.cached == nil {
-		cache, err := loadSsoTokenCache(p.tokenPath)
-		if err != nil {
-			return err
-		}
-		p.cached = cache
+	p.outcome = refreshOutcome{}
+	cache, raw, err := loadSsoTokenCacheWithRaw(p.tokenPath)
+	if err != nil {
+		return err
 	}
+	p.cached = cache
 
 	// Fast path: access_token still within TTL.
 	if !p.isAccessTokenExpiredLocked() {
@@ -127,41 +138,31 @@ func (p *SsoRefreshableProvider) refreshLocked() error {
 	}
 
 	// Slow path: refresh the access token.
-	err := p.refreshAccessTokenLocked(context.Background())
-	if err == nil {
-		return p.fetchRoleCredentialsLocked()
-	}
-
-	// Fallback: only for explicit invalid_grant rejections.
-	if !isSsoRefreshTokenInvalidErr(err) {
+	if err := p.refreshAccessTokenLocked(context.Background()); err != nil {
+		if isSsoRefreshTokenInvalidErr(err) {
+			return volcengineerr.New(
+				"CliSsoTokenRefreshExpired",
+				"SSO refresh token has been rejected by the authorization server; please run 've sso login' to re-authenticate",
+				err,
+			)
+		}
 		return err
 	}
-
-	diskCache, diskErr := loadSsoTokenCache(p.tokenPath)
-	if diskErr != nil {
-		return wrapSsoRefreshErr(err, diskErr)
-	}
-	if strings.TrimSpace(diskCache.RefreshToken) == "" ||
-		diskCache.RefreshToken == p.cached.RefreshToken {
-		return volcengineerr.New(
-			"CliSsoTokenRefreshExpired",
-			"SSO refresh token has been rejected by the authorization server; please run 've sso login' to re-authenticate",
-			err,
-		)
-	}
-	// Retry once with disk state.
-	p.cached = diskCache
-	if !p.isAccessTokenExpiredLocked() {
-		return p.fetchRoleCredentialsLocked()
-	}
-	if err2 := p.refreshAccessTokenLocked(context.Background()); err2 != nil {
-		return volcengineerr.New(
-			"CliSsoTokenRefreshExpired",
-			"SSO refresh token rejected; reloaded cache from disk but new refresh token also failed; please run 've sso login'",
-			err2,
-		)
+	p.outcome.refreshed = true
+	if p.persist {
+		p.persistLocked(raw)
 	}
 	return p.fetchRoleCredentialsLocked()
+}
+
+// persistLocked writes the refreshed token back to the cache file.
+func (p *SsoRefreshableProvider) persistLocked(baseline map[string]json.RawMessage) {
+	patch := map[string]json.RawMessage{
+		"access_token": mustMarshalJSON(p.cached.AccessToken),
+		"expires_at":   mustMarshalJSON(p.cached.ExpiresAt),
+	}
+	setIfNotEmpty(patch, "refresh_token", p.cached.RefreshToken)
+	p.outcome.persisted, p.outcome.persistErr = persistRefreshedToken(p.tokenPath, baseline, ssoBaselineKeys, patch, "CliSsoTokenCachePersist")
 }
 
 // isAccessTokenExpiredLocked returns true when the in-memory access_token is
@@ -220,8 +221,8 @@ func (p *SsoRefreshableProvider) refreshAccessTokenLocked(ctx context.Context) e
 		RefreshToken: p.cached.RefreshToken,
 	})
 	if err != nil {
-		// Pass invalid_grant through verbatim so refreshLocked can detect it
-		// and trigger the disk-reload fallback.  All other errors get wrapped
+		// Pass invalid_grant through verbatim so refreshLocked can report it
+		// with the "run 've sso login'" hint. All other errors get wrapped
 		// with the stable error code and actionable hint.
 		if isSsoRefreshTokenInvalidErr(err) {
 			return err
@@ -335,13 +336,4 @@ func isSsoRefreshTokenInvalidErr(err error) bool {
 		cur = uw.Unwrap()
 	}
 	return false
-}
-
-// wrapSsoRefreshErr combines a refresh error and a disk-reload error into one.
-func wrapSsoRefreshErr(refreshErr, diskErr error) error {
-	return volcengineerr.New(
-		"CliSsoTokenRefreshFailed",
-		fmt.Sprintf("SSO refresh token rejected (%v); failed to reload cache from disk: %v; please run 've sso login'", refreshErr, diskErr),
-		refreshErr,
-	)
 }
