@@ -20,13 +20,17 @@ const (
 	CliProviderName        = "CliProvider"
 	modeSSO                = "sso"
 	modeAK                 = "ak"
-	modeRamRoleArn         = "ramrolearn"
+	modeIamRole            = "iamrole"
 	modeOIDC               = "oidc"
 	modeEcsRole            = "ecsrole"
 	modeConsoleLogin       = "console-login"
 	defaultRegion          = "cn-beijing"
 	loginCacheDirectoryEnv = "VOLCENGINE_LOGIN_CACHE_DIRECTORY"
 )
+
+// modeLegacyRamRoleArn is the earlier name of modeIamRole. It is still accepted
+// so that existing CLI profiles keep working, but it is no longer documented.
+const modeLegacyRamRoleArn = "ramrolearn"
 
 type cliConfigure struct {
 	Current     string                 `json:"current"`
@@ -81,8 +85,8 @@ type LoginTokenCache struct {
 	TokenType    string          `json:"token_type"`
 
 	// RefreshToken / ClientID / Scope / EndpointURL are required for the SDK to
-	// silently refresh the access_token in-memory; mirrors the fields written by
-	// volcengine-cli's ve login.
+	// refresh the access_token; mirrors the fields written by volcengine-cli's
+	// ve login.
 	RefreshToken string `json:"refresh_token,omitempty"`
 	ClientID     string `json:"client_id,omitempty"`
 	Scope        string `json:"scope,omitempty"`
@@ -114,8 +118,13 @@ type CliProvider struct {
 	// VOLCENGINE_PROFILE (fallback VOLCSTACK_PROFILE), then use config.current.
 	profile string
 
+	// persist makes console-login / SSO delegates write refreshed tokens back
+	// to the shared token cache. Set by NewPersistentCliProvider (also used by
+	// RefreshCliCredentials).
+	persist bool
+
 	// delegate is a long-lived provider for modes that delegate credential
-	// retrieval (SSO, console-login, RamRoleArn, OIDC, EcsRole). Once created
+	// retrieval (SSO, console-login, IAM role, OIDC, EcsRole). Once created
 	// on first Retrieve(), subsequent calls forward to delegate.Retrieve();
 	// the delegate manages its own expiry and in-memory refresh internally.
 	delegate credentials.Provider
@@ -128,13 +137,7 @@ type CliProvider struct {
 // chain. Unlike NewCliCredentials, it does not wrap in a Credentials object,
 // allowing the chain to manage expiration and caching uniformly.
 func NewCliProvider(configPath, profile string) *CliProvider {
-	if configPath == "" {
-		configPath = os.Getenv("VOLCENGINE_CLI_CONFIG_FILE")
-		if configPath == "" {
-			home := shareddefaults.UserHomeDir()
-			configPath = filepath.Join(home, ".volcengine", "config.json")
-		}
-	}
+	configPath = ResolveCliConfigPath(configPath)
 	cacheDir := filepath.Join(filepath.Dir(configPath), "sso", "cache")
 	return &CliProvider{
 		configPath: configPath,
@@ -142,6 +145,19 @@ func NewCliProvider(configPath, profile string) *CliProvider {
 		profile:    profile,
 		Expiry:     credentials.Expiry{},
 	}
+}
+
+// ResolveCliConfigPath returns the CLI config file path used by CliProvider:
+// configPath when non-empty, otherwise VOLCENGINE_CLI_CONFIG_FILE, otherwise
+// ~/.volcengine/config.json.
+func ResolveCliConfigPath(configPath string) string {
+	if configPath != "" {
+		return configPath
+	}
+	if configPath = os.Getenv("VOLCENGINE_CLI_CONFIG_FILE"); configPath != "" {
+		return configPath
+	}
+	return filepath.Join(shareddefaults.UserHomeDir(), ".volcengine", "config.json")
 }
 
 // NewCliCredentials returns a pointer to a new Credentials object wrapping the
@@ -153,9 +169,9 @@ func NewCliCredentials(configPath, profile string) *credentials.Credentials {
 func (p *CliProvider) Retrieve() (credentials.Value, error) {
 	// Fast path: delegate not yet expired — reuse without touching config.
 	// On expiry, fall through to reload the config so profile / mode / AK
-	// changes made by the user (or by `ve` cli) are picked up. The delegate's
-	// own invalid_grant fallback still protects against in-flight RT rotation,
-	// so rebuilding the delegate here is safe.
+	// changes made by the user (or by `ve` cli) are picked up. Delegates reload
+	// the token cache from disk on every refresh, so rebuilding the delegate
+	// here is safe.
 	if p.delegate != nil && !p.delegate.IsExpired() {
 		return p.delegate.Retrieve()
 	}
@@ -203,14 +219,13 @@ func (p *CliProvider) Retrieve() (credentials.Value, error) {
 		)
 	}
 
-	mode := strings.ToLower(strings.TrimSpace(profile.Mode))
-	switch mode {
+	switch normalizeMode(profile.Mode) {
 	case "", modeAK:
 		return p.retrieveAK(profile, profileName, p.configPath)
 	case modeSSO:
 		return p.retrieveSSO(profile, profileName, p.configPath, cfg)
-	case modeRamRoleArn:
-		return p.retrieveRamRoleArn(profile, profileName, p.configPath)
+	case modeIamRole:
+		return p.retrieveIamRole(profile, profileName, p.configPath)
 	case modeOIDC:
 		return p.retrieveOIDC(profile, profileName, p.configPath)
 	case modeEcsRole:
@@ -269,7 +284,9 @@ func (p *CliProvider) retrieveSSO(profile *cliProfile, profileName, configPath s
 		if err != nil {
 			return credentials.Value{ProviderName: CliProviderName}, err
 		}
-		p.delegate = newSsoRefreshableProvider(tokenPath, profile, profileName, configPath, region)
+		sso := newSsoRefreshableProvider(tokenPath, profile, profileName, configPath, region)
+		sso.persist = p.persist
+		p.delegate = sso
 	}
 	return p.delegate.Retrieve()
 }
@@ -389,60 +406,83 @@ func (p *CliProvider) resolveTokenCachePath(startURL, sessionName, profileName, 
 	return tokenPath, nil
 }
 
-func (p *CliProvider) retrieveRamRoleArn(profile *cliProfile, profileName, configPath string) (credentials.Value, error) {
+// normalizeMode returns the trimmed, lower-case profile mode and maps the
+// legacy name of the IAM role mode to modeIamRole.
+func normalizeMode(mode string) string {
+	mode = strings.ToLower(strings.TrimSpace(mode))
+	switch mode {
+	case modeLegacyRamRoleArn:
+		return modeIamRole
+	}
+	return mode
+}
+
+// retrieveIamRole assumes trn:iam::<account-id>:role/<role-name> with the
+// profile's AK/SK (and optional session token) through STS AssumeRole.
+func (p *CliProvider) retrieveIamRole(profile *cliProfile, profileName, configPath string) (credentials.Value, error) {
 	if p.delegate == nil {
-		if len(profile.AccessKey) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigAccessKey",
-				fmt.Sprintf("cli config profile %s in %s did not contain access-key (required for RamRoleArn mode)", profileName, configPath),
-				nil,
-			)
-		}
-		if len(profile.SecretKey) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigSecretKey",
-				fmt.Sprintf("cli config profile %s in %s did not contain secret-key (required for RamRoleArn mode)", profileName, configPath),
-				nil,
-			)
-		}
-		if len(strings.TrimSpace(profile.RoleName)) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigRoleNameMissing",
-				fmt.Sprintf("cli config profile %s in %s did not contain role-name (required for RamRoleArn mode)", profileName, configPath),
-				nil,
-			)
-		}
-		if len(strings.TrimSpace(profile.AccountId)) == 0 {
-			return credentials.Value{ProviderName: CliProviderName}, volcengineerr.New(
-				"CliConfigAccountIDMissing",
-				fmt.Sprintf("cli config profile %s in %s did not contain account-id (required for RamRoleArn mode)", profileName, configPath),
-				nil,
-			)
-		}
-		region := strings.TrimSpace(profile.Region)
-		if region == "" {
-			region = defaultRegion
-		}
-		schema := "https"
-		if profile.DisableSSL {
-			schema = "http"
-		}
-		stsProvider := &credentials.StsProvider{
-			StsValue: credentials.StsValue{
-				AccessKey:       profile.AccessKey,
-				SecurityKey:     profile.SecretKey,
-				SessionToken:    profile.SessionToken,
-				RoleName:        profile.RoleName,
-				AccountId:       profile.AccountId,
-				Region:          region,
-				Schema:          schema,
-				Timeout:         5 * time.Second,
-				DurationSeconds: 3600,
-			},
+		stsProvider, err := newIamRoleProvider(profile, profileName, configPath)
+		if err != nil {
+			return credentials.Value{ProviderName: CliProviderName}, err
 		}
 		p.delegate = stsProvider
 	}
 	return p.delegate.Retrieve()
+}
+
+// newIamRoleProvider validates an IAM role profile and builds the STS
+// AssumeRole provider for it.
+func newIamRoleProvider(profile *cliProfile, profileName, configPath string) (*credentials.StsProvider, error) {
+	if len(profile.AccessKey) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigAccessKey",
+			fmt.Sprintf("cli config profile %s in %s did not contain access-key (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	if len(profile.SecretKey) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigSecretKey",
+			fmt.Sprintf("cli config profile %s in %s did not contain secret-key (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	if len(strings.TrimSpace(profile.RoleName)) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigRoleNameMissing",
+			fmt.Sprintf("cli config profile %s in %s did not contain role-name (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	if len(strings.TrimSpace(profile.AccountId)) == 0 {
+		return nil, volcengineerr.New(
+			"CliConfigAccountIDMissing",
+			fmt.Sprintf("cli config profile %s in %s did not contain account-id (required for iamrole mode)", profileName, configPath),
+			nil,
+		)
+	}
+	region := strings.TrimSpace(profile.Region)
+	if region == "" {
+		region = defaultRegion
+	}
+	schema := "https"
+	if profile.DisableSSL {
+		schema = "http"
+	}
+	stsProvider := &credentials.StsProvider{
+		StsValue: credentials.StsValue{
+			AccessKey:       profile.AccessKey,
+			SecurityKey:     profile.SecretKey,
+			SessionToken:    profile.SessionToken,
+			RoleName:        profile.RoleName,
+			AccountId:       profile.AccountId,
+			Region:          region,
+			Schema:          schema,
+			Timeout:         5 * time.Second,
+			DurationSeconds: 3600,
+		},
+	}
+	return stsProvider, nil
 }
 
 func (p *CliProvider) retrieveOIDC(profile *cliProfile, profileName, configPath string) (credentials.Value, error) {
@@ -503,7 +543,9 @@ func (p *CliProvider) retrieveConsoleLogin(profile *cliProfile, profileName, con
 	}
 
 	if p.delegate == nil {
-		p.delegate = newConsoleLoginRefreshableProvider(loginSession, resolveLoginCacheDir(configPath))
+		login := newConsoleLoginRefreshableProvider(loginSession, resolveLoginCacheDir(configPath))
+		login.persist = p.persist
+		p.delegate = login
 	}
 	return p.delegate.Retrieve()
 }
@@ -519,16 +561,23 @@ func resolveLoginCacheDir(configPath string) string {
 }
 
 func loadSsoTokenCache(path string) (*SsoTokenCache, error) {
+	cache, _, err := loadSsoTokenCacheWithRaw(path)
+	return cache, err
+}
+
+// loadSsoTokenCacheWithRaw 读取 SSO token cache，同时返回原始 JSON 对象，
+// 供写回时保留未知字段并检测并发更新。
+func loadSsoTokenCacheWithRaw(path string) (*SsoTokenCache, map[string]json.RawMessage, error) {
 	data, err := ioutil.ReadFile(path)
 	if err != nil {
-		return nil, volcengineerr.New(
+		return nil, nil, volcengineerr.New(
 			"CliSsoTokenCacheLoad",
 			fmt.Sprintf("failed to load sso token cache file %s; please run 've sso login' to re-authenticate", path),
 			err,
 		)
 	}
 	if len(strings.TrimSpace(string(data))) == 0 {
-		return nil, volcengineerr.New(
+		return nil, nil, volcengineerr.New(
 			"CliSsoTokenCacheEmpty",
 			fmt.Sprintf("sso token cache file %s was empty; please run 've sso login' to re-authenticate", path),
 			nil,
@@ -536,14 +585,19 @@ func loadSsoTokenCache(path string) (*SsoTokenCache, error) {
 	}
 
 	cache := &SsoTokenCache{}
-	if err := json.Unmarshal(data, cache); err != nil {
-		return nil, volcengineerr.New(
+	var raw map[string]json.RawMessage
+	err = json.Unmarshal(data, &raw)
+	if err == nil {
+		err = json.Unmarshal(data, cache)
+	}
+	if err != nil || raw == nil {
+		return nil, nil, volcengineerr.New(
 			"CliSsoTokenCacheUnmarshal",
 			fmt.Sprintf("failed to unmarshal sso token cache file %s; please run 've sso login' to re-authenticate", path),
 			err,
 		)
 	}
-	return cache, nil
+	return cache, raw, nil
 }
 
 func consoleLoginCacheExpiration(cache *LoginTokenCache) (time.Time, error) {
@@ -603,12 +657,16 @@ func parseTokenExpiration(expiresAt string) (time.Time, error) {
 	return time.Time{}, fmt.Errorf("expires_at is invalid: %s", value)
 }
 
+// isRefreshTokenExpired reports whether the client registration used for the
+// refresh (client_secret_expires_at) has expired. A missing or non-positive
+// value means "no expiry", matching ve (clientSecretExpired treats 0 as never
+// expiring), so caches without client_secret_expires_at can still be refreshed.
 func isRefreshTokenExpired(cache *SsoTokenCache) (bool, error) {
 	if cache == nil {
 		return true, fmt.Errorf("token cache is nil")
 	}
 	if cache.ClientSecretExpiresAt <= 0 {
-		return true, fmt.Errorf("refresh token expiration is missing")
+		return false, nil
 	}
 	exp := UnixTimestampToTime(cache.ClientSecretExpiresAt)
 	if exp.IsZero() {

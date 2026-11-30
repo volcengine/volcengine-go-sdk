@@ -146,11 +146,15 @@ func (c *REDIS) DescribeBigKeysWithContext(ctx volcengine.Context, input *Descri
 type BigKeyForDescribeBigKeysOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	CreateTime *string `type:"string" json:",omitempty"`
+
 	DBName *string `type:"string" json:",omitempty"`
 
 	KeyInfo *string `type:"string" json:",omitempty"`
 
 	KeyType *string `type:"string" json:",omitempty"`
+
+	ShardId *string `type:"string" json:",omitempty"`
 
 	ValueLen *string `type:"string" json:",omitempty"`
 
@@ -165,6 +169,12 @@ func (s BigKeyForDescribeBigKeysOutput) String() string {
 // GoString returns the string representation
 func (s BigKeyForDescribeBigKeysOutput) GoString() string {
 	return s.String()
+}
+
+// SetCreateTime sets the CreateTime field's value.
+func (s *BigKeyForDescribeBigKeysOutput) SetCreateTime(v string) *BigKeyForDescribeBigKeysOutput {
+	s.CreateTime = &v
+	return s
 }
 
 // SetDBName sets the DBName field's value.
@@ -182,6 +192,12 @@ func (s *BigKeyForDescribeBigKeysOutput) SetKeyInfo(v string) *BigKeyForDescribe
 // SetKeyType sets the KeyType field's value.
 func (s *BigKeyForDescribeBigKeysOutput) SetKeyType(v string) *BigKeyForDescribeBigKeysOutput {
 	s.KeyType = &v
+	return s
+}
+
+// SetShardId sets the ShardId field's value.
+func (s *BigKeyForDescribeBigKeysOutput) SetShardId(v string) *BigKeyForDescribeBigKeysOutput {
+	s.ShardId = &v
 	return s
 }
 

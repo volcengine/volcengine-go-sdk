@@ -390,7 +390,11 @@ type InstanceForDescribeDBInstancesOutput struct {
 
 	VIP *string `type:"string" json:",omitempty"`
 
+	VIPs_msplb []*VIPs_msplbForDescribeDBInstancesOutput `type:"list"`
+
 	VIPv6 *string `type:"string" json:",omitempty"`
+
+	VIPv6s_msplb []*VIPv6s_msplbForDescribeDBInstancesOutput `type:"list"`
 
 	VpcId *string `type:"string" json:",omitempty"`
 
@@ -551,9 +555,21 @@ func (s *InstanceForDescribeDBInstancesOutput) SetVIP(v string) *InstanceForDesc
 	return s
 }
 
+// SetVIPs_msplb sets the VIPs_msplb field's value.
+func (s *InstanceForDescribeDBInstancesOutput) SetVIPs_msplb(v []*VIPs_msplbForDescribeDBInstancesOutput) *InstanceForDescribeDBInstancesOutput {
+	s.VIPs_msplb = v
+	return s
+}
+
 // SetVIPv6 sets the VIPv6 field's value.
 func (s *InstanceForDescribeDBInstancesOutput) SetVIPv6(v string) *InstanceForDescribeDBInstancesOutput {
 	s.VIPv6 = &v
+	return s
+}
+
+// SetVIPv6s_msplb sets the VIPv6s_msplb field's value.
+func (s *InstanceForDescribeDBInstancesOutput) SetVIPv6s_msplb(v []*VIPv6s_msplbForDescribeDBInstancesOutput) *InstanceForDescribeDBInstancesOutput {
+	s.VIPv6s_msplb = v
 	return s
 }
 
@@ -626,5 +642,65 @@ func (s *TagForDescribeDBInstancesOutput) SetKey(v string) *TagForDescribeDBInst
 // SetValue sets the Value field's value.
 func (s *TagForDescribeDBInstancesOutput) SetValue(v string) *TagForDescribeDBInstancesOutput {
 	s.Value = &v
+	return s
+}
+
+type VIPs_msplbForDescribeDBInstancesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AZ *string `type:"string" json:",omitempty"`
+
+	VIP *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s VIPs_msplbForDescribeDBInstancesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VIPs_msplbForDescribeDBInstancesOutput) GoString() string {
+	return s.String()
+}
+
+// SetAZ sets the AZ field's value.
+func (s *VIPs_msplbForDescribeDBInstancesOutput) SetAZ(v string) *VIPs_msplbForDescribeDBInstancesOutput {
+	s.AZ = &v
+	return s
+}
+
+// SetVIP sets the VIP field's value.
+func (s *VIPs_msplbForDescribeDBInstancesOutput) SetVIP(v string) *VIPs_msplbForDescribeDBInstancesOutput {
+	s.VIP = &v
+	return s
+}
+
+type VIPv6s_msplbForDescribeDBInstancesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AZ *string `type:"string" json:",omitempty"`
+
+	VIP *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s VIPv6s_msplbForDescribeDBInstancesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VIPv6s_msplbForDescribeDBInstancesOutput) GoString() string {
+	return s.String()
+}
+
+// SetAZ sets the AZ field's value.
+func (s *VIPv6s_msplbForDescribeDBInstancesOutput) SetAZ(v string) *VIPv6s_msplbForDescribeDBInstancesOutput {
+	s.AZ = &v
+	return s
+}
+
+// SetVIP sets the VIP field's value.
+func (s *VIPv6s_msplbForDescribeDBInstancesOutput) SetVIP(v string) *VIPv6s_msplbForDescribeDBInstancesOutput {
+	s.VIP = &v
 	return s
 }

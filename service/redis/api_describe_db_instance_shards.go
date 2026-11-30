@@ -276,11 +276,21 @@ func (s *InstanceShardForDescribeDBInstanceShardsOutput) SetShardId(v string) *I
 type ServerNodeForDescribeDBInstanceShardsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ConnectionCount *int64 `type:"int64" json:",omitempty"`
+
+	CreationTime *string `type:"string" json:",omitempty"`
+
 	CurrentRole *string `type:"string" json:",omitempty"`
+
+	KeyCount *int64 `type:"int64" json:",omitempty"`
+
+	MaxMemory *int64 `type:"int64" json:",omitempty"`
 
 	NodeId *string `type:"string" json:",omitempty"`
 
 	Status *string `type:"string" json:",omitempty"`
+
+	UsedMemory *int64 `type:"int64" json:",omitempty"`
 
 	ZoneId *string `type:"string" json:",omitempty"`
 }
@@ -295,9 +305,33 @@ func (s ServerNodeForDescribeDBInstanceShardsOutput) GoString() string {
 	return s.String()
 }
 
+// SetConnectionCount sets the ConnectionCount field's value.
+func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetConnectionCount(v int64) *ServerNodeForDescribeDBInstanceShardsOutput {
+	s.ConnectionCount = &v
+	return s
+}
+
+// SetCreationTime sets the CreationTime field's value.
+func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetCreationTime(v string) *ServerNodeForDescribeDBInstanceShardsOutput {
+	s.CreationTime = &v
+	return s
+}
+
 // SetCurrentRole sets the CurrentRole field's value.
 func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetCurrentRole(v string) *ServerNodeForDescribeDBInstanceShardsOutput {
 	s.CurrentRole = &v
+	return s
+}
+
+// SetKeyCount sets the KeyCount field's value.
+func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetKeyCount(v int64) *ServerNodeForDescribeDBInstanceShardsOutput {
+	s.KeyCount = &v
+	return s
+}
+
+// SetMaxMemory sets the MaxMemory field's value.
+func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetMaxMemory(v int64) *ServerNodeForDescribeDBInstanceShardsOutput {
+	s.MaxMemory = &v
 	return s
 }
 
@@ -310,6 +344,12 @@ func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetNodeId(v string) *Serve
 // SetStatus sets the Status field's value.
 func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetStatus(v string) *ServerNodeForDescribeDBInstanceShardsOutput {
 	s.Status = &v
+	return s
+}
+
+// SetUsedMemory sets the UsedMemory field's value.
+func (s *ServerNodeForDescribeDBInstanceShardsOutput) SetUsedMemory(v int64) *ServerNodeForDescribeDBInstanceShardsOutput {
+	s.UsedMemory = &v
 	return s
 }
 
