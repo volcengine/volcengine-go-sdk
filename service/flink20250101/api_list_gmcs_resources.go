@@ -434,6 +434,8 @@ func (s *ListGMCSResourcesOutput) SetTotal(v int32) *ListGMCSResourcesOutput {
 type ResourceForListGMCSResourcesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	Allocated *float64 `type:"double" json:",omitempty"`
+
 	Basic *int64 `type:"int64" json:",omitempty"`
 
 	Capability *int64 `type:"int64" json:",omitempty"`
@@ -441,6 +443,8 @@ type ResourceForListGMCSResourcesOutput struct {
 	Units *string `type:"string" json:",omitempty"`
 
 	Uri *string `type:"string" json:",omitempty"`
+
+	Used *float64 `type:"double" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -451,6 +455,12 @@ func (s ResourceForListGMCSResourcesOutput) String() string {
 // GoString returns the string representation
 func (s ResourceForListGMCSResourcesOutput) GoString() string {
 	return s.String()
+}
+
+// SetAllocated sets the Allocated field's value.
+func (s *ResourceForListGMCSResourcesOutput) SetAllocated(v float64) *ResourceForListGMCSResourcesOutput {
+	s.Allocated = &v
+	return s
 }
 
 // SetBasic sets the Basic field's value.
@@ -474,6 +484,12 @@ func (s *ResourceForListGMCSResourcesOutput) SetUnits(v string) *ResourceForList
 // SetUri sets the Uri field's value.
 func (s *ResourceForListGMCSResourcesOutput) SetUri(v string) *ResourceForListGMCSResourcesOutput {
 	s.Uri = &v
+	return s
+}
+
+// SetUsed sets the Used field's value.
+func (s *ResourceForListGMCSResourcesOutput) SetUsed(v float64) *ResourceForListGMCSResourcesOutput {
+	s.Used = &v
 	return s
 }
 
