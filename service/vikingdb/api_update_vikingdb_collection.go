@@ -470,4 +470,7 @@ const (
 
 	// EnumOfFieldTypeForUpdateVikingdbCollectionInputListgeoPoint is a EnumOfFieldTypeForUpdateVikingdbCollectionInput enum value
 	EnumOfFieldTypeForUpdateVikingdbCollectionInputListgeoPoint = "list<geo_point>"
+
+	// EnumOfFieldTypeForUpdateVikingdbCollectionInputJson is a EnumOfFieldTypeForUpdateVikingdbCollectionInput enum value
+	EnumOfFieldTypeForUpdateVikingdbCollectionInputJson = "json"
 )
