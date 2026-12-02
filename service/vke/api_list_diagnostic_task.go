@@ -236,6 +236,8 @@ type ItemForListDiagnosticTaskOutput struct {
 
 	ResultSummaries []*ResultSummaryForListDiagnosticTaskOutput `type:"list" json:",omitempty"`
 
+	RuleNames []*string `type:"list" json:",omitempty"`
+
 	StartTime *string `type:"string" json:",omitempty"`
 
 	Status *int32 `type:"int32" json:",omitempty"`
@@ -290,6 +292,12 @@ func (s *ItemForListDiagnosticTaskOutput) SetResourcesSummaries(v []*ResourcesSu
 // SetResultSummaries sets the ResultSummaries field's value.
 func (s *ItemForListDiagnosticTaskOutput) SetResultSummaries(v []*ResultSummaryForListDiagnosticTaskOutput) *ItemForListDiagnosticTaskOutput {
 	s.ResultSummaries = v
+	return s
+}
+
+// SetRuleNames sets the RuleNames field's value.
+func (s *ItemForListDiagnosticTaskOutput) SetRuleNames(v []*string) *ItemForListDiagnosticTaskOutput {
+	s.RuleNames = v
 	return s
 }
 

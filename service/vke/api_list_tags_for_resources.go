@@ -256,13 +256,13 @@ type ResourceTagForListTagsForResourcesOutput struct {
 
 	ResourceId *string `type:"string" json:",omitempty"`
 
-	ResourceType *string `type:"string" json:",omitempty"`
+	ResourceType *string `type:"string" json:",omitempty" enum:"EnumOfResourceTypeForListTagsForResourcesOutput"`
 
 	TagKey *string `type:"string" json:",omitempty"`
 
 	TagValue *string `type:"string" json:",omitempty"`
 
-	Type *string `type:"string" json:",omitempty"`
+	Type *string `type:"string" json:",omitempty" enum:"EnumOfTypeForListTagsForResourcesOutput"`
 }
 
 // String returns the string representation
@@ -342,8 +342,31 @@ const (
 	// EnumOfResourceTypeForListTagsForResourcesInputNodePool is a EnumOfResourceTypeForListTagsForResourcesInput enum value
 	EnumOfResourceTypeForListTagsForResourcesInputNodePool = "NodePool"
 
+	// EnumOfResourceTypeForListTagsForResourcesInputVciInstance is a EnumOfResourceTypeForListTagsForResourcesInput enum value
+	EnumOfResourceTypeForListTagsForResourcesInputVciInstance = "vci_instance"
+
+	// EnumOfResourceTypeForListTagsForResourcesInputImagecache is a EnumOfResourceTypeForListTagsForResourcesInput enum value
+	EnumOfResourceTypeForListTagsForResourcesInputImagecache = "imagecache"
+
 	// EnumOfResourceTypeForListTagsForResourcesInputBareMachine is a EnumOfResourceTypeForListTagsForResourcesInput enum value
 	EnumOfResourceTypeForListTagsForResourcesInputBareMachine = "BareMachine"
+)
+
+const (
+	// EnumOfResourceTypeForListTagsForResourcesOutputCluster is a EnumOfResourceTypeForListTagsForResourcesOutput enum value
+	EnumOfResourceTypeForListTagsForResourcesOutputCluster = "Cluster"
+
+	// EnumOfResourceTypeForListTagsForResourcesOutputNodePool is a EnumOfResourceTypeForListTagsForResourcesOutput enum value
+	EnumOfResourceTypeForListTagsForResourcesOutputNodePool = "NodePool"
+
+	// EnumOfResourceTypeForListTagsForResourcesOutputVciInstance is a EnumOfResourceTypeForListTagsForResourcesOutput enum value
+	EnumOfResourceTypeForListTagsForResourcesOutputVciInstance = "vci_instance"
+
+	// EnumOfResourceTypeForListTagsForResourcesOutputImagecache is a EnumOfResourceTypeForListTagsForResourcesOutput enum value
+	EnumOfResourceTypeForListTagsForResourcesOutputImagecache = "imagecache"
+
+	// EnumOfResourceTypeForListTagsForResourcesOutputBareMachine is a EnumOfResourceTypeForListTagsForResourcesOutput enum value
+	EnumOfResourceTypeForListTagsForResourcesOutputBareMachine = "BareMachine"
 )
 
 const (
@@ -352,4 +375,12 @@ const (
 
 	// EnumOfTypeForListTagsForResourcesInputCustom is a EnumOfTypeForListTagsForResourcesInput enum value
 	EnumOfTypeForListTagsForResourcesInputCustom = "Custom"
+)
+
+const (
+	// EnumOfTypeForListTagsForResourcesOutputSystem is a EnumOfTypeForListTagsForResourcesOutput enum value
+	EnumOfTypeForListTagsForResourcesOutputSystem = "System"
+
+	// EnumOfTypeForListTagsForResourcesOutputCustom is a EnumOfTypeForListTagsForResourcesOutput enum value
+	EnumOfTypeForListTagsForResourcesOutputCustom = "Custom"
 )

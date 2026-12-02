@@ -150,11 +150,11 @@ type FilterForListKubeconfigsInput struct {
 
 	Ids []*string `type:"list" json:",omitempty"`
 
-	RoleIds []*int32 `type:"list" json:",omitempty"`
+	RoleIds []*int64 `type:"list" json:",omitempty"`
 
 	Types []*string `type:"list" json:",omitempty"`
 
-	UserIds []*int32 `type:"list" json:",omitempty"`
+	UserIds []*int64 `type:"list" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -180,7 +180,7 @@ func (s *FilterForListKubeconfigsInput) SetIds(v []*string) *FilterForListKubeco
 }
 
 // SetRoleIds sets the RoleIds field's value.
-func (s *FilterForListKubeconfigsInput) SetRoleIds(v []*int32) *FilterForListKubeconfigsInput {
+func (s *FilterForListKubeconfigsInput) SetRoleIds(v []*int64) *FilterForListKubeconfigsInput {
 	s.RoleIds = v
 	return s
 }
@@ -192,7 +192,7 @@ func (s *FilterForListKubeconfigsInput) SetTypes(v []*string) *FilterForListKube
 }
 
 // SetUserIds sets the UserIds field's value.
-func (s *FilterForListKubeconfigsInput) SetUserIds(v []*int32) *FilterForListKubeconfigsInput {
+func (s *FilterForListKubeconfigsInput) SetUserIds(v []*int64) *FilterForListKubeconfigsInput {
 	s.UserIds = v
 	return s
 }

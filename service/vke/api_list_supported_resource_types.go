@@ -176,11 +176,11 @@ func (s *FilterForListSupportedResourceTypesInput) SetZoneIds(v []*string) *Filt
 type ItemForListSupportedResourceTypesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	ResourceScope *string `type:"string" json:",omitempty"`
+	ResourceScope *string `type:"string" json:",omitempty" enum:"EnumOfResourceScopeForListSupportedResourceTypesOutput"`
 
 	ResourceSpecifications []*string `type:"list" json:",omitempty"`
 
-	ResourceType *string `type:"string" json:",omitempty"`
+	ResourceType *string `type:"string" json:",omitempty" enum:"EnumOfResourceTypeForListSupportedResourceTypesOutput"`
 
 	ZoneId *string `type:"string" json:",omitempty"`
 }
@@ -304,6 +304,22 @@ func (s *ListSupportedResourceTypesOutput) SetTotalCount(v int32) *ListSupported
 	s.TotalCount = &v
 	return s
 }
+
+const (
+	// EnumOfResourceScopeForListSupportedResourceTypesOutputRegion is a EnumOfResourceScopeForListSupportedResourceTypesOutput enum value
+	EnumOfResourceScopeForListSupportedResourceTypesOutputRegion = "Region"
+
+	// EnumOfResourceScopeForListSupportedResourceTypesOutputZone is a EnumOfResourceScopeForListSupportedResourceTypesOutput enum value
+	EnumOfResourceScopeForListSupportedResourceTypesOutputZone = "Zone"
+)
+
+const (
+	// EnumOfResourceTypeForListSupportedResourceTypesOutputEcs is a EnumOfResourceTypeForListSupportedResourceTypesOutput enum value
+	EnumOfResourceTypeForListSupportedResourceTypesOutputEcs = "Ecs"
+
+	// EnumOfResourceTypeForListSupportedResourceTypesOutputZone is a EnumOfResourceTypeForListSupportedResourceTypesOutput enum value
+	EnumOfResourceTypeForListSupportedResourceTypesOutputZone = "Zone"
+)
 
 const (
 	// EnumOfResourceTypeListForListSupportedResourceTypesInputEcs is a EnumOfResourceTypeListForListSupportedResourceTypesInput enum value

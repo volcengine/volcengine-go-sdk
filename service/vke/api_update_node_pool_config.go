@@ -240,9 +240,13 @@ type ContainerdConfigForUpdateNodePoolConfigInput struct {
 
 	ConcurrentLayerFetchBuffer *int32 `type:"int32" json:",omitempty"`
 
+	InsecureRegistries []*string `type:"list" json:",omitempty"`
+
 	MaxConcurrentDownloads *int32 `type:"int32" json:",omitempty"`
 
 	MaxConcurrentUnpacks *int32 `type:"int32" json:",omitempty"`
+
+	RegistryProxyConfigs []*RegistryProxyConfigForUpdateNodePoolConfigInput `type:"list" json:",omitempty"`
 
 	UseLocalImagePull *bool `type:"boolean" json:",omitempty"`
 }
@@ -263,6 +267,12 @@ func (s *ContainerdConfigForUpdateNodePoolConfigInput) SetConcurrentLayerFetchBu
 	return s
 }
 
+// SetInsecureRegistries sets the InsecureRegistries field's value.
+func (s *ContainerdConfigForUpdateNodePoolConfigInput) SetInsecureRegistries(v []*string) *ContainerdConfigForUpdateNodePoolConfigInput {
+	s.InsecureRegistries = v
+	return s
+}
+
 // SetMaxConcurrentDownloads sets the MaxConcurrentDownloads field's value.
 func (s *ContainerdConfigForUpdateNodePoolConfigInput) SetMaxConcurrentDownloads(v int32) *ContainerdConfigForUpdateNodePoolConfigInput {
 	s.MaxConcurrentDownloads = &v
@@ -272,6 +282,12 @@ func (s *ContainerdConfigForUpdateNodePoolConfigInput) SetMaxConcurrentDownloads
 // SetMaxConcurrentUnpacks sets the MaxConcurrentUnpacks field's value.
 func (s *ContainerdConfigForUpdateNodePoolConfigInput) SetMaxConcurrentUnpacks(v int32) *ContainerdConfigForUpdateNodePoolConfigInput {
 	s.MaxConcurrentUnpacks = &v
+	return s
+}
+
+// SetRegistryProxyConfigs sets the RegistryProxyConfigs field's value.
+func (s *ContainerdConfigForUpdateNodePoolConfigInput) SetRegistryProxyConfigs(v []*RegistryProxyConfigForUpdateNodePoolConfigInput) *ContainerdConfigForUpdateNodePoolConfigInput {
+	s.RegistryProxyConfigs = v
 	return s
 }
 
@@ -1188,6 +1204,36 @@ func (s *PublicAccessConfigForUpdateNodePoolConfigInput) SetBillingType(v int32)
 // SetIsp sets the Isp field's value.
 func (s *PublicAccessConfigForUpdateNodePoolConfigInput) SetIsp(v string) *PublicAccessConfigForUpdateNodePoolConfigInput {
 	s.Isp = &v
+	return s
+}
+
+type RegistryProxyConfigForUpdateNodePoolConfigInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ProxyEndpoints []*string `type:"list" json:",omitempty"`
+
+	Registry *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s RegistryProxyConfigForUpdateNodePoolConfigInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s RegistryProxyConfigForUpdateNodePoolConfigInput) GoString() string {
+	return s.String()
+}
+
+// SetProxyEndpoints sets the ProxyEndpoints field's value.
+func (s *RegistryProxyConfigForUpdateNodePoolConfigInput) SetProxyEndpoints(v []*string) *RegistryProxyConfigForUpdateNodePoolConfigInput {
+	s.ProxyEndpoints = v
+	return s
+}
+
+// SetRegistry sets the Registry field's value.
+func (s *RegistryProxyConfigForUpdateNodePoolConfigInput) SetRegistry(v string) *RegistryProxyConfigForUpdateNodePoolConfigInput {
+	s.Registry = &v
 	return s
 }
 

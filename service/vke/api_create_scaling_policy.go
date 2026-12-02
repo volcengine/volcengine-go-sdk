@@ -156,6 +156,8 @@ type CreateScalingPolicyInput struct {
 
 	Enabled *bool `type:"boolean" json:",omitempty"`
 
+	Name *string `type:"string" json:",omitempty"`
+
 	// NodePoolId is a required field
 	NodePoolId *string `type:"string" json:",omitempty" required:"true"`
 
@@ -220,6 +222,12 @@ func (s *CreateScalingPolicyInput) SetClusterId(v string) *CreateScalingPolicyIn
 // SetEnabled sets the Enabled field's value.
 func (s *CreateScalingPolicyInput) SetEnabled(v bool) *CreateScalingPolicyInput {
 	s.Enabled = &v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *CreateScalingPolicyInput) SetName(v string) *CreateScalingPolicyInput {
+	s.Name = &v
 	return s
 }
 

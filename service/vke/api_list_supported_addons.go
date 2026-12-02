@@ -240,13 +240,13 @@ type ItemForListSupportedAddonsOutput struct {
 
 	Categories []*string `type:"list" json:",omitempty"`
 
-	DeployMode *string `type:"string" json:",omitempty"`
+	DeployMode *string `type:"string" json:",omitempty" enum:"EnumOfDeployModeForListSupportedAddonsOutput"`
 
 	DeployNodeTypes []*string `type:"list" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
-	Necessary *string `type:"string" json:",omitempty"`
+	Necessary *string `type:"string" json:",omitempty" enum:"EnumOfNecessaryForListSupportedAddonsOutput"`
 
 	PodNetworkModes []*string `type:"list" json:",omitempty"`
 
@@ -421,6 +421,52 @@ const (
 
 	// EnumOfCategoryListForListSupportedAddonsInputImage is a EnumOfCategoryListForListSupportedAddonsInput enum value
 	EnumOfCategoryListForListSupportedAddonsInputImage = "Image"
+
+	// EnumOfCategoryListForListSupportedAddonsInputCore is a EnumOfCategoryListForListSupportedAddonsInput enum value
+	EnumOfCategoryListForListSupportedAddonsInputCore = "Core"
+
+	// EnumOfCategoryListForListSupportedAddonsInputSandbox is a EnumOfCategoryListForListSupportedAddonsInput enum value
+	EnumOfCategoryListForListSupportedAddonsInputSandbox = "Sandbox"
+)
+
+const (
+	// EnumOfCategoryListForListSupportedAddonsOutputMonitor is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputMonitor = "Monitor"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputDns is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputDns = "Dns"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputStorage is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputStorage = "Storage"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputScheduler is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputScheduler = "Scheduler"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputNetwork is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputNetwork = "Network"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputSecurity is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputSecurity = "Security"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputGpu is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputGpu = "Gpu"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputImage is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputImage = "Image"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputCore is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputCore = "Core"
+
+	// EnumOfCategoryListForListSupportedAddonsOutputSandbox is a EnumOfCategoryListForListSupportedAddonsOutput enum value
+	EnumOfCategoryListForListSupportedAddonsOutputSandbox = "Sandbox"
+)
+
+const (
+	// EnumOfDeployModeForListSupportedAddonsOutputManaged is a EnumOfDeployModeForListSupportedAddonsOutput enum value
+	EnumOfDeployModeForListSupportedAddonsOutputManaged = "Managed"
+
+	// EnumOfDeployModeForListSupportedAddonsOutputUnmanaged is a EnumOfDeployModeForListSupportedAddonsOutput enum value
+	EnumOfDeployModeForListSupportedAddonsOutputUnmanaged = "Unmanaged"
 )
 
 const (
@@ -443,6 +489,28 @@ const (
 )
 
 const (
+	// EnumOfDeployNodeTypeListForListSupportedAddonsOutputNode is a EnumOfDeployNodeTypeListForListSupportedAddonsOutput enum value
+	EnumOfDeployNodeTypeListForListSupportedAddonsOutputNode = "Node"
+
+	// EnumOfDeployNodeTypeListForListSupportedAddonsOutputVirtualNode is a EnumOfDeployNodeTypeListForListSupportedAddonsOutput enum value
+	EnumOfDeployNodeTypeListForListSupportedAddonsOutputVirtualNode = "VirtualNode"
+
+	// EnumOfDeployNodeTypeListForListSupportedAddonsOutputEdgeNode is a EnumOfDeployNodeTypeListForListSupportedAddonsOutput enum value
+	EnumOfDeployNodeTypeListForListSupportedAddonsOutputEdgeNode = "EdgeNode"
+)
+
+const (
+	// EnumOfNecessaryForListSupportedAddonsOutputRequired is a EnumOfNecessaryForListSupportedAddonsOutput enum value
+	EnumOfNecessaryForListSupportedAddonsOutputRequired = "Required"
+
+	// EnumOfNecessaryForListSupportedAddonsOutputRecommended is a EnumOfNecessaryForListSupportedAddonsOutput enum value
+	EnumOfNecessaryForListSupportedAddonsOutputRecommended = "Recommended"
+
+	// EnumOfNecessaryForListSupportedAddonsOutputOnDemand is a EnumOfNecessaryForListSupportedAddonsOutput enum value
+	EnumOfNecessaryForListSupportedAddonsOutputOnDemand = "OnDemand"
+)
+
+const (
 	// EnumOfNecessaryListForListSupportedAddonsInputRequired is a EnumOfNecessaryListForListSupportedAddonsInput enum value
 	EnumOfNecessaryListForListSupportedAddonsInputRequired = "Required"
 
@@ -459,4 +527,42 @@ const (
 
 	// EnumOfPodNetworkModeListForListSupportedAddonsInputVpcCniShared is a EnumOfPodNetworkModeListForListSupportedAddonsInput enum value
 	EnumOfPodNetworkModeListForListSupportedAddonsInputVpcCniShared = "VpcCniShared"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsInputVpcCniHybrid is a EnumOfPodNetworkModeListForListSupportedAddonsInput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsInputVpcCniHybrid = "VpcCniHybrid"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsInputVpcCniDedicated is a EnumOfPodNetworkModeListForListSupportedAddonsInput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsInputVpcCniDedicated = "VpcCniDedicated"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsInputCalicoBgp is a EnumOfPodNetworkModeListForListSupportedAddonsInput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsInputCalicoBgp = "CalicoBgp"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsInputCalicoVxlan is a EnumOfPodNetworkModeListForListSupportedAddonsInput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsInputCalicoVxlan = "CalicoVxlan"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsInputCarma is a EnumOfPodNetworkModeListForListSupportedAddonsInput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsInputCarma = "Carma"
+)
+
+const (
+	// EnumOfPodNetworkModeListForListSupportedAddonsOutputFlannel is a EnumOfPodNetworkModeListForListSupportedAddonsOutput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsOutputFlannel = "Flannel"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsOutputVpcCniShared is a EnumOfPodNetworkModeListForListSupportedAddonsOutput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsOutputVpcCniShared = "VpcCniShared"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsOutputVpcCniHybrid is a EnumOfPodNetworkModeListForListSupportedAddonsOutput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsOutputVpcCniHybrid = "VpcCniHybrid"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsOutputVpcCniDedicated is a EnumOfPodNetworkModeListForListSupportedAddonsOutput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsOutputVpcCniDedicated = "VpcCniDedicated"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsOutputCalicoBgp is a EnumOfPodNetworkModeListForListSupportedAddonsOutput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsOutputCalicoBgp = "CalicoBgp"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsOutputCalicoVxlan is a EnumOfPodNetworkModeListForListSupportedAddonsOutput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsOutputCalicoVxlan = "CalicoVxlan"
+
+	// EnumOfPodNetworkModeListForListSupportedAddonsOutputCarma is a EnumOfPodNetworkModeListForListSupportedAddonsOutput enum value
+	EnumOfPodNetworkModeListForListSupportedAddonsOutputCarma = "Carma"
 )
