@@ -146,6 +146,8 @@ func (c *FLINK20250101) UpdateGMCSResourcePoolWithContext(ctx volcengine.Context
 type ResourceForUpdateGMCSResourcePoolInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	Allocated *float64 `type:"double" json:",omitempty"`
+
 	Basic *int64 `type:"int64" json:",omitempty"`
 
 	Capability *int64 `type:"int64" json:",omitempty"`
@@ -153,6 +155,8 @@ type ResourceForUpdateGMCSResourcePoolInput struct {
 	Units *string `type:"string" json:",omitempty"`
 
 	Uri *string `type:"string" json:",omitempty"`
+
+	Used *float64 `type:"double" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -163,6 +167,12 @@ func (s ResourceForUpdateGMCSResourcePoolInput) String() string {
 // GoString returns the string representation
 func (s ResourceForUpdateGMCSResourcePoolInput) GoString() string {
 	return s.String()
+}
+
+// SetAllocated sets the Allocated field's value.
+func (s *ResourceForUpdateGMCSResourcePoolInput) SetAllocated(v float64) *ResourceForUpdateGMCSResourcePoolInput {
+	s.Allocated = &v
+	return s
 }
 
 // SetBasic sets the Basic field's value.
@@ -186,6 +196,12 @@ func (s *ResourceForUpdateGMCSResourcePoolInput) SetUnits(v string) *ResourceFor
 // SetUri sets the Uri field's value.
 func (s *ResourceForUpdateGMCSResourcePoolInput) SetUri(v string) *ResourceForUpdateGMCSResourcePoolInput {
 	s.Uri = &v
+	return s
+}
+
+// SetUsed sets the Used field's value.
+func (s *ResourceForUpdateGMCSResourcePoolInput) SetUsed(v float64) *ResourceForUpdateGMCSResourcePoolInput {
+	s.Used = &v
 	return s
 }
 
