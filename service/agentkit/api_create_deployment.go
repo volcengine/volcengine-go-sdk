@@ -143,22 +143,13 @@ func (c *AGENTKIT) CreateDeploymentWithContext(ctx volcengine.Context, input *Cr
 	return out, req.Send()
 }
 
-type AgentForCreateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s AgentForCreateDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AgentForCreateDeploymentOutput) GoString() string {
-	return s.String()
-}
-
 type CreateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// AgentID is a required field
+	AgentID *string `type:"string" json:",omitempty" required:"true"`
+
+	AgentVersion *int64 `type:"int64" json:",omitempty"`
 
 	ArkApiKeyName *string `type:"string" json:",omitempty"`
 
@@ -169,17 +160,14 @@ type CreateDeploymentInput struct {
 	// EnvironmentId is a required field
 	EnvironmentId *string `type:"string" json:",omitempty" required:"true"`
 
-	// HarnessId is a required field
-	HarnessId *string `type:"string" json:",omitempty" required:"true"`
-
-	HarnessVersion *int64 `type:"int64" json:",omitempty"`
-
 	InitialEvents []*InitialEventForCreateDeploymentInput `type:"list"`
 
 	Metadata *MetadataForCreateDeploymentInput `type:"structure" json:",omitempty"`
 
 	// Name is a required field
 	Name *string `type:"string" json:",omitempty" required:"true"`
+
+	ProjectName *string `type:"string" json:",omitempty"`
 
 	RuntimeId *string `type:"string" json:",omitempty"`
 
@@ -188,8 +176,6 @@ type CreateDeploymentInput struct {
 	RuntimeType *string `type:"string" json:",omitempty"`
 
 	Schedule *ScheduleForCreateDeploymentInput `type:"structure" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -205,11 +191,11 @@ func (s CreateDeploymentInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *CreateDeploymentInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "CreateDeploymentInput"}
+	if s.AgentID == nil {
+		invalidParams.Add(request.NewErrParamRequired("AgentID"))
+	}
 	if s.EnvironmentId == nil {
 		invalidParams.Add(request.NewErrParamRequired("EnvironmentId"))
-	}
-	if s.HarnessId == nil {
-		invalidParams.Add(request.NewErrParamRequired("HarnessId"))
 	}
 	if s.Name == nil {
 		invalidParams.Add(request.NewErrParamRequired("Name"))
@@ -219,6 +205,18 @@ func (s *CreateDeploymentInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetAgentID sets the AgentID field's value.
+func (s *CreateDeploymentInput) SetAgentID(v string) *CreateDeploymentInput {
+	s.AgentID = &v
+	return s
+}
+
+// SetAgentVersion sets the AgentVersion field's value.
+func (s *CreateDeploymentInput) SetAgentVersion(v int64) *CreateDeploymentInput {
+	s.AgentVersion = &v
+	return s
 }
 
 // SetArkApiKeyName sets the ArkApiKeyName field's value.
@@ -245,18 +243,6 @@ func (s *CreateDeploymentInput) SetEnvironmentId(v string) *CreateDeploymentInpu
 	return s
 }
 
-// SetHarnessId sets the HarnessId field's value.
-func (s *CreateDeploymentInput) SetHarnessId(v string) *CreateDeploymentInput {
-	s.HarnessId = &v
-	return s
-}
-
-// SetHarnessVersion sets the HarnessVersion field's value.
-func (s *CreateDeploymentInput) SetHarnessVersion(v int64) *CreateDeploymentInput {
-	s.HarnessVersion = &v
-	return s
-}
-
 // SetInitialEvents sets the InitialEvents field's value.
 func (s *CreateDeploymentInput) SetInitialEvents(v []*InitialEventForCreateDeploymentInput) *CreateDeploymentInput {
 	s.InitialEvents = v
@@ -272,6 +258,12 @@ func (s *CreateDeploymentInput) SetMetadata(v *MetadataForCreateDeploymentInput)
 // SetName sets the Name field's value.
 func (s *CreateDeploymentInput) SetName(v string) *CreateDeploymentInput {
 	s.Name = &v
+	return s
+}
+
+// SetProjectName sets the ProjectName field's value.
+func (s *CreateDeploymentInput) SetProjectName(v string) *CreateDeploymentInput {
+	s.ProjectName = &v
 	return s
 }
 
@@ -299,20 +291,52 @@ func (s *CreateDeploymentInput) SetSchedule(v *ScheduleForCreateDeploymentInput)
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *CreateDeploymentInput) SetWorkspaceId(v string) *CreateDeploymentInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type CreateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForCreateDeploymentOutput `type:"structure" json:",omitempty"`
+	AgentID *string `type:"string" json:",omitempty"`
 
-	Result *ResultForCreateDeploymentOutput `type:"structure" json:",omitempty"`
+	AgentVersion *int64 `type:"int64" json:",omitempty"`
+
+	ArchivedAt *string `type:"string" json:",omitempty"`
+
+	ArkApiKeyName *string `type:"string" json:",omitempty"`
+
+	CreatedAt *string `type:"string" json:",omitempty"`
+
+	DeploymentId *string `type:"string" json:",omitempty"`
+
+	Description *string `type:"string" json:",omitempty"`
+
+	EnvironmentId *string `type:"string" json:",omitempty"`
+
+	InitialEvents []*InitialEventForCreateDeploymentOutput `type:"list"`
+
+	Metadata *MetadataForCreateDeploymentOutput `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	PausedReason *PausedReasonForCreateDeploymentOutput `type:"structure" json:",omitempty"`
+
+	Revision *int64 `type:"int64" json:",omitempty"`
+
+	RuntimeId *string `type:"string" json:",omitempty"`
+
+	RuntimeTemplateId *string `type:"string" json:",omitempty"`
+
+	RuntimeType *string `type:"string" json:",omitempty"`
+
+	Schedule *ScheduleForCreateDeploymentOutput `type:"structure" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -325,75 +349,129 @@ func (s CreateDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateDeploymentOutput) SetResponseMetadata(v *ResponseMetadataForCreateDeploymentOutput) *CreateDeploymentOutput {
-	s.ResponseMetadata = v
+// SetAgentID sets the AgentID field's value.
+func (s *CreateDeploymentOutput) SetAgentID(v string) *CreateDeploymentOutput {
+	s.AgentID = &v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *CreateDeploymentOutput) SetResult(v *ResultForCreateDeploymentOutput) *CreateDeploymentOutput {
-	s.Result = v
+// SetAgentVersion sets the AgentVersion field's value.
+func (s *CreateDeploymentOutput) SetAgentVersion(v int64) *CreateDeploymentOutput {
+	s.AgentVersion = &v
 	return s
 }
 
-type DataForCreateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForCreateDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForCreateDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForCreateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForCreateDeploymentOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreateDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreateDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForCreateDeploymentOutput) SetCode(v string) *ErrorForCreateDeploymentOutput {
-	s.Code = &v
+// SetArchivedAt sets the ArchivedAt field's value.
+func (s *CreateDeploymentOutput) SetArchivedAt(v string) *CreateDeploymentOutput {
+	s.ArchivedAt = &v
 	return s
 }
 
-// SetData sets the Data field's value.
-func (s *ErrorForCreateDeploymentOutput) SetData(v *DataForCreateDeploymentOutput) *ErrorForCreateDeploymentOutput {
-	s.Data = v
+// SetArkApiKeyName sets the ArkApiKeyName field's value.
+func (s *CreateDeploymentOutput) SetArkApiKeyName(v string) *CreateDeploymentOutput {
+	s.ArkApiKeyName = &v
 	return s
 }
 
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForCreateDeploymentOutput) SetHTTPCode(v int64) *ErrorForCreateDeploymentOutput {
-	s.HTTPCode = &v
+// SetCreatedAt sets the CreatedAt field's value.
+func (s *CreateDeploymentOutput) SetCreatedAt(v string) *CreateDeploymentOutput {
+	s.CreatedAt = &v
 	return s
 }
 
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreateDeploymentOutput) SetMessage(v string) *ErrorForCreateDeploymentOutput {
-	s.Message = &v
+// SetDeploymentId sets the DeploymentId field's value.
+func (s *CreateDeploymentOutput) SetDeploymentId(v string) *CreateDeploymentOutput {
+	s.DeploymentId = &v
+	return s
+}
+
+// SetDescription sets the Description field's value.
+func (s *CreateDeploymentOutput) SetDescription(v string) *CreateDeploymentOutput {
+	s.Description = &v
+	return s
+}
+
+// SetEnvironmentId sets the EnvironmentId field's value.
+func (s *CreateDeploymentOutput) SetEnvironmentId(v string) *CreateDeploymentOutput {
+	s.EnvironmentId = &v
+	return s
+}
+
+// SetInitialEvents sets the InitialEvents field's value.
+func (s *CreateDeploymentOutput) SetInitialEvents(v []*InitialEventForCreateDeploymentOutput) *CreateDeploymentOutput {
+	s.InitialEvents = v
+	return s
+}
+
+// SetMetadata sets the Metadata field's value.
+func (s *CreateDeploymentOutput) SetMetadata(v *MetadataForCreateDeploymentOutput) *CreateDeploymentOutput {
+	s.Metadata = v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *CreateDeploymentOutput) SetName(v string) *CreateDeploymentOutput {
+	s.Name = &v
+	return s
+}
+
+// SetPausedReason sets the PausedReason field's value.
+func (s *CreateDeploymentOutput) SetPausedReason(v *PausedReasonForCreateDeploymentOutput) *CreateDeploymentOutput {
+	s.PausedReason = v
+	return s
+}
+
+// SetRevision sets the Revision field's value.
+func (s *CreateDeploymentOutput) SetRevision(v int64) *CreateDeploymentOutput {
+	s.Revision = &v
+	return s
+}
+
+// SetRuntimeId sets the RuntimeId field's value.
+func (s *CreateDeploymentOutput) SetRuntimeId(v string) *CreateDeploymentOutput {
+	s.RuntimeId = &v
+	return s
+}
+
+// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
+func (s *CreateDeploymentOutput) SetRuntimeTemplateId(v string) *CreateDeploymentOutput {
+	s.RuntimeTemplateId = &v
+	return s
+}
+
+// SetRuntimeType sets the RuntimeType field's value.
+func (s *CreateDeploymentOutput) SetRuntimeType(v string) *CreateDeploymentOutput {
+	s.RuntimeType = &v
+	return s
+}
+
+// SetSchedule sets the Schedule field's value.
+func (s *CreateDeploymentOutput) SetSchedule(v *ScheduleForCreateDeploymentOutput) *CreateDeploymentOutput {
+	s.Schedule = v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *CreateDeploymentOutput) SetStatus(v string) *CreateDeploymentOutput {
+	s.Status = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *CreateDeploymentOutput) SetType(v string) *CreateDeploymentOutput {
+	s.Type = &v
+	return s
+}
+
+// SetUpdatedAt sets the UpdatedAt field's value.
+func (s *CreateDeploymentOutput) SetUpdatedAt(v string) *CreateDeploymentOutput {
+	s.UpdatedAt = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *CreateDeploymentOutput) SetWorkspaceId(v string) *CreateDeploymentOutput {
+	s.WorkspaceId = &v
 	return s
 }
 
@@ -465,242 +543,6 @@ func (s PausedReasonForCreateDeploymentOutput) String() string {
 // GoString returns the string representation
 func (s PausedReasonForCreateDeploymentOutput) GoString() string {
 	return s.String()
-}
-
-type ResponseMetadataForCreateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateDeploymentOutput) SetAction(v string) *ResponseMetadataForCreateDeploymentOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateDeploymentOutput) SetError(v *ErrorForCreateDeploymentOutput) *ResponseMetadataForCreateDeploymentOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateDeploymentOutput) SetRegion(v string) *ResponseMetadataForCreateDeploymentOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateDeploymentOutput) SetRequestId(v string) *ResponseMetadataForCreateDeploymentOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateDeploymentOutput) SetService(v string) *ResponseMetadataForCreateDeploymentOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateDeploymentOutput) SetVersion(v string) *ResponseMetadataForCreateDeploymentOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Agent *AgentForCreateDeploymentOutput `type:"structure" json:",omitempty"`
-
-	ArchivedAt *string `type:"string" json:",omitempty"`
-
-	ArkApiKeyName *string `type:"string" json:",omitempty"`
-
-	CreatedAt *string `type:"string" json:",omitempty"`
-
-	DeploymentId *string `type:"string" json:",omitempty"`
-
-	Description *string `type:"string" json:",omitempty"`
-
-	EnvironmentId *string `type:"string" json:",omitempty"`
-
-	InitialEvents []*InitialEventForCreateDeploymentOutput `type:"list"`
-
-	Metadata *MetadataForCreateDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	PausedReason *PausedReasonForCreateDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Revision *int64 `type:"int64" json:",omitempty"`
-
-	RuntimeId *string `type:"string" json:",omitempty"`
-
-	RuntimeTemplateId *string `type:"string" json:",omitempty"`
-
-	RuntimeType *string `type:"string" json:",omitempty"`
-
-	Schedule *ScheduleForCreateDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Status *string `type:"string" json:",omitempty"`
-
-	Type *string `type:"string" json:",omitempty"`
-
-	UpdatedAt *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForCreateDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForCreateDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetAgent sets the Agent field's value.
-func (s *ResultForCreateDeploymentOutput) SetAgent(v *AgentForCreateDeploymentOutput) *ResultForCreateDeploymentOutput {
-	s.Agent = v
-	return s
-}
-
-// SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForCreateDeploymentOutput) SetArchivedAt(v string) *ResultForCreateDeploymentOutput {
-	s.ArchivedAt = &v
-	return s
-}
-
-// SetArkApiKeyName sets the ArkApiKeyName field's value.
-func (s *ResultForCreateDeploymentOutput) SetArkApiKeyName(v string) *ResultForCreateDeploymentOutput {
-	s.ArkApiKeyName = &v
-	return s
-}
-
-// SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForCreateDeploymentOutput) SetCreatedAt(v string) *ResultForCreateDeploymentOutput {
-	s.CreatedAt = &v
-	return s
-}
-
-// SetDeploymentId sets the DeploymentId field's value.
-func (s *ResultForCreateDeploymentOutput) SetDeploymentId(v string) *ResultForCreateDeploymentOutput {
-	s.DeploymentId = &v
-	return s
-}
-
-// SetDescription sets the Description field's value.
-func (s *ResultForCreateDeploymentOutput) SetDescription(v string) *ResultForCreateDeploymentOutput {
-	s.Description = &v
-	return s
-}
-
-// SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForCreateDeploymentOutput) SetEnvironmentId(v string) *ResultForCreateDeploymentOutput {
-	s.EnvironmentId = &v
-	return s
-}
-
-// SetInitialEvents sets the InitialEvents field's value.
-func (s *ResultForCreateDeploymentOutput) SetInitialEvents(v []*InitialEventForCreateDeploymentOutput) *ResultForCreateDeploymentOutput {
-	s.InitialEvents = v
-	return s
-}
-
-// SetMetadata sets the Metadata field's value.
-func (s *ResultForCreateDeploymentOutput) SetMetadata(v *MetadataForCreateDeploymentOutput) *ResultForCreateDeploymentOutput {
-	s.Metadata = v
-	return s
-}
-
-// SetName sets the Name field's value.
-func (s *ResultForCreateDeploymentOutput) SetName(v string) *ResultForCreateDeploymentOutput {
-	s.Name = &v
-	return s
-}
-
-// SetPausedReason sets the PausedReason field's value.
-func (s *ResultForCreateDeploymentOutput) SetPausedReason(v *PausedReasonForCreateDeploymentOutput) *ResultForCreateDeploymentOutput {
-	s.PausedReason = v
-	return s
-}
-
-// SetRevision sets the Revision field's value.
-func (s *ResultForCreateDeploymentOutput) SetRevision(v int64) *ResultForCreateDeploymentOutput {
-	s.Revision = &v
-	return s
-}
-
-// SetRuntimeId sets the RuntimeId field's value.
-func (s *ResultForCreateDeploymentOutput) SetRuntimeId(v string) *ResultForCreateDeploymentOutput {
-	s.RuntimeId = &v
-	return s
-}
-
-// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *ResultForCreateDeploymentOutput) SetRuntimeTemplateId(v string) *ResultForCreateDeploymentOutput {
-	s.RuntimeTemplateId = &v
-	return s
-}
-
-// SetRuntimeType sets the RuntimeType field's value.
-func (s *ResultForCreateDeploymentOutput) SetRuntimeType(v string) *ResultForCreateDeploymentOutput {
-	s.RuntimeType = &v
-	return s
-}
-
-// SetSchedule sets the Schedule field's value.
-func (s *ResultForCreateDeploymentOutput) SetSchedule(v *ScheduleForCreateDeploymentOutput) *ResultForCreateDeploymentOutput {
-	s.Schedule = v
-	return s
-}
-
-// SetStatus sets the Status field's value.
-func (s *ResultForCreateDeploymentOutput) SetStatus(v string) *ResultForCreateDeploymentOutput {
-	s.Status = &v
-	return s
-}
-
-// SetType sets the Type field's value.
-func (s *ResultForCreateDeploymentOutput) SetType(v string) *ResultForCreateDeploymentOutput {
-	s.Type = &v
-	return s
-}
-
-// SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForCreateDeploymentOutput) SetUpdatedAt(v string) *ResultForCreateDeploymentOutput {
-	s.UpdatedAt = &v
-	return s
-}
-
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForCreateDeploymentOutput) SetWorkspaceId(v string) *ResultForCreateDeploymentOutput {
-	s.WorkspaceId = &v
-	return s
 }
 
 type ScheduleForCreateDeploymentInput struct {

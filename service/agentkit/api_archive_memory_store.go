@@ -148,8 +148,6 @@ type ArchiveMemoryStoreInput struct {
 
 	// MemoryStoreId is a required field
 	MemoryStoreId *string `type:"string" json:",omitempty" required:"true"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -181,20 +179,30 @@ func (s *ArchiveMemoryStoreInput) SetMemoryStoreId(v string) *ArchiveMemoryStore
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ArchiveMemoryStoreInput) SetWorkspaceId(v string) *ArchiveMemoryStoreInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type ArchiveMemoryStoreOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
+	ArchivedAt *string `type:"string" json:",omitempty"`
 
-	Result *ResultForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
+	CreatedAt *string `type:"string" json:",omitempty"`
+
+	Description *string `type:"string" json:",omitempty"`
+
+	MemoryStoreId *string `type:"string" json:",omitempty"`
+
+	Metadata *MetadataForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	OpenVikingContext *OpenVikingContextForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -207,15 +215,63 @@ func (s ArchiveMemoryStoreOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *ArchiveMemoryStoreOutput) SetResponseMetadata(v *ResponseMetadataForArchiveMemoryStoreOutput) *ArchiveMemoryStoreOutput {
-	s.ResponseMetadata = v
+// SetArchivedAt sets the ArchivedAt field's value.
+func (s *ArchiveMemoryStoreOutput) SetArchivedAt(v string) *ArchiveMemoryStoreOutput {
+	s.ArchivedAt = &v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *ArchiveMemoryStoreOutput) SetResult(v *ResultForArchiveMemoryStoreOutput) *ArchiveMemoryStoreOutput {
-	s.Result = v
+// SetCreatedAt sets the CreatedAt field's value.
+func (s *ArchiveMemoryStoreOutput) SetCreatedAt(v string) *ArchiveMemoryStoreOutput {
+	s.CreatedAt = &v
+	return s
+}
+
+// SetDescription sets the Description field's value.
+func (s *ArchiveMemoryStoreOutput) SetDescription(v string) *ArchiveMemoryStoreOutput {
+	s.Description = &v
+	return s
+}
+
+// SetMemoryStoreId sets the MemoryStoreId field's value.
+func (s *ArchiveMemoryStoreOutput) SetMemoryStoreId(v string) *ArchiveMemoryStoreOutput {
+	s.MemoryStoreId = &v
+	return s
+}
+
+// SetMetadata sets the Metadata field's value.
+func (s *ArchiveMemoryStoreOutput) SetMetadata(v *MetadataForArchiveMemoryStoreOutput) *ArchiveMemoryStoreOutput {
+	s.Metadata = v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *ArchiveMemoryStoreOutput) SetName(v string) *ArchiveMemoryStoreOutput {
+	s.Name = &v
+	return s
+}
+
+// SetOpenVikingContext sets the OpenVikingContext field's value.
+func (s *ArchiveMemoryStoreOutput) SetOpenVikingContext(v *OpenVikingContextForArchiveMemoryStoreOutput) *ArchiveMemoryStoreOutput {
+	s.OpenVikingContext = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *ArchiveMemoryStoreOutput) SetType(v string) *ArchiveMemoryStoreOutput {
+	s.Type = &v
+	return s
+}
+
+// SetUpdatedAt sets the UpdatedAt field's value.
+func (s *ArchiveMemoryStoreOutput) SetUpdatedAt(v string) *ArchiveMemoryStoreOutput {
+	s.UpdatedAt = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *ArchiveMemoryStoreOutput) SetWorkspaceId(v string) *ArchiveMemoryStoreOutput {
+	s.WorkspaceId = &v
 	return s
 }
 
@@ -254,66 +310,6 @@ func (s *CredentialRefForArchiveMemoryStoreOutput) SetPoolName(v string) *Creden
 // SetType sets the Type field's value.
 func (s *CredentialRefForArchiveMemoryStoreOutput) SetType(v string) *CredentialRefForArchiveMemoryStoreOutput {
 	s.Type = &v
-	return s
-}
-
-type DataForArchiveMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForArchiveMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForArchiveMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForArchiveMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForArchiveMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForArchiveMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForArchiveMemoryStoreOutput) SetCode(v string) *ErrorForArchiveMemoryStoreOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForArchiveMemoryStoreOutput) SetData(v *DataForArchiveMemoryStoreOutput) *ErrorForArchiveMemoryStoreOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForArchiveMemoryStoreOutput) SetHTTPCode(v int64) *ErrorForArchiveMemoryStoreOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForArchiveMemoryStoreOutput) SetMessage(v string) *ErrorForArchiveMemoryStoreOutput {
-	s.Message = &v
 	return s
 }
 
@@ -420,161 +416,5 @@ func (s *PeerForArchiveMemoryStoreOutput) SetMode(v string) *PeerForArchiveMemor
 // SetPeerId sets the PeerId field's value.
 func (s *PeerForArchiveMemoryStoreOutput) SetPeerId(v string) *PeerForArchiveMemoryStoreOutput {
 	s.PeerId = &v
-	return s
-}
-
-type ResponseMetadataForArchiveMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForArchiveMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForArchiveMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForArchiveMemoryStoreOutput) SetAction(v string) *ResponseMetadataForArchiveMemoryStoreOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForArchiveMemoryStoreOutput) SetError(v *ErrorForArchiveMemoryStoreOutput) *ResponseMetadataForArchiveMemoryStoreOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForArchiveMemoryStoreOutput) SetRegion(v string) *ResponseMetadataForArchiveMemoryStoreOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForArchiveMemoryStoreOutput) SetRequestId(v string) *ResponseMetadataForArchiveMemoryStoreOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForArchiveMemoryStoreOutput) SetService(v string) *ResponseMetadataForArchiveMemoryStoreOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForArchiveMemoryStoreOutput) SetVersion(v string) *ResponseMetadataForArchiveMemoryStoreOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForArchiveMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ArchivedAt *string `type:"string" json:",omitempty"`
-
-	CreatedAt *string `type:"string" json:",omitempty"`
-
-	Description *string `type:"string" json:",omitempty"`
-
-	MemoryStoreId *string `type:"string" json:",omitempty"`
-
-	Metadata *MetadataForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	OpenVikingContext *OpenVikingContextForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
-
-	Type *string `type:"string" json:",omitempty"`
-
-	UpdatedAt *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForArchiveMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForArchiveMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
-// SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetArchivedAt(v string) *ResultForArchiveMemoryStoreOutput {
-	s.ArchivedAt = &v
-	return s
-}
-
-// SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetCreatedAt(v string) *ResultForArchiveMemoryStoreOutput {
-	s.CreatedAt = &v
-	return s
-}
-
-// SetDescription sets the Description field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetDescription(v string) *ResultForArchiveMemoryStoreOutput {
-	s.Description = &v
-	return s
-}
-
-// SetMemoryStoreId sets the MemoryStoreId field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetMemoryStoreId(v string) *ResultForArchiveMemoryStoreOutput {
-	s.MemoryStoreId = &v
-	return s
-}
-
-// SetMetadata sets the Metadata field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetMetadata(v *MetadataForArchiveMemoryStoreOutput) *ResultForArchiveMemoryStoreOutput {
-	s.Metadata = v
-	return s
-}
-
-// SetName sets the Name field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetName(v string) *ResultForArchiveMemoryStoreOutput {
-	s.Name = &v
-	return s
-}
-
-// SetOpenVikingContext sets the OpenVikingContext field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetOpenVikingContext(v *OpenVikingContextForArchiveMemoryStoreOutput) *ResultForArchiveMemoryStoreOutput {
-	s.OpenVikingContext = v
-	return s
-}
-
-// SetType sets the Type field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetType(v string) *ResultForArchiveMemoryStoreOutput {
-	s.Type = &v
-	return s
-}
-
-// SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetUpdatedAt(v string) *ResultForArchiveMemoryStoreOutput {
-	s.UpdatedAt = &v
-	return s
-}
-
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForArchiveMemoryStoreOutput) SetWorkspaceId(v string) *ResultForArchiveMemoryStoreOutput {
-	s.WorkspaceId = &v
 	return s
 }

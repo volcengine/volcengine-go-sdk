@@ -157,66 +157,6 @@ func (s AdditionalFieldsForUpdateHarnessOutput) GoString() string {
 	return s.String()
 }
 
-type DataForUpdateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForUpdateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForUpdateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForUpdateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForUpdateHarnessOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForUpdateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForUpdateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForUpdateHarnessOutput) SetCode(v string) *ErrorForUpdateHarnessOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForUpdateHarnessOutput) SetData(v *DataForUpdateHarnessOutput) *ErrorForUpdateHarnessOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForUpdateHarnessOutput) SetHTTPCode(v int64) *ErrorForUpdateHarnessOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForUpdateHarnessOutput) SetMessage(v string) *ErrorForUpdateHarnessOutput {
-	s.Message = &v
-	return s
-}
-
 type KnowledgeContextForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 }
@@ -385,266 +325,6 @@ func (s PayloadForUpdateHarnessOutput) GoString() string {
 	return s.String()
 }
 
-type ResponseMetadataForUpdateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForUpdateHarnessOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForUpdateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForUpdateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForUpdateHarnessOutput) SetAction(v string) *ResponseMetadataForUpdateHarnessOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForUpdateHarnessOutput) SetError(v *ErrorForUpdateHarnessOutput) *ResponseMetadataForUpdateHarnessOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForUpdateHarnessOutput) SetRegion(v string) *ResponseMetadataForUpdateHarnessOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForUpdateHarnessOutput) SetRequestId(v string) *ResponseMetadataForUpdateHarnessOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForUpdateHarnessOutput) SetService(v string) *ResponseMetadataForUpdateHarnessOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForUpdateHarnessOutput) SetVersion(v string) *ResponseMetadataForUpdateHarnessOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForUpdateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	AdditionalFields *AdditionalFieldsForUpdateHarnessOutput `type:"structure" json:",omitempty"`
-
-	AgentLoop *string `type:"string" json:",omitempty"`
-
-	ArchivedAt *string `type:"string" json:",omitempty"`
-
-	CreatedAt *string `type:"string" json:",omitempty"`
-
-	Description *string `type:"string" json:",omitempty"`
-
-	EnvironmentId *string `type:"string" json:",omitempty"`
-
-	HarnessId *string `type:"string" json:",omitempty"`
-
-	HarnessVersion *int64 `type:"int64" json:",omitempty"`
-
-	KnowledgeContexts []*KnowledgeContextForUpdateHarnessOutput `type:"list"`
-
-	McpServers []*McpServerForUpdateHarnessOutput `type:"list"`
-
-	Metadata *MetadataForUpdateHarnessOutput `type:"structure" json:",omitempty"`
-
-	Model *ModelForUpdateHarnessOutput `type:"structure" json:",omitempty"`
-
-	MultiAgent *MultiAgentForUpdateHarnessOutput `type:"structure" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	Payload *PayloadForUpdateHarnessOutput `type:"structure" json:",omitempty"`
-
-	RuntimeId *string `type:"string" json:",omitempty"`
-
-	RuntimeTemplateId *string `type:"string" json:",omitempty"`
-
-	Skills []*SkillForUpdateHarnessOutput `type:"list"`
-
-	Status *string `type:"string" json:",omitempty"`
-
-	System *string `type:"string" json:",omitempty"`
-
-	Tools []*ToolForUpdateHarnessOutput `type:"list"`
-
-	UpdatedAt *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForUpdateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForUpdateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetAdditionalFields sets the AdditionalFields field's value.
-func (s *ResultForUpdateHarnessOutput) SetAdditionalFields(v *AdditionalFieldsForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.AdditionalFields = v
-	return s
-}
-
-// SetAgentLoop sets the AgentLoop field's value.
-func (s *ResultForUpdateHarnessOutput) SetAgentLoop(v string) *ResultForUpdateHarnessOutput {
-	s.AgentLoop = &v
-	return s
-}
-
-// SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForUpdateHarnessOutput) SetArchivedAt(v string) *ResultForUpdateHarnessOutput {
-	s.ArchivedAt = &v
-	return s
-}
-
-// SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForUpdateHarnessOutput) SetCreatedAt(v string) *ResultForUpdateHarnessOutput {
-	s.CreatedAt = &v
-	return s
-}
-
-// SetDescription sets the Description field's value.
-func (s *ResultForUpdateHarnessOutput) SetDescription(v string) *ResultForUpdateHarnessOutput {
-	s.Description = &v
-	return s
-}
-
-// SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForUpdateHarnessOutput) SetEnvironmentId(v string) *ResultForUpdateHarnessOutput {
-	s.EnvironmentId = &v
-	return s
-}
-
-// SetHarnessId sets the HarnessId field's value.
-func (s *ResultForUpdateHarnessOutput) SetHarnessId(v string) *ResultForUpdateHarnessOutput {
-	s.HarnessId = &v
-	return s
-}
-
-// SetHarnessVersion sets the HarnessVersion field's value.
-func (s *ResultForUpdateHarnessOutput) SetHarnessVersion(v int64) *ResultForUpdateHarnessOutput {
-	s.HarnessVersion = &v
-	return s
-}
-
-// SetKnowledgeContexts sets the KnowledgeContexts field's value.
-func (s *ResultForUpdateHarnessOutput) SetKnowledgeContexts(v []*KnowledgeContextForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.KnowledgeContexts = v
-	return s
-}
-
-// SetMcpServers sets the McpServers field's value.
-func (s *ResultForUpdateHarnessOutput) SetMcpServers(v []*McpServerForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.McpServers = v
-	return s
-}
-
-// SetMetadata sets the Metadata field's value.
-func (s *ResultForUpdateHarnessOutput) SetMetadata(v *MetadataForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.Metadata = v
-	return s
-}
-
-// SetModel sets the Model field's value.
-func (s *ResultForUpdateHarnessOutput) SetModel(v *ModelForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.Model = v
-	return s
-}
-
-// SetMultiAgent sets the MultiAgent field's value.
-func (s *ResultForUpdateHarnessOutput) SetMultiAgent(v *MultiAgentForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.MultiAgent = v
-	return s
-}
-
-// SetName sets the Name field's value.
-func (s *ResultForUpdateHarnessOutput) SetName(v string) *ResultForUpdateHarnessOutput {
-	s.Name = &v
-	return s
-}
-
-// SetPayload sets the Payload field's value.
-func (s *ResultForUpdateHarnessOutput) SetPayload(v *PayloadForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.Payload = v
-	return s
-}
-
-// SetRuntimeId sets the RuntimeId field's value.
-func (s *ResultForUpdateHarnessOutput) SetRuntimeId(v string) *ResultForUpdateHarnessOutput {
-	s.RuntimeId = &v
-	return s
-}
-
-// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *ResultForUpdateHarnessOutput) SetRuntimeTemplateId(v string) *ResultForUpdateHarnessOutput {
-	s.RuntimeTemplateId = &v
-	return s
-}
-
-// SetSkills sets the Skills field's value.
-func (s *ResultForUpdateHarnessOutput) SetSkills(v []*SkillForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.Skills = v
-	return s
-}
-
-// SetStatus sets the Status field's value.
-func (s *ResultForUpdateHarnessOutput) SetStatus(v string) *ResultForUpdateHarnessOutput {
-	s.Status = &v
-	return s
-}
-
-// SetSystem sets the System field's value.
-func (s *ResultForUpdateHarnessOutput) SetSystem(v string) *ResultForUpdateHarnessOutput {
-	s.System = &v
-	return s
-}
-
-// SetTools sets the Tools field's value.
-func (s *ResultForUpdateHarnessOutput) SetTools(v []*ToolForUpdateHarnessOutput) *ResultForUpdateHarnessOutput {
-	s.Tools = v
-	return s
-}
-
-// SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForUpdateHarnessOutput) SetUpdatedAt(v string) *ResultForUpdateHarnessOutput {
-	s.UpdatedAt = &v
-	return s
-}
-
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForUpdateHarnessOutput) SetWorkspaceId(v string) *ResultForUpdateHarnessOutput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type SkillForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 }
@@ -728,8 +408,6 @@ type UpdateHarnessInput struct {
 	Name *string `type:"string" json:",omitempty"`
 
 	Payload *PayloadForUpdateHarnessInput `type:"structure" json:",omitempty"`
-
-	RuntimeTemplateId *string `type:"string" json:",omitempty"`
 
 	Skills []*SkillForUpdateHarnessInput `type:"list"`
 
@@ -833,12 +511,6 @@ func (s *UpdateHarnessInput) SetPayload(v *PayloadForUpdateHarnessInput) *Update
 	return s
 }
 
-// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *UpdateHarnessInput) SetRuntimeTemplateId(v string) *UpdateHarnessInput {
-	s.RuntimeTemplateId = &v
-	return s
-}
-
 // SetSkills sets the Skills field's value.
 func (s *UpdateHarnessInput) SetSkills(v []*SkillForUpdateHarnessInput) *UpdateHarnessInput {
 	s.Skills = v
@@ -862,9 +534,53 @@ type UpdateHarnessOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForUpdateHarnessOutput `type:"structure" json:",omitempty"`
+	AdditionalFields *AdditionalFieldsForUpdateHarnessOutput `type:"structure" json:",omitempty"`
 
-	Result *ResultForUpdateHarnessOutput `type:"structure" json:",omitempty"`
+	AgentLoop *string `type:"string" json:",omitempty"`
+
+	ArchivedAt *string `type:"string" json:",omitempty"`
+
+	CreatedAt *string `type:"string" json:",omitempty"`
+
+	Description *string `type:"string" json:",omitempty"`
+
+	EnvironmentId *string `type:"string" json:",omitempty"`
+
+	HarnessId *string `type:"string" json:",omitempty"`
+
+	HarnessVersion *int64 `type:"int64" json:",omitempty"`
+
+	KnowledgeContexts []*KnowledgeContextForUpdateHarnessOutput `type:"list"`
+
+	McpServers []*McpServerForUpdateHarnessOutput `type:"list"`
+
+	Metadata *MetadataForUpdateHarnessOutput `type:"structure" json:",omitempty"`
+
+	Model *ModelForUpdateHarnessOutput `type:"structure" json:",omitempty"`
+
+	MultiAgent *MultiAgentForUpdateHarnessOutput `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	Payload *PayloadForUpdateHarnessOutput `type:"structure" json:",omitempty"`
+
+	RuntimeId *string `type:"string" json:",omitempty"`
+
+	RuntimeTemplateId *string `type:"string" json:",omitempty"`
+
+	Skills []*SkillForUpdateHarnessOutput `type:"list"`
+
+	Status *string `type:"string" json:",omitempty"`
+
+	System *string `type:"string" json:",omitempty"`
+
+	Tools []*ToolForUpdateHarnessOutput `type:"list"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -877,14 +593,146 @@ func (s UpdateHarnessOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *UpdateHarnessOutput) SetResponseMetadata(v *ResponseMetadataForUpdateHarnessOutput) *UpdateHarnessOutput {
-	s.ResponseMetadata = v
+// SetAdditionalFields sets the AdditionalFields field's value.
+func (s *UpdateHarnessOutput) SetAdditionalFields(v *AdditionalFieldsForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.AdditionalFields = v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *UpdateHarnessOutput) SetResult(v *ResultForUpdateHarnessOutput) *UpdateHarnessOutput {
-	s.Result = v
+// SetAgentLoop sets the AgentLoop field's value.
+func (s *UpdateHarnessOutput) SetAgentLoop(v string) *UpdateHarnessOutput {
+	s.AgentLoop = &v
+	return s
+}
+
+// SetArchivedAt sets the ArchivedAt field's value.
+func (s *UpdateHarnessOutput) SetArchivedAt(v string) *UpdateHarnessOutput {
+	s.ArchivedAt = &v
+	return s
+}
+
+// SetCreatedAt sets the CreatedAt field's value.
+func (s *UpdateHarnessOutput) SetCreatedAt(v string) *UpdateHarnessOutput {
+	s.CreatedAt = &v
+	return s
+}
+
+// SetDescription sets the Description field's value.
+func (s *UpdateHarnessOutput) SetDescription(v string) *UpdateHarnessOutput {
+	s.Description = &v
+	return s
+}
+
+// SetEnvironmentId sets the EnvironmentId field's value.
+func (s *UpdateHarnessOutput) SetEnvironmentId(v string) *UpdateHarnessOutput {
+	s.EnvironmentId = &v
+	return s
+}
+
+// SetHarnessId sets the HarnessId field's value.
+func (s *UpdateHarnessOutput) SetHarnessId(v string) *UpdateHarnessOutput {
+	s.HarnessId = &v
+	return s
+}
+
+// SetHarnessVersion sets the HarnessVersion field's value.
+func (s *UpdateHarnessOutput) SetHarnessVersion(v int64) *UpdateHarnessOutput {
+	s.HarnessVersion = &v
+	return s
+}
+
+// SetKnowledgeContexts sets the KnowledgeContexts field's value.
+func (s *UpdateHarnessOutput) SetKnowledgeContexts(v []*KnowledgeContextForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.KnowledgeContexts = v
+	return s
+}
+
+// SetMcpServers sets the McpServers field's value.
+func (s *UpdateHarnessOutput) SetMcpServers(v []*McpServerForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.McpServers = v
+	return s
+}
+
+// SetMetadata sets the Metadata field's value.
+func (s *UpdateHarnessOutput) SetMetadata(v *MetadataForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.Metadata = v
+	return s
+}
+
+// SetModel sets the Model field's value.
+func (s *UpdateHarnessOutput) SetModel(v *ModelForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.Model = v
+	return s
+}
+
+// SetMultiAgent sets the MultiAgent field's value.
+func (s *UpdateHarnessOutput) SetMultiAgent(v *MultiAgentForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.MultiAgent = v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *UpdateHarnessOutput) SetName(v string) *UpdateHarnessOutput {
+	s.Name = &v
+	return s
+}
+
+// SetPayload sets the Payload field's value.
+func (s *UpdateHarnessOutput) SetPayload(v *PayloadForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.Payload = v
+	return s
+}
+
+// SetRuntimeId sets the RuntimeId field's value.
+func (s *UpdateHarnessOutput) SetRuntimeId(v string) *UpdateHarnessOutput {
+	s.RuntimeId = &v
+	return s
+}
+
+// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
+func (s *UpdateHarnessOutput) SetRuntimeTemplateId(v string) *UpdateHarnessOutput {
+	s.RuntimeTemplateId = &v
+	return s
+}
+
+// SetSkills sets the Skills field's value.
+func (s *UpdateHarnessOutput) SetSkills(v []*SkillForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.Skills = v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *UpdateHarnessOutput) SetStatus(v string) *UpdateHarnessOutput {
+	s.Status = &v
+	return s
+}
+
+// SetSystem sets the System field's value.
+func (s *UpdateHarnessOutput) SetSystem(v string) *UpdateHarnessOutput {
+	s.System = &v
+	return s
+}
+
+// SetTools sets the Tools field's value.
+func (s *UpdateHarnessOutput) SetTools(v []*ToolForUpdateHarnessOutput) *UpdateHarnessOutput {
+	s.Tools = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *UpdateHarnessOutput) SetType(v string) *UpdateHarnessOutput {
+	s.Type = &v
+	return s
+}
+
+// SetUpdatedAt sets the UpdatedAt field's value.
+func (s *UpdateHarnessOutput) SetUpdatedAt(v string) *UpdateHarnessOutput {
+	s.UpdatedAt = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *UpdateHarnessOutput) SetWorkspaceId(v string) *UpdateHarnessOutput {
+	s.WorkspaceId = &v
 	return s
 }

@@ -184,9 +184,7 @@ type DeleteOrganizationStudioOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
+	Studio *StudioForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -199,129 +197,47 @@ func (s DeleteOrganizationStudioOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *DeleteOrganizationStudioOutput) SetResponseMetadata(v *ResponseMetadataForDeleteOrganizationStudioOutput) *DeleteOrganizationStudioOutput {
-	s.ResponseMetadata = v
+// SetStudio sets the Studio field's value.
+func (s *DeleteOrganizationStudioOutput) SetStudio(v *StudioForDeleteOrganizationStudioOutput) *DeleteOrganizationStudioOutput {
+	s.Studio = v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *DeleteOrganizationStudioOutput) SetResult(v *ResultForDeleteOrganizationStudioOutput) *DeleteOrganizationStudioOutput {
-	s.Result = v
-	return s
-}
-
-type ErrorForDeleteOrganizationStudioOutput struct {
+type FailureForDeleteOrganizationStudioOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Code *string `type:"string" json:",omitempty"`
 
 	Message *string `type:"string" json:",omitempty"`
+
+	Operation *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s ErrorForDeleteOrganizationStudioOutput) String() string {
+func (s FailureForDeleteOrganizationStudioOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ErrorForDeleteOrganizationStudioOutput) GoString() string {
+func (s FailureForDeleteOrganizationStudioOutput) GoString() string {
 	return s.String()
 }
 
 // SetCode sets the Code field's value.
-func (s *ErrorForDeleteOrganizationStudioOutput) SetCode(v string) *ErrorForDeleteOrganizationStudioOutput {
+func (s *FailureForDeleteOrganizationStudioOutput) SetCode(v string) *FailureForDeleteOrganizationStudioOutput {
 	s.Code = &v
 	return s
 }
 
 // SetMessage sets the Message field's value.
-func (s *ErrorForDeleteOrganizationStudioOutput) SetMessage(v string) *ErrorForDeleteOrganizationStudioOutput {
+func (s *FailureForDeleteOrganizationStudioOutput) SetMessage(v string) *FailureForDeleteOrganizationStudioOutput {
 	s.Message = &v
 	return s
 }
 
-type ResponseMetadataForDeleteOrganizationStudioOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForDeleteOrganizationStudioOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForDeleteOrganizationStudioOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForDeleteOrganizationStudioOutput) SetAction(v string) *ResponseMetadataForDeleteOrganizationStudioOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForDeleteOrganizationStudioOutput) SetError(v *ErrorForDeleteOrganizationStudioOutput) *ResponseMetadataForDeleteOrganizationStudioOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForDeleteOrganizationStudioOutput) SetRegion(v string) *ResponseMetadataForDeleteOrganizationStudioOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForDeleteOrganizationStudioOutput) SetRequestId(v string) *ResponseMetadataForDeleteOrganizationStudioOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForDeleteOrganizationStudioOutput) SetService(v string) *ResponseMetadataForDeleteOrganizationStudioOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForDeleteOrganizationStudioOutput) SetVersion(v string) *ResponseMetadataForDeleteOrganizationStudioOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForDeleteOrganizationStudioOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Studio *StudioForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForDeleteOrganizationStudioOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForDeleteOrganizationStudioOutput) GoString() string {
-	return s.String()
-}
-
-// SetStudio sets the Studio field's value.
-func (s *ResultForDeleteOrganizationStudioOutput) SetStudio(v *StudioForDeleteOrganizationStudioOutput) *ResultForDeleteOrganizationStudioOutput {
-	s.Studio = v
+// SetOperation sets the Operation field's value.
+func (s *FailureForDeleteOrganizationStudioOutput) SetOperation(v string) *FailureForDeleteOrganizationStudioOutput {
+	s.Operation = &v
 	return s
 }
 
@@ -331,6 +247,8 @@ type StudioForDeleteOrganizationStudioOutput struct {
 	CreatedAt *string `type:"string" json:",omitempty"`
 
 	Endpoint *string `type:"string" json:",omitempty"`
+
+	Failure *FailureForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
 
 	FunctionId *string `type:"string" json:",omitempty"`
 
@@ -347,6 +265,8 @@ type StudioForDeleteOrganizationStudioOutput struct {
 	StudioId *string `type:"string" json:",omitempty"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	VpcConfiguration *VpcConfigurationForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -368,6 +288,12 @@ func (s *StudioForDeleteOrganizationStudioOutput) SetCreatedAt(v string) *Studio
 // SetEndpoint sets the Endpoint field's value.
 func (s *StudioForDeleteOrganizationStudioOutput) SetEndpoint(v string) *StudioForDeleteOrganizationStudioOutput {
 	s.Endpoint = &v
+	return s
+}
+
+// SetFailure sets the Failure field's value.
+func (s *StudioForDeleteOrganizationStudioOutput) SetFailure(v *FailureForDeleteOrganizationStudioOutput) *StudioForDeleteOrganizationStudioOutput {
+	s.Failure = v
 	return s
 }
 
@@ -416,5 +342,49 @@ func (s *StudioForDeleteOrganizationStudioOutput) SetStudioId(v string) *StudioF
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *StudioForDeleteOrganizationStudioOutput) SetUpdatedAt(v string) *StudioForDeleteOrganizationStudioOutput {
 	s.UpdatedAt = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *StudioForDeleteOrganizationStudioOutput) SetVpcConfiguration(v *VpcConfigurationForDeleteOrganizationStudioOutput) *StudioForDeleteOrganizationStudioOutput {
+	s.VpcConfiguration = v
+	return s
+}
+
+type VpcConfigurationForDeleteOrganizationStudioOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
+
+	SubnetIds []*string `type:"list"`
+
+	VpcId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s VpcConfigurationForDeleteOrganizationStudioOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VpcConfigurationForDeleteOrganizationStudioOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *VpcConfigurationForDeleteOrganizationStudioOutput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForDeleteOrganizationStudioOutput {
+	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *VpcConfigurationForDeleteOrganizationStudioOutput) SetSubnetIds(v []*string) *VpcConfigurationForDeleteOrganizationStudioOutput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *VpcConfigurationForDeleteOrganizationStudioOutput) SetVpcId(v string) *VpcConfigurationForDeleteOrganizationStudioOutput {
+	s.VpcId = &v
 	return s
 }

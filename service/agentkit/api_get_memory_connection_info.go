@@ -218,6 +218,8 @@ type GetMemoryConnectionInfoInput struct {
 
 	// MemoryId is a required field
 	MemoryId *string `type:"string" json:",omitempty" required:"true"`
+
+	OpenVikingUserId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -246,6 +248,12 @@ func (s *GetMemoryConnectionInfoInput) Validate() error {
 // SetMemoryId sets the MemoryId field's value.
 func (s *GetMemoryConnectionInfoInput) SetMemoryId(v string) *GetMemoryConnectionInfoInput {
 	s.MemoryId = &v
+	return s
+}
+
+// SetOpenVikingUserId sets the OpenVikingUserId field's value.
+func (s *GetMemoryConnectionInfoInput) SetOpenVikingUserId(v string) *GetMemoryConnectionInfoInput {
+	s.OpenVikingUserId = &v
 	return s
 }
 

@@ -157,66 +157,6 @@ func (s AdditionalFieldsForListHarnessVersionsOutput) GoString() string {
 	return s.String()
 }
 
-type DataForListHarnessVersionsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForListHarnessVersionsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForListHarnessVersionsOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForListHarnessVersionsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForListHarnessVersionsOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForListHarnessVersionsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForListHarnessVersionsOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForListHarnessVersionsOutput) SetCode(v string) *ErrorForListHarnessVersionsOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForListHarnessVersionsOutput) SetData(v *DataForListHarnessVersionsOutput) *ErrorForListHarnessVersionsOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForListHarnessVersionsOutput) SetHTTPCode(v int64) *ErrorForListHarnessVersionsOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForListHarnessVersionsOutput) SetMessage(v string) *ErrorForListHarnessVersionsOutput {
-	s.Message = &v
-	return s
-}
-
 type ItemForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -261,6 +201,8 @@ type ItemForListHarnessVersionsOutput struct {
 	System *string `type:"string" json:",omitempty"`
 
 	Tools []*ToolForListHarnessVersionsOutput `type:"list"`
+
+	Type *string `type:"string" json:",omitempty"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
 
@@ -403,6 +345,12 @@ func (s *ItemForListHarnessVersionsOutput) SetTools(v []*ToolForListHarnessVersi
 	return s
 }
 
+// SetType sets the Type field's value.
+func (s *ItemForListHarnessVersionsOutput) SetType(v string) *ItemForListHarnessVersionsOutput {
+	s.Type = &v
+	return s
+}
+
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *ItemForListHarnessVersionsOutput) SetUpdatedAt(v string) *ItemForListHarnessVersionsOutput {
 	s.UpdatedAt = &v
@@ -438,10 +386,6 @@ type ListHarnessVersionsInput struct {
 	MaxResults *int64 `type:"int64" json:",omitempty"`
 
 	NextToken *string `type:"string" json:",omitempty"`
-
-	ProjectName *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -485,26 +429,14 @@ func (s *ListHarnessVersionsInput) SetNextToken(v string) *ListHarnessVersionsIn
 	return s
 }
 
-// SetProjectName sets the ProjectName field's value.
-func (s *ListHarnessVersionsInput) SetProjectName(v string) *ListHarnessVersionsInput {
-	s.ProjectName = &v
-	return s
-}
-
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ListHarnessVersionsInput) SetWorkspaceId(v string) *ListHarnessVersionsInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type ListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForListHarnessVersionsOutput `type:"structure" json:",omitempty"`
+	Items []*ItemForListHarnessVersionsOutput `type:"list"`
 
-	Result *ResultForListHarnessVersionsOutput `type:"structure" json:",omitempty"`
+	NextToken *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -517,15 +449,15 @@ func (s ListHarnessVersionsOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *ListHarnessVersionsOutput) SetResponseMetadata(v *ResponseMetadataForListHarnessVersionsOutput) *ListHarnessVersionsOutput {
-	s.ResponseMetadata = v
+// SetItems sets the Items field's value.
+func (s *ListHarnessVersionsOutput) SetItems(v []*ItemForListHarnessVersionsOutput) *ListHarnessVersionsOutput {
+	s.Items = v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *ListHarnessVersionsOutput) SetResult(v *ResultForListHarnessVersionsOutput) *ListHarnessVersionsOutput {
-	s.Result = v
+// SetNextToken sets the NextToken field's value.
+func (s *ListHarnessVersionsOutput) SetNextToken(v string) *ListHarnessVersionsOutput {
+	s.NextToken = &v
 	return s
 }
 
@@ -597,98 +529,6 @@ func (s PayloadForListHarnessVersionsOutput) String() string {
 // GoString returns the string representation
 func (s PayloadForListHarnessVersionsOutput) GoString() string {
 	return s.String()
-}
-
-type ResponseMetadataForListHarnessVersionsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForListHarnessVersionsOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForListHarnessVersionsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForListHarnessVersionsOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForListHarnessVersionsOutput) SetAction(v string) *ResponseMetadataForListHarnessVersionsOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForListHarnessVersionsOutput) SetError(v *ErrorForListHarnessVersionsOutput) *ResponseMetadataForListHarnessVersionsOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForListHarnessVersionsOutput) SetRegion(v string) *ResponseMetadataForListHarnessVersionsOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForListHarnessVersionsOutput) SetRequestId(v string) *ResponseMetadataForListHarnessVersionsOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForListHarnessVersionsOutput) SetService(v string) *ResponseMetadataForListHarnessVersionsOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForListHarnessVersionsOutput) SetVersion(v string) *ResponseMetadataForListHarnessVersionsOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForListHarnessVersionsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Items []*ItemForListHarnessVersionsOutput `type:"list"`
-
-	NextToken *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForListHarnessVersionsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForListHarnessVersionsOutput) GoString() string {
-	return s.String()
-}
-
-// SetItems sets the Items field's value.
-func (s *ResultForListHarnessVersionsOutput) SetItems(v []*ItemForListHarnessVersionsOutput) *ResultForListHarnessVersionsOutput {
-	s.Items = v
-	return s
-}
-
-// SetNextToken sets the NextToken field's value.
-func (s *ResultForListHarnessVersionsOutput) SetNextToken(v string) *ResultForListHarnessVersionsOutput {
-	s.NextToken = &v
-	return s
 }
 
 type SkillForListHarnessVersionsOutput struct {

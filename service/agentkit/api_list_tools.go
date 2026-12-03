@@ -139,8 +139,40 @@ func (c *AGENTKIT) ListToolsWithContext(ctx volcengine.Context, input *ListTools
 	return out, req.Send()
 }
 
+type ApiKeyForListToolsOutput struct {
+	_ struct{} `type:"structure"`
+
+	Key *string `type:"string"`
+
+	Name *string `type:"string"`
+}
+
+// String returns the string representation
+func (s ApiKeyForListToolsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ApiKeyForListToolsOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *ApiKeyForListToolsOutput) SetKey(v string) *ApiKeyForListToolsOutput {
+	s.Key = &v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *ApiKeyForListToolsOutput) SetName(v string) *ApiKeyForListToolsOutput {
+	s.Name = &v
+	return s
+}
+
 type AuthorizerConfigurationForListToolsOutput struct {
 	_ struct{} `type:"structure"`
+
+	CustomJwtAuthorizer *CustomJwtAuthorizerForListToolsOutput `type:"structure"`
 
 	KeyAuth *KeyAuthForListToolsOutput `type:"structure"`
 }
@@ -155,9 +187,127 @@ func (s AuthorizerConfigurationForListToolsOutput) GoString() string {
 	return s.String()
 }
 
+// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
+func (s *AuthorizerConfigurationForListToolsOutput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForListToolsOutput) *AuthorizerConfigurationForListToolsOutput {
+	s.CustomJwtAuthorizer = v
+	return s
+}
+
 // SetKeyAuth sets the KeyAuth field's value.
 func (s *AuthorizerConfigurationForListToolsOutput) SetKeyAuth(v *KeyAuthForListToolsOutput) *AuthorizerConfigurationForListToolsOutput {
 	s.KeyAuth = v
+	return s
+}
+
+type BackendForListToolsOutput struct {
+	_ struct{} `type:"structure"`
+
+	MountTarget *string `type:"string"`
+
+	ZoneId *string `type:"string"`
+}
+
+// String returns the string representation
+func (s BackendForListToolsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s BackendForListToolsOutput) GoString() string {
+	return s.String()
+}
+
+// SetMountTarget sets the MountTarget field's value.
+func (s *BackendForListToolsOutput) SetMountTarget(v string) *BackendForListToolsOutput {
+	s.MountTarget = &v
+	return s
+}
+
+// SetZoneId sets the ZoneId field's value.
+func (s *BackendForListToolsOutput) SetZoneId(v string) *BackendForListToolsOutput {
+	s.ZoneId = &v
+	return s
+}
+
+type CustomJwtAuthorizerForListToolsOutput struct {
+	_ struct{} `type:"structure"`
+
+	AccessToken *string `type:"string"`
+
+	AllowedClients []*string `type:"list"`
+
+	DiscoveryUrl *string `type:"string"`
+}
+
+// String returns the string representation
+func (s CustomJwtAuthorizerForListToolsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CustomJwtAuthorizerForListToolsOutput) GoString() string {
+	return s.String()
+}
+
+// SetAccessToken sets the AccessToken field's value.
+func (s *CustomJwtAuthorizerForListToolsOutput) SetAccessToken(v string) *CustomJwtAuthorizerForListToolsOutput {
+	s.AccessToken = &v
+	return s
+}
+
+// SetAllowedClients sets the AllowedClients field's value.
+func (s *CustomJwtAuthorizerForListToolsOutput) SetAllowedClients(v []*string) *CustomJwtAuthorizerForListToolsOutput {
+	s.AllowedClients = v
+	return s
+}
+
+// SetDiscoveryUrl sets the DiscoveryUrl field's value.
+func (s *CustomJwtAuthorizerForListToolsOutput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForListToolsOutput {
+	s.DiscoveryUrl = &v
+	return s
+}
+
+type DnsConfigForListToolsOutput struct {
+	_ struct{} `type:"structure"`
+
+	Nameservers []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s DnsConfigForListToolsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigForListToolsOutput) GoString() string {
+	return s.String()
+}
+
+// SetNameservers sets the Nameservers field's value.
+func (s *DnsConfigForListToolsOutput) SetNameservers(v []*string) *DnsConfigForListToolsOutput {
+	s.Nameservers = v
+	return s
+}
+
+type EfsMountConfigForListToolsOutput struct {
+	_ struct{} `type:"structure"`
+
+	MountPoints []*MountPointForListToolsOutput `type:"list"`
+}
+
+// String returns the string representation
+func (s EfsMountConfigForListToolsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EfsMountConfigForListToolsOutput) GoString() string {
+	return s.String()
+}
+
+// SetMountPoints sets the MountPoints field's value.
+func (s *EfsMountConfigForListToolsOutput) SetMountPoints(v []*MountPointForListToolsOutput) *EfsMountConfigForListToolsOutput {
+	s.MountPoints = v
 	return s
 }
 
@@ -188,6 +338,36 @@ func (s *EnvForListToolsOutput) SetKey(v string) *EnvForListToolsOutput {
 // SetValue sets the Value field's value.
 func (s *EnvForListToolsOutput) SetValue(v string) *EnvForListToolsOutput {
 	s.Value = &v
+	return s
+}
+
+type ExcludeTagFilterForListToolsInput struct {
+	_ struct{} `type:"structure"`
+
+	Key *string `type:"string"`
+
+	Values []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s ExcludeTagFilterForListToolsInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ExcludeTagFilterForListToolsInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *ExcludeTagFilterForListToolsInput) SetKey(v string) *ExcludeTagFilterForListToolsInput {
+	s.Key = &v
+	return s
+}
+
+// SetValues sets the Values field's value.
+func (s *ExcludeTagFilterForListToolsInput) SetValues(v []*string) *ExcludeTagFilterForListToolsInput {
+	s.Values = v
 	return s
 }
 
@@ -237,6 +417,8 @@ type KeyAuthForListToolsOutput struct {
 	ApiKeyLocation *string `type:"string"`
 
 	ApiKeyName *string `type:"string"`
+
+	ApiKeys []*ApiKeyForListToolsOutput `type:"list"`
 }
 
 // String returns the string representation
@@ -267,6 +449,12 @@ func (s *KeyAuthForListToolsOutput) SetApiKeyName(v string) *KeyAuthForListTools
 	return s
 }
 
+// SetApiKeys sets the ApiKeys field's value.
+func (s *KeyAuthForListToolsOutput) SetApiKeys(v []*ApiKeyForListToolsOutput) *KeyAuthForListToolsOutput {
+	s.ApiKeys = v
+	return s
+}
+
 type ListToolsInput struct {
 	_ struct{} `type:"structure"`
 
@@ -274,11 +462,17 @@ type ListToolsInput struct {
 
 	CreateTimeBefore *string `type:"string"`
 
+	ExcludeTagFilters []*ExcludeTagFilterForListToolsInput `type:"list"`
+
 	Filters []*FilterForListToolsInput `type:"list"`
 
 	MaxResults *int32 `min:"1" max:"100" type:"int32"`
 
 	NextToken *string `type:"string"`
+
+	PageNumber *int32 `min:"1" type:"int32"`
+
+	PageSize *int32 `min:"1" max:"100" type:"int32"`
 
 	ProjectName *string `type:"string"`
 
@@ -310,6 +504,15 @@ func (s *ListToolsInput) Validate() error {
 	if s.MaxResults != nil && *s.MaxResults > 100 {
 		invalidParams.Add(request.NewErrParamMaxValue("MaxResults", 100))
 	}
+	if s.PageNumber != nil && *s.PageNumber < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("PageNumber", 1))
+	}
+	if s.PageSize != nil && *s.PageSize < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("PageSize", 1))
+	}
+	if s.PageSize != nil && *s.PageSize > 100 {
+		invalidParams.Add(request.NewErrParamMaxValue("PageSize", 100))
+	}
 	if s.WorkspaceId != nil && len(*s.WorkspaceId) > 255 {
 		invalidParams.Add(request.NewErrParamMaxLen("WorkspaceId", 255, *s.WorkspaceId))
 	}
@@ -332,6 +535,12 @@ func (s *ListToolsInput) SetCreateTimeBefore(v string) *ListToolsInput {
 	return s
 }
 
+// SetExcludeTagFilters sets the ExcludeTagFilters field's value.
+func (s *ListToolsInput) SetExcludeTagFilters(v []*ExcludeTagFilterForListToolsInput) *ListToolsInput {
+	s.ExcludeTagFilters = v
+	return s
+}
+
 // SetFilters sets the Filters field's value.
 func (s *ListToolsInput) SetFilters(v []*FilterForListToolsInput) *ListToolsInput {
 	s.Filters = v
@@ -347,6 +556,18 @@ func (s *ListToolsInput) SetMaxResults(v int32) *ListToolsInput {
 // SetNextToken sets the NextToken field's value.
 func (s *ListToolsInput) SetNextToken(v string) *ListToolsInput {
 	s.NextToken = &v
+	return s
+}
+
+// SetPageNumber sets the PageNumber field's value.
+func (s *ListToolsInput) SetPageNumber(v int32) *ListToolsInput {
+	s.PageNumber = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *ListToolsInput) SetPageSize(v int32) *ListToolsInput {
+	s.PageSize = &v
 	return s
 }
 
@@ -387,7 +608,13 @@ type ListToolsOutput struct {
 
 	NextToken *string `type:"string"`
 
+	PageNumber *int32 `type:"int32"`
+
+	PageSize *int32 `type:"int32"`
+
 	Tools []*ToolForListToolsOutput `type:"list"`
+
+	TotalCount *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -406,9 +633,65 @@ func (s *ListToolsOutput) SetNextToken(v string) *ListToolsOutput {
 	return s
 }
 
+// SetPageNumber sets the PageNumber field's value.
+func (s *ListToolsOutput) SetPageNumber(v int32) *ListToolsOutput {
+	s.PageNumber = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *ListToolsOutput) SetPageSize(v int32) *ListToolsOutput {
+	s.PageSize = &v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *ListToolsOutput) SetTools(v []*ToolForListToolsOutput) *ListToolsOutput {
 	s.Tools = v
+	return s
+}
+
+// SetTotalCount sets the TotalCount field's value.
+func (s *ListToolsOutput) SetTotalCount(v int32) *ListToolsOutput {
+	s.TotalCount = &v
+	return s
+}
+
+type MountPointForListToolsOutput struct {
+	_ struct{} `type:"structure"`
+
+	Backend *BackendForListToolsOutput `type:"structure"`
+
+	LocalMountPath *string `type:"string"`
+
+	ReadOnly *bool `type:"boolean"`
+}
+
+// String returns the string representation
+func (s MountPointForListToolsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MountPointForListToolsOutput) GoString() string {
+	return s.String()
+}
+
+// SetBackend sets the Backend field's value.
+func (s *MountPointForListToolsOutput) SetBackend(v *BackendForListToolsOutput) *MountPointForListToolsOutput {
+	s.Backend = v
+	return s
+}
+
+// SetLocalMountPath sets the LocalMountPath field's value.
+func (s *MountPointForListToolsOutput) SetLocalMountPath(v string) *MountPointForListToolsOutput {
+	s.LocalMountPath = &v
+	return s
+}
+
+// SetReadOnly sets the ReadOnly field's value.
+func (s *MountPointForListToolsOutput) SetReadOnly(v bool) *MountPointForListToolsOutput {
+	s.ReadOnly = &v
 	return s
 }
 
@@ -416,6 +699,8 @@ type NetworkConfigurationForListToolsOutput struct {
 	_ struct{} `type:"structure"`
 
 	Endpoint *string `type:"string"`
+
+	EndpointType *string `type:"string"`
 
 	NetworkType *string `type:"string"`
 
@@ -435,6 +720,12 @@ func (s NetworkConfigurationForListToolsOutput) GoString() string {
 // SetEndpoint sets the Endpoint field's value.
 func (s *NetworkConfigurationForListToolsOutput) SetEndpoint(v string) *NetworkConfigurationForListToolsOutput {
 	s.Endpoint = &v
+	return s
+}
+
+// SetEndpointType sets the EndpointType field's value.
+func (s *NetworkConfigurationForListToolsOutput) SetEndpointType(v string) *NetworkConfigurationForListToolsOutput {
+	s.EndpointType = &v
 	return s
 }
 
@@ -518,6 +809,44 @@ func (s *TagForListToolsOutput) SetValue(v string) *TagForListToolsOutput {
 	return s
 }
 
+type TlsConfigurationForListToolsOutput struct {
+	_ struct{} `type:"structure"`
+
+	EnableLog *bool `type:"boolean"`
+
+	TlsProjectId *string `type:"string"`
+
+	TlsTopicId *string `type:"string"`
+}
+
+// String returns the string representation
+func (s TlsConfigurationForListToolsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TlsConfigurationForListToolsOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnableLog sets the EnableLog field's value.
+func (s *TlsConfigurationForListToolsOutput) SetEnableLog(v bool) *TlsConfigurationForListToolsOutput {
+	s.EnableLog = &v
+	return s
+}
+
+// SetTlsProjectId sets the TlsProjectId field's value.
+func (s *TlsConfigurationForListToolsOutput) SetTlsProjectId(v string) *TlsConfigurationForListToolsOutput {
+	s.TlsProjectId = &v
+	return s
+}
+
+// SetTlsTopicId sets the TlsTopicId field's value.
+func (s *TlsConfigurationForListToolsOutput) SetTlsTopicId(v string) *TlsConfigurationForListToolsOutput {
+	s.TlsTopicId = &v
+	return s
+}
+
 type ToolForListToolsOutput struct {
 	_ struct{} `type:"structure"`
 
@@ -527,15 +856,39 @@ type ToolForListToolsOutput struct {
 
 	Command *string `type:"string"`
 
+	CpuMilli *int32 `type:"int32"`
+
 	CreatedAt *string `type:"string"`
 
 	Description *string `type:"string"`
+
+	DiskMB *int32 `type:"int32"`
+
+	DnsConfig *DnsConfigForListToolsOutput `type:"structure"`
+
+	E2BTemplateId *string `type:"string"`
+
+	EfsMountConfig *EfsMountConfigForListToolsOutput `type:"structure"`
+
+	EnableE2B *bool `type:"boolean"`
+
+	EnableEfs *bool `type:"boolean"`
+
+	EnableMcp *bool `type:"boolean"`
 
 	EnableSnapshot *bool `type:"boolean"`
 
 	Envs []*EnvForListToolsOutput `type:"list"`
 
+	GatewayInstanceId *string `type:"string"`
+
+	GatewayMode *string `type:"string"`
+
+	IdleInstance *int32 `type:"int32"`
+
 	ImageUrl *string `type:"string"`
+
+	MemoryMb *int32 `type:"int32"`
 
 	ModelAgentName *string `type:"string"`
 
@@ -553,11 +906,15 @@ type ToolForListToolsOutput struct {
 
 	Tags []*TagForListToolsOutput `type:"list"`
 
+	TlsConfiguration *TlsConfigurationForListToolsOutput `type:"structure"`
+
 	ToolId *string `type:"string"`
 
 	ToolType *string `type:"string"`
 
 	UpdatedAt *string `type:"string"`
+
+	WorkspaceId *string `type:"string"`
 }
 
 // String returns the string representation
@@ -588,6 +945,12 @@ func (s *ToolForListToolsOutput) SetCommand(v string) *ToolForListToolsOutput {
 	return s
 }
 
+// SetCpuMilli sets the CpuMilli field's value.
+func (s *ToolForListToolsOutput) SetCpuMilli(v int32) *ToolForListToolsOutput {
+	s.CpuMilli = &v
+	return s
+}
+
 // SetCreatedAt sets the CreatedAt field's value.
 func (s *ToolForListToolsOutput) SetCreatedAt(v string) *ToolForListToolsOutput {
 	s.CreatedAt = &v
@@ -597,6 +960,48 @@ func (s *ToolForListToolsOutput) SetCreatedAt(v string) *ToolForListToolsOutput 
 // SetDescription sets the Description field's value.
 func (s *ToolForListToolsOutput) SetDescription(v string) *ToolForListToolsOutput {
 	s.Description = &v
+	return s
+}
+
+// SetDiskMB sets the DiskMB field's value.
+func (s *ToolForListToolsOutput) SetDiskMB(v int32) *ToolForListToolsOutput {
+	s.DiskMB = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *ToolForListToolsOutput) SetDnsConfig(v *DnsConfigForListToolsOutput) *ToolForListToolsOutput {
+	s.DnsConfig = v
+	return s
+}
+
+// SetE2BTemplateId sets the E2BTemplateId field's value.
+func (s *ToolForListToolsOutput) SetE2BTemplateId(v string) *ToolForListToolsOutput {
+	s.E2BTemplateId = &v
+	return s
+}
+
+// SetEfsMountConfig sets the EfsMountConfig field's value.
+func (s *ToolForListToolsOutput) SetEfsMountConfig(v *EfsMountConfigForListToolsOutput) *ToolForListToolsOutput {
+	s.EfsMountConfig = v
+	return s
+}
+
+// SetEnableE2B sets the EnableE2B field's value.
+func (s *ToolForListToolsOutput) SetEnableE2B(v bool) *ToolForListToolsOutput {
+	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *ToolForListToolsOutput) SetEnableEfs(v bool) *ToolForListToolsOutput {
+	s.EnableEfs = &v
+	return s
+}
+
+// SetEnableMcp sets the EnableMcp field's value.
+func (s *ToolForListToolsOutput) SetEnableMcp(v bool) *ToolForListToolsOutput {
+	s.EnableMcp = &v
 	return s
 }
 
@@ -612,9 +1017,33 @@ func (s *ToolForListToolsOutput) SetEnvs(v []*EnvForListToolsOutput) *ToolForLis
 	return s
 }
 
+// SetGatewayInstanceId sets the GatewayInstanceId field's value.
+func (s *ToolForListToolsOutput) SetGatewayInstanceId(v string) *ToolForListToolsOutput {
+	s.GatewayInstanceId = &v
+	return s
+}
+
+// SetGatewayMode sets the GatewayMode field's value.
+func (s *ToolForListToolsOutput) SetGatewayMode(v string) *ToolForListToolsOutput {
+	s.GatewayMode = &v
+	return s
+}
+
+// SetIdleInstance sets the IdleInstance field's value.
+func (s *ToolForListToolsOutput) SetIdleInstance(v int32) *ToolForListToolsOutput {
+	s.IdleInstance = &v
+	return s
+}
+
 // SetImageUrl sets the ImageUrl field's value.
 func (s *ToolForListToolsOutput) SetImageUrl(v string) *ToolForListToolsOutput {
 	s.ImageUrl = &v
+	return s
+}
+
+// SetMemoryMb sets the MemoryMb field's value.
+func (s *ToolForListToolsOutput) SetMemoryMb(v int32) *ToolForListToolsOutput {
+	s.MemoryMb = &v
 	return s
 }
 
@@ -666,6 +1095,12 @@ func (s *ToolForListToolsOutput) SetTags(v []*TagForListToolsOutput) *ToolForLis
 	return s
 }
 
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *ToolForListToolsOutput) SetTlsConfiguration(v *TlsConfigurationForListToolsOutput) *ToolForListToolsOutput {
+	s.TlsConfiguration = v
+	return s
+}
+
 // SetToolId sets the ToolId field's value.
 func (s *ToolForListToolsOutput) SetToolId(v string) *ToolForListToolsOutput {
 	s.ToolId = &v
@@ -681,6 +1116,12 @@ func (s *ToolForListToolsOutput) SetToolType(v string) *ToolForListToolsOutput {
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *ToolForListToolsOutput) SetUpdatedAt(v string) *ToolForListToolsOutput {
 	s.UpdatedAt = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *ToolForListToolsOutput) SetWorkspaceId(v string) *ToolForListToolsOutput {
+	s.WorkspaceId = &v
 	return s
 }
 

@@ -143,80 +143,6 @@ func (c *AGENTKIT) PauseDeploymentWithContext(ctx volcengine.Context, input *Pau
 	return out, req.Send()
 }
 
-type AgentForPauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s AgentForPauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AgentForPauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-type DataForPauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForPauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForPauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForPauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForPauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForPauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForPauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForPauseDeploymentOutput) SetCode(v string) *ErrorForPauseDeploymentOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForPauseDeploymentOutput) SetData(v *DataForPauseDeploymentOutput) *ErrorForPauseDeploymentOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForPauseDeploymentOutput) SetHTTPCode(v int64) *ErrorForPauseDeploymentOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForPauseDeploymentOutput) SetMessage(v string) *ErrorForPauseDeploymentOutput {
-	s.Message = &v
-	return s
-}
-
 type InitialEventForPauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 }
@@ -254,8 +180,6 @@ type PauseDeploymentInput struct {
 	DeploymentId *string `type:"string" json:",omitempty" required:"true"`
 
 	Reason *ReasonForPauseDeploymentInput `type:"structure" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -299,138 +223,14 @@ func (s *PauseDeploymentInput) SetReason(v *ReasonForPauseDeploymentInput) *Paus
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *PauseDeploymentInput) SetWorkspaceId(v string) *PauseDeploymentInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type PauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForPauseDeploymentOutput `type:"structure" json:",omitempty"`
+	AgentID *string `type:"string" json:",omitempty"`
 
-	Result *ResultForPauseDeploymentOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s PauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s PauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *PauseDeploymentOutput) SetResponseMetadata(v *ResponseMetadataForPauseDeploymentOutput) *PauseDeploymentOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *PauseDeploymentOutput) SetResult(v *ResultForPauseDeploymentOutput) *PauseDeploymentOutput {
-	s.Result = v
-	return s
-}
-
-type PausedReasonForPauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s PausedReasonForPauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s PausedReasonForPauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-type ReasonForPauseDeploymentInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ReasonForPauseDeploymentInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ReasonForPauseDeploymentInput) GoString() string {
-	return s.String()
-}
-
-type ResponseMetadataForPauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForPauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForPauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForPauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForPauseDeploymentOutput) SetAction(v string) *ResponseMetadataForPauseDeploymentOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForPauseDeploymentOutput) SetError(v *ErrorForPauseDeploymentOutput) *ResponseMetadataForPauseDeploymentOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForPauseDeploymentOutput) SetRegion(v string) *ResponseMetadataForPauseDeploymentOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForPauseDeploymentOutput) SetRequestId(v string) *ResponseMetadataForPauseDeploymentOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForPauseDeploymentOutput) SetService(v string) *ResponseMetadataForPauseDeploymentOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForPauseDeploymentOutput) SetVersion(v string) *ResponseMetadataForPauseDeploymentOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForPauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Agent *AgentForPauseDeploymentOutput `type:"structure" json:",omitempty"`
+	AgentVersion *int64 `type:"int64" json:",omitempty"`
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -472,133 +272,167 @@ type ResultForPauseDeploymentOutput struct {
 }
 
 // String returns the string representation
-func (s ResultForPauseDeploymentOutput) String() string {
+func (s PauseDeploymentOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ResultForPauseDeploymentOutput) GoString() string {
+func (s PauseDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-// SetAgent sets the Agent field's value.
-func (s *ResultForPauseDeploymentOutput) SetAgent(v *AgentForPauseDeploymentOutput) *ResultForPauseDeploymentOutput {
-	s.Agent = v
+// SetAgentID sets the AgentID field's value.
+func (s *PauseDeploymentOutput) SetAgentID(v string) *PauseDeploymentOutput {
+	s.AgentID = &v
+	return s
+}
+
+// SetAgentVersion sets the AgentVersion field's value.
+func (s *PauseDeploymentOutput) SetAgentVersion(v int64) *PauseDeploymentOutput {
+	s.AgentVersion = &v
 	return s
 }
 
 // SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForPauseDeploymentOutput) SetArchivedAt(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetArchivedAt(v string) *PauseDeploymentOutput {
 	s.ArchivedAt = &v
 	return s
 }
 
 // SetArkApiKeyName sets the ArkApiKeyName field's value.
-func (s *ResultForPauseDeploymentOutput) SetArkApiKeyName(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetArkApiKeyName(v string) *PauseDeploymentOutput {
 	s.ArkApiKeyName = &v
 	return s
 }
 
 // SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForPauseDeploymentOutput) SetCreatedAt(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetCreatedAt(v string) *PauseDeploymentOutput {
 	s.CreatedAt = &v
 	return s
 }
 
 // SetDeploymentId sets the DeploymentId field's value.
-func (s *ResultForPauseDeploymentOutput) SetDeploymentId(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetDeploymentId(v string) *PauseDeploymentOutput {
 	s.DeploymentId = &v
 	return s
 }
 
 // SetDescription sets the Description field's value.
-func (s *ResultForPauseDeploymentOutput) SetDescription(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetDescription(v string) *PauseDeploymentOutput {
 	s.Description = &v
 	return s
 }
 
 // SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForPauseDeploymentOutput) SetEnvironmentId(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetEnvironmentId(v string) *PauseDeploymentOutput {
 	s.EnvironmentId = &v
 	return s
 }
 
 // SetInitialEvents sets the InitialEvents field's value.
-func (s *ResultForPauseDeploymentOutput) SetInitialEvents(v []*InitialEventForPauseDeploymentOutput) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetInitialEvents(v []*InitialEventForPauseDeploymentOutput) *PauseDeploymentOutput {
 	s.InitialEvents = v
 	return s
 }
 
 // SetMetadata sets the Metadata field's value.
-func (s *ResultForPauseDeploymentOutput) SetMetadata(v *MetadataForPauseDeploymentOutput) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetMetadata(v *MetadataForPauseDeploymentOutput) *PauseDeploymentOutput {
 	s.Metadata = v
 	return s
 }
 
 // SetName sets the Name field's value.
-func (s *ResultForPauseDeploymentOutput) SetName(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetName(v string) *PauseDeploymentOutput {
 	s.Name = &v
 	return s
 }
 
 // SetPausedReason sets the PausedReason field's value.
-func (s *ResultForPauseDeploymentOutput) SetPausedReason(v *PausedReasonForPauseDeploymentOutput) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetPausedReason(v *PausedReasonForPauseDeploymentOutput) *PauseDeploymentOutput {
 	s.PausedReason = v
 	return s
 }
 
 // SetRevision sets the Revision field's value.
-func (s *ResultForPauseDeploymentOutput) SetRevision(v int64) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetRevision(v int64) *PauseDeploymentOutput {
 	s.Revision = &v
 	return s
 }
 
 // SetRuntimeId sets the RuntimeId field's value.
-func (s *ResultForPauseDeploymentOutput) SetRuntimeId(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetRuntimeId(v string) *PauseDeploymentOutput {
 	s.RuntimeId = &v
 	return s
 }
 
 // SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *ResultForPauseDeploymentOutput) SetRuntimeTemplateId(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetRuntimeTemplateId(v string) *PauseDeploymentOutput {
 	s.RuntimeTemplateId = &v
 	return s
 }
 
 // SetRuntimeType sets the RuntimeType field's value.
-func (s *ResultForPauseDeploymentOutput) SetRuntimeType(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetRuntimeType(v string) *PauseDeploymentOutput {
 	s.RuntimeType = &v
 	return s
 }
 
 // SetSchedule sets the Schedule field's value.
-func (s *ResultForPauseDeploymentOutput) SetSchedule(v *ScheduleForPauseDeploymentOutput) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetSchedule(v *ScheduleForPauseDeploymentOutput) *PauseDeploymentOutput {
 	s.Schedule = v
 	return s
 }
 
 // SetStatus sets the Status field's value.
-func (s *ResultForPauseDeploymentOutput) SetStatus(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetStatus(v string) *PauseDeploymentOutput {
 	s.Status = &v
 	return s
 }
 
 // SetType sets the Type field's value.
-func (s *ResultForPauseDeploymentOutput) SetType(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetType(v string) *PauseDeploymentOutput {
 	s.Type = &v
 	return s
 }
 
 // SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForPauseDeploymentOutput) SetUpdatedAt(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetUpdatedAt(v string) *PauseDeploymentOutput {
 	s.UpdatedAt = &v
 	return s
 }
 
 // SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForPauseDeploymentOutput) SetWorkspaceId(v string) *ResultForPauseDeploymentOutput {
+func (s *PauseDeploymentOutput) SetWorkspaceId(v string) *PauseDeploymentOutput {
 	s.WorkspaceId = &v
 	return s
+}
+
+type PausedReasonForPauseDeploymentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s PausedReasonForPauseDeploymentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PausedReasonForPauseDeploymentOutput) GoString() string {
+	return s.String()
+}
+
+type ReasonForPauseDeploymentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ReasonForPauseDeploymentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ReasonForPauseDeploymentInput) GoString() string {
+	return s.String()
 }
 
 type ScheduleForPauseDeploymentOutput struct {

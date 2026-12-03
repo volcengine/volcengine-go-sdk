@@ -176,6 +176,10 @@ type CreateOrganizationStudioInput struct {
 	Role *string `type:"string" json:",omitempty"`
 
 	Tags []*TagForCreateOrganizationStudioInput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForCreateOrganizationStudioInput `type:"structure" json:",omitempty"`
+
+	VpcConfiguration *VpcConfigurationForCreateOrganizationStudioInput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -291,14 +295,24 @@ func (s *CreateOrganizationStudioInput) SetTags(v []*TagForCreateOrganizationStu
 	return s
 }
 
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *CreateOrganizationStudioInput) SetTlsConfiguration(v *TlsConfigurationForCreateOrganizationStudioInput) *CreateOrganizationStudioInput {
+	s.TlsConfiguration = v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *CreateOrganizationStudioInput) SetVpcConfiguration(v *VpcConfigurationForCreateOrganizationStudioInput) *CreateOrganizationStudioInput {
+	s.VpcConfiguration = v
+	return s
+}
+
 type CreateOrganizationStudioOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForCreateOrganizationStudioOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForCreateOrganizationStudioOutput `type:"structure" json:",omitempty"`
+	StudioId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -311,15 +325,9 @@ func (s CreateOrganizationStudioOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateOrganizationStudioOutput) SetResponseMetadata(v *ResponseMetadataForCreateOrganizationStudioOutput) *CreateOrganizationStudioOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *CreateOrganizationStudioOutput) SetResult(v *ResultForCreateOrganizationStudioOutput) *CreateOrganizationStudioOutput {
-	s.Result = v
+// SetStudioId sets the StudioId field's value.
+func (s *CreateOrganizationStudioOutput) SetStudioId(v string) *CreateOrganizationStudioOutput {
+	s.StudioId = &v
 	return s
 }
 
@@ -335,120 +343,6 @@ func (s EnvForCreateOrganizationStudioInput) String() string {
 // GoString returns the string representation
 func (s EnvForCreateOrganizationStudioInput) GoString() string {
 	return s.String()
-}
-
-type ErrorForCreateOrganizationStudioOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreateOrganizationStudioOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreateOrganizationStudioOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForCreateOrganizationStudioOutput) SetCode(v string) *ErrorForCreateOrganizationStudioOutput {
-	s.Code = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreateOrganizationStudioOutput) SetMessage(v string) *ErrorForCreateOrganizationStudioOutput {
-	s.Message = &v
-	return s
-}
-
-type ResponseMetadataForCreateOrganizationStudioOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateOrganizationStudioOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateOrganizationStudioOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateOrganizationStudioOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateOrganizationStudioOutput) SetAction(v string) *ResponseMetadataForCreateOrganizationStudioOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateOrganizationStudioOutput) SetError(v *ErrorForCreateOrganizationStudioOutput) *ResponseMetadataForCreateOrganizationStudioOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateOrganizationStudioOutput) SetRegion(v string) *ResponseMetadataForCreateOrganizationStudioOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateOrganizationStudioOutput) SetRequestId(v string) *ResponseMetadataForCreateOrganizationStudioOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateOrganizationStudioOutput) SetService(v string) *ResponseMetadataForCreateOrganizationStudioOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateOrganizationStudioOutput) SetVersion(v string) *ResponseMetadataForCreateOrganizationStudioOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateOrganizationStudioOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	StudioId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForCreateOrganizationStudioOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForCreateOrganizationStudioOutput) GoString() string {
-	return s.String()
-}
-
-// SetStudioId sets the StudioId field's value.
-func (s *ResultForCreateOrganizationStudioOutput) SetStudioId(v string) *ResultForCreateOrganizationStudioOutput {
-	s.StudioId = &v
-	return s
 }
 
 type TagForCreateOrganizationStudioInput struct {
@@ -470,5 +364,81 @@ func (s TagForCreateOrganizationStudioInput) GoString() string {
 // SetValue sets the Value field's value.
 func (s *TagForCreateOrganizationStudioInput) SetValue(v string) *TagForCreateOrganizationStudioInput {
 	s.Value = &v
+	return s
+}
+
+type TlsConfigurationForCreateOrganizationStudioInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableLog *bool `type:"boolean" json:",omitempty"`
+
+	TlsProjectId *string `type:"string" json:",omitempty"`
+
+	TlsTopicId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TlsConfigurationForCreateOrganizationStudioInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TlsConfigurationForCreateOrganizationStudioInput) GoString() string {
+	return s.String()
+}
+
+// SetEnableLog sets the EnableLog field's value.
+func (s *TlsConfigurationForCreateOrganizationStudioInput) SetEnableLog(v bool) *TlsConfigurationForCreateOrganizationStudioInput {
+	s.EnableLog = &v
+	return s
+}
+
+// SetTlsProjectId sets the TlsProjectId field's value.
+func (s *TlsConfigurationForCreateOrganizationStudioInput) SetTlsProjectId(v string) *TlsConfigurationForCreateOrganizationStudioInput {
+	s.TlsProjectId = &v
+	return s
+}
+
+// SetTlsTopicId sets the TlsTopicId field's value.
+func (s *TlsConfigurationForCreateOrganizationStudioInput) SetTlsTopicId(v string) *TlsConfigurationForCreateOrganizationStudioInput {
+	s.TlsTopicId = &v
+	return s
+}
+
+type VpcConfigurationForCreateOrganizationStudioInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
+
+	SubnetIds []*string `type:"list"`
+
+	VpcId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s VpcConfigurationForCreateOrganizationStudioInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VpcConfigurationForCreateOrganizationStudioInput) GoString() string {
+	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *VpcConfigurationForCreateOrganizationStudioInput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForCreateOrganizationStudioInput {
+	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *VpcConfigurationForCreateOrganizationStudioInput) SetSubnetIds(v []*string) *VpcConfigurationForCreateOrganizationStudioInput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *VpcConfigurationForCreateOrganizationStudioInput) SetVpcId(v string) *VpcConfigurationForCreateOrganizationStudioInput {
+	s.VpcId = &v
 	return s
 }

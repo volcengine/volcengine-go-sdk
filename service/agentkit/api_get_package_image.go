@@ -143,66 +143,6 @@ func (c *AGENTKIT) GetPackageImageWithContext(ctx volcengine.Context, input *Get
 	return out, req.Send()
 }
 
-type DataForGetPackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForGetPackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForGetPackageImageOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForGetPackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForGetPackageImageOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForGetPackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForGetPackageImageOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForGetPackageImageOutput) SetCode(v string) *ErrorForGetPackageImageOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForGetPackageImageOutput) SetData(v *DataForGetPackageImageOutput) *ErrorForGetPackageImageOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForGetPackageImageOutput) SetHTTPCode(v int64) *ErrorForGetPackageImageOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForGetPackageImageOutput) SetMessage(v string) *ErrorForGetPackageImageOutput {
-	s.Message = &v
-	return s
-}
-
 type GetPackageImageInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -244,9 +184,13 @@ type GetPackageImageOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForGetPackageImageOutput `type:"structure" json:",omitempty"`
+	ErrorCode *string `type:"string" json:",omitempty"`
 
-	Result *ResultForGetPackageImageOutput `type:"structure" json:",omitempty"`
+	ImageUrl *string `type:"string" json:",omitempty"`
+
+	OperationId *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -259,122 +203,26 @@ func (s GetPackageImageOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *GetPackageImageOutput) SetResponseMetadata(v *ResponseMetadataForGetPackageImageOutput) *GetPackageImageOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *GetPackageImageOutput) SetResult(v *ResultForGetPackageImageOutput) *GetPackageImageOutput {
-	s.Result = v
-	return s
-}
-
-type ResponseMetadataForGetPackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForGetPackageImageOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForGetPackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForGetPackageImageOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForGetPackageImageOutput) SetAction(v string) *ResponseMetadataForGetPackageImageOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForGetPackageImageOutput) SetError(v *ErrorForGetPackageImageOutput) *ResponseMetadataForGetPackageImageOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForGetPackageImageOutput) SetRegion(v string) *ResponseMetadataForGetPackageImageOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForGetPackageImageOutput) SetRequestId(v string) *ResponseMetadataForGetPackageImageOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForGetPackageImageOutput) SetService(v string) *ResponseMetadataForGetPackageImageOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForGetPackageImageOutput) SetVersion(v string) *ResponseMetadataForGetPackageImageOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForGetPackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ErrorCode *string `type:"string" json:",omitempty"`
-
-	ImageUrl *string `type:"string" json:",omitempty"`
-
-	OperationId *string `type:"string" json:",omitempty"`
-
-	Status *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForGetPackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForGetPackageImageOutput) GoString() string {
-	return s.String()
-}
-
 // SetErrorCode sets the ErrorCode field's value.
-func (s *ResultForGetPackageImageOutput) SetErrorCode(v string) *ResultForGetPackageImageOutput {
+func (s *GetPackageImageOutput) SetErrorCode(v string) *GetPackageImageOutput {
 	s.ErrorCode = &v
 	return s
 }
 
 // SetImageUrl sets the ImageUrl field's value.
-func (s *ResultForGetPackageImageOutput) SetImageUrl(v string) *ResultForGetPackageImageOutput {
+func (s *GetPackageImageOutput) SetImageUrl(v string) *GetPackageImageOutput {
 	s.ImageUrl = &v
 	return s
 }
 
 // SetOperationId sets the OperationId field's value.
-func (s *ResultForGetPackageImageOutput) SetOperationId(v string) *ResultForGetPackageImageOutput {
+func (s *GetPackageImageOutput) SetOperationId(v string) *GetPackageImageOutput {
 	s.OperationId = &v
 	return s
 }
 
 // SetStatus sets the Status field's value.
-func (s *ResultForGetPackageImageOutput) SetStatus(v string) *ResultForGetPackageImageOutput {
+func (s *GetPackageImageOutput) SetStatus(v string) *GetPackageImageOutput {
 	s.Status = &v
 	return s
 }

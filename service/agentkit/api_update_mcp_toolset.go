@@ -195,6 +195,8 @@ type AuthorizerForUpdateMCPToolsetInput struct {
 
 	CustomJwtAuthorizer *CustomJwtAuthorizerForUpdateMCPToolsetInput `type:"structure"`
 
+	IdentityAuthorizer *IdentityAuthorizerForUpdateMCPToolsetInput `type:"structure"`
+
 	KeyAuth *KeyAuthForUpdateMCPToolsetInput `type:"structure"`
 }
 
@@ -231,6 +233,12 @@ func (s *AuthorizerForUpdateMCPToolsetInput) Validate() error {
 // SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
 func (s *AuthorizerForUpdateMCPToolsetInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForUpdateMCPToolsetInput) *AuthorizerForUpdateMCPToolsetInput {
 	s.CustomJwtAuthorizer = v
+	return s
+}
+
+// SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
+func (s *AuthorizerForUpdateMCPToolsetInput) SetIdentityAuthorizer(v *IdentityAuthorizerForUpdateMCPToolsetInput) *AuthorizerForUpdateMCPToolsetInput {
+	s.IdentityAuthorizer = v
 	return s
 }
 
@@ -281,6 +289,36 @@ func (s *CustomJwtAuthorizerForUpdateMCPToolsetInput) SetAllowedClients(v []*str
 // SetDiscoveryUrl sets the DiscoveryUrl field's value.
 func (s *CustomJwtAuthorizerForUpdateMCPToolsetInput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForUpdateMCPToolsetInput {
 	s.DiscoveryUrl = &v
+	return s
+}
+
+type IdentityAuthorizerForUpdateMCPToolsetInput struct {
+	_ struct{} `type:"structure"`
+
+	CredentialProviderName *string `type:"string"`
+
+	ProviderType *string `type:"string"`
+}
+
+// String returns the string representation
+func (s IdentityAuthorizerForUpdateMCPToolsetInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s IdentityAuthorizerForUpdateMCPToolsetInput) GoString() string {
+	return s.String()
+}
+
+// SetCredentialProviderName sets the CredentialProviderName field's value.
+func (s *IdentityAuthorizerForUpdateMCPToolsetInput) SetCredentialProviderName(v string) *IdentityAuthorizerForUpdateMCPToolsetInput {
+	s.CredentialProviderName = &v
+	return s
+}
+
+// SetProviderType sets the ProviderType field's value.
+func (s *IdentityAuthorizerForUpdateMCPToolsetInput) SetProviderType(v string) *IdentityAuthorizerForUpdateMCPToolsetInput {
+	s.ProviderType = &v
 	return s
 }
 

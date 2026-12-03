@@ -181,66 +181,6 @@ func (s *CredentialRefForListMemoryStoresOutput) SetType(v string) *CredentialRe
 	return s
 }
 
-type DataForListMemoryStoresOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForListMemoryStoresOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForListMemoryStoresOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForListMemoryStoresOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForListMemoryStoresOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForListMemoryStoresOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForListMemoryStoresOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForListMemoryStoresOutput) SetCode(v string) *ErrorForListMemoryStoresOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForListMemoryStoresOutput) SetData(v *DataForListMemoryStoresOutput) *ErrorForListMemoryStoresOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForListMemoryStoresOutput) SetHTTPCode(v int64) *ErrorForListMemoryStoresOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForListMemoryStoresOutput) SetMessage(v string) *ErrorForListMemoryStoresOutput {
-	s.Message = &v
-	return s
-}
-
 type ItemForListMemoryStoresOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -344,7 +284,7 @@ type ListMemoryStoresInput struct {
 
 	NextToken *string `type:"string" json:",omitempty"`
 
-	WorkspaceId *string `type:"string" json:",omitempty"`
+	ProjectName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -375,9 +315,9 @@ func (s *ListMemoryStoresInput) SetNextToken(v string) *ListMemoryStoresInput {
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ListMemoryStoresInput) SetWorkspaceId(v string) *ListMemoryStoresInput {
-	s.WorkspaceId = &v
+// SetProjectName sets the ProjectName field's value.
+func (s *ListMemoryStoresInput) SetProjectName(v string) *ListMemoryStoresInput {
+	s.ProjectName = &v
 	return s
 }
 
@@ -386,9 +326,9 @@ type ListMemoryStoresOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForListMemoryStoresOutput `type:"structure" json:",omitempty"`
+	Items []*ItemForListMemoryStoresOutput `type:"list"`
 
-	Result *ResultForListMemoryStoresOutput `type:"structure" json:",omitempty"`
+	NextToken *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -401,15 +341,15 @@ func (s ListMemoryStoresOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *ListMemoryStoresOutput) SetResponseMetadata(v *ResponseMetadataForListMemoryStoresOutput) *ListMemoryStoresOutput {
-	s.ResponseMetadata = v
+// SetItems sets the Items field's value.
+func (s *ListMemoryStoresOutput) SetItems(v []*ItemForListMemoryStoresOutput) *ListMemoryStoresOutput {
+	s.Items = v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *ListMemoryStoresOutput) SetResult(v *ResultForListMemoryStoresOutput) *ListMemoryStoresOutput {
-	s.Result = v
+// SetNextToken sets the NextToken field's value.
+func (s *ListMemoryStoresOutput) SetNextToken(v string) *ListMemoryStoresOutput {
+	s.NextToken = &v
 	return s
 }
 
@@ -516,97 +456,5 @@ func (s *PeerForListMemoryStoresOutput) SetMode(v string) *PeerForListMemoryStor
 // SetPeerId sets the PeerId field's value.
 func (s *PeerForListMemoryStoresOutput) SetPeerId(v string) *PeerForListMemoryStoresOutput {
 	s.PeerId = &v
-	return s
-}
-
-type ResponseMetadataForListMemoryStoresOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForListMemoryStoresOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForListMemoryStoresOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForListMemoryStoresOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForListMemoryStoresOutput) SetAction(v string) *ResponseMetadataForListMemoryStoresOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForListMemoryStoresOutput) SetError(v *ErrorForListMemoryStoresOutput) *ResponseMetadataForListMemoryStoresOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForListMemoryStoresOutput) SetRegion(v string) *ResponseMetadataForListMemoryStoresOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForListMemoryStoresOutput) SetRequestId(v string) *ResponseMetadataForListMemoryStoresOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForListMemoryStoresOutput) SetService(v string) *ResponseMetadataForListMemoryStoresOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForListMemoryStoresOutput) SetVersion(v string) *ResponseMetadataForListMemoryStoresOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForListMemoryStoresOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Items []*ItemForListMemoryStoresOutput `type:"list"`
-
-	NextToken *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForListMemoryStoresOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForListMemoryStoresOutput) GoString() string {
-	return s.String()
-}
-
-// SetItems sets the Items field's value.
-func (s *ResultForListMemoryStoresOutput) SetItems(v []*ItemForListMemoryStoresOutput) *ResultForListMemoryStoresOutput {
-	s.Items = v
-	return s
-}
-
-// SetNextToken sets the NextToken field's value.
-func (s *ResultForListMemoryStoresOutput) SetNextToken(v string) *ResultForListMemoryStoresOutput {
-	s.NextToken = &v
 	return s
 }

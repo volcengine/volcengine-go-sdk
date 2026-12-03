@@ -143,80 +143,6 @@ func (c *AGENTKIT) UnpauseDeploymentWithContext(ctx volcengine.Context, input *U
 	return out, req.Send()
 }
 
-type AgentForUnpauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s AgentForUnpauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AgentForUnpauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-type DataForUnpauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForUnpauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForUnpauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForUnpauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForUnpauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForUnpauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForUnpauseDeploymentOutput) SetCode(v string) *ErrorForUnpauseDeploymentOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForUnpauseDeploymentOutput) SetData(v *DataForUnpauseDeploymentOutput) *ErrorForUnpauseDeploymentOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForUnpauseDeploymentOutput) SetHTTPCode(v int64) *ErrorForUnpauseDeploymentOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForUnpauseDeploymentOutput) SetMessage(v string) *ErrorForUnpauseDeploymentOutput {
-	s.Message = &v
-	return s
-}
-
 type InitialEventForUnpauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 }
@@ -257,242 +183,6 @@ func (s PausedReasonForUnpauseDeploymentOutput) String() string {
 // GoString returns the string representation
 func (s PausedReasonForUnpauseDeploymentOutput) GoString() string {
 	return s.String()
-}
-
-type ResponseMetadataForUnpauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForUnpauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForUnpauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForUnpauseDeploymentOutput) SetAction(v string) *ResponseMetadataForUnpauseDeploymentOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForUnpauseDeploymentOutput) SetError(v *ErrorForUnpauseDeploymentOutput) *ResponseMetadataForUnpauseDeploymentOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForUnpauseDeploymentOutput) SetRegion(v string) *ResponseMetadataForUnpauseDeploymentOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForUnpauseDeploymentOutput) SetRequestId(v string) *ResponseMetadataForUnpauseDeploymentOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForUnpauseDeploymentOutput) SetService(v string) *ResponseMetadataForUnpauseDeploymentOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForUnpauseDeploymentOutput) SetVersion(v string) *ResponseMetadataForUnpauseDeploymentOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForUnpauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Agent *AgentForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	ArchivedAt *string `type:"string" json:",omitempty"`
-
-	ArkApiKeyName *string `type:"string" json:",omitempty"`
-
-	CreatedAt *string `type:"string" json:",omitempty"`
-
-	DeploymentId *string `type:"string" json:",omitempty"`
-
-	Description *string `type:"string" json:",omitempty"`
-
-	EnvironmentId *string `type:"string" json:",omitempty"`
-
-	InitialEvents []*InitialEventForUnpauseDeploymentOutput `type:"list"`
-
-	Metadata *MetadataForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	PausedReason *PausedReasonForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Revision *int64 `type:"int64" json:",omitempty"`
-
-	RuntimeId *string `type:"string" json:",omitempty"`
-
-	RuntimeTemplateId *string `type:"string" json:",omitempty"`
-
-	RuntimeType *string `type:"string" json:",omitempty"`
-
-	Schedule *ScheduleForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
-
-	Status *string `type:"string" json:",omitempty"`
-
-	Type *string `type:"string" json:",omitempty"`
-
-	UpdatedAt *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForUnpauseDeploymentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForUnpauseDeploymentOutput) GoString() string {
-	return s.String()
-}
-
-// SetAgent sets the Agent field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetAgent(v *AgentForUnpauseDeploymentOutput) *ResultForUnpauseDeploymentOutput {
-	s.Agent = v
-	return s
-}
-
-// SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetArchivedAt(v string) *ResultForUnpauseDeploymentOutput {
-	s.ArchivedAt = &v
-	return s
-}
-
-// SetArkApiKeyName sets the ArkApiKeyName field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetArkApiKeyName(v string) *ResultForUnpauseDeploymentOutput {
-	s.ArkApiKeyName = &v
-	return s
-}
-
-// SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetCreatedAt(v string) *ResultForUnpauseDeploymentOutput {
-	s.CreatedAt = &v
-	return s
-}
-
-// SetDeploymentId sets the DeploymentId field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetDeploymentId(v string) *ResultForUnpauseDeploymentOutput {
-	s.DeploymentId = &v
-	return s
-}
-
-// SetDescription sets the Description field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetDescription(v string) *ResultForUnpauseDeploymentOutput {
-	s.Description = &v
-	return s
-}
-
-// SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetEnvironmentId(v string) *ResultForUnpauseDeploymentOutput {
-	s.EnvironmentId = &v
-	return s
-}
-
-// SetInitialEvents sets the InitialEvents field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetInitialEvents(v []*InitialEventForUnpauseDeploymentOutput) *ResultForUnpauseDeploymentOutput {
-	s.InitialEvents = v
-	return s
-}
-
-// SetMetadata sets the Metadata field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetMetadata(v *MetadataForUnpauseDeploymentOutput) *ResultForUnpauseDeploymentOutput {
-	s.Metadata = v
-	return s
-}
-
-// SetName sets the Name field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetName(v string) *ResultForUnpauseDeploymentOutput {
-	s.Name = &v
-	return s
-}
-
-// SetPausedReason sets the PausedReason field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetPausedReason(v *PausedReasonForUnpauseDeploymentOutput) *ResultForUnpauseDeploymentOutput {
-	s.PausedReason = v
-	return s
-}
-
-// SetRevision sets the Revision field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetRevision(v int64) *ResultForUnpauseDeploymentOutput {
-	s.Revision = &v
-	return s
-}
-
-// SetRuntimeId sets the RuntimeId field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetRuntimeId(v string) *ResultForUnpauseDeploymentOutput {
-	s.RuntimeId = &v
-	return s
-}
-
-// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetRuntimeTemplateId(v string) *ResultForUnpauseDeploymentOutput {
-	s.RuntimeTemplateId = &v
-	return s
-}
-
-// SetRuntimeType sets the RuntimeType field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetRuntimeType(v string) *ResultForUnpauseDeploymentOutput {
-	s.RuntimeType = &v
-	return s
-}
-
-// SetSchedule sets the Schedule field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetSchedule(v *ScheduleForUnpauseDeploymentOutput) *ResultForUnpauseDeploymentOutput {
-	s.Schedule = v
-	return s
-}
-
-// SetStatus sets the Status field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetStatus(v string) *ResultForUnpauseDeploymentOutput {
-	s.Status = &v
-	return s
-}
-
-// SetType sets the Type field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetType(v string) *ResultForUnpauseDeploymentOutput {
-	s.Type = &v
-	return s
-}
-
-// SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetUpdatedAt(v string) *ResultForUnpauseDeploymentOutput {
-	s.UpdatedAt = &v
-	return s
-}
-
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForUnpauseDeploymentOutput) SetWorkspaceId(v string) *ResultForUnpauseDeploymentOutput {
-	s.WorkspaceId = &v
-	return s
 }
 
 type ScheduleForUnpauseDeploymentOutput struct {
@@ -556,8 +246,6 @@ type UnpauseDeploymentInput struct {
 
 	// DeploymentId is a required field
 	DeploymentId *string `type:"string" json:",omitempty" required:"true"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -595,20 +283,52 @@ func (s *UnpauseDeploymentInput) SetDeploymentId(v string) *UnpauseDeploymentInp
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *UnpauseDeploymentInput) SetWorkspaceId(v string) *UnpauseDeploymentInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type UnpauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
+	AgentID *string `type:"string" json:",omitempty"`
 
-	Result *ResultForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
+	AgentVersion *int64 `type:"int64" json:",omitempty"`
+
+	ArchivedAt *string `type:"string" json:",omitempty"`
+
+	ArkApiKeyName *string `type:"string" json:",omitempty"`
+
+	CreatedAt *string `type:"string" json:",omitempty"`
+
+	DeploymentId *string `type:"string" json:",omitempty"`
+
+	Description *string `type:"string" json:",omitempty"`
+
+	EnvironmentId *string `type:"string" json:",omitempty"`
+
+	InitialEvents []*InitialEventForUnpauseDeploymentOutput `type:"list"`
+
+	Metadata *MetadataForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	PausedReason *PausedReasonForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
+
+	Revision *int64 `type:"int64" json:",omitempty"`
+
+	RuntimeId *string `type:"string" json:",omitempty"`
+
+	RuntimeTemplateId *string `type:"string" json:",omitempty"`
+
+	RuntimeType *string `type:"string" json:",omitempty"`
+
+	Schedule *ScheduleForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -621,14 +341,128 @@ func (s UnpauseDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *UnpauseDeploymentOutput) SetResponseMetadata(v *ResponseMetadataForUnpauseDeploymentOutput) *UnpauseDeploymentOutput {
-	s.ResponseMetadata = v
+// SetAgentID sets the AgentID field's value.
+func (s *UnpauseDeploymentOutput) SetAgentID(v string) *UnpauseDeploymentOutput {
+	s.AgentID = &v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *UnpauseDeploymentOutput) SetResult(v *ResultForUnpauseDeploymentOutput) *UnpauseDeploymentOutput {
-	s.Result = v
+// SetAgentVersion sets the AgentVersion field's value.
+func (s *UnpauseDeploymentOutput) SetAgentVersion(v int64) *UnpauseDeploymentOutput {
+	s.AgentVersion = &v
+	return s
+}
+
+// SetArchivedAt sets the ArchivedAt field's value.
+func (s *UnpauseDeploymentOutput) SetArchivedAt(v string) *UnpauseDeploymentOutput {
+	s.ArchivedAt = &v
+	return s
+}
+
+// SetArkApiKeyName sets the ArkApiKeyName field's value.
+func (s *UnpauseDeploymentOutput) SetArkApiKeyName(v string) *UnpauseDeploymentOutput {
+	s.ArkApiKeyName = &v
+	return s
+}
+
+// SetCreatedAt sets the CreatedAt field's value.
+func (s *UnpauseDeploymentOutput) SetCreatedAt(v string) *UnpauseDeploymentOutput {
+	s.CreatedAt = &v
+	return s
+}
+
+// SetDeploymentId sets the DeploymentId field's value.
+func (s *UnpauseDeploymentOutput) SetDeploymentId(v string) *UnpauseDeploymentOutput {
+	s.DeploymentId = &v
+	return s
+}
+
+// SetDescription sets the Description field's value.
+func (s *UnpauseDeploymentOutput) SetDescription(v string) *UnpauseDeploymentOutput {
+	s.Description = &v
+	return s
+}
+
+// SetEnvironmentId sets the EnvironmentId field's value.
+func (s *UnpauseDeploymentOutput) SetEnvironmentId(v string) *UnpauseDeploymentOutput {
+	s.EnvironmentId = &v
+	return s
+}
+
+// SetInitialEvents sets the InitialEvents field's value.
+func (s *UnpauseDeploymentOutput) SetInitialEvents(v []*InitialEventForUnpauseDeploymentOutput) *UnpauseDeploymentOutput {
+	s.InitialEvents = v
+	return s
+}
+
+// SetMetadata sets the Metadata field's value.
+func (s *UnpauseDeploymentOutput) SetMetadata(v *MetadataForUnpauseDeploymentOutput) *UnpauseDeploymentOutput {
+	s.Metadata = v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *UnpauseDeploymentOutput) SetName(v string) *UnpauseDeploymentOutput {
+	s.Name = &v
+	return s
+}
+
+// SetPausedReason sets the PausedReason field's value.
+func (s *UnpauseDeploymentOutput) SetPausedReason(v *PausedReasonForUnpauseDeploymentOutput) *UnpauseDeploymentOutput {
+	s.PausedReason = v
+	return s
+}
+
+// SetRevision sets the Revision field's value.
+func (s *UnpauseDeploymentOutput) SetRevision(v int64) *UnpauseDeploymentOutput {
+	s.Revision = &v
+	return s
+}
+
+// SetRuntimeId sets the RuntimeId field's value.
+func (s *UnpauseDeploymentOutput) SetRuntimeId(v string) *UnpauseDeploymentOutput {
+	s.RuntimeId = &v
+	return s
+}
+
+// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
+func (s *UnpauseDeploymentOutput) SetRuntimeTemplateId(v string) *UnpauseDeploymentOutput {
+	s.RuntimeTemplateId = &v
+	return s
+}
+
+// SetRuntimeType sets the RuntimeType field's value.
+func (s *UnpauseDeploymentOutput) SetRuntimeType(v string) *UnpauseDeploymentOutput {
+	s.RuntimeType = &v
+	return s
+}
+
+// SetSchedule sets the Schedule field's value.
+func (s *UnpauseDeploymentOutput) SetSchedule(v *ScheduleForUnpauseDeploymentOutput) *UnpauseDeploymentOutput {
+	s.Schedule = v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *UnpauseDeploymentOutput) SetStatus(v string) *UnpauseDeploymentOutput {
+	s.Status = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *UnpauseDeploymentOutput) SetType(v string) *UnpauseDeploymentOutput {
+	s.Type = &v
+	return s
+}
+
+// SetUpdatedAt sets the UpdatedAt field's value.
+func (s *UnpauseDeploymentOutput) SetUpdatedAt(v string) *UnpauseDeploymentOutput {
+	s.UpdatedAt = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *UnpauseDeploymentOutput) SetWorkspaceId(v string) *UnpauseDeploymentOutput {
+	s.WorkspaceId = &v
 	return s
 }

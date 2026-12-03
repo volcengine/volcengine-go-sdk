@@ -201,17 +201,33 @@ type CreateToolInput struct {
 
 	Description *string `max:"200" type:"string"`
 
+	DiskMB *int32 `min:"10240" max:"40960" type:"int32"`
+
+	DnsConfig *DnsConfigForCreateToolInput `type:"structure"`
+
 	EnableE2B *bool `type:"boolean"`
 
+	EnableEfs *bool `type:"boolean"`
+
 	EnableMcp *bool `type:"boolean"`
+
+	EnableSecurity *bool `type:"boolean"`
 
 	EnableSnapshot *bool `type:"boolean"`
 
 	Envs []*EnvForCreateToolInput `type:"list"`
 
+	GatewayInstanceId *string `type:"string"`
+
+	GatewayMode *string `type:"string" enum:"EnumOfGatewayModeForCreateToolInput"`
+
 	IdleInstance *int32 `type:"int32"`
 
 	ImageUrl *string `type:"string"`
+
+	LarkAppId *string `type:"string"`
+
+	LarkAppSecret *string `type:"string"`
 
 	MaxInstance *int32 `type:"int32"`
 
@@ -233,6 +249,8 @@ type CreateToolInput struct {
 	SkillSpaceId *string `type:"string"`
 
 	Tags []*TagForCreateToolInput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForCreateToolInput `type:"structure"`
 
 	// ToolType is a required field
 	ToolType *string `type:"string" required:"true"`
@@ -259,6 +277,12 @@ func (s *CreateToolInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "CreateToolInput"}
 	if s.Description != nil && len(*s.Description) > 200 {
 		invalidParams.Add(request.NewErrParamMaxLen("Description", 200, *s.Description))
+	}
+	if s.DiskMB != nil && *s.DiskMB < 10240 {
+		invalidParams.Add(request.NewErrParamMinValue("DiskMB", 10240))
+	}
+	if s.DiskMB != nil && *s.DiskMB > 40960 {
+		invalidParams.Add(request.NewErrParamMaxValue("DiskMB", 40960))
 	}
 	if s.ModelAgentName != nil && len(*s.ModelAgentName) > 255 {
 		invalidParams.Add(request.NewErrParamMaxLen("ModelAgentName", 255, *s.ModelAgentName))
@@ -308,6 +332,11 @@ func (s *CreateToolInput) Validate() error {
 			}
 		}
 	}
+	if s.TlsConfiguration != nil {
+		if err := s.TlsConfiguration.Validate(); err != nil {
+			invalidParams.AddNested("TlsConfiguration", err.(request.ErrInvalidParams))
+		}
+	}
 
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -351,15 +380,39 @@ func (s *CreateToolInput) SetDescription(v string) *CreateToolInput {
 	return s
 }
 
+// SetDiskMB sets the DiskMB field's value.
+func (s *CreateToolInput) SetDiskMB(v int32) *CreateToolInput {
+	s.DiskMB = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *CreateToolInput) SetDnsConfig(v *DnsConfigForCreateToolInput) *CreateToolInput {
+	s.DnsConfig = v
+	return s
+}
+
 // SetEnableE2B sets the EnableE2B field's value.
 func (s *CreateToolInput) SetEnableE2B(v bool) *CreateToolInput {
 	s.EnableE2B = &v
 	return s
 }
 
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *CreateToolInput) SetEnableEfs(v bool) *CreateToolInput {
+	s.EnableEfs = &v
+	return s
+}
+
 // SetEnableMcp sets the EnableMcp field's value.
 func (s *CreateToolInput) SetEnableMcp(v bool) *CreateToolInput {
 	s.EnableMcp = &v
+	return s
+}
+
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *CreateToolInput) SetEnableSecurity(v bool) *CreateToolInput {
+	s.EnableSecurity = &v
 	return s
 }
 
@@ -375,6 +428,18 @@ func (s *CreateToolInput) SetEnvs(v []*EnvForCreateToolInput) *CreateToolInput {
 	return s
 }
 
+// SetGatewayInstanceId sets the GatewayInstanceId field's value.
+func (s *CreateToolInput) SetGatewayInstanceId(v string) *CreateToolInput {
+	s.GatewayInstanceId = &v
+	return s
+}
+
+// SetGatewayMode sets the GatewayMode field's value.
+func (s *CreateToolInput) SetGatewayMode(v string) *CreateToolInput {
+	s.GatewayMode = &v
+	return s
+}
+
 // SetIdleInstance sets the IdleInstance field's value.
 func (s *CreateToolInput) SetIdleInstance(v int32) *CreateToolInput {
 	s.IdleInstance = &v
@@ -384,6 +449,18 @@ func (s *CreateToolInput) SetIdleInstance(v int32) *CreateToolInput {
 // SetImageUrl sets the ImageUrl field's value.
 func (s *CreateToolInput) SetImageUrl(v string) *CreateToolInput {
 	s.ImageUrl = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *CreateToolInput) SetLarkAppId(v string) *CreateToolInput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetLarkAppSecret sets the LarkAppSecret field's value.
+func (s *CreateToolInput) SetLarkAppSecret(v string) *CreateToolInput {
+	s.LarkAppSecret = &v
 	return s
 }
 
@@ -444,6 +521,12 @@ func (s *CreateToolInput) SetSkillSpaceId(v string) *CreateToolInput {
 // SetTags sets the Tags field's value.
 func (s *CreateToolInput) SetTags(v []*TagForCreateToolInput) *CreateToolInput {
 	s.Tags = v
+	return s
+}
+
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *CreateToolInput) SetTlsConfiguration(v *TlsConfigurationForCreateToolInput) *CreateToolInput {
+	s.TlsConfiguration = v
 	return s
 }
 
@@ -574,6 +657,28 @@ func (s *CustomJwtAuthorizerForCreateToolInput) SetAllowedClients(v []*string) *
 // SetDiscoveryUrl sets the DiscoveryUrl field's value.
 func (s *CustomJwtAuthorizerForCreateToolInput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForCreateToolInput {
 	s.DiscoveryUrl = &v
+	return s
+}
+
+type DnsConfigForCreateToolInput struct {
+	_ struct{} `type:"structure"`
+
+	Nameservers []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s DnsConfigForCreateToolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigForCreateToolInput) GoString() string {
+	return s.String()
+}
+
+// SetNameservers sets the Nameservers field's value.
+func (s *DnsConfigForCreateToolInput) SetNameservers(v []*string) *DnsConfigForCreateToolInput {
+	s.Nameservers = v
 	return s
 }
 
@@ -770,6 +875,58 @@ func (s *TagForCreateToolInput) SetValue(v string) *TagForCreateToolInput {
 	return s
 }
 
+type TlsConfigurationForCreateToolInput struct {
+	_ struct{} `type:"structure"`
+
+	// EnableLog is a required field
+	EnableLog *bool `type:"boolean" required:"true"`
+
+	TlsProjectId *string `type:"string"`
+
+	TlsTopicId *string `type:"string"`
+}
+
+// String returns the string representation
+func (s TlsConfigurationForCreateToolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TlsConfigurationForCreateToolInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *TlsConfigurationForCreateToolInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "TlsConfigurationForCreateToolInput"}
+	if s.EnableLog == nil {
+		invalidParams.Add(request.NewErrParamRequired("EnableLog"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetEnableLog sets the EnableLog field's value.
+func (s *TlsConfigurationForCreateToolInput) SetEnableLog(v bool) *TlsConfigurationForCreateToolInput {
+	s.EnableLog = &v
+	return s
+}
+
+// SetTlsProjectId sets the TlsProjectId field's value.
+func (s *TlsConfigurationForCreateToolInput) SetTlsProjectId(v string) *TlsConfigurationForCreateToolInput {
+	s.TlsProjectId = &v
+	return s
+}
+
+// SetTlsTopicId sets the TlsTopicId field's value.
+func (s *TlsConfigurationForCreateToolInput) SetTlsTopicId(v string) *TlsConfigurationForCreateToolInput {
+	s.TlsTopicId = &v
+	return s
+}
+
 type TosMountConfigForCreateToolInput struct {
 	_ struct{} `type:"structure"`
 
@@ -929,3 +1086,11 @@ func (s *VpcConfigurationForCreateToolInput) SetVpcId(v string) *VpcConfiguratio
 	s.VpcId = &v
 	return s
 }
+
+const (
+	// EnumOfGatewayModeForCreateToolInputShared is a EnumOfGatewayModeForCreateToolInput enum value
+	EnumOfGatewayModeForCreateToolInputShared = "Shared"
+
+	// EnumOfGatewayModeForCreateToolInputExclusive is a EnumOfGatewayModeForCreateToolInput enum value
+	EnumOfGatewayModeForCreateToolInputExclusive = "Exclusive"
+)

@@ -187,12 +187,70 @@ func (s *AgentKitForCreateEnvironmentOutput) SetNetworking(v *NetworkingForCreat
 	return s
 }
 
+type AuthorizerConfigurationForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CustomJwtAuthorizer *CustomJwtAuthorizerForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	KeyAuth *KeyAuthForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s AuthorizerConfigurationForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AuthorizerConfigurationForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
+func (s *AuthorizerConfigurationForCreateEnvironmentInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForCreateEnvironmentInput) *AuthorizerConfigurationForCreateEnvironmentInput {
+	s.CustomJwtAuthorizer = v
+	return s
+}
+
+// SetKeyAuth sets the KeyAuth field's value.
+func (s *AuthorizerConfigurationForCreateEnvironmentInput) SetKeyAuth(v *KeyAuthForCreateEnvironmentInput) *AuthorizerConfigurationForCreateEnvironmentInput {
+	s.KeyAuth = v
+	return s
+}
+
+type AuthorizerConfigurationForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CustomJwtAuthorizer *CustomJwtAuthorizerForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	KeyAuth *KeyAuthForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s AuthorizerConfigurationForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AuthorizerConfigurationForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
+func (s *AuthorizerConfigurationForCreateEnvironmentOutput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForCreateEnvironmentOutput) *AuthorizerConfigurationForCreateEnvironmentOutput {
+	s.CustomJwtAuthorizer = v
+	return s
+}
+
+// SetKeyAuth sets the KeyAuth field's value.
+func (s *AuthorizerConfigurationForCreateEnvironmentOutput) SetKeyAuth(v *KeyAuthForCreateEnvironmentOutput) *AuthorizerConfigurationForCreateEnvironmentOutput {
+	s.KeyAuth = v
+	return s
+}
+
 type ConfigForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	AgentKit *AgentKitForCreateEnvironmentInput `type:"structure" json:",omitempty"`
-
-	BuildScript *string `type:"string" json:",omitempty"`
 
 	DockerComposePayload *string `type:"string" json:",omitempty"`
 
@@ -206,15 +264,23 @@ type ConfigForCreateEnvironmentInput struct {
 
 	InitScript *string `type:"string" json:",omitempty"`
 
+	KeyPairName *string `type:"string" json:",omitempty"`
+
 	Lifecycle *LifecycleForCreateEnvironmentInput `type:"structure" json:",omitempty"`
 
 	Networking *NetworkingForCreateEnvironmentInput `type:"structure" json:",omitempty"`
 
 	Packages *PackagesForCreateEnvironmentInput `type:"structure" json:",omitempty"`
 
+	PostBuildScript *string `type:"string" json:",omitempty"`
+
+	PreBuildScript *string `type:"string" json:",omitempty"`
+
 	Resources *ResourcesForCreateEnvironmentInput `type:"structure" json:",omitempty"`
 
 	Storage *StorageForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	Tool *ToolForCreateEnvironmentInput `type:"structure" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 }
@@ -232,12 +298,6 @@ func (s ConfigForCreateEnvironmentInput) GoString() string {
 // SetAgentKit sets the AgentKit field's value.
 func (s *ConfigForCreateEnvironmentInput) SetAgentKit(v *AgentKitForCreateEnvironmentInput) *ConfigForCreateEnvironmentInput {
 	s.AgentKit = v
-	return s
-}
-
-// SetBuildScript sets the BuildScript field's value.
-func (s *ConfigForCreateEnvironmentInput) SetBuildScript(v string) *ConfigForCreateEnvironmentInput {
-	s.BuildScript = &v
 	return s
 }
 
@@ -277,6 +337,12 @@ func (s *ConfigForCreateEnvironmentInput) SetInitScript(v string) *ConfigForCrea
 	return s
 }
 
+// SetKeyPairName sets the KeyPairName field's value.
+func (s *ConfigForCreateEnvironmentInput) SetKeyPairName(v string) *ConfigForCreateEnvironmentInput {
+	s.KeyPairName = &v
+	return s
+}
+
 // SetLifecycle sets the Lifecycle field's value.
 func (s *ConfigForCreateEnvironmentInput) SetLifecycle(v *LifecycleForCreateEnvironmentInput) *ConfigForCreateEnvironmentInput {
 	s.Lifecycle = v
@@ -295,6 +361,18 @@ func (s *ConfigForCreateEnvironmentInput) SetPackages(v *PackagesForCreateEnviro
 	return s
 }
 
+// SetPostBuildScript sets the PostBuildScript field's value.
+func (s *ConfigForCreateEnvironmentInput) SetPostBuildScript(v string) *ConfigForCreateEnvironmentInput {
+	s.PostBuildScript = &v
+	return s
+}
+
+// SetPreBuildScript sets the PreBuildScript field's value.
+func (s *ConfigForCreateEnvironmentInput) SetPreBuildScript(v string) *ConfigForCreateEnvironmentInput {
+	s.PreBuildScript = &v
+	return s
+}
+
 // SetResources sets the Resources field's value.
 func (s *ConfigForCreateEnvironmentInput) SetResources(v *ResourcesForCreateEnvironmentInput) *ConfigForCreateEnvironmentInput {
 	s.Resources = v
@@ -304,6 +382,12 @@ func (s *ConfigForCreateEnvironmentInput) SetResources(v *ResourcesForCreateEnvi
 // SetStorage sets the Storage field's value.
 func (s *ConfigForCreateEnvironmentInput) SetStorage(v *StorageForCreateEnvironmentInput) *ConfigForCreateEnvironmentInput {
 	s.Storage = v
+	return s
+}
+
+// SetTool sets the Tool field's value.
+func (s *ConfigForCreateEnvironmentInput) SetTool(v *ToolForCreateEnvironmentInput) *ConfigForCreateEnvironmentInput {
+	s.Tool = v
 	return s
 }
 
@@ -330,6 +414,8 @@ type ConfigForCreateEnvironmentOutput struct {
 
 	InitScript *string `type:"string" json:",omitempty"`
 
+	KeyPairName *string `type:"string" json:",omitempty"`
+
 	Lifecycle *LifecycleForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
 
 	Networking *NetworkingForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
@@ -339,6 +425,8 @@ type ConfigForCreateEnvironmentOutput struct {
 	Resources *ResourcesForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
 
 	Storage *StorageForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	Tool *ToolForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 }
@@ -395,6 +483,12 @@ func (s *ConfigForCreateEnvironmentOutput) SetInitScript(v string) *ConfigForCre
 	return s
 }
 
+// SetKeyPairName sets the KeyPairName field's value.
+func (s *ConfigForCreateEnvironmentOutput) SetKeyPairName(v string) *ConfigForCreateEnvironmentOutput {
+	s.KeyPairName = &v
+	return s
+}
+
 // SetLifecycle sets the Lifecycle field's value.
 func (s *ConfigForCreateEnvironmentOutput) SetLifecycle(v *LifecycleForCreateEnvironmentOutput) *ConfigForCreateEnvironmentOutput {
 	s.Lifecycle = v
@@ -425,6 +519,12 @@ func (s *ConfigForCreateEnvironmentOutput) SetStorage(v *StorageForCreateEnviron
 	return s
 }
 
+// SetTool sets the Tool field's value.
+func (s *ConfigForCreateEnvironmentOutput) SetTool(v *ToolForCreateEnvironmentOutput) *ConfigForCreateEnvironmentOutput {
+	s.Tool = v
+	return s
+}
+
 // SetType sets the Type field's value.
 func (s *ConfigForCreateEnvironmentOutput) SetType(v string) *ConfigForCreateEnvironmentOutput {
 	s.Type = &v
@@ -445,7 +545,7 @@ type CreateEnvironmentInput struct {
 	// Name is a required field
 	Name *string `type:"string" json:",omitempty" required:"true"`
 
-	WorkspaceId *string `type:"string" json:",omitempty"`
+	ProjectName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -501,9 +601,9 @@ func (s *CreateEnvironmentInput) SetName(v string) *CreateEnvironmentInput {
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *CreateEnvironmentInput) SetWorkspaceId(v string) *CreateEnvironmentInput {
-	s.WorkspaceId = &v
+// SetProjectName sets the ProjectName field's value.
+func (s *CreateEnvironmentInput) SetProjectName(v string) *CreateEnvironmentInput {
+	s.ProjectName = &v
 	return s
 }
 
@@ -512,9 +612,31 @@ type CreateEnvironmentOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+	ArchivedAt *string `type:"string" json:",omitempty"`
 
-	Result *ResultForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+	Config *ConfigForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	CreatedAt *string `type:"string" json:",omitempty"`
+
+	Description *string `type:"string" json:",omitempty"`
+
+	EnvironmentId *string `type:"string" json:",omitempty"`
+
+	Metadata *MetadataForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	Replayed *bool `type:"boolean" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+
+	StatusMessage *string `type:"string" json:",omitempty"`
+
+	ToolId *string `type:"string" json:",omitempty"`
+
+	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -527,30 +649,292 @@ func (s CreateEnvironmentOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateEnvironmentOutput) SetResponseMetadata(v *ResponseMetadataForCreateEnvironmentOutput) *CreateEnvironmentOutput {
-	s.ResponseMetadata = v
+// SetArchivedAt sets the ArchivedAt field's value.
+func (s *CreateEnvironmentOutput) SetArchivedAt(v string) *CreateEnvironmentOutput {
+	s.ArchivedAt = &v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *CreateEnvironmentOutput) SetResult(v *ResultForCreateEnvironmentOutput) *CreateEnvironmentOutput {
-	s.Result = v
+// SetConfig sets the Config field's value.
+func (s *CreateEnvironmentOutput) SetConfig(v *ConfigForCreateEnvironmentOutput) *CreateEnvironmentOutput {
+	s.Config = v
 	return s
 }
 
-type DataForCreateEnvironmentOutput struct {
+// SetCreatedAt sets the CreatedAt field's value.
+func (s *CreateEnvironmentOutput) SetCreatedAt(v string) *CreateEnvironmentOutput {
+	s.CreatedAt = &v
+	return s
+}
+
+// SetDescription sets the Description field's value.
+func (s *CreateEnvironmentOutput) SetDescription(v string) *CreateEnvironmentOutput {
+	s.Description = &v
+	return s
+}
+
+// SetEnvironmentId sets the EnvironmentId field's value.
+func (s *CreateEnvironmentOutput) SetEnvironmentId(v string) *CreateEnvironmentOutput {
+	s.EnvironmentId = &v
+	return s
+}
+
+// SetMetadata sets the Metadata field's value.
+func (s *CreateEnvironmentOutput) SetMetadata(v *MetadataForCreateEnvironmentOutput) *CreateEnvironmentOutput {
+	s.Metadata = v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *CreateEnvironmentOutput) SetName(v string) *CreateEnvironmentOutput {
+	s.Name = &v
+	return s
+}
+
+// SetReplayed sets the Replayed field's value.
+func (s *CreateEnvironmentOutput) SetReplayed(v bool) *CreateEnvironmentOutput {
+	s.Replayed = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *CreateEnvironmentOutput) SetStatus(v string) *CreateEnvironmentOutput {
+	s.Status = &v
+	return s
+}
+
+// SetStatusMessage sets the StatusMessage field's value.
+func (s *CreateEnvironmentOutput) SetStatusMessage(v string) *CreateEnvironmentOutput {
+	s.StatusMessage = &v
+	return s
+}
+
+// SetToolId sets the ToolId field's value.
+func (s *CreateEnvironmentOutput) SetToolId(v string) *CreateEnvironmentOutput {
+	s.ToolId = &v
+	return s
+}
+
+// SetUpdatedAt sets the UpdatedAt field's value.
+func (s *CreateEnvironmentOutput) SetUpdatedAt(v string) *CreateEnvironmentOutput {
+	s.UpdatedAt = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *CreateEnvironmentOutput) SetWorkspaceId(v string) *CreateEnvironmentOutput {
+	s.WorkspaceId = &v
+	return s
+}
+
+type CredentialsForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	AccessKeyId *string `type:"string" json:",omitempty"`
+
+	SecretAccessKey *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s DataForCreateEnvironmentOutput) String() string {
+func (s CredentialsForCreateEnvironmentInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s DataForCreateEnvironmentOutput) GoString() string {
+func (s CredentialsForCreateEnvironmentInput) GoString() string {
 	return s.String()
+}
+
+// SetAccessKeyId sets the AccessKeyId field's value.
+func (s *CredentialsForCreateEnvironmentInput) SetAccessKeyId(v string) *CredentialsForCreateEnvironmentInput {
+	s.AccessKeyId = &v
+	return s
+}
+
+// SetSecretAccessKey sets the SecretAccessKey field's value.
+func (s *CredentialsForCreateEnvironmentInput) SetSecretAccessKey(v string) *CredentialsForCreateEnvironmentInput {
+	s.SecretAccessKey = &v
+	return s
+}
+
+type CustomJwtAuthorizerForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AllowedClients []*string `type:"list"`
+
+	DiscoveryUrl *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s CustomJwtAuthorizerForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CustomJwtAuthorizerForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetAllowedClients sets the AllowedClients field's value.
+func (s *CustomJwtAuthorizerForCreateEnvironmentInput) SetAllowedClients(v []*string) *CustomJwtAuthorizerForCreateEnvironmentInput {
+	s.AllowedClients = v
+	return s
+}
+
+// SetDiscoveryUrl sets the DiscoveryUrl field's value.
+func (s *CustomJwtAuthorizerForCreateEnvironmentInput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForCreateEnvironmentInput {
+	s.DiscoveryUrl = &v
+	return s
+}
+
+type CustomJwtAuthorizerForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AllowedClients []*string `type:"list"`
+
+	DiscoveryUrl *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s CustomJwtAuthorizerForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CustomJwtAuthorizerForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetAllowedClients sets the AllowedClients field's value.
+func (s *CustomJwtAuthorizerForCreateEnvironmentOutput) SetAllowedClients(v []*string) *CustomJwtAuthorizerForCreateEnvironmentOutput {
+	s.AllowedClients = v
+	return s
+}
+
+// SetDiscoveryUrl sets the DiscoveryUrl field's value.
+func (s *CustomJwtAuthorizerForCreateEnvironmentOutput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForCreateEnvironmentOutput {
+	s.DiscoveryUrl = &v
+	return s
+}
+
+type DnsConfigForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Nameservers []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s DnsConfigForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetNameservers sets the Nameservers field's value.
+func (s *DnsConfigForCreateEnvironmentInput) SetNameservers(v []*string) *DnsConfigForCreateEnvironmentInput {
+	s.Nameservers = v
+	return s
+}
+
+type DnsConfigForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Nameservers []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s DnsConfigForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetNameservers sets the Nameservers field's value.
+func (s *DnsConfigForCreateEnvironmentOutput) SetNameservers(v []*string) *DnsConfigForCreateEnvironmentOutput {
+	s.Nameservers = v
+	return s
+}
+
+type EfsMountConfigForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	FilespaceName *string `type:"string" json:",omitempty"`
+
+	LocalMountPath *string `type:"string" json:",omitempty"`
+
+	ReadOnly *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EfsMountConfigForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EfsMountConfigForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetFilespaceName sets the FilespaceName field's value.
+func (s *EfsMountConfigForCreateEnvironmentInput) SetFilespaceName(v string) *EfsMountConfigForCreateEnvironmentInput {
+	s.FilespaceName = &v
+	return s
+}
+
+// SetLocalMountPath sets the LocalMountPath field's value.
+func (s *EfsMountConfigForCreateEnvironmentInput) SetLocalMountPath(v string) *EfsMountConfigForCreateEnvironmentInput {
+	s.LocalMountPath = &v
+	return s
+}
+
+// SetReadOnly sets the ReadOnly field's value.
+func (s *EfsMountConfigForCreateEnvironmentInput) SetReadOnly(v bool) *EfsMountConfigForCreateEnvironmentInput {
+	s.ReadOnly = &v
+	return s
+}
+
+type EfsMountConfigForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	FilespaceName *string `type:"string" json:",omitempty"`
+
+	LocalMountPath *string `type:"string" json:",omitempty"`
+
+	ReadOnly *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EfsMountConfigForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EfsMountConfigForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetFilespaceName sets the FilespaceName field's value.
+func (s *EfsMountConfigForCreateEnvironmentOutput) SetFilespaceName(v string) *EfsMountConfigForCreateEnvironmentOutput {
+	s.FilespaceName = &v
+	return s
+}
+
+// SetLocalMountPath sets the LocalMountPath field's value.
+func (s *EfsMountConfigForCreateEnvironmentOutput) SetLocalMountPath(v string) *EfsMountConfigForCreateEnvironmentOutput {
+	s.LocalMountPath = &v
+	return s
+}
+
+// SetReadOnly sets the ReadOnly field's value.
+func (s *EfsMountConfigForCreateEnvironmentOutput) SetReadOnly(v bool) *EfsMountConfigForCreateEnvironmentOutput {
+	s.ReadOnly = &v
+	return s
 }
 
 type EnvVarsForCreateEnvironmentInput struct {
@@ -609,52 +993,6 @@ func (s EnvironmentForCreateEnvironmentOutput) GoString() string {
 	return s.String()
 }
 
-type ErrorForCreateEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreateEnvironmentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreateEnvironmentOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForCreateEnvironmentOutput) SetCode(v string) *ErrorForCreateEnvironmentOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForCreateEnvironmentOutput) SetData(v *DataForCreateEnvironmentOutput) *ErrorForCreateEnvironmentOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForCreateEnvironmentOutput) SetHTTPCode(v int64) *ErrorForCreateEnvironmentOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreateEnvironmentOutput) SetMessage(v string) *ErrorForCreateEnvironmentOutput {
-	s.Message = &v
-	return s
-}
-
 type IamForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -696,6 +1034,74 @@ func (s IamForCreateEnvironmentOutput) GoString() string {
 // SetRoleArn sets the RoleArn field's value.
 func (s *IamForCreateEnvironmentOutput) SetRoleArn(v string) *IamForCreateEnvironmentOutput {
 	s.RoleArn = &v
+	return s
+}
+
+type KeyAuthForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ApiKey *string `type:"string" json:",omitempty"`
+
+	ApiKeyLocation *string `type:"string" json:",omitempty"`
+
+	ApiKeyName *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s KeyAuthForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s KeyAuthForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetApiKey sets the ApiKey field's value.
+func (s *KeyAuthForCreateEnvironmentInput) SetApiKey(v string) *KeyAuthForCreateEnvironmentInput {
+	s.ApiKey = &v
+	return s
+}
+
+// SetApiKeyLocation sets the ApiKeyLocation field's value.
+func (s *KeyAuthForCreateEnvironmentInput) SetApiKeyLocation(v string) *KeyAuthForCreateEnvironmentInput {
+	s.ApiKeyLocation = &v
+	return s
+}
+
+// SetApiKeyName sets the ApiKeyName field's value.
+func (s *KeyAuthForCreateEnvironmentInput) SetApiKeyName(v string) *KeyAuthForCreateEnvironmentInput {
+	s.ApiKeyName = &v
+	return s
+}
+
+type KeyAuthForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ApiKeyLocation *string `type:"string" json:",omitempty"`
+
+	ApiKeyName *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s KeyAuthForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s KeyAuthForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetApiKeyLocation sets the ApiKeyLocation field's value.
+func (s *KeyAuthForCreateEnvironmentOutput) SetApiKeyLocation(v string) *KeyAuthForCreateEnvironmentOutput {
+	s.ApiKeyLocation = &v
+	return s
+}
+
+// SetApiKeyName sets the ApiKeyName field's value.
+func (s *KeyAuthForCreateEnvironmentOutput) SetApiKeyName(v string) *KeyAuthForCreateEnvironmentOutput {
+	s.ApiKeyName = &v
 	return s
 }
 
@@ -785,6 +1191,114 @@ func (s MetadataForCreateEnvironmentOutput) String() string {
 // GoString returns the string representation
 func (s MetadataForCreateEnvironmentOutput) GoString() string {
 	return s.String()
+}
+
+type MountPointForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	BucketName *string `type:"string" json:",omitempty"`
+
+	BucketPath *string `type:"string" json:",omitempty"`
+
+	Endpoint *string `type:"string" json:",omitempty"`
+
+	LocalMountPath *string `type:"string" json:",omitempty"`
+
+	ReadOnly *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s MountPointForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MountPointForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetBucketName sets the BucketName field's value.
+func (s *MountPointForCreateEnvironmentInput) SetBucketName(v string) *MountPointForCreateEnvironmentInput {
+	s.BucketName = &v
+	return s
+}
+
+// SetBucketPath sets the BucketPath field's value.
+func (s *MountPointForCreateEnvironmentInput) SetBucketPath(v string) *MountPointForCreateEnvironmentInput {
+	s.BucketPath = &v
+	return s
+}
+
+// SetEndpoint sets the Endpoint field's value.
+func (s *MountPointForCreateEnvironmentInput) SetEndpoint(v string) *MountPointForCreateEnvironmentInput {
+	s.Endpoint = &v
+	return s
+}
+
+// SetLocalMountPath sets the LocalMountPath field's value.
+func (s *MountPointForCreateEnvironmentInput) SetLocalMountPath(v string) *MountPointForCreateEnvironmentInput {
+	s.LocalMountPath = &v
+	return s
+}
+
+// SetReadOnly sets the ReadOnly field's value.
+func (s *MountPointForCreateEnvironmentInput) SetReadOnly(v bool) *MountPointForCreateEnvironmentInput {
+	s.ReadOnly = &v
+	return s
+}
+
+type MountPointForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	BucketName *string `type:"string" json:",omitempty"`
+
+	BucketPath *string `type:"string" json:",omitempty"`
+
+	Endpoint *string `type:"string" json:",omitempty"`
+
+	LocalMountPath *string `type:"string" json:",omitempty"`
+
+	ReadOnly *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s MountPointForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MountPointForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetBucketName sets the BucketName field's value.
+func (s *MountPointForCreateEnvironmentOutput) SetBucketName(v string) *MountPointForCreateEnvironmentOutput {
+	s.BucketName = &v
+	return s
+}
+
+// SetBucketPath sets the BucketPath field's value.
+func (s *MountPointForCreateEnvironmentOutput) SetBucketPath(v string) *MountPointForCreateEnvironmentOutput {
+	s.BucketPath = &v
+	return s
+}
+
+// SetEndpoint sets the Endpoint field's value.
+func (s *MountPointForCreateEnvironmentOutput) SetEndpoint(v string) *MountPointForCreateEnvironmentOutput {
+	s.Endpoint = &v
+	return s
+}
+
+// SetLocalMountPath sets the LocalMountPath field's value.
+func (s *MountPointForCreateEnvironmentOutput) SetLocalMountPath(v string) *MountPointForCreateEnvironmentOutput {
+	s.LocalMountPath = &v
+	return s
+}
+
+// SetReadOnly sets the ReadOnly field's value.
+func (s *MountPointForCreateEnvironmentOutput) SetReadOnly(v bool) *MountPointForCreateEnvironmentOutput {
+	s.ReadOnly = &v
+	return s
 }
 
 type NetworkingForCreateEnvironmentInput struct {
@@ -1288,6 +1802,8 @@ type ResourcesForCreateEnvironmentInput struct {
 
 	CpuMilli *int64 `type:"int64" json:",omitempty"`
 
+	DiskMB *int64 `type:"int64" json:",omitempty"`
+
 	DiskSize *string `type:"string" json:",omitempty"`
 
 	MemoryMb *int64 `type:"int64" json:",omitempty"`
@@ -1309,6 +1825,12 @@ func (s *ResourcesForCreateEnvironmentInput) SetCpuMilli(v int64) *ResourcesForC
 	return s
 }
 
+// SetDiskMB sets the DiskMB field's value.
+func (s *ResourcesForCreateEnvironmentInput) SetDiskMB(v int64) *ResourcesForCreateEnvironmentInput {
+	s.DiskMB = &v
+	return s
+}
+
 // SetDiskSize sets the DiskSize field's value.
 func (s *ResourcesForCreateEnvironmentInput) SetDiskSize(v string) *ResourcesForCreateEnvironmentInput {
 	s.DiskSize = &v
@@ -1325,6 +1847,8 @@ type ResourcesForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	CpuMilli *int64 `type:"int64" json:",omitempty"`
+
+	DiskMB *int64 `type:"int64" json:",omitempty"`
 
 	DiskSize *string `type:"string" json:",omitempty"`
 
@@ -1347,6 +1871,12 @@ func (s *ResourcesForCreateEnvironmentOutput) SetCpuMilli(v int64) *ResourcesFor
 	return s
 }
 
+// SetDiskMB sets the DiskMB field's value.
+func (s *ResourcesForCreateEnvironmentOutput) SetDiskMB(v int64) *ResourcesForCreateEnvironmentOutput {
+	s.DiskMB = &v
+	return s
+}
+
 // SetDiskSize sets the DiskSize field's value.
 func (s *ResourcesForCreateEnvironmentOutput) SetDiskSize(v string) *ResourcesForCreateEnvironmentOutput {
 	s.DiskSize = &v
@@ -1359,190 +1889,10 @@ func (s *ResourcesForCreateEnvironmentOutput) SetMemoryMb(v int64) *ResourcesFor
 	return s
 }
 
-type ResponseMetadataForCreateEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateEnvironmentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateEnvironmentOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateEnvironmentOutput) SetAction(v string) *ResponseMetadataForCreateEnvironmentOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateEnvironmentOutput) SetError(v *ErrorForCreateEnvironmentOutput) *ResponseMetadataForCreateEnvironmentOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateEnvironmentOutput) SetRegion(v string) *ResponseMetadataForCreateEnvironmentOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateEnvironmentOutput) SetRequestId(v string) *ResponseMetadataForCreateEnvironmentOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateEnvironmentOutput) SetService(v string) *ResponseMetadataForCreateEnvironmentOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateEnvironmentOutput) SetVersion(v string) *ResponseMetadataForCreateEnvironmentOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ArchivedAt *string `type:"string" json:",omitempty"`
-
-	Config *ConfigForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	CreatedAt *string `type:"string" json:",omitempty"`
-
-	Description *string `type:"string" json:",omitempty"`
-
-	EnvironmentId *string `type:"string" json:",omitempty"`
-
-	Metadata *MetadataForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	Replayed *bool `type:"boolean" json:",omitempty"`
-
-	Status *string `type:"string" json:",omitempty"`
-
-	StatusMessage *string `type:"string" json:",omitempty"`
-
-	ToolId *string `type:"string" json:",omitempty"`
-
-	UpdatedAt *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForCreateEnvironmentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForCreateEnvironmentOutput) GoString() string {
-	return s.String()
-}
-
-// SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForCreateEnvironmentOutput) SetArchivedAt(v string) *ResultForCreateEnvironmentOutput {
-	s.ArchivedAt = &v
-	return s
-}
-
-// SetConfig sets the Config field's value.
-func (s *ResultForCreateEnvironmentOutput) SetConfig(v *ConfigForCreateEnvironmentOutput) *ResultForCreateEnvironmentOutput {
-	s.Config = v
-	return s
-}
-
-// SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForCreateEnvironmentOutput) SetCreatedAt(v string) *ResultForCreateEnvironmentOutput {
-	s.CreatedAt = &v
-	return s
-}
-
-// SetDescription sets the Description field's value.
-func (s *ResultForCreateEnvironmentOutput) SetDescription(v string) *ResultForCreateEnvironmentOutput {
-	s.Description = &v
-	return s
-}
-
-// SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForCreateEnvironmentOutput) SetEnvironmentId(v string) *ResultForCreateEnvironmentOutput {
-	s.EnvironmentId = &v
-	return s
-}
-
-// SetMetadata sets the Metadata field's value.
-func (s *ResultForCreateEnvironmentOutput) SetMetadata(v *MetadataForCreateEnvironmentOutput) *ResultForCreateEnvironmentOutput {
-	s.Metadata = v
-	return s
-}
-
-// SetName sets the Name field's value.
-func (s *ResultForCreateEnvironmentOutput) SetName(v string) *ResultForCreateEnvironmentOutput {
-	s.Name = &v
-	return s
-}
-
-// SetReplayed sets the Replayed field's value.
-func (s *ResultForCreateEnvironmentOutput) SetReplayed(v bool) *ResultForCreateEnvironmentOutput {
-	s.Replayed = &v
-	return s
-}
-
-// SetStatus sets the Status field's value.
-func (s *ResultForCreateEnvironmentOutput) SetStatus(v string) *ResultForCreateEnvironmentOutput {
-	s.Status = &v
-	return s
-}
-
-// SetStatusMessage sets the StatusMessage field's value.
-func (s *ResultForCreateEnvironmentOutput) SetStatusMessage(v string) *ResultForCreateEnvironmentOutput {
-	s.StatusMessage = &v
-	return s
-}
-
-// SetToolId sets the ToolId field's value.
-func (s *ResultForCreateEnvironmentOutput) SetToolId(v string) *ResultForCreateEnvironmentOutput {
-	s.ToolId = &v
-	return s
-}
-
-// SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForCreateEnvironmentOutput) SetUpdatedAt(v string) *ResultForCreateEnvironmentOutput {
-	s.UpdatedAt = &v
-	return s
-}
-
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForCreateEnvironmentOutput) SetWorkspaceId(v string) *ResultForCreateEnvironmentOutput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type StorageForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	TosMounts []*TosMountForCreateEnvironmentInput `type:"list"`
+	EfsMountConfigs []*EfsMountConfigForCreateEnvironmentInput `type:"list"`
 }
 
 // String returns the string representation
@@ -1555,16 +1905,16 @@ func (s StorageForCreateEnvironmentInput) GoString() string {
 	return s.String()
 }
 
-// SetTosMounts sets the TosMounts field's value.
-func (s *StorageForCreateEnvironmentInput) SetTosMounts(v []*TosMountForCreateEnvironmentInput) *StorageForCreateEnvironmentInput {
-	s.TosMounts = v
+// SetEfsMountConfigs sets the EfsMountConfigs field's value.
+func (s *StorageForCreateEnvironmentInput) SetEfsMountConfigs(v []*EfsMountConfigForCreateEnvironmentInput) *StorageForCreateEnvironmentInput {
+	s.EfsMountConfigs = v
 	return s
 }
 
 type StorageForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	TosMounts []*TosMountForCreateEnvironmentOutput `type:"list"`
+	EfsMountConfigs []*EfsMountConfigForCreateEnvironmentOutput `type:"list"`
 }
 
 // String returns the string representation
@@ -1577,38 +1927,618 @@ func (s StorageForCreateEnvironmentOutput) GoString() string {
 	return s.String()
 }
 
-// SetTosMounts sets the TosMounts field's value.
-func (s *StorageForCreateEnvironmentOutput) SetTosMounts(v []*TosMountForCreateEnvironmentOutput) *StorageForCreateEnvironmentOutput {
-	s.TosMounts = v
+// SetEfsMountConfigs sets the EfsMountConfigs field's value.
+func (s *StorageForCreateEnvironmentOutput) SetEfsMountConfigs(v []*EfsMountConfigForCreateEnvironmentOutput) *StorageForCreateEnvironmentOutput {
+	s.EfsMountConfigs = v
 	return s
 }
 
-type TosMountForCreateEnvironmentInput struct {
+type TagForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s TosMountForCreateEnvironmentInput) String() string {
+func (s TagForCreateEnvironmentInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s TosMountForCreateEnvironmentInput) GoString() string {
+func (s TagForCreateEnvironmentInput) GoString() string {
 	return s.String()
 }
 
-type TosMountForCreateEnvironmentOutput struct {
+// SetKey sets the Key field's value.
+func (s *TagForCreateEnvironmentInput) SetKey(v string) *TagForCreateEnvironmentInput {
+	s.Key = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *TagForCreateEnvironmentInput) SetType(v string) *TagForCreateEnvironmentInput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForCreateEnvironmentInput) SetValue(v string) *TagForCreateEnvironmentInput {
+	s.Value = &v
+	return s
+}
+
+type TagForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s TosMountForCreateEnvironmentOutput) String() string {
+func (s TagForCreateEnvironmentOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s TosMountForCreateEnvironmentOutput) GoString() string {
+func (s TagForCreateEnvironmentOutput) GoString() string {
 	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForCreateEnvironmentOutput) SetKey(v string) *TagForCreateEnvironmentOutput {
+	s.Key = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *TagForCreateEnvironmentOutput) SetType(v string) *TagForCreateEnvironmentOutput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForCreateEnvironmentOutput) SetValue(v string) *TagForCreateEnvironmentOutput {
+	s.Value = &v
+	return s
+}
+
+type TlsConfigurationForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableLog *bool `type:"boolean" json:",omitempty"`
+
+	TlsProjectId *string `type:"string" json:",omitempty"`
+
+	TlsTopicId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TlsConfigurationForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TlsConfigurationForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetEnableLog sets the EnableLog field's value.
+func (s *TlsConfigurationForCreateEnvironmentInput) SetEnableLog(v bool) *TlsConfigurationForCreateEnvironmentInput {
+	s.EnableLog = &v
+	return s
+}
+
+// SetTlsProjectId sets the TlsProjectId field's value.
+func (s *TlsConfigurationForCreateEnvironmentInput) SetTlsProjectId(v string) *TlsConfigurationForCreateEnvironmentInput {
+	s.TlsProjectId = &v
+	return s
+}
+
+// SetTlsTopicId sets the TlsTopicId field's value.
+func (s *TlsConfigurationForCreateEnvironmentInput) SetTlsTopicId(v string) *TlsConfigurationForCreateEnvironmentInput {
+	s.TlsTopicId = &v
+	return s
+}
+
+type TlsConfigurationForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableLog *bool `type:"boolean" json:",omitempty"`
+
+	TlsProjectId *string `type:"string" json:",omitempty"`
+
+	TlsTopicId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TlsConfigurationForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TlsConfigurationForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnableLog sets the EnableLog field's value.
+func (s *TlsConfigurationForCreateEnvironmentOutput) SetEnableLog(v bool) *TlsConfigurationForCreateEnvironmentOutput {
+	s.EnableLog = &v
+	return s
+}
+
+// SetTlsProjectId sets the TlsProjectId field's value.
+func (s *TlsConfigurationForCreateEnvironmentOutput) SetTlsProjectId(v string) *TlsConfigurationForCreateEnvironmentOutput {
+	s.TlsProjectId = &v
+	return s
+}
+
+// SetTlsTopicId sets the TlsTopicId field's value.
+func (s *TlsConfigurationForCreateEnvironmentOutput) SetTlsTopicId(v string) *TlsConfigurationForCreateEnvironmentOutput {
+	s.TlsTopicId = &v
+	return s
+}
+
+type ToolForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
+
+	AuthorizerConfiguration *AuthorizerConfigurationForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	Command *string `type:"string" json:",omitempty"`
+
+	DnsConfig *DnsConfigForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	EnableE2B *bool `type:"boolean" json:",omitempty"`
+
+	EnableEfs *bool `type:"boolean" json:",omitempty"`
+
+	EnableMcp *bool `type:"boolean" json:",omitempty"`
+
+	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
+
+	EnableSecurity *bool `type:"boolean" json:",omitempty"`
+
+	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
+
+	IdleInstance *int64 `type:"int64" json:",omitempty"`
+
+	LarkAppId *string `type:"string" json:",omitempty"`
+
+	LarkAppSecret *string `type:"string" json:",omitempty"`
+
+	MaxInstance *int64 `type:"int64" json:",omitempty"`
+
+	ModelAgentName *string `type:"string" json:",omitempty"`
+
+	Port *int64 `type:"int64" json:",omitempty"`
+
+	SkillSpaceId *string `type:"string" json:",omitempty"`
+
+	Tags []*TagForCreateEnvironmentInput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	ToolType *string `type:"string" json:",omitempty"`
+
+	TosMountConfig *TosMountConfigForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ToolForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ToolForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetApmplusEnable sets the ApmplusEnable field's value.
+func (s *ToolForCreateEnvironmentInput) SetApmplusEnable(v bool) *ToolForCreateEnvironmentInput {
+	s.ApmplusEnable = &v
+	return s
+}
+
+// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
+func (s *ToolForCreateEnvironmentInput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForCreateEnvironmentInput) *ToolForCreateEnvironmentInput {
+	s.AuthorizerConfiguration = v
+	return s
+}
+
+// SetCommand sets the Command field's value.
+func (s *ToolForCreateEnvironmentInput) SetCommand(v string) *ToolForCreateEnvironmentInput {
+	s.Command = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *ToolForCreateEnvironmentInput) SetDnsConfig(v *DnsConfigForCreateEnvironmentInput) *ToolForCreateEnvironmentInput {
+	s.DnsConfig = v
+	return s
+}
+
+// SetEnableE2B sets the EnableE2B field's value.
+func (s *ToolForCreateEnvironmentInput) SetEnableE2B(v bool) *ToolForCreateEnvironmentInput {
+	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *ToolForCreateEnvironmentInput) SetEnableEfs(v bool) *ToolForCreateEnvironmentInput {
+	s.EnableEfs = &v
+	return s
+}
+
+// SetEnableMcp sets the EnableMcp field's value.
+func (s *ToolForCreateEnvironmentInput) SetEnableMcp(v bool) *ToolForCreateEnvironmentInput {
+	s.EnableMcp = &v
+	return s
+}
+
+// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
+func (s *ToolForCreateEnvironmentInput) SetEnableObjectSetIsolation(v bool) *ToolForCreateEnvironmentInput {
+	s.EnableObjectSetIsolation = &v
+	return s
+}
+
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *ToolForCreateEnvironmentInput) SetEnableSecurity(v bool) *ToolForCreateEnvironmentInput {
+	s.EnableSecurity = &v
+	return s
+}
+
+// SetEnableSnapshot sets the EnableSnapshot field's value.
+func (s *ToolForCreateEnvironmentInput) SetEnableSnapshot(v bool) *ToolForCreateEnvironmentInput {
+	s.EnableSnapshot = &v
+	return s
+}
+
+// SetIdleInstance sets the IdleInstance field's value.
+func (s *ToolForCreateEnvironmentInput) SetIdleInstance(v int64) *ToolForCreateEnvironmentInput {
+	s.IdleInstance = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *ToolForCreateEnvironmentInput) SetLarkAppId(v string) *ToolForCreateEnvironmentInput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetLarkAppSecret sets the LarkAppSecret field's value.
+func (s *ToolForCreateEnvironmentInput) SetLarkAppSecret(v string) *ToolForCreateEnvironmentInput {
+	s.LarkAppSecret = &v
+	return s
+}
+
+// SetMaxInstance sets the MaxInstance field's value.
+func (s *ToolForCreateEnvironmentInput) SetMaxInstance(v int64) *ToolForCreateEnvironmentInput {
+	s.MaxInstance = &v
+	return s
+}
+
+// SetModelAgentName sets the ModelAgentName field's value.
+func (s *ToolForCreateEnvironmentInput) SetModelAgentName(v string) *ToolForCreateEnvironmentInput {
+	s.ModelAgentName = &v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *ToolForCreateEnvironmentInput) SetPort(v int64) *ToolForCreateEnvironmentInput {
+	s.Port = &v
+	return s
+}
+
+// SetSkillSpaceId sets the SkillSpaceId field's value.
+func (s *ToolForCreateEnvironmentInput) SetSkillSpaceId(v string) *ToolForCreateEnvironmentInput {
+	s.SkillSpaceId = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *ToolForCreateEnvironmentInput) SetTags(v []*TagForCreateEnvironmentInput) *ToolForCreateEnvironmentInput {
+	s.Tags = v
+	return s
+}
+
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *ToolForCreateEnvironmentInput) SetTlsConfiguration(v *TlsConfigurationForCreateEnvironmentInput) *ToolForCreateEnvironmentInput {
+	s.TlsConfiguration = v
+	return s
+}
+
+// SetToolType sets the ToolType field's value.
+func (s *ToolForCreateEnvironmentInput) SetToolType(v string) *ToolForCreateEnvironmentInput {
+	s.ToolType = &v
+	return s
+}
+
+// SetTosMountConfig sets the TosMountConfig field's value.
+func (s *ToolForCreateEnvironmentInput) SetTosMountConfig(v *TosMountConfigForCreateEnvironmentInput) *ToolForCreateEnvironmentInput {
+	s.TosMountConfig = v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *ToolForCreateEnvironmentInput) SetUseCodingPlan(v bool) *ToolForCreateEnvironmentInput {
+	s.UseCodingPlan = &v
+	return s
+}
+
+type ToolForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
+
+	AuthorizerConfiguration *AuthorizerConfigurationForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	Command *string `type:"string" json:",omitempty"`
+
+	DnsConfig *DnsConfigForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	EnableE2B *bool `type:"boolean" json:",omitempty"`
+
+	EnableEfs *bool `type:"boolean" json:",omitempty"`
+
+	EnableMcp *bool `type:"boolean" json:",omitempty"`
+
+	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
+
+	EnableSecurity *bool `type:"boolean" json:",omitempty"`
+
+	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
+
+	IdleInstance *int64 `type:"int64" json:",omitempty"`
+
+	LarkAppId *string `type:"string" json:",omitempty"`
+
+	MaxInstance *int64 `type:"int64" json:",omitempty"`
+
+	ModelAgentName *string `type:"string" json:",omitempty"`
+
+	Port *int64 `type:"int64" json:",omitempty"`
+
+	SkillSpaceId *string `type:"string" json:",omitempty"`
+
+	Tags []*TagForCreateEnvironmentOutput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	ToolType *string `type:"string" json:",omitempty"`
+
+	TosMountConfig *TosMountConfigForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ToolForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ToolForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetApmplusEnable sets the ApmplusEnable field's value.
+func (s *ToolForCreateEnvironmentOutput) SetApmplusEnable(v bool) *ToolForCreateEnvironmentOutput {
+	s.ApmplusEnable = &v
+	return s
+}
+
+// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
+func (s *ToolForCreateEnvironmentOutput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForCreateEnvironmentOutput) *ToolForCreateEnvironmentOutput {
+	s.AuthorizerConfiguration = v
+	return s
+}
+
+// SetCommand sets the Command field's value.
+func (s *ToolForCreateEnvironmentOutput) SetCommand(v string) *ToolForCreateEnvironmentOutput {
+	s.Command = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *ToolForCreateEnvironmentOutput) SetDnsConfig(v *DnsConfigForCreateEnvironmentOutput) *ToolForCreateEnvironmentOutput {
+	s.DnsConfig = v
+	return s
+}
+
+// SetEnableE2B sets the EnableE2B field's value.
+func (s *ToolForCreateEnvironmentOutput) SetEnableE2B(v bool) *ToolForCreateEnvironmentOutput {
+	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *ToolForCreateEnvironmentOutput) SetEnableEfs(v bool) *ToolForCreateEnvironmentOutput {
+	s.EnableEfs = &v
+	return s
+}
+
+// SetEnableMcp sets the EnableMcp field's value.
+func (s *ToolForCreateEnvironmentOutput) SetEnableMcp(v bool) *ToolForCreateEnvironmentOutput {
+	s.EnableMcp = &v
+	return s
+}
+
+// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
+func (s *ToolForCreateEnvironmentOutput) SetEnableObjectSetIsolation(v bool) *ToolForCreateEnvironmentOutput {
+	s.EnableObjectSetIsolation = &v
+	return s
+}
+
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *ToolForCreateEnvironmentOutput) SetEnableSecurity(v bool) *ToolForCreateEnvironmentOutput {
+	s.EnableSecurity = &v
+	return s
+}
+
+// SetEnableSnapshot sets the EnableSnapshot field's value.
+func (s *ToolForCreateEnvironmentOutput) SetEnableSnapshot(v bool) *ToolForCreateEnvironmentOutput {
+	s.EnableSnapshot = &v
+	return s
+}
+
+// SetIdleInstance sets the IdleInstance field's value.
+func (s *ToolForCreateEnvironmentOutput) SetIdleInstance(v int64) *ToolForCreateEnvironmentOutput {
+	s.IdleInstance = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *ToolForCreateEnvironmentOutput) SetLarkAppId(v string) *ToolForCreateEnvironmentOutput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetMaxInstance sets the MaxInstance field's value.
+func (s *ToolForCreateEnvironmentOutput) SetMaxInstance(v int64) *ToolForCreateEnvironmentOutput {
+	s.MaxInstance = &v
+	return s
+}
+
+// SetModelAgentName sets the ModelAgentName field's value.
+func (s *ToolForCreateEnvironmentOutput) SetModelAgentName(v string) *ToolForCreateEnvironmentOutput {
+	s.ModelAgentName = &v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *ToolForCreateEnvironmentOutput) SetPort(v int64) *ToolForCreateEnvironmentOutput {
+	s.Port = &v
+	return s
+}
+
+// SetSkillSpaceId sets the SkillSpaceId field's value.
+func (s *ToolForCreateEnvironmentOutput) SetSkillSpaceId(v string) *ToolForCreateEnvironmentOutput {
+	s.SkillSpaceId = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *ToolForCreateEnvironmentOutput) SetTags(v []*TagForCreateEnvironmentOutput) *ToolForCreateEnvironmentOutput {
+	s.Tags = v
+	return s
+}
+
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *ToolForCreateEnvironmentOutput) SetTlsConfiguration(v *TlsConfigurationForCreateEnvironmentOutput) *ToolForCreateEnvironmentOutput {
+	s.TlsConfiguration = v
+	return s
+}
+
+// SetToolType sets the ToolType field's value.
+func (s *ToolForCreateEnvironmentOutput) SetToolType(v string) *ToolForCreateEnvironmentOutput {
+	s.ToolType = &v
+	return s
+}
+
+// SetTosMountConfig sets the TosMountConfig field's value.
+func (s *ToolForCreateEnvironmentOutput) SetTosMountConfig(v *TosMountConfigForCreateEnvironmentOutput) *ToolForCreateEnvironmentOutput {
+	s.TosMountConfig = v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *ToolForCreateEnvironmentOutput) SetUseCodingPlan(v bool) *ToolForCreateEnvironmentOutput {
+	s.UseCodingPlan = &v
+	return s
+}
+
+type TosMountConfigForCreateEnvironmentInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CredentialType *int64 `type:"int64" json:",omitempty"`
+
+	Credentials *CredentialsForCreateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	EnableTos *bool `type:"boolean" json:",omitempty"`
+
+	MountPoints []*MountPointForCreateEnvironmentInput `type:"list"`
+}
+
+// String returns the string representation
+func (s TosMountConfigForCreateEnvironmentInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TosMountConfigForCreateEnvironmentInput) GoString() string {
+	return s.String()
+}
+
+// SetCredentialType sets the CredentialType field's value.
+func (s *TosMountConfigForCreateEnvironmentInput) SetCredentialType(v int64) *TosMountConfigForCreateEnvironmentInput {
+	s.CredentialType = &v
+	return s
+}
+
+// SetCredentials sets the Credentials field's value.
+func (s *TosMountConfigForCreateEnvironmentInput) SetCredentials(v *CredentialsForCreateEnvironmentInput) *TosMountConfigForCreateEnvironmentInput {
+	s.Credentials = v
+	return s
+}
+
+// SetEnableTos sets the EnableTos field's value.
+func (s *TosMountConfigForCreateEnvironmentInput) SetEnableTos(v bool) *TosMountConfigForCreateEnvironmentInput {
+	s.EnableTos = &v
+	return s
+}
+
+// SetMountPoints sets the MountPoints field's value.
+func (s *TosMountConfigForCreateEnvironmentInput) SetMountPoints(v []*MountPointForCreateEnvironmentInput) *TosMountConfigForCreateEnvironmentInput {
+	s.MountPoints = v
+	return s
+}
+
+type TosMountConfigForCreateEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CredentialType *int64 `type:"int64" json:",omitempty"`
+
+	EnableTos *bool `type:"boolean" json:",omitempty"`
+
+	MountPoints []*MountPointForCreateEnvironmentOutput `type:"list"`
+}
+
+// String returns the string representation
+func (s TosMountConfigForCreateEnvironmentOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TosMountConfigForCreateEnvironmentOutput) GoString() string {
+	return s.String()
+}
+
+// SetCredentialType sets the CredentialType field's value.
+func (s *TosMountConfigForCreateEnvironmentOutput) SetCredentialType(v int64) *TosMountConfigForCreateEnvironmentOutput {
+	s.CredentialType = &v
+	return s
+}
+
+// SetEnableTos sets the EnableTos field's value.
+func (s *TosMountConfigForCreateEnvironmentOutput) SetEnableTos(v bool) *TosMountConfigForCreateEnvironmentOutput {
+	s.EnableTos = &v
+	return s
+}
+
+// SetMountPoints sets the MountPoints field's value.
+func (s *TosMountConfigForCreateEnvironmentOutput) SetMountPoints(v []*MountPointForCreateEnvironmentOutput) *TosMountConfigForCreateEnvironmentOutput {
+	s.MountPoints = v
+	return s
 }
 
 type VpcConfigurationForCreateEnvironmentInput struct {
