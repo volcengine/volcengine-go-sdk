@@ -395,6 +395,8 @@ type RestoreToNewInstanceInput struct {
 	// SubnetId is a required field
 	SubnetId *string `type:"string" json:",omitempty" required:"true"`
 
+	TableMeta []*TableMetaForRestoreToNewInstanceInput `type:"list" json:",omitempty"`
+
 	// VpcId is a required field
 	VpcId *string `type:"string" json:",omitempty" required:"true"`
 }
@@ -551,6 +553,12 @@ func (s *RestoreToNewInstanceInput) SetSubnetId(v string) *RestoreToNewInstanceI
 	return s
 }
 
+// SetTableMeta sets the TableMeta field's value.
+func (s *RestoreToNewInstanceInput) SetTableMeta(v []*TableMetaForRestoreToNewInstanceInput) *RestoreToNewInstanceInput {
+	s.TableMeta = v
+	return s
+}
+
 // SetVpcId sets the VpcId field's value.
 func (s *RestoreToNewInstanceInput) SetVpcId(v string) *RestoreToNewInstanceInput {
 	s.VpcId = &v
@@ -586,5 +594,73 @@ func (s *RestoreToNewInstanceOutput) SetInstanceId(v string) *RestoreToNewInstan
 // SetOrderId sets the OrderId field's value.
 func (s *RestoreToNewInstanceOutput) SetOrderId(v string) *RestoreToNewInstanceOutput {
 	s.OrderId = &v
+	return s
+}
+
+type TableForRestoreToNewInstanceInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	NewTableName *string `type:"string" json:",omitempty"`
+
+	TableName *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TableForRestoreToNewInstanceInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TableForRestoreToNewInstanceInput) GoString() string {
+	return s.String()
+}
+
+// SetNewTableName sets the NewTableName field's value.
+func (s *TableForRestoreToNewInstanceInput) SetNewTableName(v string) *TableForRestoreToNewInstanceInput {
+	s.NewTableName = &v
+	return s
+}
+
+// SetTableName sets the TableName field's value.
+func (s *TableForRestoreToNewInstanceInput) SetTableName(v string) *TableForRestoreToNewInstanceInput {
+	s.TableName = &v
+	return s
+}
+
+type TableMetaForRestoreToNewInstanceInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	DBName *string `type:"string" json:",omitempty"`
+
+	NewDBName *string `type:"string" json:",omitempty"`
+
+	Table []*TableForRestoreToNewInstanceInput `type:"list" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TableMetaForRestoreToNewInstanceInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TableMetaForRestoreToNewInstanceInput) GoString() string {
+	return s.String()
+}
+
+// SetDBName sets the DBName field's value.
+func (s *TableMetaForRestoreToNewInstanceInput) SetDBName(v string) *TableMetaForRestoreToNewInstanceInput {
+	s.DBName = &v
+	return s
+}
+
+// SetNewDBName sets the NewDBName field's value.
+func (s *TableMetaForRestoreToNewInstanceInput) SetNewDBName(v string) *TableMetaForRestoreToNewInstanceInput {
+	s.NewDBName = &v
+	return s
+}
+
+// SetTable sets the Table field's value.
+func (s *TableMetaForRestoreToNewInstanceInput) SetTable(v []*TableForRestoreToNewInstanceInput) *TableMetaForRestoreToNewInstanceInput {
+	s.Table = v
 	return s
 }

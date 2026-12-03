@@ -149,8 +149,16 @@ type DownloadBackupInput struct {
 	// BackupId is a required field
 	BackupId *string `type:"string" json:",omitempty" required:"true"`
 
+	ExportFormat *string `type:"string" json:",omitempty"`
+
+	ExportTime *string `type:"string" json:",omitempty"`
+
 	// InstanceId is a required field
 	InstanceId *string `type:"string" json:",omitempty" required:"true"`
+
+	TosBucket *string `type:"string" json:",omitempty"`
+
+	TosPrefix *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -185,9 +193,33 @@ func (s *DownloadBackupInput) SetBackupId(v string) *DownloadBackupInput {
 	return s
 }
 
+// SetExportFormat sets the ExportFormat field's value.
+func (s *DownloadBackupInput) SetExportFormat(v string) *DownloadBackupInput {
+	s.ExportFormat = &v
+	return s
+}
+
+// SetExportTime sets the ExportTime field's value.
+func (s *DownloadBackupInput) SetExportTime(v string) *DownloadBackupInput {
+	s.ExportTime = &v
+	return s
+}
+
 // SetInstanceId sets the InstanceId field's value.
 func (s *DownloadBackupInput) SetInstanceId(v string) *DownloadBackupInput {
 	s.InstanceId = &v
+	return s
+}
+
+// SetTosBucket sets the TosBucket field's value.
+func (s *DownloadBackupInput) SetTosBucket(v string) *DownloadBackupInput {
+	s.TosBucket = &v
+	return s
+}
+
+// SetTosPrefix sets the TosPrefix field's value.
+func (s *DownloadBackupInput) SetTosPrefix(v string) *DownloadBackupInput {
+	s.TosPrefix = &v
 	return s
 }
 
