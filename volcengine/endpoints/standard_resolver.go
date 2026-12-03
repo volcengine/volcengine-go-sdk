@@ -208,6 +208,7 @@ var ServiceInfos = map[string]ServiceInfo{
 	"inframanager":                {Service: "inframanager", IsGlobal: false},
 	"mse":                         {Service: "mse", IsGlobal: false},
 	"agentkit":                    {Service: "agentkit", IsGlobal: false},
+	"sandbox":                     {Service: "sandbox", IsGlobal: false},
 }
 
 type RegionInfo struct{}

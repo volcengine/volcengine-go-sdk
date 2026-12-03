@@ -1,0 +1,12 @@
+{
+  "actions": [
+    "GetWorkspace",
+    "ListWorkspaces",
+    "UpdateWorkspace",
+    "CreateWorkspace",
+    "DeleteWorkspace"
+  ],
+  "description": "SANDBOX: 新增 GetWorkspace, ListWorkspaces, UpdateWorkspace, CreateWorkspace, DeleteWorkspace",
+  "modules": "service/sandbox",
+  "type": "feature"
+}
