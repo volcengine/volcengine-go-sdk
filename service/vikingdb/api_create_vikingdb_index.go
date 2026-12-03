@@ -157,6 +157,8 @@ type CreateVikingdbIndexInput struct {
 	// IndexName is a required field
 	IndexName *string `type:"string" json:",omitempty" required:"true"`
 
+	JsonIndex []*JsonIndexForCreateVikingdbIndexInput `type:"list" json:",omitempty"`
+
 	ProjectName *string `type:"string" json:",omitempty"`
 
 	ResourceId *string `type:"string" json:",omitempty"`
@@ -226,6 +228,12 @@ func (s *CreateVikingdbIndexInput) SetIndexName(v string) *CreateVikingdbIndexIn
 	return s
 }
 
+// SetJsonIndex sets the JsonIndex field's value.
+func (s *CreateVikingdbIndexInput) SetJsonIndex(v []*JsonIndexForCreateVikingdbIndexInput) *CreateVikingdbIndexInput {
+	s.JsonIndex = v
+	return s
+}
+
 // SetProjectName sets the ProjectName field's value.
 func (s *CreateVikingdbIndexInput) SetProjectName(v string) *CreateVikingdbIndexInput {
 	s.ProjectName = &v
@@ -283,6 +291,44 @@ func (s CreateVikingdbIndexOutput) GoString() string {
 // SetMessage sets the Message field's value.
 func (s *CreateVikingdbIndexOutput) SetMessage(v string) *CreateVikingdbIndexOutput {
 	s.Message = &v
+	return s
+}
+
+type JsonIndexForCreateVikingdbIndexInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CastType *string `type:"string" json:",omitempty"`
+
+	FieldName *string `type:"string" json:",omitempty"`
+
+	JsonPath *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s JsonIndexForCreateVikingdbIndexInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s JsonIndexForCreateVikingdbIndexInput) GoString() string {
+	return s.String()
+}
+
+// SetCastType sets the CastType field's value.
+func (s *JsonIndexForCreateVikingdbIndexInput) SetCastType(v string) *JsonIndexForCreateVikingdbIndexInput {
+	s.CastType = &v
+	return s
+}
+
+// SetFieldName sets the FieldName field's value.
+func (s *JsonIndexForCreateVikingdbIndexInput) SetFieldName(v string) *JsonIndexForCreateVikingdbIndexInput {
+	s.FieldName = &v
+	return s
+}
+
+// SetJsonPath sets the JsonPath field's value.
+func (s *JsonIndexForCreateVikingdbIndexInput) SetJsonPath(v string) *JsonIndexForCreateVikingdbIndexInput {
+	s.JsonPath = &v
 	return s
 }
 
