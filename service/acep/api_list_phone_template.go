@@ -148,6 +148,8 @@ type ListPhoneTemplateInput struct {
 
 	AospVersion *string `type:"string" json:",omitempty"`
 
+	IsPublic *bool `type:"boolean" json:",omitempty"`
+
 	MaxResults *int32 `type:"int32" json:",omitempty"`
 
 	NextToken *string `type:"string" json:",omitempty"`
@@ -174,6 +176,12 @@ func (s ListPhoneTemplateInput) GoString() string {
 // SetAospVersion sets the AospVersion field's value.
 func (s *ListPhoneTemplateInput) SetAospVersion(v string) *ListPhoneTemplateInput {
 	s.AospVersion = &v
+	return s
+}
+
+// SetIsPublic sets the IsPublic field's value.
+func (s *ListPhoneTemplateInput) SetIsPublic(v bool) *ListPhoneTemplateInput {
+	s.IsPublic = &v
 	return s
 }
 
