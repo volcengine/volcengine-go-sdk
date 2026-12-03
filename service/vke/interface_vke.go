@@ -230,14 +230,6 @@ type VKEAPI interface {
 	ExecContainerImageCommitmentWithContext(volcengine.Context, *ExecContainerImageCommitmentInput, ...request.Option) (*ExecContainerImageCommitmentOutput, error)
 	ExecContainerImageCommitmentRequest(*ExecContainerImageCommitmentInput) (*request.Request, *ExecContainerImageCommitmentOutput)
 
-	ForwardKubernetesApiCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ForwardKubernetesApiCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ForwardKubernetesApiCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ForwardKubernetesApi(*ForwardKubernetesApiInput) (*ForwardKubernetesApiOutput, error)
-	ForwardKubernetesApiWithContext(volcengine.Context, *ForwardKubernetesApiInput, ...request.Option) (*ForwardKubernetesApiOutput, error)
-	ForwardKubernetesApiRequest(*ForwardKubernetesApiInput) (*request.Request, *ForwardKubernetesApiOutput)
-
 	GetGlobalDefaultDeleteOptionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetGlobalDefaultDeleteOptionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetGlobalDefaultDeleteOptionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -413,6 +405,14 @@ type VKEAPI interface {
 	ListTagsForResources(*ListTagsForResourcesInput) (*ListTagsForResourcesOutput, error)
 	ListTagsForResourcesWithContext(volcengine.Context, *ListTagsForResourcesInput, ...request.Option) (*ListTagsForResourcesOutput, error)
 	ListTagsForResourcesRequest(*ListTagsForResourcesInput) (*request.Request, *ListTagsForResourcesOutput)
+
+	ListTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListTasks(*ListTasksInput) (*ListTasksOutput, error)
+	ListTasksWithContext(volcengine.Context, *ListTasksInput, ...request.Option) (*ListTasksOutput, error)
+	ListTasksRequest(*ListTasksInput) (*request.Request, *ListTasksOutput)
 
 	RevokePermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RevokePermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

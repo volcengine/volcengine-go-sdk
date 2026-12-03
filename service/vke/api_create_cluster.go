@@ -674,6 +674,8 @@ type KubeApiServerConfigForCreateClusterInput struct {
 
 	FeatureGates *FeatureGatesForCreateClusterInput `type:"structure" json:",omitempty"`
 
+	GoawayChance *float64 `type:"double" json:",omitempty"`
+
 	RequestTimeout *string `type:"string" json:",omitempty"`
 }
 
@@ -711,6 +713,12 @@ func (s *KubeApiServerConfigForCreateClusterInput) SetFeatureGates(v *FeatureGat
 	return s
 }
 
+// SetGoawayChance sets the GoawayChance field's value.
+func (s *KubeApiServerConfigForCreateClusterInput) SetGoawayChance(v float64) *KubeApiServerConfigForCreateClusterInput {
+	s.GoawayChance = &v
+	return s
+}
+
 // SetRequestTimeout sets the RequestTimeout field's value.
 func (s *KubeApiServerConfigForCreateClusterInput) SetRequestTimeout(v string) *KubeApiServerConfigForCreateClusterInput {
 	s.RequestTimeout = &v
@@ -720,11 +728,31 @@ func (s *KubeApiServerConfigForCreateClusterInput) SetRequestTimeout(v string) *
 type KubeControllerManagerConfigForCreateClusterInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ConcurrentCronJobSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentEphemeralVolumeSyncs *int32 `type:"int32" json:",omitempty"`
+
 	ConcurrentHorizontalPodAutoscalerSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentJobSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentResourceQuotaSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentServiceAccountTokenSyncs *int32 `type:"int32" json:",omitempty"`
 
 	ConcurrentTTLAfterFinishedSyncs *int32 `type:"int32" json:",omitempty"`
 
+	EndpointSliceUpdatesBatchPeriod *string `type:"string" json:",omitempty"`
+
+	EndpointUpdatesBatchPeriod *string `type:"string" json:",omitempty"`
+
 	FeatureGates *ConvertFeatureGatesForCreateClusterInput `type:"structure" json:",omitempty"`
+
+	HorizontalPodAutoscalerCpuInitializationPeriod *string `type:"string" json:",omitempty"`
+
+	HorizontalPodAutoscalerDownscaleStabilization *string `type:"string" json:",omitempty"`
+
+	HorizontalPodAutoscalerInitialReadinessDelay *string `type:"string" json:",omitempty"`
 
 	HorizontalPodAutoscalerSyncPeriod *string `type:"string" json:",omitempty"`
 
@@ -739,6 +767,10 @@ type KubeControllerManagerConfigForCreateClusterInput struct {
 	NodeEvictionRate *float64 `type:"double" json:",omitempty"`
 
 	NodeMonitorGracePeriod *int32 `type:"int32" json:",omitempty"`
+
+	NodeStartupGracePeriod *string `type:"string" json:",omitempty"`
+
+	ResourceQuotaSyncPeriod *string `type:"string" json:",omitempty"`
 
 	SecondaryNodeEvictionRate *float64 `type:"double" json:",omitempty"`
 
@@ -757,9 +789,39 @@ func (s KubeControllerManagerConfigForCreateClusterInput) GoString() string {
 	return s.String()
 }
 
+// SetConcurrentCronJobSyncs sets the ConcurrentCronJobSyncs field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetConcurrentCronJobSyncs(v int32) *KubeControllerManagerConfigForCreateClusterInput {
+	s.ConcurrentCronJobSyncs = &v
+	return s
+}
+
+// SetConcurrentEphemeralVolumeSyncs sets the ConcurrentEphemeralVolumeSyncs field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetConcurrentEphemeralVolumeSyncs(v int32) *KubeControllerManagerConfigForCreateClusterInput {
+	s.ConcurrentEphemeralVolumeSyncs = &v
+	return s
+}
+
 // SetConcurrentHorizontalPodAutoscalerSyncs sets the ConcurrentHorizontalPodAutoscalerSyncs field's value.
 func (s *KubeControllerManagerConfigForCreateClusterInput) SetConcurrentHorizontalPodAutoscalerSyncs(v int32) *KubeControllerManagerConfigForCreateClusterInput {
 	s.ConcurrentHorizontalPodAutoscalerSyncs = &v
+	return s
+}
+
+// SetConcurrentJobSyncs sets the ConcurrentJobSyncs field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetConcurrentJobSyncs(v int32) *KubeControllerManagerConfigForCreateClusterInput {
+	s.ConcurrentJobSyncs = &v
+	return s
+}
+
+// SetConcurrentResourceQuotaSyncs sets the ConcurrentResourceQuotaSyncs field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetConcurrentResourceQuotaSyncs(v int32) *KubeControllerManagerConfigForCreateClusterInput {
+	s.ConcurrentResourceQuotaSyncs = &v
+	return s
+}
+
+// SetConcurrentServiceAccountTokenSyncs sets the ConcurrentServiceAccountTokenSyncs field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetConcurrentServiceAccountTokenSyncs(v int32) *KubeControllerManagerConfigForCreateClusterInput {
+	s.ConcurrentServiceAccountTokenSyncs = &v
 	return s
 }
 
@@ -769,9 +831,39 @@ func (s *KubeControllerManagerConfigForCreateClusterInput) SetConcurrentTTLAfter
 	return s
 }
 
+// SetEndpointSliceUpdatesBatchPeriod sets the EndpointSliceUpdatesBatchPeriod field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetEndpointSliceUpdatesBatchPeriod(v string) *KubeControllerManagerConfigForCreateClusterInput {
+	s.EndpointSliceUpdatesBatchPeriod = &v
+	return s
+}
+
+// SetEndpointUpdatesBatchPeriod sets the EndpointUpdatesBatchPeriod field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetEndpointUpdatesBatchPeriod(v string) *KubeControllerManagerConfigForCreateClusterInput {
+	s.EndpointUpdatesBatchPeriod = &v
+	return s
+}
+
 // SetFeatureGates sets the FeatureGates field's value.
 func (s *KubeControllerManagerConfigForCreateClusterInput) SetFeatureGates(v *ConvertFeatureGatesForCreateClusterInput) *KubeControllerManagerConfigForCreateClusterInput {
 	s.FeatureGates = v
+	return s
+}
+
+// SetHorizontalPodAutoscalerCpuInitializationPeriod sets the HorizontalPodAutoscalerCpuInitializationPeriod field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetHorizontalPodAutoscalerCpuInitializationPeriod(v string) *KubeControllerManagerConfigForCreateClusterInput {
+	s.HorizontalPodAutoscalerCpuInitializationPeriod = &v
+	return s
+}
+
+// SetHorizontalPodAutoscalerDownscaleStabilization sets the HorizontalPodAutoscalerDownscaleStabilization field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetHorizontalPodAutoscalerDownscaleStabilization(v string) *KubeControllerManagerConfigForCreateClusterInput {
+	s.HorizontalPodAutoscalerDownscaleStabilization = &v
+	return s
+}
+
+// SetHorizontalPodAutoscalerInitialReadinessDelay sets the HorizontalPodAutoscalerInitialReadinessDelay field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetHorizontalPodAutoscalerInitialReadinessDelay(v string) *KubeControllerManagerConfigForCreateClusterInput {
+	s.HorizontalPodAutoscalerInitialReadinessDelay = &v
 	return s
 }
 
@@ -814,6 +906,18 @@ func (s *KubeControllerManagerConfigForCreateClusterInput) SetNodeEvictionRate(v
 // SetNodeMonitorGracePeriod sets the NodeMonitorGracePeriod field's value.
 func (s *KubeControllerManagerConfigForCreateClusterInput) SetNodeMonitorGracePeriod(v int32) *KubeControllerManagerConfigForCreateClusterInput {
 	s.NodeMonitorGracePeriod = &v
+	return s
+}
+
+// SetNodeStartupGracePeriod sets the NodeStartupGracePeriod field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetNodeStartupGracePeriod(v string) *KubeControllerManagerConfigForCreateClusterInput {
+	s.NodeStartupGracePeriod = &v
+	return s
+}
+
+// SetResourceQuotaSyncPeriod sets the ResourceQuotaSyncPeriod field's value.
+func (s *KubeControllerManagerConfigForCreateClusterInput) SetResourceQuotaSyncPeriod(v string) *KubeControllerManagerConfigForCreateClusterInput {
+	s.ResourceQuotaSyncPeriod = &v
 	return s
 }
 
@@ -1393,6 +1497,9 @@ const (
 
 	// EnumOfLogTypeForCreateClusterInputClusterAutoscaler is a EnumOfLogTypeForCreateClusterInput enum value
 	EnumOfLogTypeForCreateClusterInputClusterAutoscaler = "ClusterAutoscaler"
+
+	// EnumOfLogTypeForCreateClusterInputKarpenter is a EnumOfLogTypeForCreateClusterInput enum value
+	EnumOfLogTypeForCreateClusterInputKarpenter = "Karpenter"
 )
 
 const (
@@ -1416,6 +1523,18 @@ const (
 
 	// EnumOfNameForCreateClusterInputKubeInsights is a EnumOfNameForCreateClusterInput enum value
 	EnumOfNameForCreateClusterInputKubeInsights = "KubeInsights"
+
+	// EnumOfNameForCreateClusterInputFsxSetController is a EnumOfNameForCreateClusterInput enum value
+	EnumOfNameForCreateClusterInputFsxSetController = "FsxSetController"
+
+	// EnumOfNameForCreateClusterInputAlbIngressController is a EnumOfNameForCreateClusterInput enum value
+	EnumOfNameForCreateClusterInputAlbIngressController = "AlbIngressController"
+
+	// EnumOfNameForCreateClusterInputKarpenter is a EnumOfNameForCreateClusterInput enum value
+	EnumOfNameForCreateClusterInputKarpenter = "Karpenter"
+
+	// EnumOfNameForCreateClusterInputPodIdentityWebhook is a EnumOfNameForCreateClusterInput enum value
+	EnumOfNameForCreateClusterInputPodIdentityWebhook = "pod-identity-webhook"
 
 	// EnumOfNameForCreateClusterInputKubeBrain is a EnumOfNameForCreateClusterInput enum value
 	EnumOfNameForCreateClusterInputKubeBrain = "KubeBrain"

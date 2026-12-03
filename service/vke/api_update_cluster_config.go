@@ -232,7 +232,11 @@ type ClusterConfigForUpdateClusterConfigInput struct {
 
 	ApiServerPublicAccessEnabled *bool `type:"boolean" json:",omitempty"`
 
+	AutoUpgradeClusterLevel *bool `type:"boolean" json:",omitempty"`
+
 	ClusterConnectorConfigRequest *ClusterConnectorConfigRequestForUpdateClusterConfigInput `type:"structure" json:",omitempty"`
+
+	ClusterLevel *string `type:"string" json:",omitempty" enum:"EnumOfClusterLevelForUpdateClusterConfigInput"`
 
 	ResourcePublicAccessDefaultEnabled *bool `type:"boolean" json:",omitempty"`
 
@@ -261,9 +265,21 @@ func (s *ClusterConfigForUpdateClusterConfigInput) SetApiServerPublicAccessEnabl
 	return s
 }
 
+// SetAutoUpgradeClusterLevel sets the AutoUpgradeClusterLevel field's value.
+func (s *ClusterConfigForUpdateClusterConfigInput) SetAutoUpgradeClusterLevel(v bool) *ClusterConfigForUpdateClusterConfigInput {
+	s.AutoUpgradeClusterLevel = &v
+	return s
+}
+
 // SetClusterConnectorConfigRequest sets the ClusterConnectorConfigRequest field's value.
 func (s *ClusterConfigForUpdateClusterConfigInput) SetClusterConnectorConfigRequest(v *ClusterConnectorConfigRequestForUpdateClusterConfigInput) *ClusterConfigForUpdateClusterConfigInput {
 	s.ClusterConnectorConfigRequest = v
+	return s
+}
+
+// SetClusterLevel sets the ClusterLevel field's value.
+func (s *ClusterConfigForUpdateClusterConfigInput) SetClusterLevel(v string) *ClusterConfigForUpdateClusterConfigInput {
+	s.ClusterLevel = &v
 	return s
 }
 
@@ -540,6 +556,8 @@ type KubeApiServerConfigForUpdateClusterConfigInput struct {
 
 	FeatureGates *FeatureGatesForUpdateClusterConfigInput `type:"structure" json:",omitempty"`
 
+	GoawayChance *float64 `type:"double" json:",omitempty"`
+
 	RequestTimeout *string `type:"string" json:",omitempty"`
 }
 
@@ -577,6 +595,12 @@ func (s *KubeApiServerConfigForUpdateClusterConfigInput) SetFeatureGates(v *Feat
 	return s
 }
 
+// SetGoawayChance sets the GoawayChance field's value.
+func (s *KubeApiServerConfigForUpdateClusterConfigInput) SetGoawayChance(v float64) *KubeApiServerConfigForUpdateClusterConfigInput {
+	s.GoawayChance = &v
+	return s
+}
+
 // SetRequestTimeout sets the RequestTimeout field's value.
 func (s *KubeApiServerConfigForUpdateClusterConfigInput) SetRequestTimeout(v string) *KubeApiServerConfigForUpdateClusterConfigInput {
 	s.RequestTimeout = &v
@@ -586,11 +610,31 @@ func (s *KubeApiServerConfigForUpdateClusterConfigInput) SetRequestTimeout(v str
 type KubeControllerManagerConfigForUpdateClusterConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ConcurrentCronJobSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentEphemeralVolumeSyncs *int32 `type:"int32" json:",omitempty"`
+
 	ConcurrentHorizontalPodAutoscalerSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentJobSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentResourceQuotaSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentServiceAccountTokenSyncs *int32 `type:"int32" json:",omitempty"`
 
 	ConcurrentTTLAfterFinishedSyncs *int32 `type:"int32" json:",omitempty"`
 
+	EndpointSliceUpdatesBatchPeriod *string `type:"string" json:",omitempty"`
+
+	EndpointUpdatesBatchPeriod *string `type:"string" json:",omitempty"`
+
 	FeatureGates *ConvertFeatureGatesForUpdateClusterConfigInput `type:"structure" json:",omitempty"`
+
+	HorizontalPodAutoscalerCpuInitializationPeriod *string `type:"string" json:",omitempty"`
+
+	HorizontalPodAutoscalerDownscaleStabilization *string `type:"string" json:",omitempty"`
+
+	HorizontalPodAutoscalerInitialReadinessDelay *string `type:"string" json:",omitempty"`
 
 	HorizontalPodAutoscalerSyncPeriod *string `type:"string" json:",omitempty"`
 
@@ -605,6 +649,10 @@ type KubeControllerManagerConfigForUpdateClusterConfigInput struct {
 	NodeEvictionRate *float64 `type:"double" json:",omitempty"`
 
 	NodeMonitorGracePeriod *int32 `type:"int32" json:",omitempty"`
+
+	NodeStartupGracePeriod *string `type:"string" json:",omitempty"`
+
+	ResourceQuotaSyncPeriod *string `type:"string" json:",omitempty"`
 
 	SecondaryNodeEvictionRate *float64 `type:"double" json:",omitempty"`
 
@@ -623,9 +671,39 @@ func (s KubeControllerManagerConfigForUpdateClusterConfigInput) GoString() strin
 	return s.String()
 }
 
+// SetConcurrentCronJobSyncs sets the ConcurrentCronJobSyncs field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetConcurrentCronJobSyncs(v int32) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.ConcurrentCronJobSyncs = &v
+	return s
+}
+
+// SetConcurrentEphemeralVolumeSyncs sets the ConcurrentEphemeralVolumeSyncs field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetConcurrentEphemeralVolumeSyncs(v int32) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.ConcurrentEphemeralVolumeSyncs = &v
+	return s
+}
+
 // SetConcurrentHorizontalPodAutoscalerSyncs sets the ConcurrentHorizontalPodAutoscalerSyncs field's value.
 func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetConcurrentHorizontalPodAutoscalerSyncs(v int32) *KubeControllerManagerConfigForUpdateClusterConfigInput {
 	s.ConcurrentHorizontalPodAutoscalerSyncs = &v
+	return s
+}
+
+// SetConcurrentJobSyncs sets the ConcurrentJobSyncs field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetConcurrentJobSyncs(v int32) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.ConcurrentJobSyncs = &v
+	return s
+}
+
+// SetConcurrentResourceQuotaSyncs sets the ConcurrentResourceQuotaSyncs field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetConcurrentResourceQuotaSyncs(v int32) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.ConcurrentResourceQuotaSyncs = &v
+	return s
+}
+
+// SetConcurrentServiceAccountTokenSyncs sets the ConcurrentServiceAccountTokenSyncs field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetConcurrentServiceAccountTokenSyncs(v int32) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.ConcurrentServiceAccountTokenSyncs = &v
 	return s
 }
 
@@ -635,9 +713,39 @@ func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetConcurrentTT
 	return s
 }
 
+// SetEndpointSliceUpdatesBatchPeriod sets the EndpointSliceUpdatesBatchPeriod field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetEndpointSliceUpdatesBatchPeriod(v string) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.EndpointSliceUpdatesBatchPeriod = &v
+	return s
+}
+
+// SetEndpointUpdatesBatchPeriod sets the EndpointUpdatesBatchPeriod field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetEndpointUpdatesBatchPeriod(v string) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.EndpointUpdatesBatchPeriod = &v
+	return s
+}
+
 // SetFeatureGates sets the FeatureGates field's value.
 func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetFeatureGates(v *ConvertFeatureGatesForUpdateClusterConfigInput) *KubeControllerManagerConfigForUpdateClusterConfigInput {
 	s.FeatureGates = v
+	return s
+}
+
+// SetHorizontalPodAutoscalerCpuInitializationPeriod sets the HorizontalPodAutoscalerCpuInitializationPeriod field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetHorizontalPodAutoscalerCpuInitializationPeriod(v string) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.HorizontalPodAutoscalerCpuInitializationPeriod = &v
+	return s
+}
+
+// SetHorizontalPodAutoscalerDownscaleStabilization sets the HorizontalPodAutoscalerDownscaleStabilization field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetHorizontalPodAutoscalerDownscaleStabilization(v string) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.HorizontalPodAutoscalerDownscaleStabilization = &v
+	return s
+}
+
+// SetHorizontalPodAutoscalerInitialReadinessDelay sets the HorizontalPodAutoscalerInitialReadinessDelay field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetHorizontalPodAutoscalerInitialReadinessDelay(v string) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.HorizontalPodAutoscalerInitialReadinessDelay = &v
 	return s
 }
 
@@ -680,6 +788,18 @@ func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetNodeEviction
 // SetNodeMonitorGracePeriod sets the NodeMonitorGracePeriod field's value.
 func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetNodeMonitorGracePeriod(v int32) *KubeControllerManagerConfigForUpdateClusterConfigInput {
 	s.NodeMonitorGracePeriod = &v
+	return s
+}
+
+// SetNodeStartupGracePeriod sets the NodeStartupGracePeriod field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetNodeStartupGracePeriod(v string) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.NodeStartupGracePeriod = &v
+	return s
+}
+
+// SetResourceQuotaSyncPeriod sets the ResourceQuotaSyncPeriod field's value.
+func (s *KubeControllerManagerConfigForUpdateClusterConfigInput) SetResourceQuotaSyncPeriod(v string) *KubeControllerManagerConfigForUpdateClusterConfigInput {
+	s.ResourceQuotaSyncPeriod = &v
 	return s
 }
 
@@ -1389,6 +1509,35 @@ const (
 )
 
 const (
+	// EnumOfClusterLevelForUpdateClusterConfigInputProfessional is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInputProfessional = "Professional"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInputPlatinum is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInputPlatinum = "Platinum"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInputL is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInputL = "L"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInputXl is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInputXl = "XL"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInput2xl is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInput2xl = "2XL"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInput4xl is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInput4xl = "4XL"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInput8xl is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInput8xl = "8XL"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInput12xl is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInput12xl = "12XL"
+
+	// EnumOfClusterLevelForUpdateClusterConfigInput16xl is a EnumOfClusterLevelForUpdateClusterConfigInput enum value
+	EnumOfClusterLevelForUpdateClusterConfigInput16xl = "16XL"
+)
+
+const (
 	// EnumOfGroupForUpdateClusterConfigInputCluster is a EnumOfGroupForUpdateClusterConfigInput enum value
 	EnumOfGroupForUpdateClusterConfigInputCluster = "Cluster"
 
@@ -1452,6 +1601,9 @@ const (
 
 	// EnumOfLogTypeForUpdateClusterConfigInputClusterAutoscaler is a EnumOfLogTypeForUpdateClusterConfigInput enum value
 	EnumOfLogTypeForUpdateClusterConfigInputClusterAutoscaler = "ClusterAutoscaler"
+
+	// EnumOfLogTypeForUpdateClusterConfigInputKarpenter is a EnumOfLogTypeForUpdateClusterConfigInput enum value
+	EnumOfLogTypeForUpdateClusterConfigInputKarpenter = "Karpenter"
 )
 
 const (
@@ -1475,6 +1627,21 @@ const (
 
 	// EnumOfNameForUpdateClusterConfigInputKubeInsights is a EnumOfNameForUpdateClusterConfigInput enum value
 	EnumOfNameForUpdateClusterConfigInputKubeInsights = "KubeInsights"
+
+	// EnumOfNameForUpdateClusterConfigInputFsxSetController is a EnumOfNameForUpdateClusterConfigInput enum value
+	EnumOfNameForUpdateClusterConfigInputFsxSetController = "FsxSetController"
+
+	// EnumOfNameForUpdateClusterConfigInputAlbIngressController is a EnumOfNameForUpdateClusterConfigInput enum value
+	EnumOfNameForUpdateClusterConfigInputAlbIngressController = "AlbIngressController"
+
+	// EnumOfNameForUpdateClusterConfigInputCloudControllerManager is a EnumOfNameForUpdateClusterConfigInput enum value
+	EnumOfNameForUpdateClusterConfigInputCloudControllerManager = "CloudControllerManager"
+
+	// EnumOfNameForUpdateClusterConfigInputKarpenter is a EnumOfNameForUpdateClusterConfigInput enum value
+	EnumOfNameForUpdateClusterConfigInputKarpenter = "Karpenter"
+
+	// EnumOfNameForUpdateClusterConfigInputPodIdentityWebhook is a EnumOfNameForUpdateClusterConfigInput enum value
+	EnumOfNameForUpdateClusterConfigInputPodIdentityWebhook = "PodIdentityWebhook"
 
 	// EnumOfNameForUpdateClusterConfigInputKubeBrain is a EnumOfNameForUpdateClusterConfigInput enum value
 	EnumOfNameForUpdateClusterConfigInputKubeBrain = "KubeBrain"

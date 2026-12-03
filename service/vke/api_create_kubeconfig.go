@@ -149,8 +149,9 @@ type CreateKubeconfigInput struct {
 	// ClusterId is a required field
 	ClusterId *string `type:"string" json:",omitempty" required:"true"`
 
-	// Type is a required field
-	Type *string `type:"string" json:",omitempty" required:"true" enum:"EnumOfTypeForCreateKubeconfigInput"`
+	IpAddressType *string `type:"string" json:",omitempty" enum:"EnumOfIpAddressTypeForCreateKubeconfigInput"`
+
+	Type *string `type:"string" json:",omitempty" enum:"EnumOfTypeForCreateKubeconfigInput"`
 
 	ValidDuration *int32 `type:"int32" json:",omitempty"`
 }
@@ -171,9 +172,6 @@ func (s *CreateKubeconfigInput) Validate() error {
 	if s.ClusterId == nil {
 		invalidParams.Add(request.NewErrParamRequired("ClusterId"))
 	}
-	if s.Type == nil {
-		invalidParams.Add(request.NewErrParamRequired("Type"))
-	}
 
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -184,6 +182,12 @@ func (s *CreateKubeconfigInput) Validate() error {
 // SetClusterId sets the ClusterId field's value.
 func (s *CreateKubeconfigInput) SetClusterId(v string) *CreateKubeconfigInput {
 	s.ClusterId = &v
+	return s
+}
+
+// SetIpAddressType sets the IpAddressType field's value.
+func (s *CreateKubeconfigInput) SetIpAddressType(v string) *CreateKubeconfigInput {
+	s.IpAddressType = &v
 	return s
 }
 
@@ -222,6 +226,14 @@ func (s *CreateKubeconfigOutput) SetId(v string) *CreateKubeconfigOutput {
 	s.Id = &v
 	return s
 }
+
+const (
+	// EnumOfIpAddressTypeForCreateKubeconfigInputIpv4 is a EnumOfIpAddressTypeForCreateKubeconfigInput enum value
+	EnumOfIpAddressTypeForCreateKubeconfigInputIpv4 = "Ipv4"
+
+	// EnumOfIpAddressTypeForCreateKubeconfigInputIpv6 is a EnumOfIpAddressTypeForCreateKubeconfigInput enum value
+	EnumOfIpAddressTypeForCreateKubeconfigInputIpv6 = "Ipv6"
+)
 
 const (
 	// EnumOfTypeForCreateKubeconfigInputPublic is a EnumOfTypeForCreateKubeconfigInput enum value

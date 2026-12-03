@@ -148,7 +148,7 @@ type FilterForListPermissionsInput struct {
 
 	ClusterIds []*string `type:"list" json:",omitempty"`
 
-	GranteeIds []*int32 `type:"list" json:",omitempty"`
+	GranteeIds []*int64 `type:"list" json:",omitempty"`
 
 	GranteeType *string `type:"string" json:",omitempty" enum:"EnumOfGranteeTypeForListPermissionsInput"`
 
@@ -178,7 +178,7 @@ func (s *FilterForListPermissionsInput) SetClusterIds(v []*string) *FilterForLis
 }
 
 // SetGranteeIds sets the GranteeIds field's value.
-func (s *FilterForListPermissionsInput) SetGranteeIds(v []*int32) *FilterForListPermissionsInput {
+func (s *FilterForListPermissionsInput) SetGranteeIds(v []*int64) *FilterForListPermissionsInput {
 	s.GranteeIds = v
 	return s
 }
@@ -458,6 +458,9 @@ const (
 
 	// EnumOfAuthorizerTypeForListPermissionsOutputAccount is a EnumOfAuthorizerTypeForListPermissionsOutput enum value
 	EnumOfAuthorizerTypeForListPermissionsOutputAccount = "Account"
+
+	// EnumOfAuthorizerTypeForListPermissionsOutputAll is a EnumOfAuthorizerTypeForListPermissionsOutput enum value
+	EnumOfAuthorizerTypeForListPermissionsOutputAll = "All"
 )
 
 const (
@@ -466,6 +469,9 @@ const (
 
 	// EnumOfGranteeTypeForListPermissionsInputRole is a EnumOfGranteeTypeForListPermissionsInput enum value
 	EnumOfGranteeTypeForListPermissionsInputRole = "Role"
+
+	// EnumOfGranteeTypeForListPermissionsInputAccount is a EnumOfGranteeTypeForListPermissionsInput enum value
+	EnumOfGranteeTypeForListPermissionsInputAccount = "Account"
 
 	// EnumOfGranteeTypeForListPermissionsInputAll is a EnumOfGranteeTypeForListPermissionsInput enum value
 	EnumOfGranteeTypeForListPermissionsInputAll = "All"
@@ -480,6 +486,9 @@ const (
 
 	// EnumOfGranteeTypeForListPermissionsOutputAccount is a EnumOfGranteeTypeForListPermissionsOutput enum value
 	EnumOfGranteeTypeForListPermissionsOutputAccount = "Account"
+
+	// EnumOfGranteeTypeForListPermissionsOutputAll is a EnumOfGranteeTypeForListPermissionsOutput enum value
+	EnumOfGranteeTypeForListPermissionsOutputAll = "All"
 )
 
 const (

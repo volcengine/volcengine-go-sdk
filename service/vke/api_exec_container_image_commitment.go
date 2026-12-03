@@ -148,9 +148,9 @@ type AuthConfigForExecContainerImageCommitmentInput struct {
 
 	Password *string `type:"string" json:",omitempty"`
 
-	PlainHTTP *bool `type:"boolean" json:",omitempty"`
+	PlainHttp *bool `type:"boolean" json:",omitempty"`
 
-	SkipTLSVerify *bool `type:"boolean" json:",omitempty"`
+	SkipTlsVerify *bool `type:"boolean" json:",omitempty"`
 
 	Username *string `type:"string" json:",omitempty"`
 }
@@ -171,15 +171,15 @@ func (s *AuthConfigForExecContainerImageCommitmentInput) SetPassword(v string) *
 	return s
 }
 
-// SetPlainHTTP sets the PlainHTTP field's value.
-func (s *AuthConfigForExecContainerImageCommitmentInput) SetPlainHTTP(v bool) *AuthConfigForExecContainerImageCommitmentInput {
-	s.PlainHTTP = &v
+// SetPlainHttp sets the PlainHttp field's value.
+func (s *AuthConfigForExecContainerImageCommitmentInput) SetPlainHttp(v bool) *AuthConfigForExecContainerImageCommitmentInput {
+	s.PlainHttp = &v
 	return s
 }
 
-// SetSkipTLSVerify sets the SkipTLSVerify field's value.
-func (s *AuthConfigForExecContainerImageCommitmentInput) SetSkipTLSVerify(v bool) *AuthConfigForExecContainerImageCommitmentInput {
-	s.SkipTLSVerify = &v
+// SetSkipTlsVerify sets the SkipTlsVerify field's value.
+func (s *AuthConfigForExecContainerImageCommitmentInput) SetSkipTlsVerify(v bool) *AuthConfigForExecContainerImageCommitmentInput {
+	s.SkipTlsVerify = &v
 	return s
 }
 

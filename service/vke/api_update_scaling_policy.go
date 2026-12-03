@@ -266,6 +266,8 @@ type UpdateScalingPolicyInput struct {
 	// Id is a required field
 	Id *string `type:"string" json:",omitempty" required:"true"`
 
+	Name *string `type:"string" json:",omitempty"`
+
 	// NodePoolId is a required field
 	NodePoolId *string `type:"string" json:",omitempty" required:"true"`
 
@@ -330,6 +332,12 @@ func (s *UpdateScalingPolicyInput) SetEnabled(v bool) *UpdateScalingPolicyInput 
 // SetId sets the Id field's value.
 func (s *UpdateScalingPolicyInput) SetId(v string) *UpdateScalingPolicyInput {
 	s.Id = &v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *UpdateScalingPolicyInput) SetName(v string) *UpdateScalingPolicyInput {
+	s.Name = &v
 	return s
 }
 
