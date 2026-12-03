@@ -143,6 +143,44 @@ func (c *VIKINGDB) UpdateVikingdbIndexWithContext(ctx volcengine.Context, input 
 	return out, req.Send()
 }
 
+type JsonIndexForUpdateVikingdbIndexInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CastType *string `type:"string" json:",omitempty"`
+
+	FieldName *string `type:"string" json:",omitempty"`
+
+	JsonPath *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s JsonIndexForUpdateVikingdbIndexInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s JsonIndexForUpdateVikingdbIndexInput) GoString() string {
+	return s.String()
+}
+
+// SetCastType sets the CastType field's value.
+func (s *JsonIndexForUpdateVikingdbIndexInput) SetCastType(v string) *JsonIndexForUpdateVikingdbIndexInput {
+	s.CastType = &v
+	return s
+}
+
+// SetFieldName sets the FieldName field's value.
+func (s *JsonIndexForUpdateVikingdbIndexInput) SetFieldName(v string) *JsonIndexForUpdateVikingdbIndexInput {
+	s.FieldName = &v
+	return s
+}
+
+// SetJsonPath sets the JsonPath field's value.
+func (s *JsonIndexForUpdateVikingdbIndexInput) SetJsonPath(v string) *JsonIndexForUpdateVikingdbIndexInput {
+	s.JsonPath = &v
+	return s
+}
+
 type UpdateVikingdbIndexInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -156,6 +194,8 @@ type UpdateVikingdbIndexInput struct {
 
 	// IndexName is a required field
 	IndexName *string `type:"string" json:",omitempty" required:"true"`
+
+	JsonIndex []*JsonIndexForUpdateVikingdbIndexInput `type:"list" json:",omitempty"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
@@ -221,6 +261,12 @@ func (s *UpdateVikingdbIndexInput) SetDescription(v string) *UpdateVikingdbIndex
 // SetIndexName sets the IndexName field's value.
 func (s *UpdateVikingdbIndexInput) SetIndexName(v string) *UpdateVikingdbIndexInput {
 	s.IndexName = &v
+	return s
+}
+
+// SetJsonIndex sets the JsonIndex field's value.
+func (s *UpdateVikingdbIndexInput) SetJsonIndex(v []*JsonIndexForUpdateVikingdbIndexInput) *UpdateVikingdbIndexInput {
+	s.JsonIndex = v
 	return s
 }
 

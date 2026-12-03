@@ -143,6 +143,98 @@ func (c *VKE) CreateRemedyRuleWithContext(ctx volcengine.Context, input *CreateR
 	return out, req.Send()
 }
 
+type ActionForCreateRemedyRuleInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	RebootEcs *bool `type:"boolean" json:",omitempty"`
+
+	WaitFor *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ActionForCreateRemedyRuleInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ActionForCreateRemedyRuleInput) GoString() string {
+	return s.String()
+}
+
+// SetRebootEcs sets the RebootEcs field's value.
+func (s *ActionForCreateRemedyRuleInput) SetRebootEcs(v bool) *ActionForCreateRemedyRuleInput {
+	s.RebootEcs = &v
+	return s
+}
+
+// SetWaitFor sets the WaitFor field's value.
+func (s *ActionForCreateRemedyRuleInput) SetWaitFor(v int32) *ActionForCreateRemedyRuleInput {
+	s.WaitFor = &v
+	return s
+}
+
+type ConfigForCreateRemedyRuleInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Action *ActionForCreateRemedyRuleInput `type:"structure" json:",omitempty"`
+
+	AutoRestoreSchedule *bool `type:"boolean" json:",omitempty"`
+
+	Drain *DrainForCreateRemedyRuleInput `type:"structure" json:",omitempty"`
+
+	IaasEvents []*string `type:"list" json:",omitempty"`
+
+	InterveneCordon *InterveneCordonForCreateRemedyRuleInput `type:"structure" json:",omitempty"`
+
+	InterveneDrain *InterveneDrainForCreateRemedyRuleInput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConfigForCreateRemedyRuleInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConfigForCreateRemedyRuleInput) GoString() string {
+	return s.String()
+}
+
+// SetAction sets the Action field's value.
+func (s *ConfigForCreateRemedyRuleInput) SetAction(v *ActionForCreateRemedyRuleInput) *ConfigForCreateRemedyRuleInput {
+	s.Action = v
+	return s
+}
+
+// SetAutoRestoreSchedule sets the AutoRestoreSchedule field's value.
+func (s *ConfigForCreateRemedyRuleInput) SetAutoRestoreSchedule(v bool) *ConfigForCreateRemedyRuleInput {
+	s.AutoRestoreSchedule = &v
+	return s
+}
+
+// SetDrain sets the Drain field's value.
+func (s *ConfigForCreateRemedyRuleInput) SetDrain(v *DrainForCreateRemedyRuleInput) *ConfigForCreateRemedyRuleInput {
+	s.Drain = v
+	return s
+}
+
+// SetIaasEvents sets the IaasEvents field's value.
+func (s *ConfigForCreateRemedyRuleInput) SetIaasEvents(v []*string) *ConfigForCreateRemedyRuleInput {
+	s.IaasEvents = v
+	return s
+}
+
+// SetInterveneCordon sets the InterveneCordon field's value.
+func (s *ConfigForCreateRemedyRuleInput) SetInterveneCordon(v *InterveneCordonForCreateRemedyRuleInput) *ConfigForCreateRemedyRuleInput {
+	s.InterveneCordon = v
+	return s
+}
+
+// SetInterveneDrain sets the InterveneDrain field's value.
+func (s *ConfigForCreateRemedyRuleInput) SetInterveneDrain(v *InterveneDrainForCreateRemedyRuleInput) *ConfigForCreateRemedyRuleInput {
+	s.InterveneDrain = v
+	return s
+}
+
 type CreateRemedyRuleInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -231,8 +323,122 @@ func (s *CreateRemedyRuleOutput) SetId(v string) *CreateRemedyRuleOutput {
 	return s
 }
 
+type DrainForCreateRemedyRuleInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	WaitFor *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s DrainForCreateRemedyRuleInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DrainForCreateRemedyRuleInput) GoString() string {
+	return s.String()
+}
+
+// SetWaitFor sets the WaitFor field's value.
+func (s *DrainForCreateRemedyRuleInput) SetWaitFor(v int32) *DrainForCreateRemedyRuleInput {
+	s.WaitFor = &v
+	return s
+}
+
+type InterveneCordonForCreateRemedyRuleInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	Label *LabelForCreateRemedyRuleInput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s InterveneCordonForCreateRemedyRuleInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InterveneCordonForCreateRemedyRuleInput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *InterveneCordonForCreateRemedyRuleInput) SetEnabled(v bool) *InterveneCordonForCreateRemedyRuleInput {
+	s.Enabled = &v
+	return s
+}
+
+// SetLabel sets the Label field's value.
+func (s *InterveneCordonForCreateRemedyRuleInput) SetLabel(v *LabelForCreateRemedyRuleInput) *InterveneCordonForCreateRemedyRuleInput {
+	s.Label = v
+	return s
+}
+
+type InterveneDrainForCreateRemedyRuleInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	Label *LabelForCreateRemedyRuleInput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s InterveneDrainForCreateRemedyRuleInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InterveneDrainForCreateRemedyRuleInput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *InterveneDrainForCreateRemedyRuleInput) SetEnabled(v bool) *InterveneDrainForCreateRemedyRuleInput {
+	s.Enabled = &v
+	return s
+}
+
+// SetLabel sets the Label field's value.
+func (s *InterveneDrainForCreateRemedyRuleInput) SetLabel(v *LabelForCreateRemedyRuleInput) *InterveneDrainForCreateRemedyRuleInput {
+	s.Label = v
+	return s
+}
+
+type LabelForCreateRemedyRuleInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s LabelForCreateRemedyRuleInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s LabelForCreateRemedyRuleInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *LabelForCreateRemedyRuleInput) SetKey(v string) *LabelForCreateRemedyRuleInput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *LabelForCreateRemedyRuleInput) SetValue(v string) *LabelForCreateRemedyRuleInput {
+	s.Value = &v
+	return s
+}
+
 type RemedyStrategyForCreateRemedyRuleInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	Config *ConfigForCreateRemedyRuleInput `type:"structure" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 }
@@ -245,6 +451,12 @@ func (s RemedyStrategyForCreateRemedyRuleInput) String() string {
 // GoString returns the string representation
 func (s RemedyStrategyForCreateRemedyRuleInput) GoString() string {
 	return s.String()
+}
+
+// SetConfig sets the Config field's value.
+func (s *RemedyStrategyForCreateRemedyRuleInput) SetConfig(v *ConfigForCreateRemedyRuleInput) *RemedyStrategyForCreateRemedyRuleInput {
+	s.Config = v
+	return s
 }
 
 // SetType sets the Type field's value.

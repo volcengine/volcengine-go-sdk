@@ -272,6 +272,8 @@ type ClusterConfigForListClustersOutput struct {
 
 	ApiServerPublicAccessEnabled *bool `type:"boolean" json:",omitempty"`
 
+	AutoUpgradeClusterLevel *bool `type:"boolean" json:",omitempty"`
+
 	IpFamily *string `type:"string" json:",omitempty" enum:"EnumOfIpFamilyForListClustersOutput"`
 
 	ResourcePublicAccessDefaultEnabled *bool `type:"boolean" json:",omitempty"`
@@ -308,6 +310,12 @@ func (s *ClusterConfigForListClustersOutput) SetApiServerPublicAccessConfig(v *A
 // SetApiServerPublicAccessEnabled sets the ApiServerPublicAccessEnabled field's value.
 func (s *ClusterConfigForListClustersOutput) SetApiServerPublicAccessEnabled(v bool) *ClusterConfigForListClustersOutput {
 	s.ApiServerPublicAccessEnabled = &v
+	return s
+}
+
+// SetAutoUpgradeClusterLevel sets the AutoUpgradeClusterLevel field's value.
+func (s *ClusterConfigForListClustersOutput) SetAutoUpgradeClusterLevel(v bool) *ClusterConfigForListClustersOutput {
+	s.AutoUpgradeClusterLevel = &v
 	return s
 }
 
@@ -986,6 +994,8 @@ type KubeApiServerConfigForListClustersOutput struct {
 
 	FeatureGates *FeatureGatesForListClustersOutput `type:"structure" json:",omitempty"`
 
+	GoawayChance *float64 `type:"double" json:",omitempty"`
+
 	RequestTimeout *string `type:"string" json:",omitempty"`
 }
 
@@ -1023,6 +1033,12 @@ func (s *KubeApiServerConfigForListClustersOutput) SetFeatureGates(v *FeatureGat
 	return s
 }
 
+// SetGoawayChance sets the GoawayChance field's value.
+func (s *KubeApiServerConfigForListClustersOutput) SetGoawayChance(v float64) *KubeApiServerConfigForListClustersOutput {
+	s.GoawayChance = &v
+	return s
+}
+
 // SetRequestTimeout sets the RequestTimeout field's value.
 func (s *KubeApiServerConfigForListClustersOutput) SetRequestTimeout(v string) *KubeApiServerConfigForListClustersOutput {
 	s.RequestTimeout = &v
@@ -1032,11 +1048,31 @@ func (s *KubeApiServerConfigForListClustersOutput) SetRequestTimeout(v string) *
 type KubeControllerManagerConfigForListClustersOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ConcurrentCronJobSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentEphemeralVolumeSyncs *int32 `type:"int32" json:",omitempty"`
+
 	ConcurrentHorizontalPodAutoscalerSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentJobSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentResourceQuotaSyncs *int32 `type:"int32" json:",omitempty"`
+
+	ConcurrentServiceAccountTokenSyncs *int32 `type:"int32" json:",omitempty"`
 
 	ConcurrentTTLAfterFinishedSyncs *int32 `type:"int32" json:",omitempty"`
 
+	EndpointSliceUpdatesBatchPeriod *string `type:"string" json:",omitempty"`
+
+	EndpointUpdatesBatchPeriod *string `type:"string" json:",omitempty"`
+
 	FeatureGates *ConvertFeatureGatesForListClustersOutput `type:"structure" json:",omitempty"`
+
+	HorizontalPodAutoscalerCpuInitializationPeriod *string `type:"string" json:",omitempty"`
+
+	HorizontalPodAutoscalerDownscaleStabilization *string `type:"string" json:",omitempty"`
+
+	HorizontalPodAutoscalerInitialReadinessDelay *string `type:"string" json:",omitempty"`
 
 	HorizontalPodAutoscalerSyncPeriod *string `type:"string" json:",omitempty"`
 
@@ -1051,6 +1087,10 @@ type KubeControllerManagerConfigForListClustersOutput struct {
 	NodeEvictionRate *float64 `type:"double" json:",omitempty"`
 
 	NodeMonitorGracePeriod *int32 `type:"int32" json:",omitempty"`
+
+	NodeStartupGracePeriod *string `type:"string" json:",omitempty"`
+
+	ResourceQuotaSyncPeriod *string `type:"string" json:",omitempty"`
 
 	SecondaryNodeEvictionRate *float64 `type:"double" json:",omitempty"`
 
@@ -1069,9 +1109,39 @@ func (s KubeControllerManagerConfigForListClustersOutput) GoString() string {
 	return s.String()
 }
 
+// SetConcurrentCronJobSyncs sets the ConcurrentCronJobSyncs field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetConcurrentCronJobSyncs(v int32) *KubeControllerManagerConfigForListClustersOutput {
+	s.ConcurrentCronJobSyncs = &v
+	return s
+}
+
+// SetConcurrentEphemeralVolumeSyncs sets the ConcurrentEphemeralVolumeSyncs field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetConcurrentEphemeralVolumeSyncs(v int32) *KubeControllerManagerConfigForListClustersOutput {
+	s.ConcurrentEphemeralVolumeSyncs = &v
+	return s
+}
+
 // SetConcurrentHorizontalPodAutoscalerSyncs sets the ConcurrentHorizontalPodAutoscalerSyncs field's value.
 func (s *KubeControllerManagerConfigForListClustersOutput) SetConcurrentHorizontalPodAutoscalerSyncs(v int32) *KubeControllerManagerConfigForListClustersOutput {
 	s.ConcurrentHorizontalPodAutoscalerSyncs = &v
+	return s
+}
+
+// SetConcurrentJobSyncs sets the ConcurrentJobSyncs field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetConcurrentJobSyncs(v int32) *KubeControllerManagerConfigForListClustersOutput {
+	s.ConcurrentJobSyncs = &v
+	return s
+}
+
+// SetConcurrentResourceQuotaSyncs sets the ConcurrentResourceQuotaSyncs field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetConcurrentResourceQuotaSyncs(v int32) *KubeControllerManagerConfigForListClustersOutput {
+	s.ConcurrentResourceQuotaSyncs = &v
+	return s
+}
+
+// SetConcurrentServiceAccountTokenSyncs sets the ConcurrentServiceAccountTokenSyncs field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetConcurrentServiceAccountTokenSyncs(v int32) *KubeControllerManagerConfigForListClustersOutput {
+	s.ConcurrentServiceAccountTokenSyncs = &v
 	return s
 }
 
@@ -1081,9 +1151,39 @@ func (s *KubeControllerManagerConfigForListClustersOutput) SetConcurrentTTLAfter
 	return s
 }
 
+// SetEndpointSliceUpdatesBatchPeriod sets the EndpointSliceUpdatesBatchPeriod field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetEndpointSliceUpdatesBatchPeriod(v string) *KubeControllerManagerConfigForListClustersOutput {
+	s.EndpointSliceUpdatesBatchPeriod = &v
+	return s
+}
+
+// SetEndpointUpdatesBatchPeriod sets the EndpointUpdatesBatchPeriod field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetEndpointUpdatesBatchPeriod(v string) *KubeControllerManagerConfigForListClustersOutput {
+	s.EndpointUpdatesBatchPeriod = &v
+	return s
+}
+
 // SetFeatureGates sets the FeatureGates field's value.
 func (s *KubeControllerManagerConfigForListClustersOutput) SetFeatureGates(v *ConvertFeatureGatesForListClustersOutput) *KubeControllerManagerConfigForListClustersOutput {
 	s.FeatureGates = v
+	return s
+}
+
+// SetHorizontalPodAutoscalerCpuInitializationPeriod sets the HorizontalPodAutoscalerCpuInitializationPeriod field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetHorizontalPodAutoscalerCpuInitializationPeriod(v string) *KubeControllerManagerConfigForListClustersOutput {
+	s.HorizontalPodAutoscalerCpuInitializationPeriod = &v
+	return s
+}
+
+// SetHorizontalPodAutoscalerDownscaleStabilization sets the HorizontalPodAutoscalerDownscaleStabilization field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetHorizontalPodAutoscalerDownscaleStabilization(v string) *KubeControllerManagerConfigForListClustersOutput {
+	s.HorizontalPodAutoscalerDownscaleStabilization = &v
+	return s
+}
+
+// SetHorizontalPodAutoscalerInitialReadinessDelay sets the HorizontalPodAutoscalerInitialReadinessDelay field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetHorizontalPodAutoscalerInitialReadinessDelay(v string) *KubeControllerManagerConfigForListClustersOutput {
+	s.HorizontalPodAutoscalerInitialReadinessDelay = &v
 	return s
 }
 
@@ -1126,6 +1226,18 @@ func (s *KubeControllerManagerConfigForListClustersOutput) SetNodeEvictionRate(v
 // SetNodeMonitorGracePeriod sets the NodeMonitorGracePeriod field's value.
 func (s *KubeControllerManagerConfigForListClustersOutput) SetNodeMonitorGracePeriod(v int32) *KubeControllerManagerConfigForListClustersOutput {
 	s.NodeMonitorGracePeriod = &v
+	return s
+}
+
+// SetNodeStartupGracePeriod sets the NodeStartupGracePeriod field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetNodeStartupGracePeriod(v string) *KubeControllerManagerConfigForListClustersOutput {
+	s.NodeStartupGracePeriod = &v
+	return s
+}
+
+// SetResourceQuotaSyncPeriod sets the ResourceQuotaSyncPeriod field's value.
+func (s *KubeControllerManagerConfigForListClustersOutput) SetResourceQuotaSyncPeriod(v string) *KubeControllerManagerConfigForListClustersOutput {
+	s.ResourceQuotaSyncPeriod = &v
 	return s
 }
 
@@ -2305,6 +2417,18 @@ const (
 
 	// EnumOfNameForListClustersOutputKubeInsights is a EnumOfNameForListClustersOutput enum value
 	EnumOfNameForListClustersOutputKubeInsights = "KubeInsights"
+
+	// EnumOfNameForListClustersOutputFsxSetController is a EnumOfNameForListClustersOutput enum value
+	EnumOfNameForListClustersOutputFsxSetController = "FsxSetController"
+
+	// EnumOfNameForListClustersOutputAlbIngressController is a EnumOfNameForListClustersOutput enum value
+	EnumOfNameForListClustersOutputAlbIngressController = "AlbIngressController"
+
+	// EnumOfNameForListClustersOutputKarpenter is a EnumOfNameForListClustersOutput enum value
+	EnumOfNameForListClustersOutputKarpenter = "Karpenter"
+
+	// EnumOfNameForListClustersOutputPodIdentityWebhook is a EnumOfNameForListClustersOutput enum value
+	EnumOfNameForListClustersOutputPodIdentityWebhook = "pod-identity-webhook"
 
 	// EnumOfNameForListClustersOutputKubeBrain is a EnumOfNameForListClustersOutput enum value
 	EnumOfNameForListClustersOutputKubeBrain = "KubeBrain"

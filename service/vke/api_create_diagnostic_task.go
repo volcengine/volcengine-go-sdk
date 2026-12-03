@@ -150,6 +150,8 @@ type CreateDiagnosticTaskInput struct {
 
 	Params []*ParamForCreateDiagnosticTaskInput `type:"list" json:",omitempty"`
 
+	RuleNames []*string `type:"list" json:",omitempty"`
+
 	TargetResources []*TargetResourceForCreateDiagnosticTaskInput `type:"list" json:",omitempty"`
 
 	// Type is a required field
@@ -188,6 +190,12 @@ func (s *CreateDiagnosticTaskInput) SetClientToken(v string) *CreateDiagnosticTa
 // SetParams sets the Params field's value.
 func (s *CreateDiagnosticTaskInput) SetParams(v []*ParamForCreateDiagnosticTaskInput) *CreateDiagnosticTaskInput {
 	s.Params = v
+	return s
+}
+
+// SetRuleNames sets the RuleNames field's value.
+func (s *CreateDiagnosticTaskInput) SetRuleNames(v []*string) *CreateDiagnosticTaskInput {
+	s.RuleNames = v
 	return s
 }
 

@@ -368,6 +368,8 @@ func (s *GetGMCSResourcePoolOutput) SetZoneId(v string) *GetGMCSResourcePoolOutp
 type ResourceForGetGMCSResourcePoolOutput struct {
 	_ struct{} `type:"structure"`
 
+	Allocated *float64 `type:"double"`
+
 	Basic *int64 `type:"int64"`
 
 	Capability *int64 `type:"int64"`
@@ -375,6 +377,8 @@ type ResourceForGetGMCSResourcePoolOutput struct {
 	Units *string `type:"string"`
 
 	Uri *string `type:"string"`
+
+	Used *float64 `type:"double"`
 }
 
 // String returns the string representation
@@ -385,6 +389,12 @@ func (s ResourceForGetGMCSResourcePoolOutput) String() string {
 // GoString returns the string representation
 func (s ResourceForGetGMCSResourcePoolOutput) GoString() string {
 	return s.String()
+}
+
+// SetAllocated sets the Allocated field's value.
+func (s *ResourceForGetGMCSResourcePoolOutput) SetAllocated(v float64) *ResourceForGetGMCSResourcePoolOutput {
+	s.Allocated = &v
+	return s
 }
 
 // SetBasic sets the Basic field's value.
@@ -408,6 +418,12 @@ func (s *ResourceForGetGMCSResourcePoolOutput) SetUnits(v string) *ResourceForGe
 // SetUri sets the Uri field's value.
 func (s *ResourceForGetGMCSResourcePoolOutput) SetUri(v string) *ResourceForGetGMCSResourcePoolOutput {
 	s.Uri = &v
+	return s
+}
+
+// SetUsed sets the Used field's value.
+func (s *ResourceForGetGMCSResourcePoolOutput) SetUsed(v float64) *ResourceForGetGMCSResourcePoolOutput {
+	s.Used = &v
 	return s
 }
 

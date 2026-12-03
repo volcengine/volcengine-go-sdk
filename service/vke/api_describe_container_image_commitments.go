@@ -200,9 +200,11 @@ func (s *ContainerImageCommitmentForDescribeContainerImageCommitmentsOutput) Set
 type DescribeContainerImageCommitmentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	InstanceId *string `type:"string" json:",omitempty"`
+
 	InstanceIds *string `type:"string" json:",omitempty"`
 
-	MaxResults *string `type:"string" json:",omitempty"`
+	MaxResults *int64 `type:"int64" json:",omitempty"`
 
 	NextToken *string `type:"string" json:",omitempty"`
 
@@ -221,6 +223,12 @@ func (s DescribeContainerImageCommitmentsInput) GoString() string {
 	return s.String()
 }
 
+// SetInstanceId sets the InstanceId field's value.
+func (s *DescribeContainerImageCommitmentsInput) SetInstanceId(v string) *DescribeContainerImageCommitmentsInput {
+	s.InstanceId = &v
+	return s
+}
+
 // SetInstanceIds sets the InstanceIds field's value.
 func (s *DescribeContainerImageCommitmentsInput) SetInstanceIds(v string) *DescribeContainerImageCommitmentsInput {
 	s.InstanceIds = &v
@@ -228,7 +236,7 @@ func (s *DescribeContainerImageCommitmentsInput) SetInstanceIds(v string) *Descr
 }
 
 // SetMaxResults sets the MaxResults field's value.
-func (s *DescribeContainerImageCommitmentsInput) SetMaxResults(v string) *DescribeContainerImageCommitmentsInput {
+func (s *DescribeContainerImageCommitmentsInput) SetMaxResults(v int64) *DescribeContainerImageCommitmentsInput {
 	s.MaxResults = &v
 	return s
 }

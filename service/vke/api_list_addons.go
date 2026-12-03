@@ -146,7 +146,7 @@ func (c *VKE) ListAddonsWithContext(ctx volcengine.Context, input *ListAddonsInp
 type ConditionForListAddonsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Type *string `type:"string" json:",omitempty"`
+	Type *string `type:"string" json:",omitempty" enum:"EnumOfTypeForListAddonsOutput"`
 }
 
 // String returns the string representation
@@ -458,7 +458,7 @@ type StatusForListAddonsOutput struct {
 
 	Conditions []*ConditionForListAddonsOutput `type:"list" json:",omitempty"`
 
-	Phase *string `type:"string" json:",omitempty"`
+	Phase *string `type:"string" json:",omitempty" enum:"EnumOfPhaseForListAddonsOutput"`
 }
 
 // String returns the string representation
@@ -571,4 +571,62 @@ const (
 
 	// EnumOfPhaseForListAddonsInputUpdating is a EnumOfPhaseForListAddonsInput enum value
 	EnumOfPhaseForListAddonsInputUpdating = "Updating"
+
+	// EnumOfPhaseForListAddonsInputNone is a EnumOfPhaseForListAddonsInput enum value
+	EnumOfPhaseForListAddonsInputNone = "None"
+)
+
+const (
+	// EnumOfPhaseForListAddonsOutputRunning is a EnumOfPhaseForListAddonsOutput enum value
+	EnumOfPhaseForListAddonsOutputRunning = "Running"
+
+	// EnumOfPhaseForListAddonsOutputFailed is a EnumOfPhaseForListAddonsOutput enum value
+	EnumOfPhaseForListAddonsOutputFailed = "Failed"
+
+	// EnumOfPhaseForListAddonsOutputCreating is a EnumOfPhaseForListAddonsOutput enum value
+	EnumOfPhaseForListAddonsOutputCreating = "Creating"
+
+	// EnumOfPhaseForListAddonsOutputDeleting is a EnumOfPhaseForListAddonsOutput enum value
+	EnumOfPhaseForListAddonsOutputDeleting = "Deleting"
+
+	// EnumOfPhaseForListAddonsOutputUpdating is a EnumOfPhaseForListAddonsOutput enum value
+	EnumOfPhaseForListAddonsOutputUpdating = "Updating"
+
+	// EnumOfPhaseForListAddonsOutputNone is a EnumOfPhaseForListAddonsOutput enum value
+	EnumOfPhaseForListAddonsOutputNone = "None"
+)
+
+const (
+	// EnumOfTypeForListAddonsOutputUnknown is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputUnknown = "Unknown"
+
+	// EnumOfTypeForListAddonsOutputClusterNotRunning is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputClusterNotRunning = "ClusterNotRunning"
+
+	// EnumOfTypeForListAddonsOutputCrashLoopBackOff is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputCrashLoopBackOff = "CrashLoopBackOff"
+
+	// EnumOfTypeForListAddonsOutputImagePullBackOff is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputImagePullBackOff = "ImagePullBackOff"
+
+	// EnumOfTypeForListAddonsOutputSchedulingFailed is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputSchedulingFailed = "SchedulingFailed"
+
+	// EnumOfTypeForListAddonsOutputNameConflict is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputNameConflict = "NameConflict"
+
+	// EnumOfTypeForListAddonsOutputResourceCleanupFailed is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputResourceCleanupFailed = "ResourceCleanupFailed"
+
+	// EnumOfTypeForListAddonsOutputClusterVersionUpgrading is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputClusterVersionUpgrading = "ClusterVersionUpgrading"
+
+	// EnumOfTypeForListAddonsOutputOk is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputOk = "Ok"
+
+	// EnumOfTypeForListAddonsOutputDegraded is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputDegraded = "Degraded"
+
+	// EnumOfTypeForListAddonsOutputProgressing is a EnumOfTypeForListAddonsOutput enum value
+	EnumOfTypeForListAddonsOutputProgressing = "Progressing"
 )

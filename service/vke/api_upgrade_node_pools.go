@@ -143,6 +143,36 @@ func (c *VKE) UpgradeNodePoolsWithContext(ctx volcengine.Context, input *Upgrade
 	return out, req.Send()
 }
 
+type GpuDriverConfigForUpgradeNodePoolsInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	GpuDriverVersion *string `type:"string" json:",omitempty"`
+
+	InstallGpuDriver *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s GpuDriverConfigForUpgradeNodePoolsInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s GpuDriverConfigForUpgradeNodePoolsInput) GoString() string {
+	return s.String()
+}
+
+// SetGpuDriverVersion sets the GpuDriverVersion field's value.
+func (s *GpuDriverConfigForUpgradeNodePoolsInput) SetGpuDriverVersion(v string) *GpuDriverConfigForUpgradeNodePoolsInput {
+	s.GpuDriverVersion = &v
+	return s
+}
+
+// SetInstallGpuDriver sets the InstallGpuDriver field's value.
+func (s *GpuDriverConfigForUpgradeNodePoolsInput) SetInstallGpuDriver(v bool) *GpuDriverConfigForUpgradeNodePoolsInput {
+	s.InstallGpuDriver = &v
+	return s
+}
+
 type NodePoolForUpgradeNodePoolsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -211,7 +241,11 @@ type UpgradeNodePoolsInput struct {
 	// ClusterId is a required field
 	ClusterId *string `type:"string" json:",omitempty" required:"true"`
 
+	GpuDriverConfig *GpuDriverConfigForUpgradeNodePoolsInput `type:"structure" json:",omitempty"`
+
 	IgnorePrecheckWarning *bool `type:"boolean" json:",omitempty"`
+
+	ImageId *string `type:"string" json:",omitempty"`
 
 	KubernetesVersion *string `type:"string" json:",omitempty"`
 
@@ -220,6 +254,8 @@ type UpgradeNodePoolsInput struct {
 	Operation *string `type:"string" json:",omitempty" enum:"EnumOfOperationForUpgradeNodePoolsInput"`
 
 	Runtime *RuntimeForUpgradeNodePoolsInput `type:"structure" json:",omitempty"`
+
+	Strategy *string `type:"string" json:",omitempty" enum:"EnumOfStrategyForUpgradeNodePoolsInput"`
 
 	UpgradePolicy *UpgradePolicyForUpgradeNodePoolsInput `type:"structure" json:",omitempty"`
 }
@@ -259,9 +295,21 @@ func (s *UpgradeNodePoolsInput) SetClusterId(v string) *UpgradeNodePoolsInput {
 	return s
 }
 
+// SetGpuDriverConfig sets the GpuDriverConfig field's value.
+func (s *UpgradeNodePoolsInput) SetGpuDriverConfig(v *GpuDriverConfigForUpgradeNodePoolsInput) *UpgradeNodePoolsInput {
+	s.GpuDriverConfig = v
+	return s
+}
+
 // SetIgnorePrecheckWarning sets the IgnorePrecheckWarning field's value.
 func (s *UpgradeNodePoolsInput) SetIgnorePrecheckWarning(v bool) *UpgradeNodePoolsInput {
 	s.IgnorePrecheckWarning = &v
+	return s
+}
+
+// SetImageId sets the ImageId field's value.
+func (s *UpgradeNodePoolsInput) SetImageId(v string) *UpgradeNodePoolsInput {
+	s.ImageId = &v
 	return s
 }
 
@@ -286,6 +334,12 @@ func (s *UpgradeNodePoolsInput) SetOperation(v string) *UpgradeNodePoolsInput {
 // SetRuntime sets the Runtime field's value.
 func (s *UpgradeNodePoolsInput) SetRuntime(v *RuntimeForUpgradeNodePoolsInput) *UpgradeNodePoolsInput {
 	s.Runtime = v
+	return s
+}
+
+// SetStrategy sets the Strategy field's value.
+func (s *UpgradeNodePoolsInput) SetStrategy(v string) *UpgradeNodePoolsInput {
+	s.Strategy = &v
 	return s
 }
 
@@ -322,9 +376,17 @@ func (s *UpgradeNodePoolsOutput) SetTaskId(v string) *UpgradeNodePoolsOutput {
 type UpgradePolicyForUpgradeNodePoolsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	BatchInterval *int32 `type:"int32" json:",omitempty"`
+
 	MaxFailed *int32 `type:"int32" json:",omitempty"`
 
+	MaxFailedPercentage *int32 `type:"int32" json:",omitempty"`
+
 	MaxUnavailable *int32 `type:"int32" json:",omitempty"`
+
+	MaxUnavailablePercentage *int32 `type:"int32" json:",omitempty"`
+
+	PausePolicy *string `type:"string" json:",omitempty" enum:"EnumOfPausePolicyForUpgradeNodePoolsInput"`
 }
 
 // String returns the string representation
@@ -337,15 +399,39 @@ func (s UpgradePolicyForUpgradeNodePoolsInput) GoString() string {
 	return s.String()
 }
 
+// SetBatchInterval sets the BatchInterval field's value.
+func (s *UpgradePolicyForUpgradeNodePoolsInput) SetBatchInterval(v int32) *UpgradePolicyForUpgradeNodePoolsInput {
+	s.BatchInterval = &v
+	return s
+}
+
 // SetMaxFailed sets the MaxFailed field's value.
 func (s *UpgradePolicyForUpgradeNodePoolsInput) SetMaxFailed(v int32) *UpgradePolicyForUpgradeNodePoolsInput {
 	s.MaxFailed = &v
 	return s
 }
 
+// SetMaxFailedPercentage sets the MaxFailedPercentage field's value.
+func (s *UpgradePolicyForUpgradeNodePoolsInput) SetMaxFailedPercentage(v int32) *UpgradePolicyForUpgradeNodePoolsInput {
+	s.MaxFailedPercentage = &v
+	return s
+}
+
 // SetMaxUnavailable sets the MaxUnavailable field's value.
 func (s *UpgradePolicyForUpgradeNodePoolsInput) SetMaxUnavailable(v int32) *UpgradePolicyForUpgradeNodePoolsInput {
 	s.MaxUnavailable = &v
+	return s
+}
+
+// SetMaxUnavailablePercentage sets the MaxUnavailablePercentage field's value.
+func (s *UpgradePolicyForUpgradeNodePoolsInput) SetMaxUnavailablePercentage(v int32) *UpgradePolicyForUpgradeNodePoolsInput {
+	s.MaxUnavailablePercentage = &v
+	return s
+}
+
+// SetPausePolicy sets the PausePolicy field's value.
+func (s *UpgradePolicyForUpgradeNodePoolsInput) SetPausePolicy(v string) *UpgradePolicyForUpgradeNodePoolsInput {
+	s.PausePolicy = &v
 	return s
 }
 
@@ -364,4 +450,23 @@ const (
 
 	// EnumOfOperationForUpgradeNodePoolsInputAbort is a EnumOfOperationForUpgradeNodePoolsInput enum value
 	EnumOfOperationForUpgradeNodePoolsInputAbort = "Abort"
+)
+
+const (
+	// EnumOfPausePolicyForUpgradeNodePoolsInputFirstBatch is a EnumOfPausePolicyForUpgradeNodePoolsInput enum value
+	EnumOfPausePolicyForUpgradeNodePoolsInputFirstBatch = "FirstBatch"
+
+	// EnumOfPausePolicyForUpgradeNodePoolsInputEveryBatch is a EnumOfPausePolicyForUpgradeNodePoolsInput enum value
+	EnumOfPausePolicyForUpgradeNodePoolsInputEveryBatch = "EveryBatch"
+
+	// EnumOfPausePolicyForUpgradeNodePoolsInputNotPause is a EnumOfPausePolicyForUpgradeNodePoolsInput enum value
+	EnumOfPausePolicyForUpgradeNodePoolsInputNotPause = "NotPause"
+)
+
+const (
+	// EnumOfStrategyForUpgradeNodePoolsInputInplace is a EnumOfStrategyForUpgradeNodePoolsInput enum value
+	EnumOfStrategyForUpgradeNodePoolsInputInplace = "Inplace"
+
+	// EnumOfStrategyForUpgradeNodePoolsInputReinstallation is a EnumOfStrategyForUpgradeNodePoolsInput enum value
+	EnumOfStrategyForUpgradeNodePoolsInputReinstallation = "Reinstallation"
 )

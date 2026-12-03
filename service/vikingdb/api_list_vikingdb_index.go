@@ -194,6 +194,8 @@ type IndexForListVikingdbIndexOutput struct {
 
 	IndexName *string `type:"string" json:",omitempty"`
 
+	JsonIndex []*JsonIndexForListVikingdbIndexOutput `type:"list" json:",omitempty"`
+
 	ProjectName *string `type:"string" json:",omitempty"`
 
 	ResourceId *string `type:"string" json:",omitempty"`
@@ -249,6 +251,12 @@ func (s *IndexForListVikingdbIndexOutput) SetIndexName(v string) *IndexForListVi
 	return s
 }
 
+// SetJsonIndex sets the JsonIndex field's value.
+func (s *IndexForListVikingdbIndexOutput) SetJsonIndex(v []*JsonIndexForListVikingdbIndexOutput) *IndexForListVikingdbIndexOutput {
+	s.JsonIndex = v
+	return s
+}
+
 // SetProjectName sets the ProjectName field's value.
 func (s *IndexForListVikingdbIndexOutput) SetProjectName(v string) *IndexForListVikingdbIndexOutput {
 	s.ProjectName = &v
@@ -288,6 +296,44 @@ func (s *IndexForListVikingdbIndexOutput) SetStatus(v string) *IndexForListVikin
 // SetVectorIndex sets the VectorIndex field's value.
 func (s *IndexForListVikingdbIndexOutput) SetVectorIndex(v *VectorIndexForListVikingdbIndexOutput) *IndexForListVikingdbIndexOutput {
 	s.VectorIndex = v
+	return s
+}
+
+type JsonIndexForListVikingdbIndexOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CastType *string `type:"string" json:",omitempty"`
+
+	FieldName *string `type:"string" json:",omitempty"`
+
+	JsonPath *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s JsonIndexForListVikingdbIndexOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s JsonIndexForListVikingdbIndexOutput) GoString() string {
+	return s.String()
+}
+
+// SetCastType sets the CastType field's value.
+func (s *JsonIndexForListVikingdbIndexOutput) SetCastType(v string) *JsonIndexForListVikingdbIndexOutput {
+	s.CastType = &v
+	return s
+}
+
+// SetFieldName sets the FieldName field's value.
+func (s *JsonIndexForListVikingdbIndexOutput) SetFieldName(v string) *JsonIndexForListVikingdbIndexOutput {
+	s.FieldName = &v
+	return s
+}
+
+// SetJsonPath sets the JsonPath field's value.
+func (s *JsonIndexForListVikingdbIndexOutput) SetJsonPath(v string) *JsonIndexForListVikingdbIndexOutput {
+	s.JsonPath = &v
 	return s
 }
 
@@ -602,6 +648,9 @@ const (
 
 	// EnumOfFieldTypeForListVikingdbIndexOutputListgeoPoint is a EnumOfFieldTypeForListVikingdbIndexOutput enum value
 	EnumOfFieldTypeForListVikingdbIndexOutputListgeoPoint = "list<geo_point>"
+
+	// EnumOfFieldTypeForListVikingdbIndexOutputJson is a EnumOfFieldTypeForListVikingdbIndexOutput enum value
+	EnumOfFieldTypeForListVikingdbIndexOutputJson = "json"
 )
 
 const (

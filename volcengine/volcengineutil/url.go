@@ -212,6 +212,7 @@ var defaultEndpoint = map[string]*ServiceEndpointInfo{
 	"inframanager":                {Service: "inframanager", IsGlobal: false},
 	"mse":                         {Service: "mse", IsGlobal: false},
 	"agentkit":                    {Service: "agentkit", IsGlobal: false},
+	"sandbox":                     {Service: "sandbox", IsGlobal: false},
 }
 
 func standardizeDomainServiceCode(serviceCode string) string {
