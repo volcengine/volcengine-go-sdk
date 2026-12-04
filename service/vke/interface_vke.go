@@ -518,6 +518,14 @@ type VKEAPI interface {
 	UpdateNodePoolConfigWithContext(volcengine.Context, *UpdateNodePoolConfigInput, ...request.Option) (*UpdateNodePoolConfigOutput, error)
 	UpdateNodePoolConfigRequest(*UpdateNodePoolConfigInput) (*request.Request, *UpdateNodePoolConfigOutput)
 
+	UpdateNodePoolNodesConfigCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateNodePoolNodesConfigCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateNodePoolNodesConfigCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateNodePoolNodesConfig(*UpdateNodePoolNodesConfigInput) (*UpdateNodePoolNodesConfigOutput, error)
+	UpdateNodePoolNodesConfigWithContext(volcengine.Context, *UpdateNodePoolNodesConfigInput, ...request.Option) (*UpdateNodePoolNodesConfigOutput, error)
+	UpdateNodePoolNodesConfigRequest(*UpdateNodePoolNodesConfigInput) (*request.Request, *UpdateNodePoolNodesConfigOutput)
+
 	UpdateRemedyRuleCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateRemedyRuleCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdateRemedyRuleCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
