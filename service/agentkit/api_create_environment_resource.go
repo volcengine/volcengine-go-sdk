@@ -787,6 +787,7 @@ func (s *EfsMountConfigForCreateEnvironmentResourceOutput) SetReadOnly(v bool) *
 
 type EnvVarsForCreateEnvironmentResourceInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -801,6 +802,7 @@ func (s EnvVarsForCreateEnvironmentResourceInput) GoString() string {
 
 type EnvVarsForCreateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -815,6 +817,7 @@ func (s EnvVarsForCreateEnvironmentResourceOutput) GoString() string {
 
 type EnvironmentForCreateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

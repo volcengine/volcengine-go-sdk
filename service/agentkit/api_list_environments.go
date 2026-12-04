@@ -421,6 +421,7 @@ func (s *EfsMountConfigForListEnvironmentsOutput) SetReadOnly(v bool) *EfsMountC
 
 type EnvVarsForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -435,6 +436,7 @@ func (s EnvVarsForListEnvironmentsOutput) GoString() string {
 
 type EnvironmentForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -512,7 +514,7 @@ type ItemForListEnvironmentsOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForListEnvironmentsOutput `type:"structure" json:",omitempty"`
+	Metadata *MetadataForListEnvironmentsOutput `type:"map" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -680,7 +682,7 @@ func (s *LifecycleForListEnvironmentsOutput) SetPreUp(v *PreUpForListEnvironment
 type ListEnvironmentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Filters []*FilterForListEnvironmentsInput `type:"list"`
+	Filters []*FilterForListEnvironmentsInput `type:"list" json:",omitempty"`
 
 	IncludeArchived *bool `type:"boolean" json:",omitempty"`
 
@@ -696,7 +698,7 @@ type ListEnvironmentsInput struct {
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
-	Type []*string `type:"list"`
+	Type []*string `type:"list" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -821,6 +823,7 @@ func (s *ListEnvironmentsOutput) SetTotalCount(v int64) *ListEnvironmentsOutput 
 
 type MetadataForListEnvironmentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -833,9 +836,7 @@ func (s MetadataForListEnvironmentsInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForListEnvironmentsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForListEnvironmentsOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForListEnvironmentsOutput) String() string {

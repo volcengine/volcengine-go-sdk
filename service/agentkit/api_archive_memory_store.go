@@ -182,7 +182,7 @@ func (s *ArchiveMemoryStoreInput) SetMemoryStoreId(v string) *ArchiveMemoryStore
 type ArchiveMemoryStoreOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -192,7 +192,7 @@ type ArchiveMemoryStoreOutput struct {
 
 	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForArchiveMemoryStoreOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForArchiveMemoryStoreOutput `type:"map" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -239,9 +239,9 @@ func (s *ArchiveMemoryStoreOutput) SetMemoryStoreId(v string) *ArchiveMemoryStor
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *ArchiveMemoryStoreOutput) SetMetadata(v *MetadataForArchiveMemoryStoreOutput) *ArchiveMemoryStoreOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -313,9 +313,7 @@ func (s *CredentialRefForArchiveMemoryStoreOutput) SetType(v string) *Credential
 	return s
 }
 
-type MetadataForArchiveMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForArchiveMemoryStoreOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForArchiveMemoryStoreOutput) String() string {

@@ -175,6 +175,7 @@ func (s *ChoiceForListSkillEvaluatorVersionsOutput) SetScore(v float64) *ChoiceF
 
 type EnvForListSkillEvaluatorVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

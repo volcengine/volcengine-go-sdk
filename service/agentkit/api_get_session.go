@@ -240,7 +240,7 @@ func (s *GetSessionInput) SetToolId(v string) *GetSessionInput {
 type GetSessionOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
@@ -254,7 +254,7 @@ type GetSessionOutput struct {
 
 	InternalEndpoint *string `type:"string" json:",omitempty"`
 
-	Metadata []*MetadataForGetSessionOutput `type:"list"`
+	ServiceMetadata []*MetadataForGetSessionOutput `type:"list" json:"Metadata"`
 
 	SessionId *string `type:"string" json:",omitempty"`
 
@@ -315,9 +315,9 @@ func (s *GetSessionOutput) SetInternalEndpoint(v string) *GetSessionOutput {
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *GetSessionOutput) SetMetadata(v []*MetadataForGetSessionOutput) *GetSessionOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 

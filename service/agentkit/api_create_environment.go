@@ -610,7 +610,7 @@ func (s *CreateEnvironmentInput) SetProjectName(v string) *CreateEnvironmentInpu
 type CreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -622,7 +622,7 @@ type CreateEnvironmentOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForCreateEnvironmentOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForCreateEnvironmentOutput `type:"map" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -679,9 +679,9 @@ func (s *CreateEnvironmentOutput) SetEnvironmentId(v string) *CreateEnvironmentO
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *CreateEnvironmentOutput) SetMetadata(v *MetadataForCreateEnvironmentOutput) *CreateEnvironmentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -939,6 +939,7 @@ func (s *EfsMountConfigForCreateEnvironmentOutput) SetReadOnly(v bool) *EfsMount
 
 type EnvVarsForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -953,6 +954,7 @@ func (s EnvVarsForCreateEnvironmentInput) GoString() string {
 
 type EnvVarsForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -967,6 +969,7 @@ func (s EnvVarsForCreateEnvironmentOutput) GoString() string {
 
 type EnvironmentForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -981,6 +984,7 @@ func (s EnvironmentForCreateEnvironmentInput) GoString() string {
 
 type EnvironmentForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1167,6 +1171,7 @@ func (s *LifecycleForCreateEnvironmentOutput) SetPreUp(v *PreUpForCreateEnvironm
 
 type MetadataForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1179,9 +1184,7 @@ func (s MetadataForCreateEnvironmentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForCreateEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForCreateEnvironmentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForCreateEnvironmentOutput) String() string {

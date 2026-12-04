@@ -575,6 +575,7 @@ func (s *EfsMountConfigForCreateEnvironmentWithImageBuildInput) SetReadOnly(v bo
 
 type EnvVarsForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -589,6 +590,7 @@ func (s EnvVarsForCreateEnvironmentWithImageBuildInput) GoString() string {
 
 type EnvironmentForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -693,6 +695,7 @@ func (s *LifecycleForCreateEnvironmentWithImageBuildInput) SetPreUp(v *PreUpForC
 
 type MetadataForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

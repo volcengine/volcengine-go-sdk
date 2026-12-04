@@ -190,7 +190,7 @@ func (s *ArchiveDeploymentInput) SetDeploymentId(v string) *ArchiveDeploymentInp
 type ArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -210,7 +210,7 @@ type ArchiveDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForArchiveDeploymentOutput `type:"list"`
 
-	Metadata *MetadataForArchiveDeploymentOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForArchiveDeploymentOutput `type:"map" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -299,9 +299,9 @@ func (s *ArchiveDeploymentOutput) SetInitialEvents(v []*InitialEventForArchiveDe
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *ArchiveDeploymentOutput) SetMetadata(v *MetadataForArchiveDeploymentOutput) *ArchiveDeploymentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -373,6 +373,7 @@ func (s *ArchiveDeploymentOutput) SetWorkspaceId(v string) *ArchiveDeploymentOut
 
 type InitialEventForArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -385,9 +386,7 @@ func (s InitialEventForArchiveDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForArchiveDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForArchiveDeploymentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForArchiveDeploymentOutput) String() string {
@@ -401,6 +400,7 @@ func (s MetadataForArchiveDeploymentOutput) GoString() string {
 
 type PausedReasonForArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

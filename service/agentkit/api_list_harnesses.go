@@ -145,6 +145,7 @@ func (c *AGENTKIT) ListHarnessesWithContext(ctx volcengine.Context, input *ListH
 
 type AdditionalFieldsForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -210,7 +211,7 @@ type ItemForListHarnessesOutput struct {
 
 	McpServers []*McpServerForListHarnessesOutput `type:"list"`
 
-	Metadata *MetadataForListHarnessesOutput `type:"structure" json:",omitempty"`
+	Metadata *MetadataForListHarnessesOutput `type:"map" json:",omitempty"`
 
 	Model *ModelForListHarnessesOutput `type:"structure" json:",omitempty"`
 
@@ -395,6 +396,7 @@ func (s *ItemForListHarnessesOutput) SetWorkspaceId(v string) *ItemForListHarnes
 
 type KnowledgeContextForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -410,7 +412,7 @@ func (s KnowledgeContextForListHarnessesOutput) GoString() string {
 type ListHarnessesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Filters []*FilterForListHarnessesInput `type:"list"`
+	Filters []*FilterForListHarnessesInput `type:"list" json:",omitempty"`
 
 	IncludeArchived *bool `type:"boolean" json:",omitempty"`
 
@@ -559,6 +561,7 @@ func (s *ListHarnessesOutput) SetTotalCount(v int64) *ListHarnessesOutput {
 
 type McpServerForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -573,6 +576,7 @@ func (s McpServerForListHarnessesOutput) GoString() string {
 
 type MetadataForListHarnessesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -585,9 +589,7 @@ func (s MetadataForListHarnessesInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForListHarnessesOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForListHarnessesOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForListHarnessesOutput) String() string {
@@ -601,6 +603,7 @@ func (s MetadataForListHarnessesOutput) GoString() string {
 
 type ModelForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -615,6 +618,7 @@ func (s ModelForListHarnessesOutput) GoString() string {
 
 type MultiAgentForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -629,6 +633,7 @@ func (s MultiAgentForListHarnessesOutput) GoString() string {
 
 type PayloadForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -643,6 +648,7 @@ func (s PayloadForListHarnessesOutput) GoString() string {
 
 type SkillForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -657,6 +663,7 @@ func (s SkillForListHarnessesOutput) GoString() string {
 
 type ToolForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

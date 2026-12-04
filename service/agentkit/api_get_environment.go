@@ -421,6 +421,7 @@ func (s *EfsMountConfigForGetEnvironmentOutput) SetReadOnly(v bool) *EfsMountCon
 
 type EnvVarsForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -435,6 +436,7 @@ func (s EnvVarsForGetEnvironmentOutput) GoString() string {
 
 type EnvironmentForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -486,7 +488,7 @@ func (s *GetEnvironmentInput) SetEnvironmentId(v string) *GetEnvironmentInput {
 type GetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -498,7 +500,7 @@ type GetEnvironmentOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForGetEnvironmentOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForGetEnvironmentOutput `type:"map" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -555,9 +557,9 @@ func (s *GetEnvironmentOutput) SetEnvironmentId(v string) *GetEnvironmentOutput 
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *GetEnvironmentOutput) SetMetadata(v *MetadataForGetEnvironmentOutput) *GetEnvironmentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -685,9 +687,7 @@ func (s *LifecycleForGetEnvironmentOutput) SetPreUp(v *PreUpForGetEnvironmentOut
 	return s
 }
 
-type MetadataForGetEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForGetEnvironmentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForGetEnvironmentOutput) String() string {

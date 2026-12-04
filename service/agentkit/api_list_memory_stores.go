@@ -192,7 +192,7 @@ type ItemForListMemoryStoresOutput struct {
 
 	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForListMemoryStoresOutput `type:"structure" json:",omitempty"`
+	Metadata *MetadataForListMemoryStoresOutput `type:"map" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -353,9 +353,7 @@ func (s *ListMemoryStoresOutput) SetNextToken(v string) *ListMemoryStoresOutput 
 	return s
 }
 
-type MetadataForListMemoryStoresOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForListMemoryStoresOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForListMemoryStoresOutput) String() string {
