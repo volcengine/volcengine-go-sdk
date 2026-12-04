@@ -145,6 +145,7 @@ func (c *AGENTKIT) ArchiveHarnessWithContext(ctx volcengine.Context, input *Arch
 
 type AdditionalFieldsForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -204,243 +205,7 @@ func (s *ArchiveHarnessInput) SetHarnessId(v string) *ArchiveHarnessInput {
 type ArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
-
-	ResponseMetadata *ResponseMetadataForArchiveHarnessOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForArchiveHarnessOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *ArchiveHarnessOutput) SetResponseMetadata(v *ResponseMetadataForArchiveHarnessOutput) *ArchiveHarnessOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *ArchiveHarnessOutput) SetResult(v *ResultForArchiveHarnessOutput) *ArchiveHarnessOutput {
-	s.Result = v
-	return s
-}
-
-type DataForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForArchiveHarnessOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForArchiveHarnessOutput) SetCode(v string) *ErrorForArchiveHarnessOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForArchiveHarnessOutput) SetData(v *DataForArchiveHarnessOutput) *ErrorForArchiveHarnessOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForArchiveHarnessOutput) SetHTTPCode(v int64) *ErrorForArchiveHarnessOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForArchiveHarnessOutput) SetMessage(v string) *ErrorForArchiveHarnessOutput {
-	s.Message = &v
-	return s
-}
-
-type KnowledgeContextForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s KnowledgeContextForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s KnowledgeContextForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type McpServerForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s McpServerForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s McpServerForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type MetadataForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s MetadataForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s MetadataForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type ModelForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ModelForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ModelForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type MultiAgentForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s MultiAgentForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s MultiAgentForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type PayloadForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s PayloadForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s PayloadForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type ResponseMetadataForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForArchiveHarnessOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForArchiveHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForArchiveHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForArchiveHarnessOutput) SetAction(v string) *ResponseMetadataForArchiveHarnessOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForArchiveHarnessOutput) SetError(v *ErrorForArchiveHarnessOutput) *ResponseMetadataForArchiveHarnessOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForArchiveHarnessOutput) SetRegion(v string) *ResponseMetadataForArchiveHarnessOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForArchiveHarnessOutput) SetRequestId(v string) *ResponseMetadataForArchiveHarnessOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForArchiveHarnessOutput) SetService(v string) *ResponseMetadataForArchiveHarnessOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForArchiveHarnessOutput) SetVersion(v string) *ResponseMetadataForArchiveHarnessOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForArchiveHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AdditionalFields *AdditionalFieldsForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -462,7 +227,7 @@ type ResultForArchiveHarnessOutput struct {
 
 	McpServers []*McpServerForArchiveHarnessOutput `type:"list"`
 
-	Metadata *MetadataForArchiveHarnessOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForArchiveHarnessOutput `type:"map" json:"Metadata,omitempty"`
 
 	Model *ModelForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -484,161 +249,257 @@ type ResultForArchiveHarnessOutput struct {
 
 	Tools []*ToolForArchiveHarnessOutput `type:"list"`
 
+	Type *string `type:"string" json:",omitempty"`
+
 	UpdatedAt *string `type:"string" json:",omitempty"`
 
 	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s ResultForArchiveHarnessOutput) String() string {
+func (s ArchiveHarnessOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ResultForArchiveHarnessOutput) GoString() string {
+func (s ArchiveHarnessOutput) GoString() string {
 	return s.String()
 }
 
 // SetAdditionalFields sets the AdditionalFields field's value.
-func (s *ResultForArchiveHarnessOutput) SetAdditionalFields(v *AdditionalFieldsForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetAdditionalFields(v *AdditionalFieldsForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.AdditionalFields = v
 	return s
 }
 
 // SetAgentLoop sets the AgentLoop field's value.
-func (s *ResultForArchiveHarnessOutput) SetAgentLoop(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetAgentLoop(v string) *ArchiveHarnessOutput {
 	s.AgentLoop = &v
 	return s
 }
 
 // SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForArchiveHarnessOutput) SetArchivedAt(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetArchivedAt(v string) *ArchiveHarnessOutput {
 	s.ArchivedAt = &v
 	return s
 }
 
 // SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForArchiveHarnessOutput) SetCreatedAt(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetCreatedAt(v string) *ArchiveHarnessOutput {
 	s.CreatedAt = &v
 	return s
 }
 
 // SetDescription sets the Description field's value.
-func (s *ResultForArchiveHarnessOutput) SetDescription(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetDescription(v string) *ArchiveHarnessOutput {
 	s.Description = &v
 	return s
 }
 
 // SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForArchiveHarnessOutput) SetEnvironmentId(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetEnvironmentId(v string) *ArchiveHarnessOutput {
 	s.EnvironmentId = &v
 	return s
 }
 
 // SetHarnessId sets the HarnessId field's value.
-func (s *ResultForArchiveHarnessOutput) SetHarnessId(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetHarnessId(v string) *ArchiveHarnessOutput {
 	s.HarnessId = &v
 	return s
 }
 
 // SetHarnessVersion sets the HarnessVersion field's value.
-func (s *ResultForArchiveHarnessOutput) SetHarnessVersion(v int64) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetHarnessVersion(v int64) *ArchiveHarnessOutput {
 	s.HarnessVersion = &v
 	return s
 }
 
 // SetKnowledgeContexts sets the KnowledgeContexts field's value.
-func (s *ResultForArchiveHarnessOutput) SetKnowledgeContexts(v []*KnowledgeContextForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetKnowledgeContexts(v []*KnowledgeContextForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.KnowledgeContexts = v
 	return s
 }
 
 // SetMcpServers sets the McpServers field's value.
-func (s *ResultForArchiveHarnessOutput) SetMcpServers(v []*McpServerForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetMcpServers(v []*McpServerForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.McpServers = v
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
-func (s *ResultForArchiveHarnessOutput) SetMetadata(v *MetadataForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
-	s.Metadata = v
+// SetMetadata sets the business ServiceMetadata field's value.
+func (s *ArchiveHarnessOutput) SetMetadata(v *MetadataForArchiveHarnessOutput) *ArchiveHarnessOutput {
+	s.ServiceMetadata = v
 	return s
 }
 
 // SetModel sets the Model field's value.
-func (s *ResultForArchiveHarnessOutput) SetModel(v *ModelForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetModel(v *ModelForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.Model = v
 	return s
 }
 
 // SetMultiAgent sets the MultiAgent field's value.
-func (s *ResultForArchiveHarnessOutput) SetMultiAgent(v *MultiAgentForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetMultiAgent(v *MultiAgentForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.MultiAgent = v
 	return s
 }
 
 // SetName sets the Name field's value.
-func (s *ResultForArchiveHarnessOutput) SetName(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetName(v string) *ArchiveHarnessOutput {
 	s.Name = &v
 	return s
 }
 
 // SetPayload sets the Payload field's value.
-func (s *ResultForArchiveHarnessOutput) SetPayload(v *PayloadForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetPayload(v *PayloadForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.Payload = v
 	return s
 }
 
 // SetRuntimeId sets the RuntimeId field's value.
-func (s *ResultForArchiveHarnessOutput) SetRuntimeId(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetRuntimeId(v string) *ArchiveHarnessOutput {
 	s.RuntimeId = &v
 	return s
 }
 
 // SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *ResultForArchiveHarnessOutput) SetRuntimeTemplateId(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetRuntimeTemplateId(v string) *ArchiveHarnessOutput {
 	s.RuntimeTemplateId = &v
 	return s
 }
 
 // SetSkills sets the Skills field's value.
-func (s *ResultForArchiveHarnessOutput) SetSkills(v []*SkillForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetSkills(v []*SkillForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.Skills = v
 	return s
 }
 
 // SetStatus sets the Status field's value.
-func (s *ResultForArchiveHarnessOutput) SetStatus(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetStatus(v string) *ArchiveHarnessOutput {
 	s.Status = &v
 	return s
 }
 
 // SetSystem sets the System field's value.
-func (s *ResultForArchiveHarnessOutput) SetSystem(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetSystem(v string) *ArchiveHarnessOutput {
 	s.System = &v
 	return s
 }
 
 // SetTools sets the Tools field's value.
-func (s *ResultForArchiveHarnessOutput) SetTools(v []*ToolForArchiveHarnessOutput) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetTools(v []*ToolForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.Tools = v
 	return s
 }
 
+// SetType sets the Type field's value.
+func (s *ArchiveHarnessOutput) SetType(v string) *ArchiveHarnessOutput {
+	s.Type = &v
+	return s
+}
+
 // SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForArchiveHarnessOutput) SetUpdatedAt(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetUpdatedAt(v string) *ArchiveHarnessOutput {
 	s.UpdatedAt = &v
 	return s
 }
 
 // SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForArchiveHarnessOutput) SetWorkspaceId(v string) *ResultForArchiveHarnessOutput {
+func (s *ArchiveHarnessOutput) SetWorkspaceId(v string) *ArchiveHarnessOutput {
 	s.WorkspaceId = &v
 	return s
 }
 
+type KnowledgeContextForArchiveHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s KnowledgeContextForArchiveHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s KnowledgeContextForArchiveHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type McpServerForArchiveHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s McpServerForArchiveHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s McpServerForArchiveHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type MetadataForArchiveHarnessOutput map[string]interface{}
+
+// String returns the string representation
+func (s MetadataForArchiveHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MetadataForArchiveHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type ModelForArchiveHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s ModelForArchiveHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ModelForArchiveHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type MultiAgentForArchiveHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s MultiAgentForArchiveHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MultiAgentForArchiveHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type PayloadForArchiveHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s PayloadForArchiveHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PayloadForArchiveHarnessOutput) GoString() string {
+	return s.String()
+}
+
 type SkillForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -653,6 +514,7 @@ func (s SkillForArchiveHarnessOutput) GoString() string {
 
 type ToolForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

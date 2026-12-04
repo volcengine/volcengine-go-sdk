@@ -238,6 +238,8 @@ type AuthorizerForGetMCPToolsetOutput struct {
 
 	CustomJwtAuthorizer *CustomJwtAuthorizerForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
 
+	IdentityAuthorizer *IdentityAuthorizerForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
+
 	KeyAuth *KeyAuthForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
 }
 
@@ -257,9 +259,113 @@ func (s *AuthorizerForGetMCPToolsetOutput) SetCustomJwtAuthorizer(v *CustomJwtAu
 	return s
 }
 
+// SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
+func (s *AuthorizerForGetMCPToolsetOutput) SetIdentityAuthorizer(v *IdentityAuthorizerForGetMCPToolsetOutput) *AuthorizerForGetMCPToolsetOutput {
+	s.IdentityAuthorizer = v
+	return s
+}
+
 // SetKeyAuth sets the KeyAuth field's value.
 func (s *AuthorizerForGetMCPToolsetOutput) SetKeyAuth(v *KeyAuthForGetMCPToolsetOutput) *AuthorizerForGetMCPToolsetOutput {
 	s.KeyAuth = v
+	return s
+}
+
+type ConvertApiKeyForGetMCPToolsetOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertApiKeyForGetMCPToolsetOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertApiKeyForGetMCPToolsetOutput) GoString() string {
+	return s.String()
+}
+
+// SetName sets the Name field's value.
+func (s *ConvertApiKeyForGetMCPToolsetOutput) SetName(v string) *ConvertApiKeyForGetMCPToolsetOutput {
+	s.Name = &v
+	return s
+}
+
+type ConvertAuthorizerForGetMCPToolsetOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CustomJwtAuthorizer *CustomJwtAuthorizerForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
+
+	IdentityAuthorizer *IdentityAuthorizerForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
+
+	KeyAuth *ConvertKeyAuthForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertAuthorizerForGetMCPToolsetOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertAuthorizerForGetMCPToolsetOutput) GoString() string {
+	return s.String()
+}
+
+// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
+func (s *ConvertAuthorizerForGetMCPToolsetOutput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForGetMCPToolsetOutput) *ConvertAuthorizerForGetMCPToolsetOutput {
+	s.CustomJwtAuthorizer = v
+	return s
+}
+
+// SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
+func (s *ConvertAuthorizerForGetMCPToolsetOutput) SetIdentityAuthorizer(v *IdentityAuthorizerForGetMCPToolsetOutput) *ConvertAuthorizerForGetMCPToolsetOutput {
+	s.IdentityAuthorizer = v
+	return s
+}
+
+// SetKeyAuth sets the KeyAuth field's value.
+func (s *ConvertAuthorizerForGetMCPToolsetOutput) SetKeyAuth(v *ConvertKeyAuthForGetMCPToolsetOutput) *ConvertAuthorizerForGetMCPToolsetOutput {
+	s.KeyAuth = v
+	return s
+}
+
+type ConvertKeyAuthForGetMCPToolsetOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ApiKeyLocation *string `type:"string" json:",omitempty"`
+
+	ApiKeys []*ConvertApiKeyForGetMCPToolsetOutput `type:"list"`
+
+	Parameter *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertKeyAuthForGetMCPToolsetOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertKeyAuthForGetMCPToolsetOutput) GoString() string {
+	return s.String()
+}
+
+// SetApiKeyLocation sets the ApiKeyLocation field's value.
+func (s *ConvertKeyAuthForGetMCPToolsetOutput) SetApiKeyLocation(v string) *ConvertKeyAuthForGetMCPToolsetOutput {
+	s.ApiKeyLocation = &v
+	return s
+}
+
+// SetApiKeys sets the ApiKeys field's value.
+func (s *ConvertKeyAuthForGetMCPToolsetOutput) SetApiKeys(v []*ConvertApiKeyForGetMCPToolsetOutput) *ConvertKeyAuthForGetMCPToolsetOutput {
+	s.ApiKeys = v
+	return s
+}
+
+// SetParameter sets the Parameter field's value.
+func (s *ConvertKeyAuthForGetMCPToolsetOutput) SetParameter(v string) *ConvertKeyAuthForGetMCPToolsetOutput {
+	s.Parameter = &v
 	return s
 }
 
@@ -364,6 +470,66 @@ func (s *GetMCPToolsetOutput) SetMCPToolset(v *MCPToolsetForGetMCPToolsetOutput)
 	return s
 }
 
+type IdentityAuthorizerForGetMCPToolsetOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CredentialProviderName *string `type:"string" json:",omitempty"`
+
+	ProviderType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s IdentityAuthorizerForGetMCPToolsetOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s IdentityAuthorizerForGetMCPToolsetOutput) GoString() string {
+	return s.String()
+}
+
+// SetCredentialProviderName sets the CredentialProviderName field's value.
+func (s *IdentityAuthorizerForGetMCPToolsetOutput) SetCredentialProviderName(v string) *IdentityAuthorizerForGetMCPToolsetOutput {
+	s.CredentialProviderName = &v
+	return s
+}
+
+// SetProviderType sets the ProviderType field's value.
+func (s *IdentityAuthorizerForGetMCPToolsetOutput) SetProviderType(v string) *IdentityAuthorizerForGetMCPToolsetOutput {
+	s.ProviderType = &v
+	return s
+}
+
+type InboundAuthorizerConfigurationForGetMCPToolsetOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Authorizer *ConvertAuthorizerForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
+
+	AuthorizerType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s InboundAuthorizerConfigurationForGetMCPToolsetOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InboundAuthorizerConfigurationForGetMCPToolsetOutput) GoString() string {
+	return s.String()
+}
+
+// SetAuthorizer sets the Authorizer field's value.
+func (s *InboundAuthorizerConfigurationForGetMCPToolsetOutput) SetAuthorizer(v *ConvertAuthorizerForGetMCPToolsetOutput) *InboundAuthorizerConfigurationForGetMCPToolsetOutput {
+	s.Authorizer = v
+	return s
+}
+
+// SetAuthorizerType sets the AuthorizerType field's value.
+func (s *InboundAuthorizerConfigurationForGetMCPToolsetOutput) SetAuthorizerType(v string) *InboundAuthorizerConfigurationForGetMCPToolsetOutput {
+	s.AuthorizerType = &v
+	return s
+}
+
 type KeyAuthForGetMCPToolsetOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -405,7 +571,19 @@ func (s *KeyAuthForGetMCPToolsetOutput) SetParameter(v string) *KeyAuthForGetMCP
 type MCPServiceForGetMCPToolsetOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	BackendType *string `type:"string" json:",omitempty"`
+
+	CanDelete *bool `type:"boolean" json:",omitempty"`
+
 	CreatedAt *string `type:"string" json:",omitempty"`
+
+	GatewayInstanceId *string `type:"string" json:",omitempty"`
+
+	GatewayMode *string `type:"string" json:",omitempty"`
+
+	GatewayType *string `type:"string" json:",omitempty"`
+
+	InboundAuthorizerConfiguration *InboundAuthorizerConfigurationForGetMCPToolsetOutput `type:"structure" json:",omitempty"`
 
 	IsAllTools *bool `type:"boolean" json:",omitempty"`
 
@@ -428,6 +606,8 @@ type MCPServiceForGetMCPToolsetOutput struct {
 	Tags []*TagForGetMCPToolsetOutput `type:"list"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -440,9 +620,45 @@ func (s MCPServiceForGetMCPToolsetOutput) GoString() string {
 	return s.String()
 }
 
+// SetBackendType sets the BackendType field's value.
+func (s *MCPServiceForGetMCPToolsetOutput) SetBackendType(v string) *MCPServiceForGetMCPToolsetOutput {
+	s.BackendType = &v
+	return s
+}
+
+// SetCanDelete sets the CanDelete field's value.
+func (s *MCPServiceForGetMCPToolsetOutput) SetCanDelete(v bool) *MCPServiceForGetMCPToolsetOutput {
+	s.CanDelete = &v
+	return s
+}
+
 // SetCreatedAt sets the CreatedAt field's value.
 func (s *MCPServiceForGetMCPToolsetOutput) SetCreatedAt(v string) *MCPServiceForGetMCPToolsetOutput {
 	s.CreatedAt = &v
+	return s
+}
+
+// SetGatewayInstanceId sets the GatewayInstanceId field's value.
+func (s *MCPServiceForGetMCPToolsetOutput) SetGatewayInstanceId(v string) *MCPServiceForGetMCPToolsetOutput {
+	s.GatewayInstanceId = &v
+	return s
+}
+
+// SetGatewayMode sets the GatewayMode field's value.
+func (s *MCPServiceForGetMCPToolsetOutput) SetGatewayMode(v string) *MCPServiceForGetMCPToolsetOutput {
+	s.GatewayMode = &v
+	return s
+}
+
+// SetGatewayType sets the GatewayType field's value.
+func (s *MCPServiceForGetMCPToolsetOutput) SetGatewayType(v string) *MCPServiceForGetMCPToolsetOutput {
+	s.GatewayType = &v
+	return s
+}
+
+// SetInboundAuthorizerConfiguration sets the InboundAuthorizerConfiguration field's value.
+func (s *MCPServiceForGetMCPToolsetOutput) SetInboundAuthorizerConfiguration(v *InboundAuthorizerConfigurationForGetMCPToolsetOutput) *MCPServiceForGetMCPToolsetOutput {
+	s.InboundAuthorizerConfiguration = v
 	return s
 }
 
@@ -509,6 +725,12 @@ func (s *MCPServiceForGetMCPToolsetOutput) SetTags(v []*TagForGetMCPToolsetOutpu
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *MCPServiceForGetMCPToolsetOutput) SetUpdatedAt(v string) *MCPServiceForGetMCPToolsetOutput {
 	s.UpdatedAt = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *MCPServiceForGetMCPToolsetOutput) SetWorkspaceId(v string) *MCPServiceForGetMCPToolsetOutput {
+	s.WorkspaceId = &v
 	return s
 }
 
@@ -771,6 +993,8 @@ func (s *TagForGetMCPToolsetOutput) SetValue(v string) *TagForGetMCPToolsetOutpu
 type VpcConfigurationForGetMCPToolsetOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	SecurityGroupIds []*string `type:"list"`
+
 	SubnetIds []*string `type:"list"`
 
 	VpcId *string `type:"string" json:",omitempty"`
@@ -784,6 +1008,12 @@ func (s VpcConfigurationForGetMCPToolsetOutput) String() string {
 // GoString returns the string representation
 func (s VpcConfigurationForGetMCPToolsetOutput) GoString() string {
 	return s.String()
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *VpcConfigurationForGetMCPToolsetOutput) SetSecurityGroupIds(v []*string) *VpcConfigurationForGetMCPToolsetOutput {
+	s.SecurityGroupIds = v
+	return s
 }
 
 // SetSubnetIds sets the SubnetIds field's value.

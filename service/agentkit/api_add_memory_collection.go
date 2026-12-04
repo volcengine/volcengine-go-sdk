@@ -228,6 +228,8 @@ type CollectionForAddMemoryCollectionInput struct {
 	ProviderCollectionId *string `type:"string" required:"true"`
 
 	ProviderType *string `type:"string"`
+
+	Region *string `type:"string"`
 }
 
 // String returns the string representation
@@ -280,6 +282,12 @@ func (s *CollectionForAddMemoryCollectionInput) SetProviderCollectionId(v string
 // SetProviderType sets the ProviderType field's value.
 func (s *CollectionForAddMemoryCollectionInput) SetProviderType(v string) *CollectionForAddMemoryCollectionInput {
 	s.ProviderType = &v
+	return s
+}
+
+// SetRegion sets the Region field's value.
+func (s *CollectionForAddMemoryCollectionInput) SetRegion(v string) *CollectionForAddMemoryCollectionInput {
+	s.Region = &v
 	return s
 }
 

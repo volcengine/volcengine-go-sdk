@@ -143,20 +143,6 @@ func (c *AGENTKIT) DeleteEnvironmentWithContext(ctx volcengine.Context, input *D
 	return out, req.Send()
 }
 
-type DataForDeleteEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForDeleteEnvironmentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForDeleteEnvironmentOutput) GoString() string {
-	return s.String()
-}
-
 type DeleteEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -206,9 +192,9 @@ type DeleteEnvironmentOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForDeleteEnvironmentOutput `type:"structure" json:",omitempty"`
+	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	Result *ResultForDeleteEnvironmentOutput `type:"structure" json:",omitempty"`
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -221,152 +207,14 @@ func (s DeleteEnvironmentOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *DeleteEnvironmentOutput) SetResponseMetadata(v *ResponseMetadataForDeleteEnvironmentOutput) *DeleteEnvironmentOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *DeleteEnvironmentOutput) SetResult(v *ResultForDeleteEnvironmentOutput) *DeleteEnvironmentOutput {
-	s.Result = v
-	return s
-}
-
-type ErrorForDeleteEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForDeleteEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForDeleteEnvironmentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForDeleteEnvironmentOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForDeleteEnvironmentOutput) SetCode(v string) *ErrorForDeleteEnvironmentOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForDeleteEnvironmentOutput) SetData(v *DataForDeleteEnvironmentOutput) *ErrorForDeleteEnvironmentOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForDeleteEnvironmentOutput) SetHTTPCode(v int64) *ErrorForDeleteEnvironmentOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForDeleteEnvironmentOutput) SetMessage(v string) *ErrorForDeleteEnvironmentOutput {
-	s.Message = &v
-	return s
-}
-
-type ResponseMetadataForDeleteEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForDeleteEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForDeleteEnvironmentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForDeleteEnvironmentOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForDeleteEnvironmentOutput) SetAction(v string) *ResponseMetadataForDeleteEnvironmentOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForDeleteEnvironmentOutput) SetError(v *ErrorForDeleteEnvironmentOutput) *ResponseMetadataForDeleteEnvironmentOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForDeleteEnvironmentOutput) SetRegion(v string) *ResponseMetadataForDeleteEnvironmentOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForDeleteEnvironmentOutput) SetRequestId(v string) *ResponseMetadataForDeleteEnvironmentOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForDeleteEnvironmentOutput) SetService(v string) *ResponseMetadataForDeleteEnvironmentOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForDeleteEnvironmentOutput) SetVersion(v string) *ResponseMetadataForDeleteEnvironmentOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForDeleteEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	EnvironmentId *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForDeleteEnvironmentOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForDeleteEnvironmentOutput) GoString() string {
-	return s.String()
-}
-
 // SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForDeleteEnvironmentOutput) SetEnvironmentId(v string) *ResultForDeleteEnvironmentOutput {
+func (s *DeleteEnvironmentOutput) SetEnvironmentId(v string) *DeleteEnvironmentOutput {
 	s.EnvironmentId = &v
 	return s
 }
 
 // SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForDeleteEnvironmentOutput) SetWorkspaceId(v string) *ResultForDeleteEnvironmentOutput {
+func (s *DeleteEnvironmentOutput) SetWorkspaceId(v string) *DeleteEnvironmentOutput {
 	s.WorkspaceId = &v
 	return s
 }

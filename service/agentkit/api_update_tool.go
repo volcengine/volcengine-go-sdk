@@ -171,6 +171,28 @@ func (s *CredentialsForUpdateToolInput) SetSecretAccessKey(v string) *Credential
 	return s
 }
 
+type DnsConfigForUpdateToolInput struct {
+	_ struct{} `type:"structure"`
+
+	Nameservers []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s DnsConfigForUpdateToolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigForUpdateToolInput) GoString() string {
+	return s.String()
+}
+
+// SetNameservers sets the Nameservers field's value.
+func (s *DnsConfigForUpdateToolInput) SetNameservers(v []*string) *DnsConfigForUpdateToolInput {
+	s.Nameservers = v
+	return s
+}
+
 type EnvForUpdateToolInput struct {
 	_ struct{} `type:"structure"`
 
@@ -332,7 +354,13 @@ type UpdateToolInput struct {
 
 	Description *string `max:"200" type:"string"`
 
+	DiskMB *int32 `min:"10240" max:"40960" type:"int32"`
+
+	DnsConfig *DnsConfigForUpdateToolInput `type:"structure"`
+
 	EnableE2B *bool `type:"boolean"`
+
+	EnableEfs *bool `type:"boolean"`
 
 	EnableMcp *bool `type:"boolean"`
 
@@ -343,6 +371,10 @@ type UpdateToolInput struct {
 	IdleInstance *int32 `type:"int32"`
 
 	ImageUrl *string `type:"string"`
+
+	LarkAppId *string `type:"string"`
+
+	LarkAppSecret *string `type:"string"`
 
 	MaxInstance *int32 `type:"int32"`
 
@@ -358,6 +390,8 @@ type UpdateToolInput struct {
 	ToolType *string `type:"string"`
 
 	TosMountConfig *TosMountConfigForUpdateToolInput `type:"structure"`
+
+	UseCodingPlan *bool `type:"boolean"`
 }
 
 // String returns the string representation
@@ -375,6 +409,12 @@ func (s *UpdateToolInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "UpdateToolInput"}
 	if s.Description != nil && len(*s.Description) > 200 {
 		invalidParams.Add(request.NewErrParamMaxLen("Description", 200, *s.Description))
+	}
+	if s.DiskMB != nil && *s.DiskMB < 10240 {
+		invalidParams.Add(request.NewErrParamMinValue("DiskMB", 10240))
+	}
+	if s.DiskMB != nil && *s.DiskMB > 40960 {
+		invalidParams.Add(request.NewErrParamMaxValue("DiskMB", 40960))
 	}
 	if s.ModelAgentName != nil && len(*s.ModelAgentName) > 255 {
 		invalidParams.Add(request.NewErrParamMaxLen("ModelAgentName", 255, *s.ModelAgentName))
@@ -423,9 +463,27 @@ func (s *UpdateToolInput) SetDescription(v string) *UpdateToolInput {
 	return s
 }
 
+// SetDiskMB sets the DiskMB field's value.
+func (s *UpdateToolInput) SetDiskMB(v int32) *UpdateToolInput {
+	s.DiskMB = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *UpdateToolInput) SetDnsConfig(v *DnsConfigForUpdateToolInput) *UpdateToolInput {
+	s.DnsConfig = v
+	return s
+}
+
 // SetEnableE2B sets the EnableE2B field's value.
 func (s *UpdateToolInput) SetEnableE2B(v bool) *UpdateToolInput {
 	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *UpdateToolInput) SetEnableEfs(v bool) *UpdateToolInput {
+	s.EnableEfs = &v
 	return s
 }
 
@@ -456,6 +514,18 @@ func (s *UpdateToolInput) SetIdleInstance(v int32) *UpdateToolInput {
 // SetImageUrl sets the ImageUrl field's value.
 func (s *UpdateToolInput) SetImageUrl(v string) *UpdateToolInput {
 	s.ImageUrl = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *UpdateToolInput) SetLarkAppId(v string) *UpdateToolInput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetLarkAppSecret sets the LarkAppSecret field's value.
+func (s *UpdateToolInput) SetLarkAppSecret(v string) *UpdateToolInput {
+	s.LarkAppSecret = &v
 	return s
 }
 
@@ -498,6 +568,12 @@ func (s *UpdateToolInput) SetToolType(v string) *UpdateToolInput {
 // SetTosMountConfig sets the TosMountConfig field's value.
 func (s *UpdateToolInput) SetTosMountConfig(v *TosMountConfigForUpdateToolInput) *UpdateToolInput {
 	s.TosMountConfig = v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *UpdateToolInput) SetUseCodingPlan(v bool) *UpdateToolInput {
+	s.UseCodingPlan = &v
 	return s
 }
 

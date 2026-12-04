@@ -143,44 +143,9 @@ func (c *AGENTKIT) GetDeploymentRunWithContext(ctx volcengine.Context, input *Ge
 	return out, req.Send()
 }
 
-type AgentForGetDeploymentRunOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s AgentForGetDeploymentRunOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AgentForGetDeploymentRunOutput) GoString() string {
-	return s.String()
-}
-
-type DataForGetDeploymentRunOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForGetDeploymentRunOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForGetDeploymentRunOutput) GoString() string {
-	return s.String()
-}
-
 type ErrorForGetDeploymentRunOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForGetDeploymentRunOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -193,37 +158,11 @@ func (s ErrorForGetDeploymentRunOutput) GoString() string {
 	return s.String()
 }
 
-// SetCode sets the Code field's value.
-func (s *ErrorForGetDeploymentRunOutput) SetCode(v string) *ErrorForGetDeploymentRunOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForGetDeploymentRunOutput) SetData(v *DataForGetDeploymentRunOutput) *ErrorForGetDeploymentRunOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForGetDeploymentRunOutput) SetHTTPCode(v int64) *ErrorForGetDeploymentRunOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForGetDeploymentRunOutput) SetMessage(v string) *ErrorForGetDeploymentRunOutput {
-	s.Message = &v
-	return s
-}
-
 type GetDeploymentRunInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	// DeploymentRunId is a required field
 	DeploymentRunId *string `type:"string" json:",omitempty" required:"true"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -255,110 +194,14 @@ func (s *GetDeploymentRunInput) SetDeploymentRunId(v string) *GetDeploymentRunIn
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *GetDeploymentRunInput) SetWorkspaceId(v string) *GetDeploymentRunInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type GetDeploymentRunOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForGetDeploymentRunOutput `type:"structure" json:",omitempty"`
+	AgentID *string `type:"string" json:",omitempty"`
 
-	Result *ResultForGetDeploymentRunOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s GetDeploymentRunOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s GetDeploymentRunOutput) GoString() string {
-	return s.String()
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *GetDeploymentRunOutput) SetResponseMetadata(v *ResponseMetadataForGetDeploymentRunOutput) *GetDeploymentRunOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *GetDeploymentRunOutput) SetResult(v *ResultForGetDeploymentRunOutput) *GetDeploymentRunOutput {
-	s.Result = v
-	return s
-}
-
-type ResponseMetadataForGetDeploymentRunOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForGetDeploymentRunOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForGetDeploymentRunOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForGetDeploymentRunOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForGetDeploymentRunOutput) SetAction(v string) *ResponseMetadataForGetDeploymentRunOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForGetDeploymentRunOutput) SetError(v *ErrorForGetDeploymentRunOutput) *ResponseMetadataForGetDeploymentRunOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForGetDeploymentRunOutput) SetRegion(v string) *ResponseMetadataForGetDeploymentRunOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForGetDeploymentRunOutput) SetRequestId(v string) *ResponseMetadataForGetDeploymentRunOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForGetDeploymentRunOutput) SetService(v string) *ResponseMetadataForGetDeploymentRunOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForGetDeploymentRunOutput) SetVersion(v string) *ResponseMetadataForGetDeploymentRunOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForGetDeploymentRunOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Agent *AgentForGetDeploymentRunOutput `type:"structure" json:",omitempty"`
+	AgentVersion *int64 `type:"int64" json:",omitempty"`
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
@@ -376,65 +219,72 @@ type ResultForGetDeploymentRunOutput struct {
 }
 
 // String returns the string representation
-func (s ResultForGetDeploymentRunOutput) String() string {
+func (s GetDeploymentRunOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ResultForGetDeploymentRunOutput) GoString() string {
+func (s GetDeploymentRunOutput) GoString() string {
 	return s.String()
 }
 
-// SetAgent sets the Agent field's value.
-func (s *ResultForGetDeploymentRunOutput) SetAgent(v *AgentForGetDeploymentRunOutput) *ResultForGetDeploymentRunOutput {
-	s.Agent = v
+// SetAgentID sets the AgentID field's value.
+func (s *GetDeploymentRunOutput) SetAgentID(v string) *GetDeploymentRunOutput {
+	s.AgentID = &v
+	return s
+}
+
+// SetAgentVersion sets the AgentVersion field's value.
+func (s *GetDeploymentRunOutput) SetAgentVersion(v int64) *GetDeploymentRunOutput {
+	s.AgentVersion = &v
 	return s
 }
 
 // SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForGetDeploymentRunOutput) SetCreatedAt(v string) *ResultForGetDeploymentRunOutput {
+func (s *GetDeploymentRunOutput) SetCreatedAt(v string) *GetDeploymentRunOutput {
 	s.CreatedAt = &v
 	return s
 }
 
 // SetDeploymentId sets the DeploymentId field's value.
-func (s *ResultForGetDeploymentRunOutput) SetDeploymentId(v string) *ResultForGetDeploymentRunOutput {
+func (s *GetDeploymentRunOutput) SetDeploymentId(v string) *GetDeploymentRunOutput {
 	s.DeploymentId = &v
 	return s
 }
 
 // SetDeploymentRunId sets the DeploymentRunId field's value.
-func (s *ResultForGetDeploymentRunOutput) SetDeploymentRunId(v string) *ResultForGetDeploymentRunOutput {
+func (s *GetDeploymentRunOutput) SetDeploymentRunId(v string) *GetDeploymentRunOutput {
 	s.DeploymentRunId = &v
 	return s
 }
 
 // SetError sets the Error field's value.
-func (s *ResultForGetDeploymentRunOutput) SetError(v *ErrorForGetDeploymentRunOutput) *ResultForGetDeploymentRunOutput {
+func (s *GetDeploymentRunOutput) SetError(v *ErrorForGetDeploymentRunOutput) *GetDeploymentRunOutput {
 	s.Error = v
 	return s
 }
 
 // SetSessionId sets the SessionId field's value.
-func (s *ResultForGetDeploymentRunOutput) SetSessionId(v string) *ResultForGetDeploymentRunOutput {
+func (s *GetDeploymentRunOutput) SetSessionId(v string) *GetDeploymentRunOutput {
 	s.SessionId = &v
 	return s
 }
 
 // SetTriggerContext sets the TriggerContext field's value.
-func (s *ResultForGetDeploymentRunOutput) SetTriggerContext(v *TriggerContextForGetDeploymentRunOutput) *ResultForGetDeploymentRunOutput {
+func (s *GetDeploymentRunOutput) SetTriggerContext(v *TriggerContextForGetDeploymentRunOutput) *GetDeploymentRunOutput {
 	s.TriggerContext = v
 	return s
 }
 
 // SetType sets the Type field's value.
-func (s *ResultForGetDeploymentRunOutput) SetType(v string) *ResultForGetDeploymentRunOutput {
+func (s *GetDeploymentRunOutput) SetType(v string) *GetDeploymentRunOutput {
 	s.Type = &v
 	return s
 }
 
 type TriggerContextForGetDeploymentRunOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

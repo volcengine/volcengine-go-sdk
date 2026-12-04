@@ -143,8 +143,46 @@ func (c *AGENTKIT) CreateRuntimeTemplateWithContext(ctx volcengine.Context, inpu
 	return out, req.Send()
 }
 
+type AuthorizerConfigurationForCreateRuntimeTemplateInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CustomJwtAuthorizer *CustomJwtAuthorizerForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
+
+	KeyAuth *KeyAuthForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s AuthorizerConfigurationForCreateRuntimeTemplateInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AuthorizerConfigurationForCreateRuntimeTemplateInput) GoString() string {
+	return s.String()
+}
+
+// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
+func (s *AuthorizerConfigurationForCreateRuntimeTemplateInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForCreateRuntimeTemplateInput) *AuthorizerConfigurationForCreateRuntimeTemplateInput {
+	s.CustomJwtAuthorizer = v
+	return s
+}
+
+// SetKeyAuth sets the KeyAuth field's value.
+func (s *AuthorizerConfigurationForCreateRuntimeTemplateInput) SetKeyAuth(v *KeyAuthForCreateRuntimeTemplateInput) *AuthorizerConfigurationForCreateRuntimeTemplateInput {
+	s.KeyAuth = v
+	return s
+}
+
 type CreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	AgentSpaceId *string `type:"string" json:",omitempty"`
+
+	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
+
+	ArtifactType *string `type:"string" json:",omitempty"`
+
+	AuthorizerConfiguration *AuthorizerConfigurationForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
 
 	ClientToken *string `type:"string" json:",omitempty"`
 
@@ -152,14 +190,36 @@ type CreateRuntimeTemplateInput struct {
 
 	Envs *EnvsForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
 
+	GatewayInstanceId *string `type:"string" json:",omitempty"`
+
+	GatewayMode *string `type:"string" json:",omitempty"`
+
 	ImageUrl *string `type:"string" json:",omitempty"`
 
+	KnowledgeId *string `type:"string" json:",omitempty"`
+
+	LatencySec *int64 `type:"int64" json:",omitempty"`
+
+	LlmshieldAppId *string `type:"string" json:",omitempty"`
+
+	MCPToolsetId *string `type:"string" json:",omitempty"`
+
+	MaxConcurrency *int64 `type:"int64" json:",omitempty"`
+
+	MemoryId *string `type:"string" json:",omitempty"`
+
 	Meta *MetaForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
+
+	ModelAgentName *string `type:"string" json:",omitempty"`
 
 	// Name is a required field
 	Name *string `type:"string" json:",omitempty" required:"true"`
 
 	NetworkConfiguration *NetworkConfigurationForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
+
+	ProjectName *string `type:"string" json:",omitempty"`
+
+	RequestModifierConfig *RequestModifierConfigForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
 
 	Resources *ResourcesForCreateRuntimeTemplateInput `type:"structure" json:",omitempty"`
 
@@ -170,7 +230,9 @@ type CreateRuntimeTemplateInput struct {
 
 	SessionStoreId *string `type:"string" json:",omitempty"`
 
-	WorkspaceId *string `type:"string" json:",omitempty"`
+	Tags []*TagForCreateRuntimeTemplateInput `type:"list"`
+
+	ToolId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -199,6 +261,30 @@ func (s *CreateRuntimeTemplateInput) Validate() error {
 	return nil
 }
 
+// SetAgentSpaceId sets the AgentSpaceId field's value.
+func (s *CreateRuntimeTemplateInput) SetAgentSpaceId(v string) *CreateRuntimeTemplateInput {
+	s.AgentSpaceId = &v
+	return s
+}
+
+// SetApmplusEnable sets the ApmplusEnable field's value.
+func (s *CreateRuntimeTemplateInput) SetApmplusEnable(v bool) *CreateRuntimeTemplateInput {
+	s.ApmplusEnable = &v
+	return s
+}
+
+// SetArtifactType sets the ArtifactType field's value.
+func (s *CreateRuntimeTemplateInput) SetArtifactType(v string) *CreateRuntimeTemplateInput {
+	s.ArtifactType = &v
+	return s
+}
+
+// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
+func (s *CreateRuntimeTemplateInput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForCreateRuntimeTemplateInput) *CreateRuntimeTemplateInput {
+	s.AuthorizerConfiguration = v
+	return s
+}
+
 // SetClientToken sets the ClientToken field's value.
 func (s *CreateRuntimeTemplateInput) SetClientToken(v string) *CreateRuntimeTemplateInput {
 	s.ClientToken = &v
@@ -217,15 +303,69 @@ func (s *CreateRuntimeTemplateInput) SetEnvs(v *EnvsForCreateRuntimeTemplateInpu
 	return s
 }
 
+// SetGatewayInstanceId sets the GatewayInstanceId field's value.
+func (s *CreateRuntimeTemplateInput) SetGatewayInstanceId(v string) *CreateRuntimeTemplateInput {
+	s.GatewayInstanceId = &v
+	return s
+}
+
+// SetGatewayMode sets the GatewayMode field's value.
+func (s *CreateRuntimeTemplateInput) SetGatewayMode(v string) *CreateRuntimeTemplateInput {
+	s.GatewayMode = &v
+	return s
+}
+
 // SetImageUrl sets the ImageUrl field's value.
 func (s *CreateRuntimeTemplateInput) SetImageUrl(v string) *CreateRuntimeTemplateInput {
 	s.ImageUrl = &v
 	return s
 }
 
+// SetKnowledgeId sets the KnowledgeId field's value.
+func (s *CreateRuntimeTemplateInput) SetKnowledgeId(v string) *CreateRuntimeTemplateInput {
+	s.KnowledgeId = &v
+	return s
+}
+
+// SetLatencySec sets the LatencySec field's value.
+func (s *CreateRuntimeTemplateInput) SetLatencySec(v int64) *CreateRuntimeTemplateInput {
+	s.LatencySec = &v
+	return s
+}
+
+// SetLlmshieldAppId sets the LlmshieldAppId field's value.
+func (s *CreateRuntimeTemplateInput) SetLlmshieldAppId(v string) *CreateRuntimeTemplateInput {
+	s.LlmshieldAppId = &v
+	return s
+}
+
+// SetMCPToolsetId sets the MCPToolsetId field's value.
+func (s *CreateRuntimeTemplateInput) SetMCPToolsetId(v string) *CreateRuntimeTemplateInput {
+	s.MCPToolsetId = &v
+	return s
+}
+
+// SetMaxConcurrency sets the MaxConcurrency field's value.
+func (s *CreateRuntimeTemplateInput) SetMaxConcurrency(v int64) *CreateRuntimeTemplateInput {
+	s.MaxConcurrency = &v
+	return s
+}
+
+// SetMemoryId sets the MemoryId field's value.
+func (s *CreateRuntimeTemplateInput) SetMemoryId(v string) *CreateRuntimeTemplateInput {
+	s.MemoryId = &v
+	return s
+}
+
 // SetMeta sets the Meta field's value.
 func (s *CreateRuntimeTemplateInput) SetMeta(v *MetaForCreateRuntimeTemplateInput) *CreateRuntimeTemplateInput {
 	s.Meta = v
+	return s
+}
+
+// SetModelAgentName sets the ModelAgentName field's value.
+func (s *CreateRuntimeTemplateInput) SetModelAgentName(v string) *CreateRuntimeTemplateInput {
+	s.ModelAgentName = &v
 	return s
 }
 
@@ -238,6 +378,18 @@ func (s *CreateRuntimeTemplateInput) SetName(v string) *CreateRuntimeTemplateInp
 // SetNetworkConfiguration sets the NetworkConfiguration field's value.
 func (s *CreateRuntimeTemplateInput) SetNetworkConfiguration(v *NetworkConfigurationForCreateRuntimeTemplateInput) *CreateRuntimeTemplateInput {
 	s.NetworkConfiguration = v
+	return s
+}
+
+// SetProjectName sets the ProjectName field's value.
+func (s *CreateRuntimeTemplateInput) SetProjectName(v string) *CreateRuntimeTemplateInput {
+	s.ProjectName = &v
+	return s
+}
+
+// SetRequestModifierConfig sets the RequestModifierConfig field's value.
+func (s *CreateRuntimeTemplateInput) SetRequestModifierConfig(v *RequestModifierConfigForCreateRuntimeTemplateInput) *CreateRuntimeTemplateInput {
+	s.RequestModifierConfig = v
 	return s
 }
 
@@ -265,9 +417,15 @@ func (s *CreateRuntimeTemplateInput) SetSessionStoreId(v string) *CreateRuntimeT
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *CreateRuntimeTemplateInput) SetWorkspaceId(v string) *CreateRuntimeTemplateInput {
-	s.WorkspaceId = &v
+// SetTags sets the Tags field's value.
+func (s *CreateRuntimeTemplateInput) SetTags(v []*TagForCreateRuntimeTemplateInput) *CreateRuntimeTemplateInput {
+	s.Tags = v
+	return s
+}
+
+// SetToolId sets the ToolId field's value.
+func (s *CreateRuntimeTemplateInput) SetToolId(v string) *CreateRuntimeTemplateInput {
+	s.ToolId = &v
 	return s
 }
 
@@ -276,9 +434,7 @@ type CreateRuntimeTemplateOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForCreateRuntimeTemplateOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForCreateRuntimeTemplateOutput `type:"structure" json:",omitempty"`
+	RuntimeId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -291,34 +447,45 @@ func (s CreateRuntimeTemplateOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateRuntimeTemplateOutput) SetResponseMetadata(v *ResponseMetadataForCreateRuntimeTemplateOutput) *CreateRuntimeTemplateOutput {
-	s.ResponseMetadata = v
+// SetRuntimeId sets the RuntimeId field's value.
+func (s *CreateRuntimeTemplateOutput) SetRuntimeId(v string) *CreateRuntimeTemplateOutput {
+	s.RuntimeId = &v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *CreateRuntimeTemplateOutput) SetResult(v *ResultForCreateRuntimeTemplateOutput) *CreateRuntimeTemplateOutput {
-	s.Result = v
-	return s
-}
-
-type DataForCreateRuntimeTemplateOutput struct {
+type CustomJwtAuthorizerForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	AllowedClients []*string `type:"list"`
+
+	DiscoveryUrl *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s DataForCreateRuntimeTemplateOutput) String() string {
+func (s CustomJwtAuthorizerForCreateRuntimeTemplateInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s DataForCreateRuntimeTemplateOutput) GoString() string {
+func (s CustomJwtAuthorizerForCreateRuntimeTemplateInput) GoString() string {
 	return s.String()
+}
+
+// SetAllowedClients sets the AllowedClients field's value.
+func (s *CustomJwtAuthorizerForCreateRuntimeTemplateInput) SetAllowedClients(v []*string) *CustomJwtAuthorizerForCreateRuntimeTemplateInput {
+	s.AllowedClients = v
+	return s
+}
+
+// SetDiscoveryUrl sets the DiscoveryUrl field's value.
+func (s *CustomJwtAuthorizerForCreateRuntimeTemplateInput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForCreateRuntimeTemplateInput {
+	s.DiscoveryUrl = &v
+	return s
 }
 
 type EnvsForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -331,54 +498,39 @@ func (s EnvsForCreateRuntimeTemplateInput) GoString() string {
 	return s.String()
 }
 
-type ErrorForCreateRuntimeTemplateOutput struct {
+type KeyAuthForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Code *string `type:"string" json:",omitempty"`
+	ApiKeyLocation *string `type:"string" json:",omitempty"`
 
-	Data *DataForCreateRuntimeTemplateOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
+	ApiKeyName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s ErrorForCreateRuntimeTemplateOutput) String() string {
+func (s KeyAuthForCreateRuntimeTemplateInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ErrorForCreateRuntimeTemplateOutput) GoString() string {
+func (s KeyAuthForCreateRuntimeTemplateInput) GoString() string {
 	return s.String()
 }
 
-// SetCode sets the Code field's value.
-func (s *ErrorForCreateRuntimeTemplateOutput) SetCode(v string) *ErrorForCreateRuntimeTemplateOutput {
-	s.Code = &v
+// SetApiKeyLocation sets the ApiKeyLocation field's value.
+func (s *KeyAuthForCreateRuntimeTemplateInput) SetApiKeyLocation(v string) *KeyAuthForCreateRuntimeTemplateInput {
+	s.ApiKeyLocation = &v
 	return s
 }
 
-// SetData sets the Data field's value.
-func (s *ErrorForCreateRuntimeTemplateOutput) SetData(v *DataForCreateRuntimeTemplateOutput) *ErrorForCreateRuntimeTemplateOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForCreateRuntimeTemplateOutput) SetHTTPCode(v int64) *ErrorForCreateRuntimeTemplateOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreateRuntimeTemplateOutput) SetMessage(v string) *ErrorForCreateRuntimeTemplateOutput {
-	s.Message = &v
+// SetApiKeyName sets the ApiKeyName field's value.
+func (s *KeyAuthForCreateRuntimeTemplateInput) SetApiKeyName(v string) *KeyAuthForCreateRuntimeTemplateInput {
+	s.ApiKeyName = &v
 	return s
 }
 
 type MetaForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -429,6 +581,36 @@ func (s *NetworkConfigurationForCreateRuntimeTemplateInput) SetVpcConfiguration(
 	return s
 }
 
+type RequestModifierConfigForCreateRuntimeTemplateInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	FunctionId *string `type:"string" json:",omitempty"`
+
+	Path *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s RequestModifierConfigForCreateRuntimeTemplateInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s RequestModifierConfigForCreateRuntimeTemplateInput) GoString() string {
+	return s.String()
+}
+
+// SetFunctionId sets the FunctionId field's value.
+func (s *RequestModifierConfigForCreateRuntimeTemplateInput) SetFunctionId(v string) *RequestModifierConfigForCreateRuntimeTemplateInput {
+	s.FunctionId = &v
+	return s
+}
+
+// SetPath sets the Path field's value.
+func (s *RequestModifierConfigForCreateRuntimeTemplateInput) SetPath(v string) *RequestModifierConfigForCreateRuntimeTemplateInput {
+	s.Path = &v
+	return s
+}
+
 type ResourcesForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -475,90 +657,6 @@ func (s *ResourcesForCreateRuntimeTemplateInput) SetMinReplicas(v int64) *Resour
 	return s
 }
 
-type ResponseMetadataForCreateRuntimeTemplateOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateRuntimeTemplateOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateRuntimeTemplateOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateRuntimeTemplateOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateRuntimeTemplateOutput) SetAction(v string) *ResponseMetadataForCreateRuntimeTemplateOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateRuntimeTemplateOutput) SetError(v *ErrorForCreateRuntimeTemplateOutput) *ResponseMetadataForCreateRuntimeTemplateOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateRuntimeTemplateOutput) SetRegion(v string) *ResponseMetadataForCreateRuntimeTemplateOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateRuntimeTemplateOutput) SetRequestId(v string) *ResponseMetadataForCreateRuntimeTemplateOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateRuntimeTemplateOutput) SetService(v string) *ResponseMetadataForCreateRuntimeTemplateOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateRuntimeTemplateOutput) SetVersion(v string) *ResponseMetadataForCreateRuntimeTemplateOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateRuntimeTemplateOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	RuntimeId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForCreateRuntimeTemplateOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForCreateRuntimeTemplateOutput) GoString() string {
-	return s.String()
-}
-
-// SetRuntimeId sets the RuntimeId field's value.
-func (s *ResultForCreateRuntimeTemplateOutput) SetRuntimeId(v string) *ResultForCreateRuntimeTemplateOutput {
-	s.RuntimeId = &v
-	return s
-}
-
 type RuntimeForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -586,6 +684,36 @@ func (s *RuntimeForCreateRuntimeTemplateInput) SetPort(v int64) *RuntimeForCreat
 // SetStartCommand sets the StartCommand field's value.
 func (s *RuntimeForCreateRuntimeTemplateInput) SetStartCommand(v string) *RuntimeForCreateRuntimeTemplateInput {
 	s.StartCommand = &v
+	return s
+}
+
+type TagForCreateRuntimeTemplateInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForCreateRuntimeTemplateInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForCreateRuntimeTemplateInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForCreateRuntimeTemplateInput) SetKey(v string) *TagForCreateRuntimeTemplateInput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForCreateRuntimeTemplateInput) SetValue(v string) *TagForCreateRuntimeTemplateInput {
+	s.Value = &v
 	return s
 }
 

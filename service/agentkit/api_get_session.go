@@ -146,6 +146,8 @@ func (c *AGENTKIT) GetSessionWithContext(ctx volcengine.Context, input *GetSessi
 type EfsMountConfigForGetSessionOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	FilespaceId *string `type:"string" json:",omitempty"`
+
 	FilespaceName *string `type:"string" json:",omitempty"`
 
 	LocalMountPath *string `type:"string" json:",omitempty"`
@@ -161,6 +163,12 @@ func (s EfsMountConfigForGetSessionOutput) String() string {
 // GoString returns the string representation
 func (s EfsMountConfigForGetSessionOutput) GoString() string {
 	return s.String()
+}
+
+// SetFilespaceId sets the FilespaceId field's value.
+func (s *EfsMountConfigForGetSessionOutput) SetFilespaceId(v string) *EfsMountConfigForGetSessionOutput {
+	s.FilespaceId = &v
+	return s
 }
 
 // SetFilespaceName sets the FilespaceName field's value.
@@ -232,7 +240,7 @@ func (s *GetSessionInput) SetToolId(v string) *GetSessionInput {
 type GetSessionOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
@@ -246,7 +254,7 @@ type GetSessionOutput struct {
 
 	InternalEndpoint *string `type:"string" json:",omitempty"`
 
-	Name *string `type:"string" json:",omitempty"`
+	ServiceMetadata []*MetadataForGetSessionOutput `type:"list" json:"Metadata"`
 
 	SessionId *string `type:"string" json:",omitempty"`
 
@@ -307,9 +315,9 @@ func (s *GetSessionOutput) SetInternalEndpoint(v string) *GetSessionOutput {
 	return s
 }
 
-// SetName sets the Name field's value.
-func (s *GetSessionOutput) SetName(v string) *GetSessionOutput {
-	s.Name = &v
+// SetMetadata sets the business ServiceMetadata field's value.
+func (s *GetSessionOutput) SetMetadata(v []*MetadataForGetSessionOutput) *GetSessionOutput {
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -346,6 +354,44 @@ func (s *GetSessionOutput) SetTosMountPoints(v []*TosMountPointForGetSessionOutp
 // SetUserSessionId sets the UserSessionId field's value.
 func (s *GetSessionOutput) SetUserSessionId(v string) *GetSessionOutput {
 	s.UserSessionId = &v
+	return s
+}
+
+type MetadataForGetSessionOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s MetadataForGetSessionOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MetadataForGetSessionOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *MetadataForGetSessionOutput) SetKey(v string) *MetadataForGetSessionOutput {
+	s.Key = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *MetadataForGetSessionOutput) SetType(v string) *MetadataForGetSessionOutput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *MetadataForGetSessionOutput) SetValue(v string) *MetadataForGetSessionOutput {
+	s.Value = &v
 	return s
 }
 

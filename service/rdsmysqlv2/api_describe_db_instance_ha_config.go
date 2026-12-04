@@ -143,6 +143,60 @@ func (c *RDSMYSQLV2) DescribeDBInstanceHAConfigWithContext(ctx volcengine.Contex
 	return out, req.Send()
 }
 
+type AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CronAutoScalingSpecRules []*CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput `type:"list" json:",omitempty"`
+
+	ExpandObservableAutoScalingSpecRules []*ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput `type:"list" json:",omitempty"`
+
+	LatestExpandTime *string `type:"string" json:",omitempty"`
+
+	ReduceObservableAutoScalingSpecRules []*ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput `type:"list" json:",omitempty"`
+
+	SupportCloudDiskAutoScaling *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetCronAutoScalingSpecRules sets the CronAutoScalingSpecRules field's value.
+func (s *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) SetCronAutoScalingSpecRules(v []*CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput {
+	s.CronAutoScalingSpecRules = v
+	return s
+}
+
+// SetExpandObservableAutoScalingSpecRules sets the ExpandObservableAutoScalingSpecRules field's value.
+func (s *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) SetExpandObservableAutoScalingSpecRules(v []*ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput {
+	s.ExpandObservableAutoScalingSpecRules = v
+	return s
+}
+
+// SetLatestExpandTime sets the LatestExpandTime field's value.
+func (s *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) SetLatestExpandTime(v string) *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput {
+	s.LatestExpandTime = &v
+	return s
+}
+
+// SetReduceObservableAutoScalingSpecRules sets the ReduceObservableAutoScalingSpecRules field's value.
+func (s *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) SetReduceObservableAutoScalingSpecRules(v []*ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput {
+	s.ReduceObservableAutoScalingSpecRules = v
+	return s
+}
+
+// SetSupportCloudDiskAutoScaling sets the SupportCloudDiskAutoScaling field's value.
+func (s *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) SetSupportCloudDiskAutoScaling(v bool) *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput {
+	s.SupportCloudDiskAutoScaling = &v
+	return s
+}
+
 type AutoStorageScalingConfigForDescribeDBInstanceHAConfigOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -189,6 +243,92 @@ func (s *AutoStorageScalingConfigForDescribeDBInstanceHAConfigOutput) SetStorage
 	return s
 }
 
+type CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CyclePeriod *string `type:"string" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	ExpandTime *ExpandTimeForDescribeDBInstanceHAConfigOutput `type:"structure" json:",omitempty"`
+
+	NodeIdsToOriginalSpec *NodeIdsToOriginalSpecForDescribeDBInstanceHAConfigOutput `type:"structure" json:",omitempty"`
+
+	NodeIdsToSpec *NodeIdsToSpecForDescribeDBInstanceHAConfigOutput `type:"structure" json:",omitempty"`
+
+	ReduceTime *ReduceTimeForDescribeDBInstanceHAConfigOutput `type:"structure" json:",omitempty"`
+
+	RuleBeginTime *string `type:"string" json:",omitempty"`
+
+	RuleEndTime *string `type:"string" json:",omitempty"`
+
+	RuleId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetCyclePeriod sets the CyclePeriod field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetCyclePeriod(v string) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.CyclePeriod = &v
+	return s
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetEnabled(v bool) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.Enabled = &v
+	return s
+}
+
+// SetExpandTime sets the ExpandTime field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetExpandTime(v *ExpandTimeForDescribeDBInstanceHAConfigOutput) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.ExpandTime = v
+	return s
+}
+
+// SetNodeIdsToOriginalSpec sets the NodeIdsToOriginalSpec field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetNodeIdsToOriginalSpec(v *NodeIdsToOriginalSpecForDescribeDBInstanceHAConfigOutput) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.NodeIdsToOriginalSpec = v
+	return s
+}
+
+// SetNodeIdsToSpec sets the NodeIdsToSpec field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetNodeIdsToSpec(v *NodeIdsToSpecForDescribeDBInstanceHAConfigOutput) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.NodeIdsToSpec = v
+	return s
+}
+
+// SetReduceTime sets the ReduceTime field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetReduceTime(v *ReduceTimeForDescribeDBInstanceHAConfigOutput) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.ReduceTime = v
+	return s
+}
+
+// SetRuleBeginTime sets the RuleBeginTime field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetRuleBeginTime(v string) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.RuleBeginTime = &v
+	return s
+}
+
+// SetRuleEndTime sets the RuleEndTime field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetRuleEndTime(v string) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.RuleEndTime = &v
+	return s
+}
+
+// SetRuleId sets the RuleId field's value.
+func (s *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetRuleId(v string) *CronAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.RuleId = &v
+	return s
+}
+
 type DescribeDBInstanceHAConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -230,6 +370,8 @@ type DescribeDBInstanceHAConfigOutput struct {
 
 	Metadata *response.ResponseMetadata
 
+	AutoSpecScalingConfig *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput `type:"structure" json:",omitempty"`
+
 	AutoStorageScalingConfig *AutoStorageScalingConfigForDescribeDBInstanceHAConfigOutput `type:"structure" json:",omitempty"`
 
 	DataSyncMode *string `type:"string" json:",omitempty"`
@@ -247,6 +389,12 @@ func (s DescribeDBInstanceHAConfigOutput) GoString() string {
 	return s.String()
 }
 
+// SetAutoSpecScalingConfig sets the AutoSpecScalingConfig field's value.
+func (s *DescribeDBInstanceHAConfigOutput) SetAutoSpecScalingConfig(v *AutoSpecScalingConfigForDescribeDBInstanceHAConfigOutput) *DescribeDBInstanceHAConfigOutput {
+	s.AutoSpecScalingConfig = v
+	return s
+}
+
 // SetAutoStorageScalingConfig sets the AutoStorageScalingConfig field's value.
 func (s *DescribeDBInstanceHAConfigOutput) SetAutoStorageScalingConfig(v *AutoStorageScalingConfigForDescribeDBInstanceHAConfigOutput) *DescribeDBInstanceHAConfigOutput {
 	s.AutoStorageScalingConfig = v
@@ -262,6 +410,122 @@ func (s *DescribeDBInstanceHAConfigOutput) SetDataSyncMode(v string) *DescribeDB
 // SetNodes sets the Nodes field's value.
 func (s *DescribeDBInstanceHAConfigOutput) SetNodes(v []*NodeForDescribeDBInstanceHAConfigOutput) *DescribeDBInstanceHAConfigOutput {
 	s.Nodes = v
+	return s
+}
+
+type ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	ExcludeNodeIds []*string `type:"list" json:",omitempty"`
+
+	ObservationTimeDuration *int32 `type:"int32" json:",omitempty"`
+
+	RuleId *string `type:"string" json:",omitempty"`
+
+	RuleType *string `type:"string" json:",omitempty"`
+
+	StopToSpec *string `type:"string" json:",omitempty"`
+
+	TriggerThreshold *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetEnabled(v bool) *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.Enabled = &v
+	return s
+}
+
+// SetExcludeNodeIds sets the ExcludeNodeIds field's value.
+func (s *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetExcludeNodeIds(v []*string) *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.ExcludeNodeIds = v
+	return s
+}
+
+// SetObservationTimeDuration sets the ObservationTimeDuration field's value.
+func (s *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetObservationTimeDuration(v int32) *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.ObservationTimeDuration = &v
+	return s
+}
+
+// SetRuleId sets the RuleId field's value.
+func (s *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetRuleId(v string) *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.RuleId = &v
+	return s
+}
+
+// SetRuleType sets the RuleType field's value.
+func (s *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetRuleType(v string) *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.RuleType = &v
+	return s
+}
+
+// SetStopToSpec sets the StopToSpec field's value.
+func (s *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetStopToSpec(v string) *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.StopToSpec = &v
+	return s
+}
+
+// SetTriggerThreshold sets the TriggerThreshold field's value.
+func (s *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetTriggerThreshold(v int32) *ExpandObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.TriggerThreshold = &v
+	return s
+}
+
+type ExpandTimeForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	DayOfMonth *int32 `type:"int32" json:",omitempty"`
+
+	DayOfWeek *int32 `type:"int32" json:",omitempty"`
+
+	OnceTime *string `type:"string" json:",omitempty"`
+
+	TimeOfDay *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ExpandTimeForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ExpandTimeForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetDayOfMonth sets the DayOfMonth field's value.
+func (s *ExpandTimeForDescribeDBInstanceHAConfigOutput) SetDayOfMonth(v int32) *ExpandTimeForDescribeDBInstanceHAConfigOutput {
+	s.DayOfMonth = &v
+	return s
+}
+
+// SetDayOfWeek sets the DayOfWeek field's value.
+func (s *ExpandTimeForDescribeDBInstanceHAConfigOutput) SetDayOfWeek(v int32) *ExpandTimeForDescribeDBInstanceHAConfigOutput {
+	s.DayOfWeek = &v
+	return s
+}
+
+// SetOnceTime sets the OnceTime field's value.
+func (s *ExpandTimeForDescribeDBInstanceHAConfigOutput) SetOnceTime(v string) *ExpandTimeForDescribeDBInstanceHAConfigOutput {
+	s.OnceTime = &v
+	return s
+}
+
+// SetTimeOfDay sets the TimeOfDay field's value.
+func (s *ExpandTimeForDescribeDBInstanceHAConfigOutput) SetTimeOfDay(v int32) *ExpandTimeForDescribeDBInstanceHAConfigOutput {
+	s.TimeOfDay = &v
 	return s
 }
 
@@ -380,5 +644,149 @@ func (s *NodeForDescribeDBInstanceHAConfigOutput) SetVCPU(v int32) *NodeForDescr
 // SetZoneId sets the ZoneId field's value.
 func (s *NodeForDescribeDBInstanceHAConfigOutput) SetZoneId(v string) *NodeForDescribeDBInstanceHAConfigOutput {
 	s.ZoneId = &v
+	return s
+}
+
+type NodeIdsToOriginalSpecForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s NodeIdsToOriginalSpecForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NodeIdsToOriginalSpecForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+type NodeIdsToSpecForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s NodeIdsToSpecForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NodeIdsToSpecForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+type ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	ExcludeNodeIds []*string `type:"list" json:",omitempty"`
+
+	ObservationTimeDuration *int32 `type:"int32" json:",omitempty"`
+
+	RuleId *string `type:"string" json:",omitempty"`
+
+	RuleType *string `type:"string" json:",omitempty"`
+
+	StopToSpec *string `type:"string" json:",omitempty"`
+
+	TriggerThreshold *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetEnabled(v bool) *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.Enabled = &v
+	return s
+}
+
+// SetExcludeNodeIds sets the ExcludeNodeIds field's value.
+func (s *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetExcludeNodeIds(v []*string) *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.ExcludeNodeIds = v
+	return s
+}
+
+// SetObservationTimeDuration sets the ObservationTimeDuration field's value.
+func (s *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetObservationTimeDuration(v int32) *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.ObservationTimeDuration = &v
+	return s
+}
+
+// SetRuleId sets the RuleId field's value.
+func (s *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetRuleId(v string) *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.RuleId = &v
+	return s
+}
+
+// SetRuleType sets the RuleType field's value.
+func (s *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetRuleType(v string) *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.RuleType = &v
+	return s
+}
+
+// SetStopToSpec sets the StopToSpec field's value.
+func (s *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetStopToSpec(v string) *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.StopToSpec = &v
+	return s
+}
+
+// SetTriggerThreshold sets the TriggerThreshold field's value.
+func (s *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput) SetTriggerThreshold(v int32) *ReduceObservableAutoScalingSpecRuleForDescribeDBInstanceHAConfigOutput {
+	s.TriggerThreshold = &v
+	return s
+}
+
+type ReduceTimeForDescribeDBInstanceHAConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	DayOfMonth *int32 `type:"int32" json:",omitempty"`
+
+	DayOfWeek *int32 `type:"int32" json:",omitempty"`
+
+	OnceTime *string `type:"string" json:",omitempty"`
+
+	TimeOfDay *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ReduceTimeForDescribeDBInstanceHAConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ReduceTimeForDescribeDBInstanceHAConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetDayOfMonth sets the DayOfMonth field's value.
+func (s *ReduceTimeForDescribeDBInstanceHAConfigOutput) SetDayOfMonth(v int32) *ReduceTimeForDescribeDBInstanceHAConfigOutput {
+	s.DayOfMonth = &v
+	return s
+}
+
+// SetDayOfWeek sets the DayOfWeek field's value.
+func (s *ReduceTimeForDescribeDBInstanceHAConfigOutput) SetDayOfWeek(v int32) *ReduceTimeForDescribeDBInstanceHAConfigOutput {
+	s.DayOfWeek = &v
+	return s
+}
+
+// SetOnceTime sets the OnceTime field's value.
+func (s *ReduceTimeForDescribeDBInstanceHAConfigOutput) SetOnceTime(v string) *ReduceTimeForDescribeDBInstanceHAConfigOutput {
+	s.OnceTime = &v
+	return s
+}
+
+// SetTimeOfDay sets the TimeOfDay field's value.
+func (s *ReduceTimeForDescribeDBInstanceHAConfigOutput) SetTimeOfDay(v int32) *ReduceTimeForDescribeDBInstanceHAConfigOutput {
+	s.TimeOfDay = &v
 	return s
 }

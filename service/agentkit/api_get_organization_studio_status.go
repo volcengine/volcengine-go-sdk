@@ -143,36 +143,6 @@ func (c *AGENTKIT) GetOrganizationStudioStatusWithContext(ctx volcengine.Context
 	return out, req.Send()
 }
 
-type ErrorForGetOrganizationStudioStatusOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForGetOrganizationStudioStatusOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForGetOrganizationStudioStatusOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForGetOrganizationStudioStatusOutput) SetCode(v string) *ErrorForGetOrganizationStudioStatusOutput {
-	s.Code = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForGetOrganizationStudioStatusOutput) SetMessage(v string) *ErrorForGetOrganizationStudioStatusOutput {
-	s.Message = &v
-	return s
-}
-
 type FailureForGetOrganizationStudioStatusOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -246,9 +216,7 @@ type GetOrganizationStudioStatusOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForGetOrganizationStudioStatusOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForGetOrganizationStudioStatusOutput `type:"structure" json:",omitempty"`
+	Studio *StudioForGetOrganizationStudioStatusOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -261,98 +229,8 @@ func (s GetOrganizationStudioStatusOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *GetOrganizationStudioStatusOutput) SetResponseMetadata(v *ResponseMetadataForGetOrganizationStudioStatusOutput) *GetOrganizationStudioStatusOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *GetOrganizationStudioStatusOutput) SetResult(v *ResultForGetOrganizationStudioStatusOutput) *GetOrganizationStudioStatusOutput {
-	s.Result = v
-	return s
-}
-
-type ResponseMetadataForGetOrganizationStudioStatusOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForGetOrganizationStudioStatusOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForGetOrganizationStudioStatusOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForGetOrganizationStudioStatusOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForGetOrganizationStudioStatusOutput) SetAction(v string) *ResponseMetadataForGetOrganizationStudioStatusOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForGetOrganizationStudioStatusOutput) SetError(v *ErrorForGetOrganizationStudioStatusOutput) *ResponseMetadataForGetOrganizationStudioStatusOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForGetOrganizationStudioStatusOutput) SetRegion(v string) *ResponseMetadataForGetOrganizationStudioStatusOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForGetOrganizationStudioStatusOutput) SetRequestId(v string) *ResponseMetadataForGetOrganizationStudioStatusOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForGetOrganizationStudioStatusOutput) SetService(v string) *ResponseMetadataForGetOrganizationStudioStatusOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForGetOrganizationStudioStatusOutput) SetVersion(v string) *ResponseMetadataForGetOrganizationStudioStatusOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForGetOrganizationStudioStatusOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Studio *StudioForGetOrganizationStudioStatusOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForGetOrganizationStudioStatusOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForGetOrganizationStudioStatusOutput) GoString() string {
-	return s.String()
-}
-
 // SetStudio sets the Studio field's value.
-func (s *ResultForGetOrganizationStudioStatusOutput) SetStudio(v *StudioForGetOrganizationStudioStatusOutput) *ResultForGetOrganizationStudioStatusOutput {
+func (s *GetOrganizationStudioStatusOutput) SetStudio(v *StudioForGetOrganizationStudioStatusOutput) *GetOrganizationStudioStatusOutput {
 	s.Studio = v
 	return s
 }
@@ -381,6 +259,8 @@ type StudioForGetOrganizationStudioStatusOutput struct {
 	StudioId *string `type:"string" json:",omitempty"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	VpcConfiguration *VpcConfigurationForGetOrganizationStudioStatusOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -456,5 +336,49 @@ func (s *StudioForGetOrganizationStudioStatusOutput) SetStudioId(v string) *Stud
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *StudioForGetOrganizationStudioStatusOutput) SetUpdatedAt(v string) *StudioForGetOrganizationStudioStatusOutput {
 	s.UpdatedAt = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *StudioForGetOrganizationStudioStatusOutput) SetVpcConfiguration(v *VpcConfigurationForGetOrganizationStudioStatusOutput) *StudioForGetOrganizationStudioStatusOutput {
+	s.VpcConfiguration = v
+	return s
+}
+
+type VpcConfigurationForGetOrganizationStudioStatusOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
+
+	SubnetIds []*string `type:"list"`
+
+	VpcId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s VpcConfigurationForGetOrganizationStudioStatusOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VpcConfigurationForGetOrganizationStudioStatusOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *VpcConfigurationForGetOrganizationStudioStatusOutput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForGetOrganizationStudioStatusOutput {
+	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *VpcConfigurationForGetOrganizationStudioStatusOutput) SetSubnetIds(v []*string) *VpcConfigurationForGetOrganizationStudioStatusOutput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *VpcConfigurationForGetOrganizationStudioStatusOutput) SetVpcId(v string) *VpcConfigurationForGetOrganizationStudioStatusOutput {
+	s.VpcId = &v
 	return s
 }

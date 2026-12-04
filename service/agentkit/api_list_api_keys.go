@@ -143,66 +143,6 @@ func (c *AGENTKIT) ListAPIKeysWithContext(ctx volcengine.Context, input *ListAPI
 	return out, req.Send()
 }
 
-type DataForListAPIKeysOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForListAPIKeysOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForListAPIKeysOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForListAPIKeysOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForListAPIKeysOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForListAPIKeysOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForListAPIKeysOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForListAPIKeysOutput) SetCode(v string) *ErrorForListAPIKeysOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForListAPIKeysOutput) SetData(v *DataForListAPIKeysOutput) *ErrorForListAPIKeysOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForListAPIKeysOutput) SetHTTPCode(v int64) *ErrorForListAPIKeysOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForListAPIKeysOutput) SetMessage(v string) *ErrorForListAPIKeysOutput {
-	s.Message = &v
-	return s
-}
-
 type ItemForListAPIKeysOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -316,9 +256,9 @@ type ListAPIKeysOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForListAPIKeysOutput `type:"structure" json:",omitempty"`
+	Items []*ItemForListAPIKeysOutput `type:"list"`
 
-	Result *ResultForListAPIKeysOutput `type:"structure" json:",omitempty"`
+	NextToken *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -331,106 +271,14 @@ func (s ListAPIKeysOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *ListAPIKeysOutput) SetResponseMetadata(v *ResponseMetadataForListAPIKeysOutput) *ListAPIKeysOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *ListAPIKeysOutput) SetResult(v *ResultForListAPIKeysOutput) *ListAPIKeysOutput {
-	s.Result = v
-	return s
-}
-
-type ResponseMetadataForListAPIKeysOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForListAPIKeysOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForListAPIKeysOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForListAPIKeysOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForListAPIKeysOutput) SetAction(v string) *ResponseMetadataForListAPIKeysOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForListAPIKeysOutput) SetError(v *ErrorForListAPIKeysOutput) *ResponseMetadataForListAPIKeysOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForListAPIKeysOutput) SetRegion(v string) *ResponseMetadataForListAPIKeysOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForListAPIKeysOutput) SetRequestId(v string) *ResponseMetadataForListAPIKeysOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForListAPIKeysOutput) SetService(v string) *ResponseMetadataForListAPIKeysOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForListAPIKeysOutput) SetVersion(v string) *ResponseMetadataForListAPIKeysOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForListAPIKeysOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Items []*ItemForListAPIKeysOutput `type:"list"`
-
-	NextToken *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForListAPIKeysOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForListAPIKeysOutput) GoString() string {
-	return s.String()
-}
-
 // SetItems sets the Items field's value.
-func (s *ResultForListAPIKeysOutput) SetItems(v []*ItemForListAPIKeysOutput) *ResultForListAPIKeysOutput {
+func (s *ListAPIKeysOutput) SetItems(v []*ItemForListAPIKeysOutput) *ListAPIKeysOutput {
 	s.Items = v
 	return s
 }
 
 // SetNextToken sets the NextToken field's value.
-func (s *ResultForListAPIKeysOutput) SetNextToken(v string) *ResultForListAPIKeysOutput {
+func (s *ListAPIKeysOutput) SetNextToken(v string) *ListAPIKeysOutput {
 	s.NextToken = &v
 	return s
 }

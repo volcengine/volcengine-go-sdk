@@ -279,6 +279,8 @@ type CreateDBInstanceInput struct {
 
 	NodeInfo []*NodeInfoForCreateDBInstanceInput `type:"list" json:",omitempty"`
 
+	PasswordPolicy *PasswordPolicyForCreateDBInstanceInput `type:"structure" json:",omitempty"`
+
 	Port *int32 `type:"int32" json:",omitempty"`
 
 	PrivateIpAddress *string `type:"string" json:",omitempty"`
@@ -432,6 +434,12 @@ func (s *CreateDBInstanceInput) SetMaintenanceWindow(v *MaintenanceWindowForCrea
 // SetNodeInfo sets the NodeInfo field's value.
 func (s *CreateDBInstanceInput) SetNodeInfo(v []*NodeInfoForCreateDBInstanceInput) *CreateDBInstanceInput {
 	s.NodeInfo = v
+	return s
+}
+
+// SetPasswordPolicy sets the PasswordPolicy field's value.
+func (s *CreateDBInstanceInput) SetPasswordPolicy(v *PasswordPolicyForCreateDBInstanceInput) *CreateDBInstanceInput {
+	s.PasswordPolicy = v
 	return s
 }
 
@@ -646,6 +654,68 @@ func (s *NodeInfoForCreateDBInstanceInput) SetNodeType(v string) *NodeInfoForCre
 // SetZoneId sets the ZoneId field's value.
 func (s *NodeInfoForCreateDBInstanceInput) SetZoneId(v string) *NodeInfoForCreateDBInstanceInput {
 	s.ZoneId = &v
+	return s
+}
+
+type PasswordPolicyForCreateDBInstanceInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	MinLength *int32 `type:"int32" json:",omitempty"`
+
+	MixedCaseCount *int32 `type:"int32" json:",omitempty"`
+
+	NumberCount *int32 `type:"int32" json:",omitempty"`
+
+	PolicyLevel *string `type:"string" json:",omitempty"`
+
+	SpecialCharCount *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s PasswordPolicyForCreateDBInstanceInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PasswordPolicyForCreateDBInstanceInput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *PasswordPolicyForCreateDBInstanceInput) SetEnabled(v bool) *PasswordPolicyForCreateDBInstanceInput {
+	s.Enabled = &v
+	return s
+}
+
+// SetMinLength sets the MinLength field's value.
+func (s *PasswordPolicyForCreateDBInstanceInput) SetMinLength(v int32) *PasswordPolicyForCreateDBInstanceInput {
+	s.MinLength = &v
+	return s
+}
+
+// SetMixedCaseCount sets the MixedCaseCount field's value.
+func (s *PasswordPolicyForCreateDBInstanceInput) SetMixedCaseCount(v int32) *PasswordPolicyForCreateDBInstanceInput {
+	s.MixedCaseCount = &v
+	return s
+}
+
+// SetNumberCount sets the NumberCount field's value.
+func (s *PasswordPolicyForCreateDBInstanceInput) SetNumberCount(v int32) *PasswordPolicyForCreateDBInstanceInput {
+	s.NumberCount = &v
+	return s
+}
+
+// SetPolicyLevel sets the PolicyLevel field's value.
+func (s *PasswordPolicyForCreateDBInstanceInput) SetPolicyLevel(v string) *PasswordPolicyForCreateDBInstanceInput {
+	s.PolicyLevel = &v
+	return s
+}
+
+// SetSpecialCharCount sets the SpecialCharCount field's value.
+func (s *PasswordPolicyForCreateDBInstanceInput) SetSpecialCharCount(v int32) *PasswordPolicyForCreateDBInstanceInput {
+	s.SpecialCharCount = &v
 	return s
 }
 

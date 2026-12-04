@@ -142,11 +142,8 @@ func (c *AGENTKIT) ListMCPToolsWithContext(ctx volcengine.Context, input *ListMC
 type ListMCPToolsInput struct {
 	_ struct{} `type:"structure"`
 
-	// MCPToolsetId is a required field
-	MCPToolsetId []*string `type:"list" required:"true"`
-
-	// MCPToolsetIds is a required field
-	MCPToolsetIds []*string `type:"list" required:"true"`
+	// MCPServiceIds is a required field
+	MCPServiceIds []*string `type:"list" required:"true"`
 
 	WorkspaceId *string `max:"255" type:"string"`
 }
@@ -164,11 +161,8 @@ func (s ListMCPToolsInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *ListMCPToolsInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ListMCPToolsInput"}
-	if s.MCPToolsetId == nil {
-		invalidParams.Add(request.NewErrParamRequired("MCPToolsetId"))
-	}
-	if s.MCPToolsetIds == nil {
-		invalidParams.Add(request.NewErrParamRequired("MCPToolsetIds"))
+	if s.MCPServiceIds == nil {
+		invalidParams.Add(request.NewErrParamRequired("MCPServiceIds"))
 	}
 	if s.WorkspaceId != nil && len(*s.WorkspaceId) > 255 {
 		invalidParams.Add(request.NewErrParamMaxLen("WorkspaceId", 255, *s.WorkspaceId))
@@ -180,15 +174,9 @@ func (s *ListMCPToolsInput) Validate() error {
 	return nil
 }
 
-// SetMCPToolsetId sets the MCPToolsetId field's value.
-func (s *ListMCPToolsInput) SetMCPToolsetId(v []*string) *ListMCPToolsInput {
-	s.MCPToolsetId = v
-	return s
-}
-
-// SetMCPToolsetIds sets the MCPToolsetIds field's value.
-func (s *ListMCPToolsInput) SetMCPToolsetIds(v []*string) *ListMCPToolsInput {
-	s.MCPToolsetIds = v
+// SetMCPServiceIds sets the MCPServiceIds field's value.
+func (s *ListMCPToolsInput) SetMCPServiceIds(v []*string) *ListMCPToolsInput {
+	s.MCPServiceIds = v
 	return s
 }
 

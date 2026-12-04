@@ -149,6 +149,10 @@ type CreatePackageImageInput struct {
 	ClientToken *string `type:"string" json:",omitempty"`
 
 	Packages *PackagesForCreatePackageImageInput `type:"structure" json:",omitempty"`
+
+	PostBuildScript *string `type:"string" json:",omitempty"`
+
+	PreBuildScript *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -173,14 +177,30 @@ func (s *CreatePackageImageInput) SetPackages(v *PackagesForCreatePackageImageIn
 	return s
 }
 
+// SetPostBuildScript sets the PostBuildScript field's value.
+func (s *CreatePackageImageInput) SetPostBuildScript(v string) *CreatePackageImageInput {
+	s.PostBuildScript = &v
+	return s
+}
+
+// SetPreBuildScript sets the PreBuildScript field's value.
+func (s *CreatePackageImageInput) SetPreBuildScript(v string) *CreatePackageImageInput {
+	s.PreBuildScript = &v
+	return s
+}
+
 type CreatePackageImageOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForCreatePackageImageOutput `type:"structure" json:",omitempty"`
+	ErrorCode *string `type:"string" json:",omitempty"`
 
-	Result *ResultForCreatePackageImageOutput `type:"structure" json:",omitempty"`
+	ImageUrl *string `type:"string" json:",omitempty"`
+
+	OperationId *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -193,75 +213,27 @@ func (s CreatePackageImageOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreatePackageImageOutput) SetResponseMetadata(v *ResponseMetadataForCreatePackageImageOutput) *CreatePackageImageOutput {
-	s.ResponseMetadata = v
+// SetErrorCode sets the ErrorCode field's value.
+func (s *CreatePackageImageOutput) SetErrorCode(v string) *CreatePackageImageOutput {
+	s.ErrorCode = &v
 	return s
 }
 
-// SetResult sets the Result field's value.
-func (s *CreatePackageImageOutput) SetResult(v *ResultForCreatePackageImageOutput) *CreatePackageImageOutput {
-	s.Result = v
+// SetImageUrl sets the ImageUrl field's value.
+func (s *CreatePackageImageOutput) SetImageUrl(v string) *CreatePackageImageOutput {
+	s.ImageUrl = &v
 	return s
 }
 
-type DataForCreatePackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForCreatePackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForCreatePackageImageOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForCreatePackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForCreatePackageImageOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreatePackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreatePackageImageOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForCreatePackageImageOutput) SetCode(v string) *ErrorForCreatePackageImageOutput {
-	s.Code = &v
+// SetOperationId sets the OperationId field's value.
+func (s *CreatePackageImageOutput) SetOperationId(v string) *CreatePackageImageOutput {
+	s.OperationId = &v
 	return s
 }
 
-// SetData sets the Data field's value.
-func (s *ErrorForCreatePackageImageOutput) SetData(v *DataForCreatePackageImageOutput) *ErrorForCreatePackageImageOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForCreatePackageImageOutput) SetHTTPCode(v int64) *ErrorForCreatePackageImageOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreatePackageImageOutput) SetMessage(v string) *ErrorForCreatePackageImageOutput {
-	s.Message = &v
+// SetStatus sets the Status field's value.
+func (s *CreatePackageImageOutput) SetStatus(v string) *CreatePackageImageOutput {
+	s.Status = &v
 	return s
 }
 
@@ -332,113 +304,5 @@ func (s *PackagesForCreatePackageImageInput) SetPip(v []*string) *PackagesForCre
 // SetType sets the Type field's value.
 func (s *PackagesForCreatePackageImageInput) SetType(v string) *PackagesForCreatePackageImageInput {
 	s.Type = &v
-	return s
-}
-
-type ResponseMetadataForCreatePackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreatePackageImageOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreatePackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreatePackageImageOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreatePackageImageOutput) SetAction(v string) *ResponseMetadataForCreatePackageImageOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreatePackageImageOutput) SetError(v *ErrorForCreatePackageImageOutput) *ResponseMetadataForCreatePackageImageOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreatePackageImageOutput) SetRegion(v string) *ResponseMetadataForCreatePackageImageOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreatePackageImageOutput) SetRequestId(v string) *ResponseMetadataForCreatePackageImageOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreatePackageImageOutput) SetService(v string) *ResponseMetadataForCreatePackageImageOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreatePackageImageOutput) SetVersion(v string) *ResponseMetadataForCreatePackageImageOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreatePackageImageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ErrorCode *string `type:"string" json:",omitempty"`
-
-	ImageUrl *string `type:"string" json:",omitempty"`
-
-	OperationId *string `type:"string" json:",omitempty"`
-
-	Status *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForCreatePackageImageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForCreatePackageImageOutput) GoString() string {
-	return s.String()
-}
-
-// SetErrorCode sets the ErrorCode field's value.
-func (s *ResultForCreatePackageImageOutput) SetErrorCode(v string) *ResultForCreatePackageImageOutput {
-	s.ErrorCode = &v
-	return s
-}
-
-// SetImageUrl sets the ImageUrl field's value.
-func (s *ResultForCreatePackageImageOutput) SetImageUrl(v string) *ResultForCreatePackageImageOutput {
-	s.ImageUrl = &v
-	return s
-}
-
-// SetOperationId sets the OperationId field's value.
-func (s *ResultForCreatePackageImageOutput) SetOperationId(v string) *ResultForCreatePackageImageOutput {
-	s.OperationId = &v
-	return s
-}
-
-// SetStatus sets the Status field's value.
-func (s *ResultForCreatePackageImageOutput) SetStatus(v string) *ResultForCreatePackageImageOutput {
-	s.Status = &v
 	return s
 }

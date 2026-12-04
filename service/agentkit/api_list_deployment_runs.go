@@ -143,44 +143,9 @@ func (c *AGENTKIT) ListDeploymentRunsWithContext(ctx volcengine.Context, input *
 	return out, req.Send()
 }
 
-type AgentForListDeploymentRunsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s AgentForListDeploymentRunsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AgentForListDeploymentRunsOutput) GoString() string {
-	return s.String()
-}
-
-type DataForListDeploymentRunsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForListDeploymentRunsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForListDeploymentRunsOutput) GoString() string {
-	return s.String()
-}
-
 type ErrorForListDeploymentRunsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForListDeploymentRunsOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -193,34 +158,12 @@ func (s ErrorForListDeploymentRunsOutput) GoString() string {
 	return s.String()
 }
 
-// SetCode sets the Code field's value.
-func (s *ErrorForListDeploymentRunsOutput) SetCode(v string) *ErrorForListDeploymentRunsOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForListDeploymentRunsOutput) SetData(v *DataForListDeploymentRunsOutput) *ErrorForListDeploymentRunsOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForListDeploymentRunsOutput) SetHTTPCode(v int64) *ErrorForListDeploymentRunsOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForListDeploymentRunsOutput) SetMessage(v string) *ErrorForListDeploymentRunsOutput {
-	s.Message = &v
-	return s
-}
-
 type ItemForListDeploymentRunsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Agent *AgentForListDeploymentRunsOutput `type:"structure" json:",omitempty"`
+	AgentID *string `type:"string" json:",omitempty"`
+
+	AgentVersion *int64 `type:"int64" json:",omitempty"`
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
@@ -247,9 +190,15 @@ func (s ItemForListDeploymentRunsOutput) GoString() string {
 	return s.String()
 }
 
-// SetAgent sets the Agent field's value.
-func (s *ItemForListDeploymentRunsOutput) SetAgent(v *AgentForListDeploymentRunsOutput) *ItemForListDeploymentRunsOutput {
-	s.Agent = v
+// SetAgentID sets the AgentID field's value.
+func (s *ItemForListDeploymentRunsOutput) SetAgentID(v string) *ItemForListDeploymentRunsOutput {
+	s.AgentID = &v
+	return s
+}
+
+// SetAgentVersion sets the AgentVersion field's value.
+func (s *ItemForListDeploymentRunsOutput) SetAgentVersion(v int64) *ItemForListDeploymentRunsOutput {
+	s.AgentVersion = &v
 	return s
 }
 
@@ -304,11 +253,11 @@ type ListDeploymentRunsInput struct {
 
 	NextToken *string `type:"string" json:",omitempty"`
 
+	ProjectName *string `type:"string" json:",omitempty"`
+
 	SessionId *string `type:"string" json:",omitempty"`
 
 	TriggerType *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -339,6 +288,12 @@ func (s *ListDeploymentRunsInput) SetNextToken(v string) *ListDeploymentRunsInpu
 	return s
 }
 
+// SetProjectName sets the ProjectName field's value.
+func (s *ListDeploymentRunsInput) SetProjectName(v string) *ListDeploymentRunsInput {
+	s.ProjectName = &v
+	return s
+}
+
 // SetSessionId sets the SessionId field's value.
 func (s *ListDeploymentRunsInput) SetSessionId(v string) *ListDeploymentRunsInput {
 	s.SessionId = &v
@@ -351,20 +306,14 @@ func (s *ListDeploymentRunsInput) SetTriggerType(v string) *ListDeploymentRunsIn
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ListDeploymentRunsInput) SetWorkspaceId(v string) *ListDeploymentRunsInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type ListDeploymentRunsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForListDeploymentRunsOutput `type:"structure" json:",omitempty"`
+	Items []*ItemForListDeploymentRunsOutput `type:"list"`
 
-	Result *ResultForListDeploymentRunsOutput `type:"structure" json:",omitempty"`
+	NextToken *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -377,112 +326,21 @@ func (s ListDeploymentRunsOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *ListDeploymentRunsOutput) SetResponseMetadata(v *ResponseMetadataForListDeploymentRunsOutput) *ListDeploymentRunsOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *ListDeploymentRunsOutput) SetResult(v *ResultForListDeploymentRunsOutput) *ListDeploymentRunsOutput {
-	s.Result = v
-	return s
-}
-
-type ResponseMetadataForListDeploymentRunsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForListDeploymentRunsOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForListDeploymentRunsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForListDeploymentRunsOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForListDeploymentRunsOutput) SetAction(v string) *ResponseMetadataForListDeploymentRunsOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForListDeploymentRunsOutput) SetError(v *ErrorForListDeploymentRunsOutput) *ResponseMetadataForListDeploymentRunsOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForListDeploymentRunsOutput) SetRegion(v string) *ResponseMetadataForListDeploymentRunsOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForListDeploymentRunsOutput) SetRequestId(v string) *ResponseMetadataForListDeploymentRunsOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForListDeploymentRunsOutput) SetService(v string) *ResponseMetadataForListDeploymentRunsOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForListDeploymentRunsOutput) SetVersion(v string) *ResponseMetadataForListDeploymentRunsOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForListDeploymentRunsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Items []*ItemForListDeploymentRunsOutput `type:"list"`
-
-	NextToken *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForListDeploymentRunsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForListDeploymentRunsOutput) GoString() string {
-	return s.String()
-}
-
 // SetItems sets the Items field's value.
-func (s *ResultForListDeploymentRunsOutput) SetItems(v []*ItemForListDeploymentRunsOutput) *ResultForListDeploymentRunsOutput {
+func (s *ListDeploymentRunsOutput) SetItems(v []*ItemForListDeploymentRunsOutput) *ListDeploymentRunsOutput {
 	s.Items = v
 	return s
 }
 
 // SetNextToken sets the NextToken field's value.
-func (s *ResultForListDeploymentRunsOutput) SetNextToken(v string) *ResultForListDeploymentRunsOutput {
+func (s *ListDeploymentRunsOutput) SetNextToken(v string) *ListDeploymentRunsOutput {
 	s.NextToken = &v
 	return s
 }
 
 type TriggerContextForListDeploymentRunsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

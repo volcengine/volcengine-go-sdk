@@ -143,20 +143,6 @@ func (c *AGENTKIT) DeleteHarnessWithContext(ctx volcengine.Context, input *Delet
 	return out, req.Send()
 }
 
-type DataForDeleteHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForDeleteHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForDeleteHarnessOutput) GoString() string {
-	return s.String()
-}
-
 type DeleteHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -206,9 +192,7 @@ type DeleteHarnessOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForDeleteHarnessOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForDeleteHarnessOutput `type:"structure" json:",omitempty"`
+	HarnessId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -221,144 +205,8 @@ func (s DeleteHarnessOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *DeleteHarnessOutput) SetResponseMetadata(v *ResponseMetadataForDeleteHarnessOutput) *DeleteHarnessOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *DeleteHarnessOutput) SetResult(v *ResultForDeleteHarnessOutput) *DeleteHarnessOutput {
-	s.Result = v
-	return s
-}
-
-type ErrorForDeleteHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForDeleteHarnessOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForDeleteHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForDeleteHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForDeleteHarnessOutput) SetCode(v string) *ErrorForDeleteHarnessOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForDeleteHarnessOutput) SetData(v *DataForDeleteHarnessOutput) *ErrorForDeleteHarnessOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForDeleteHarnessOutput) SetHTTPCode(v int64) *ErrorForDeleteHarnessOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForDeleteHarnessOutput) SetMessage(v string) *ErrorForDeleteHarnessOutput {
-	s.Message = &v
-	return s
-}
-
-type ResponseMetadataForDeleteHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForDeleteHarnessOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForDeleteHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForDeleteHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForDeleteHarnessOutput) SetAction(v string) *ResponseMetadataForDeleteHarnessOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForDeleteHarnessOutput) SetError(v *ErrorForDeleteHarnessOutput) *ResponseMetadataForDeleteHarnessOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForDeleteHarnessOutput) SetRegion(v string) *ResponseMetadataForDeleteHarnessOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForDeleteHarnessOutput) SetRequestId(v string) *ResponseMetadataForDeleteHarnessOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForDeleteHarnessOutput) SetService(v string) *ResponseMetadataForDeleteHarnessOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForDeleteHarnessOutput) SetVersion(v string) *ResponseMetadataForDeleteHarnessOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForDeleteHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	HarnessId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForDeleteHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForDeleteHarnessOutput) GoString() string {
-	return s.String()
-}
-
 // SetHarnessId sets the HarnessId field's value.
-func (s *ResultForDeleteHarnessOutput) SetHarnessId(v string) *ResultForDeleteHarnessOutput {
+func (s *DeleteHarnessOutput) SetHarnessId(v string) *DeleteHarnessOutput {
 	s.HarnessId = &v
 	return s
 }

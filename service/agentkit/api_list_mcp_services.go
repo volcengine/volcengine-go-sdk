@@ -501,6 +501,8 @@ type MCPServiceForListMCPServicesOutput struct {
 
 	GatewayMode *string `type:"string"`
 
+	GatewayType *string `type:"string"`
+
 	InboundAuthorizerConfiguration *InboundAuthorizerConfigurationForListMCPServicesOutput `type:"structure"`
 
 	IsAllTools *bool `type:"boolean"`
@@ -565,6 +567,12 @@ func (s *MCPServiceForListMCPServicesOutput) SetGatewayInstanceId(v string) *MCP
 // SetGatewayMode sets the GatewayMode field's value.
 func (s *MCPServiceForListMCPServicesOutput) SetGatewayMode(v string) *MCPServiceForListMCPServicesOutput {
 	s.GatewayMode = &v
+	return s
+}
+
+// SetGatewayType sets the GatewayType field's value.
+func (s *MCPServiceForListMCPServicesOutput) SetGatewayType(v string) *MCPServiceForListMCPServicesOutput {
+	s.GatewayType = &v
 	return s
 }
 

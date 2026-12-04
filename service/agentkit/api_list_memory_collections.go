@@ -222,7 +222,7 @@ type ListMemoryCollectionsInput struct {
 
 	PageNumber *int32 `type:"int32"`
 
-	PageSize *int32 `max:"100" type:"int32"`
+	PageSize *int32 `type:"int32"`
 
 	ProjectName *string `type:"string"`
 
@@ -241,19 +241,6 @@ func (s ListMemoryCollectionsInput) String() string {
 // GoString returns the string representation
 func (s ListMemoryCollectionsInput) GoString() string {
 	return s.String()
-}
-
-// Validate inspects the fields of the type to determine if they are valid.
-func (s *ListMemoryCollectionsInput) Validate() error {
-	invalidParams := request.ErrInvalidParams{Context: "ListMemoryCollectionsInput"}
-	if s.PageSize != nil && *s.PageSize > 100 {
-		invalidParams.Add(request.NewErrParamMaxValue("PageSize", 100))
-	}
-
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	}
-	return nil
 }
 
 // SetCreateTimeAfter sets the CreateTimeAfter field's value.
@@ -330,6 +317,12 @@ type ListMemoryCollectionsOutput struct {
 	Memories []*MemoryForListMemoryCollectionsOutput `type:"list"`
 
 	NextToken *string `type:"string"`
+
+	PageNumber *int32 `type:"int32"`
+
+	PageSize *int32 `type:"int32"`
+
+	TotalCount *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -351,6 +344,24 @@ func (s *ListMemoryCollectionsOutput) SetMemories(v []*MemoryForListMemoryCollec
 // SetNextToken sets the NextToken field's value.
 func (s *ListMemoryCollectionsOutput) SetNextToken(v string) *ListMemoryCollectionsOutput {
 	s.NextToken = &v
+	return s
+}
+
+// SetPageNumber sets the PageNumber field's value.
+func (s *ListMemoryCollectionsOutput) SetPageNumber(v int32) *ListMemoryCollectionsOutput {
+	s.PageNumber = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *ListMemoryCollectionsOutput) SetPageSize(v int32) *ListMemoryCollectionsOutput {
+	s.PageSize = &v
+	return s
+}
+
+// SetTotalCount sets the TotalCount field's value.
+func (s *ListMemoryCollectionsOutput) SetTotalCount(v int32) *ListMemoryCollectionsOutput {
+	s.TotalCount = &v
 	return s
 }
 
@@ -597,6 +608,8 @@ func (s *TagForListMemoryCollectionsOutput) SetValue(v string) *TagForListMemory
 type VpcConfigurationForListMemoryCollectionsOutput struct {
 	_ struct{} `type:"structure"`
 
+	EnableSharedInternetAccess *bool `type:"boolean"`
+
 	SecurityGroupIds []*string `type:"list"`
 
 	SubnetIds []*string `type:"list"`
@@ -612,6 +625,12 @@ func (s VpcConfigurationForListMemoryCollectionsOutput) String() string {
 // GoString returns the string representation
 func (s VpcConfigurationForListMemoryCollectionsOutput) GoString() string {
 	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *VpcConfigurationForListMemoryCollectionsOutput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForListMemoryCollectionsOutput {
+	s.EnableSharedInternetAccess = &v
+	return s
 }
 
 // SetSecurityGroupIds sets the SecurityGroupIds field's value.

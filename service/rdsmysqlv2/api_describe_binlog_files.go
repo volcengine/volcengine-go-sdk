@@ -234,6 +234,8 @@ type DescribeBinlogFilesInput struct {
 	// InstanceId is a required field
 	InstanceId *string `type:"string" json:",omitempty" required:"true"`
 
+	NodeId *string `type:"string" json:",omitempty"`
+
 	ResultSorter *string `type:"string" json:",omitempty"`
 
 	// StartTime is a required field
@@ -290,6 +292,12 @@ func (s *DescribeBinlogFilesInput) SetEndTime(v string) *DescribeBinlogFilesInpu
 // SetInstanceId sets the InstanceId field's value.
 func (s *DescribeBinlogFilesInput) SetInstanceId(v string) *DescribeBinlogFilesInput {
 	s.InstanceId = &v
+	return s
+}
+
+// SetNodeId sets the NodeId field's value.
+func (s *DescribeBinlogFilesInput) SetNodeId(v string) *DescribeBinlogFilesInput {
+	s.NodeId = &v
 	return s
 }
 

@@ -200,158 +200,6 @@ type CreateRouteOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForCreateRouteOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForCreateRouteOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s CreateRouteOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s CreateRouteOutput) GoString() string {
-	return s.String()
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateRouteOutput) SetResponseMetadata(v *ResponseMetadataForCreateRouteOutput) *CreateRouteOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *CreateRouteOutput) SetResult(v *ResultForCreateRouteOutput) *CreateRouteOutput {
-	s.Result = v
-	return s
-}
-
-type DataForCreateRouteOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForCreateRouteOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForCreateRouteOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForCreateRouteOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForCreateRouteOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreateRouteOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreateRouteOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForCreateRouteOutput) SetCode(v string) *ErrorForCreateRouteOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForCreateRouteOutput) SetData(v *DataForCreateRouteOutput) *ErrorForCreateRouteOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForCreateRouteOutput) SetHTTPCode(v int64) *ErrorForCreateRouteOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreateRouteOutput) SetMessage(v string) *ErrorForCreateRouteOutput {
-	s.Message = &v
-	return s
-}
-
-type ResponseMetadataForCreateRouteOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateRouteOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateRouteOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateRouteOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateRouteOutput) SetAction(v string) *ResponseMetadataForCreateRouteOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateRouteOutput) SetError(v *ErrorForCreateRouteOutput) *ResponseMetadataForCreateRouteOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateRouteOutput) SetRegion(v string) *ResponseMetadataForCreateRouteOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateRouteOutput) SetRequestId(v string) *ResponseMetadataForCreateRouteOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateRouteOutput) SetService(v string) *ResponseMetadataForCreateRouteOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateRouteOutput) SetVersion(v string) *ResponseMetadataForCreateRouteOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateRouteOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
 	BaseUrl *string `type:"string" json:",omitempty"`
 
 	CreatedAt *string `type:"string" json:",omitempty"`
@@ -366,47 +214,47 @@ type ResultForCreateRouteOutput struct {
 }
 
 // String returns the string representation
-func (s ResultForCreateRouteOutput) String() string {
+func (s CreateRouteOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ResultForCreateRouteOutput) GoString() string {
+func (s CreateRouteOutput) GoString() string {
 	return s.String()
 }
 
 // SetBaseUrl sets the BaseUrl field's value.
-func (s *ResultForCreateRouteOutput) SetBaseUrl(v string) *ResultForCreateRouteOutput {
+func (s *CreateRouteOutput) SetBaseUrl(v string) *CreateRouteOutput {
 	s.BaseUrl = &v
 	return s
 }
 
 // SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForCreateRouteOutput) SetCreatedAt(v string) *ResultForCreateRouteOutput {
+func (s *CreateRouteOutput) SetCreatedAt(v string) *CreateRouteOutput {
 	s.CreatedAt = &v
 	return s
 }
 
 // SetDomain sets the Domain field's value.
-func (s *ResultForCreateRouteOutput) SetDomain(v string) *ResultForCreateRouteOutput {
+func (s *CreateRouteOutput) SetDomain(v string) *CreateRouteOutput {
 	s.Domain = &v
 	return s
 }
 
 // SetEndpointId sets the EndpointId field's value.
-func (s *ResultForCreateRouteOutput) SetEndpointId(v string) *ResultForCreateRouteOutput {
+func (s *CreateRouteOutput) SetEndpointId(v string) *CreateRouteOutput {
 	s.EndpointId = &v
 	return s
 }
 
 // SetStatus sets the Status field's value.
-func (s *ResultForCreateRouteOutput) SetStatus(v string) *ResultForCreateRouteOutput {
+func (s *CreateRouteOutput) SetStatus(v string) *CreateRouteOutput {
 	s.Status = &v
 	return s
 }
 
 // SetUserId sets the UserId field's value.
-func (s *ResultForCreateRouteOutput) SetUserId(v string) *ResultForCreateRouteOutput {
+func (s *CreateRouteOutput) SetUserId(v string) *CreateRouteOutput {
 	s.UserId = &v
 	return s
 }
