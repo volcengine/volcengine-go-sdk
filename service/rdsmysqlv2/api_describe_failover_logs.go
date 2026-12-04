@@ -250,6 +250,12 @@ type FailoverQueryInfoForDescribeFailoverLogsOutput struct {
 
 	Details *string `type:"string" json:",omitempty"`
 
+	EventId *string `type:"string" json:",omitempty"`
+
+	EventName *string `type:"string" json:",omitempty"`
+
+	HAChangeSource *string `type:"string" json:",omitempty"`
+
 	HAChangeType *string `type:"string" json:",omitempty"`
 
 	NewMaster *string `type:"string" json:",omitempty"`
@@ -278,6 +284,24 @@ func (s *FailoverQueryInfoForDescribeFailoverLogsOutput) SetChangeTime(v string)
 // SetDetails sets the Details field's value.
 func (s *FailoverQueryInfoForDescribeFailoverLogsOutput) SetDetails(v string) *FailoverQueryInfoForDescribeFailoverLogsOutput {
 	s.Details = &v
+	return s
+}
+
+// SetEventId sets the EventId field's value.
+func (s *FailoverQueryInfoForDescribeFailoverLogsOutput) SetEventId(v string) *FailoverQueryInfoForDescribeFailoverLogsOutput {
+	s.EventId = &v
+	return s
+}
+
+// SetEventName sets the EventName field's value.
+func (s *FailoverQueryInfoForDescribeFailoverLogsOutput) SetEventName(v string) *FailoverQueryInfoForDescribeFailoverLogsOutput {
+	s.EventName = &v
+	return s
+}
+
+// SetHAChangeSource sets the HAChangeSource field's value.
+func (s *FailoverQueryInfoForDescribeFailoverLogsOutput) SetHAChangeSource(v string) *FailoverQueryInfoForDescribeFailoverLogsOutput {
+	s.HAChangeSource = &v
 	return s
 }
 

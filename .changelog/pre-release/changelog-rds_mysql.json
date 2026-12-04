@@ -1,0 +1,25 @@
+{
+  "actions": [
+    "RestoreToNewInstance",
+    "DescribeDBInstanceCloudDiskBurst",
+    "DescribeDBInstancePasswordPolicy",
+    "DownloadBackup",
+    "ModifyDBEndpoint",
+    "DescribeDBInstanceColdStorageSwitch",
+    "DescribeDBInstanceHAConfig",
+    "DescribeFailoverLogs",
+    "DescribePlannedEvents",
+    "ModifyDBInstanceCloudDiskBurst",
+    "ModifyDBInstanceColdStorageSwitch",
+    "CreateDBInstance",
+    "ModifyDBEndpointConnectionMode",
+    "DescribeBinlogFiles",
+    "ModifyDBInstanceDiskEncryption",
+    "ModifyDBInstancePasswordPolicy",
+    "DescribeDBInstanceDiskEncryption",
+    "CreateDBEndpoint"
+  ],
+  "description": "RDS_MYSQL: 新增 ModifyDBInstanceDiskEncryption, ModifyDBInstancePasswordPolicy, DescribeDBInstanceCloudDiskBurst, DescribeDBInstanceColdStorageSwitch, DescribeDBInstanceDiskEncryption, DescribeDBInstancePasswordPolicy, ModifyDBInstanceCloudDiskBurst, ModifyDBInstanceColdStorageSwitch；修改 CreateDBEndpoint, CreateDBInstance, DescribeDBInstanceHAConfig, DescribeFailoverLogs, DownloadBackup, ModifyDBEndpoint, DescribePlannedEvents, ModifyDBEndpointConnectionMode, RestoreToNewInstance, DescribeBinlogFiles",
+  "modules": "service/rds_mysql",
+  "type": "breaking-change"
+}

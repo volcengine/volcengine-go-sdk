@@ -143,6 +143,52 @@ func (c *RDSMYSQLV2) CreateDBEndpointWithContext(ctx volcengine.Context, input *
 	return out, req.Send()
 }
 
+type ConsistentReadConfigForCreateDBEndpointInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ConsistentReadMode *string `type:"string" json:",omitempty"`
+
+	ConsistentReadTimeoutAction *string `type:"string" json:",omitempty"`
+
+	ConsistentReadTimeoutMs *int64 `type:"int64" json:",omitempty"`
+
+	EnableConsistentRead *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConsistentReadConfigForCreateDBEndpointInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConsistentReadConfigForCreateDBEndpointInput) GoString() string {
+	return s.String()
+}
+
+// SetConsistentReadMode sets the ConsistentReadMode field's value.
+func (s *ConsistentReadConfigForCreateDBEndpointInput) SetConsistentReadMode(v string) *ConsistentReadConfigForCreateDBEndpointInput {
+	s.ConsistentReadMode = &v
+	return s
+}
+
+// SetConsistentReadTimeoutAction sets the ConsistentReadTimeoutAction field's value.
+func (s *ConsistentReadConfigForCreateDBEndpointInput) SetConsistentReadTimeoutAction(v string) *ConsistentReadConfigForCreateDBEndpointInput {
+	s.ConsistentReadTimeoutAction = &v
+	return s
+}
+
+// SetConsistentReadTimeoutMs sets the ConsistentReadTimeoutMs field's value.
+func (s *ConsistentReadConfigForCreateDBEndpointInput) SetConsistentReadTimeoutMs(v int64) *ConsistentReadConfigForCreateDBEndpointInput {
+	s.ConsistentReadTimeoutMs = &v
+	return s
+}
+
+// SetEnableConsistentRead sets the EnableConsistentRead field's value.
+func (s *ConsistentReadConfigForCreateDBEndpointInput) SetEnableConsistentRead(v bool) *ConsistentReadConfigForCreateDBEndpointInput {
+	s.EnableConsistentRead = &v
+	return s
+}
+
 type CreateDBEndpointInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -151,6 +197,8 @@ type CreateDBEndpointInput struct {
 	ConnectionMode *string `type:"string" json:",omitempty"`
 
 	ConnectionPoolType *string `type:"string" json:",omitempty"`
+
+	ConsistentReadConfig *ConsistentReadConfigForCreateDBEndpointInput `type:"structure" json:",omitempty"`
 
 	CustomRouteStrategy *CustomRouteStrategyForCreateDBEndpointInput `type:"structure" json:",omitempty"`
 
@@ -232,6 +280,12 @@ func (s *CreateDBEndpointInput) SetConnectionMode(v string) *CreateDBEndpointInp
 // SetConnectionPoolType sets the ConnectionPoolType field's value.
 func (s *CreateDBEndpointInput) SetConnectionPoolType(v string) *CreateDBEndpointInput {
 	s.ConnectionPoolType = &v
+	return s
+}
+
+// SetConsistentReadConfig sets the ConsistentReadConfig field's value.
+func (s *CreateDBEndpointInput) SetConsistentReadConfig(v *ConsistentReadConfigForCreateDBEndpointInput) *CreateDBEndpointInput {
+	s.ConsistentReadConfig = v
 	return s
 }
 

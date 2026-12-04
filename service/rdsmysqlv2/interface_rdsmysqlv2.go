@@ -414,6 +414,22 @@ type RDSMYSQLV2API interface {
 	DescribeDBInstanceChargeDetailWithContext(volcengine.Context, *DescribeDBInstanceChargeDetailInput, ...request.Option) (*DescribeDBInstanceChargeDetailOutput, error)
 	DescribeDBInstanceChargeDetailRequest(*DescribeDBInstanceChargeDetailInput) (*request.Request, *DescribeDBInstanceChargeDetailOutput)
 
+	DescribeDBInstanceCloudDiskBurstCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeDBInstanceCloudDiskBurstCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeDBInstanceCloudDiskBurstCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeDBInstanceCloudDiskBurst(*DescribeDBInstanceCloudDiskBurstInput) (*DescribeDBInstanceCloudDiskBurstOutput, error)
+	DescribeDBInstanceCloudDiskBurstWithContext(volcengine.Context, *DescribeDBInstanceCloudDiskBurstInput, ...request.Option) (*DescribeDBInstanceCloudDiskBurstOutput, error)
+	DescribeDBInstanceCloudDiskBurstRequest(*DescribeDBInstanceCloudDiskBurstInput) (*request.Request, *DescribeDBInstanceCloudDiskBurstOutput)
+
+	DescribeDBInstanceColdStorageSwitchCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeDBInstanceColdStorageSwitchCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeDBInstanceColdStorageSwitchCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeDBInstanceColdStorageSwitch(*DescribeDBInstanceColdStorageSwitchInput) (*DescribeDBInstanceColdStorageSwitchOutput, error)
+	DescribeDBInstanceColdStorageSwitchWithContext(volcengine.Context, *DescribeDBInstanceColdStorageSwitchInput, ...request.Option) (*DescribeDBInstanceColdStorageSwitchOutput, error)
+	DescribeDBInstanceColdStorageSwitchRequest(*DescribeDBInstanceColdStorageSwitchInput) (*request.Request, *DescribeDBInstanceColdStorageSwitchOutput)
+
 	DescribeDBInstanceDetailCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DescribeDBInstanceDetailCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DescribeDBInstanceDetailCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -421,6 +437,14 @@ type RDSMYSQLV2API interface {
 	DescribeDBInstanceDetail(*DescribeDBInstanceDetailInput) (*DescribeDBInstanceDetailOutput, error)
 	DescribeDBInstanceDetailWithContext(volcengine.Context, *DescribeDBInstanceDetailInput, ...request.Option) (*DescribeDBInstanceDetailOutput, error)
 	DescribeDBInstanceDetailRequest(*DescribeDBInstanceDetailInput) (*request.Request, *DescribeDBInstanceDetailOutput)
+
+	DescribeDBInstanceDiskEncryptionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeDBInstanceDiskEncryptionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeDBInstanceDiskEncryptionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeDBInstanceDiskEncryption(*DescribeDBInstanceDiskEncryptionInput) (*DescribeDBInstanceDiskEncryptionOutput, error)
+	DescribeDBInstanceDiskEncryptionWithContext(volcengine.Context, *DescribeDBInstanceDiskEncryptionInput, ...request.Option) (*DescribeDBInstanceDiskEncryptionOutput, error)
+	DescribeDBInstanceDiskEncryptionRequest(*DescribeDBInstanceDiskEncryptionInput) (*request.Request, *DescribeDBInstanceDiskEncryptionOutput)
 
 	DescribeDBInstanceEndpointsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DescribeDBInstanceEndpointsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -469,6 +493,14 @@ type RDSMYSQLV2API interface {
 	DescribeDBInstanceParametersLog(*DescribeDBInstanceParametersLogInput) (*DescribeDBInstanceParametersLogOutput, error)
 	DescribeDBInstanceParametersLogWithContext(volcengine.Context, *DescribeDBInstanceParametersLogInput, ...request.Option) (*DescribeDBInstanceParametersLogOutput, error)
 	DescribeDBInstanceParametersLogRequest(*DescribeDBInstanceParametersLogInput) (*request.Request, *DescribeDBInstanceParametersLogOutput)
+
+	DescribeDBInstancePasswordPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeDBInstancePasswordPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeDBInstancePasswordPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeDBInstancePasswordPolicy(*DescribeDBInstancePasswordPolicyInput) (*DescribeDBInstancePasswordPolicyOutput, error)
+	DescribeDBInstancePasswordPolicyWithContext(volcengine.Context, *DescribeDBInstancePasswordPolicyInput, ...request.Option) (*DescribeDBInstancePasswordPolicyOutput, error)
+	DescribeDBInstancePasswordPolicyRequest(*DescribeDBInstancePasswordPolicyInput) (*request.Request, *DescribeDBInstancePasswordPolicyOutput)
 
 	DescribeDBInstancePriceDetailCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DescribeDBInstancePriceDetailCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -894,6 +926,22 @@ type RDSMYSQLV2API interface {
 	ModifyDBInstanceChargeTypeWithContext(volcengine.Context, *ModifyDBInstanceChargeTypeInput, ...request.Option) (*ModifyDBInstanceChargeTypeOutput, error)
 	ModifyDBInstanceChargeTypeRequest(*ModifyDBInstanceChargeTypeInput) (*request.Request, *ModifyDBInstanceChargeTypeOutput)
 
+	ModifyDBInstanceCloudDiskBurstCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ModifyDBInstanceCloudDiskBurstCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ModifyDBInstanceCloudDiskBurstCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ModifyDBInstanceCloudDiskBurst(*ModifyDBInstanceCloudDiskBurstInput) (*ModifyDBInstanceCloudDiskBurstOutput, error)
+	ModifyDBInstanceCloudDiskBurstWithContext(volcengine.Context, *ModifyDBInstanceCloudDiskBurstInput, ...request.Option) (*ModifyDBInstanceCloudDiskBurstOutput, error)
+	ModifyDBInstanceCloudDiskBurstRequest(*ModifyDBInstanceCloudDiskBurstInput) (*request.Request, *ModifyDBInstanceCloudDiskBurstOutput)
+
+	ModifyDBInstanceColdStorageSwitchCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ModifyDBInstanceColdStorageSwitchCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ModifyDBInstanceColdStorageSwitchCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ModifyDBInstanceColdStorageSwitch(*ModifyDBInstanceColdStorageSwitchInput) (*ModifyDBInstanceColdStorageSwitchOutput, error)
+	ModifyDBInstanceColdStorageSwitchWithContext(volcengine.Context, *ModifyDBInstanceColdStorageSwitchInput, ...request.Option) (*ModifyDBInstanceColdStorageSwitchOutput, error)
+	ModifyDBInstanceColdStorageSwitchRequest(*ModifyDBInstanceColdStorageSwitchInput) (*request.Request, *ModifyDBInstanceColdStorageSwitchOutput)
+
 	ModifyDBInstanceDeletionProtectionPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ModifyDBInstanceDeletionProtectionPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ModifyDBInstanceDeletionProtectionPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -901,6 +949,14 @@ type RDSMYSQLV2API interface {
 	ModifyDBInstanceDeletionProtectionPolicy(*ModifyDBInstanceDeletionProtectionPolicyInput) (*ModifyDBInstanceDeletionProtectionPolicyOutput, error)
 	ModifyDBInstanceDeletionProtectionPolicyWithContext(volcengine.Context, *ModifyDBInstanceDeletionProtectionPolicyInput, ...request.Option) (*ModifyDBInstanceDeletionProtectionPolicyOutput, error)
 	ModifyDBInstanceDeletionProtectionPolicyRequest(*ModifyDBInstanceDeletionProtectionPolicyInput) (*request.Request, *ModifyDBInstanceDeletionProtectionPolicyOutput)
+
+	ModifyDBInstanceDiskEncryptionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ModifyDBInstanceDiskEncryptionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ModifyDBInstanceDiskEncryptionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ModifyDBInstanceDiskEncryption(*ModifyDBInstanceDiskEncryptionInput) (*ModifyDBInstanceDiskEncryptionOutput, error)
+	ModifyDBInstanceDiskEncryptionWithContext(volcengine.Context, *ModifyDBInstanceDiskEncryptionInput, ...request.Option) (*ModifyDBInstanceDiskEncryptionOutput, error)
+	ModifyDBInstanceDiskEncryptionRequest(*ModifyDBInstanceDiskEncryptionInput) (*request.Request, *ModifyDBInstanceDiskEncryptionOutput)
 
 	ModifyDBInstanceGlobalReadOnlyCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ModifyDBInstanceGlobalReadOnlyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -933,6 +989,14 @@ type RDSMYSQLV2API interface {
 	ModifyDBInstanceParameters(*ModifyDBInstanceParametersInput) (*ModifyDBInstanceParametersOutput, error)
 	ModifyDBInstanceParametersWithContext(volcengine.Context, *ModifyDBInstanceParametersInput, ...request.Option) (*ModifyDBInstanceParametersOutput, error)
 	ModifyDBInstanceParametersRequest(*ModifyDBInstanceParametersInput) (*request.Request, *ModifyDBInstanceParametersOutput)
+
+	ModifyDBInstancePasswordPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ModifyDBInstancePasswordPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ModifyDBInstancePasswordPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ModifyDBInstancePasswordPolicy(*ModifyDBInstancePasswordPolicyInput) (*ModifyDBInstancePasswordPolicyOutput, error)
+	ModifyDBInstancePasswordPolicyWithContext(volcengine.Context, *ModifyDBInstancePasswordPolicyInput, ...request.Option) (*ModifyDBInstancePasswordPolicyOutput, error)
+	ModifyDBInstancePasswordPolicyRequest(*ModifyDBInstancePasswordPolicyInput) (*request.Request, *ModifyDBInstancePasswordPolicyOutput)
 
 	ModifyDBInstanceSSLCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ModifyDBInstanceSSLCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

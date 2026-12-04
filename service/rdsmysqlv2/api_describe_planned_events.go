@@ -156,6 +156,12 @@ type DescribePlannedEventsInput struct {
 
 	InstanceId *string `type:"string" json:",omitempty"`
 
+	// Limit is a required field
+	Limit *int32 `type:"int32" json:",omitempty" required:"true"`
+
+	// Offset is a required field
+	Offset *int32 `type:"int32" json:",omitempty" required:"true"`
+
 	Status []*string `type:"list" json:",omitempty"`
 }
 
@@ -167,6 +173,22 @@ func (s DescribePlannedEventsInput) String() string {
 // GoString returns the string representation
 func (s DescribePlannedEventsInput) GoString() string {
 	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DescribePlannedEventsInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DescribePlannedEventsInput"}
+	if s.Limit == nil {
+		invalidParams.Add(request.NewErrParamRequired("Limit"))
+	}
+	if s.Offset == nil {
+		invalidParams.Add(request.NewErrParamRequired("Offset"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
 }
 
 // SetBeginTime sets the BeginTime field's value.
@@ -196,6 +218,18 @@ func (s *DescribePlannedEventsInput) SetEventType(v []*string) *DescribePlannedE
 // SetInstanceId sets the InstanceId field's value.
 func (s *DescribePlannedEventsInput) SetInstanceId(v string) *DescribePlannedEventsInput {
 	s.InstanceId = &v
+	return s
+}
+
+// SetLimit sets the Limit field's value.
+func (s *DescribePlannedEventsInput) SetLimit(v int32) *DescribePlannedEventsInput {
+	s.Limit = &v
+	return s
+}
+
+// SetOffset sets the Offset field's value.
+func (s *DescribePlannedEventsInput) SetOffset(v int32) *DescribePlannedEventsInput {
+	s.Offset = &v
 	return s
 }
 
