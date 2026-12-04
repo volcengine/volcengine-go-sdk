@@ -162,6 +162,8 @@ type ItemDocForPullPostOutput struct {
 
 	IsFollow *bool `type:"boolean" json:",omitempty"`
 
+	IsSelected *bool `type:"boolean" json:",omitempty"`
+
 	Keywords []*string `type:"list" json:",omitempty"`
 
 	LevelName *string `type:"string" json:",omitempty"`
@@ -185,6 +187,8 @@ type ItemDocForPullPostOutput struct {
 	Reason *string `type:"string" json:",omitempty"`
 
 	RiskType []*string `type:"list" json:",omitempty"`
+
+	SelectedReason *string `type:"string" json:",omitempty"`
 
 	Summary *string `type:"string" json:",omitempty"`
 
@@ -250,6 +254,12 @@ func (s *ItemDocForPullPostOutput) SetFansCount(v int32) *ItemDocForPullPostOutp
 // SetIsFollow sets the IsFollow field's value.
 func (s *ItemDocForPullPostOutput) SetIsFollow(v bool) *ItemDocForPullPostOutput {
 	s.IsFollow = &v
+	return s
+}
+
+// SetIsSelected sets the IsSelected field's value.
+func (s *ItemDocForPullPostOutput) SetIsSelected(v bool) *ItemDocForPullPostOutput {
+	s.IsSelected = &v
 	return s
 }
 
@@ -322,6 +332,12 @@ func (s *ItemDocForPullPostOutput) SetReason(v string) *ItemDocForPullPostOutput
 // SetRiskType sets the RiskType field's value.
 func (s *ItemDocForPullPostOutput) SetRiskType(v []*string) *ItemDocForPullPostOutput {
 	s.RiskType = v
+	return s
+}
+
+// SetSelectedReason sets the SelectedReason field's value.
+func (s *ItemDocForPullPostOutput) SetSelectedReason(v string) *ItemDocForPullPostOutput {
+	s.SelectedReason = &v
 	return s
 }
 
@@ -458,6 +474,8 @@ type PullPostInput struct {
 
 	PageToken *string `type:"string" json:",omitempty"`
 
+	SelectFullData *bool `type:"boolean" json:",omitempty"`
+
 	Size *int32 `type:"int32" json:",omitempty"`
 
 	StartTime *string `type:"string" json:",omitempty"`
@@ -498,6 +516,12 @@ func (s *PullPostInput) SetEndTime(v string) *PullPostInput {
 // SetPageToken sets the PageToken field's value.
 func (s *PullPostInput) SetPageToken(v string) *PullPostInput {
 	s.PageToken = &v
+	return s
+}
+
+// SetSelectFullData sets the SelectFullData field's value.
+func (s *PullPostInput) SetSelectFullData(v bool) *PullPostInput {
+	s.SelectFullData = &v
 	return s
 }
 

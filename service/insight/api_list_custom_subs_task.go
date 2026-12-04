@@ -270,7 +270,7 @@ type ListCustomSubsTaskInput struct {
 
 	PageNum *int64 `type:"int64"`
 
-	PageSize *string `type:"string"`
+	PageSize *int64 `type:"int64"`
 
 	Status *int32 `type:"int32"`
 
@@ -294,7 +294,7 @@ func (s *ListCustomSubsTaskInput) SetPageNum(v int64) *ListCustomSubsTaskInput {
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *ListCustomSubsTaskInput) SetPageSize(v string) *ListCustomSubsTaskInput {
+func (s *ListCustomSubsTaskInput) SetPageSize(v int64) *ListCustomSubsTaskInput {
 	s.PageSize = &v
 	return s
 }

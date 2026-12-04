@@ -38,6 +38,54 @@ type INSIGHTAPI interface {
 	AgentChatWithContext(volcengine.Context, *AgentChatInput, ...request.Option) (*AgentChatOutput, error)
 	AgentChatRequest(*AgentChatInput) (*request.Request, *AgentChatOutput)
 
+	ConfirmBrandProfileCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ConfirmBrandProfileCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ConfirmBrandProfileCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ConfirmBrandProfile(*ConfirmBrandProfileInput) (*ConfirmBrandProfileOutput, error)
+	ConfirmBrandProfileWithContext(volcengine.Context, *ConfirmBrandProfileInput, ...request.Option) (*ConfirmBrandProfileOutput, error)
+	ConfirmBrandProfileRequest(*ConfirmBrandProfileInput) (*request.Request, *ConfirmBrandProfileOutput)
+
+	CreateBrandCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateBrandCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateBrandCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateBrand(*CreateBrandInput) (*CreateBrandOutput, error)
+	CreateBrandWithContext(volcengine.Context, *CreateBrandInput, ...request.Option) (*CreateBrandOutput, error)
+	CreateBrandRequest(*CreateBrandInput) (*request.Request, *CreateBrandOutput)
+
+	CreateHistoryBackfillCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateHistoryBackfillCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateHistoryBackfillCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateHistoryBackfill(*CreateHistoryBackfillInput) (*CreateHistoryBackfillOutput, error)
+	CreateHistoryBackfillWithContext(volcengine.Context, *CreateHistoryBackfillInput, ...request.Option) (*CreateHistoryBackfillOutput, error)
+	CreateHistoryBackfillRequest(*CreateHistoryBackfillInput) (*request.Request, *CreateHistoryBackfillOutput)
+
+	CreateMonitorTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateMonitorTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateMonitorTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateMonitorTask(*CreateMonitorTaskInput) (*CreateMonitorTaskOutput, error)
+	CreateMonitorTaskWithContext(volcengine.Context, *CreateMonitorTaskInput, ...request.Option) (*CreateMonitorTaskOutput, error)
+	CreateMonitorTaskRequest(*CreateMonitorTaskInput) (*request.Request, *CreateMonitorTaskOutput)
+
+	CreatePublishingTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreatePublishingTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreatePublishingTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreatePublishingTask(*CreatePublishingTaskInput) (*CreatePublishingTaskOutput, error)
+	CreatePublishingTaskWithContext(volcengine.Context, *CreatePublishingTaskInput, ...request.Option) (*CreatePublishingTaskOutput, error)
+	CreatePublishingTaskRequest(*CreatePublishingTaskInput) (*request.Request, *CreatePublishingTaskOutput)
+
+	DeleteBrandCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteBrandCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteBrandCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteBrand(*DeleteBrandInput) (*DeleteBrandOutput, error)
+	DeleteBrandWithContext(volcengine.Context, *DeleteBrandInput, ...request.Option) (*DeleteBrandOutput, error)
+	DeleteBrandRequest(*DeleteBrandInput) (*request.Request, *DeleteBrandOutput)
+
 	ExpertInvokeAPICommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ExpertInvokeAPICommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ExpertInvokeAPICommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -45,6 +93,46 @@ type INSIGHTAPI interface {
 	ExpertInvokeAPI(*ExpertInvokeAPIInput) (*ExpertInvokeAPIOutput, error)
 	ExpertInvokeAPIWithContext(volcengine.Context, *ExpertInvokeAPIInput, ...request.Option) (*ExpertInvokeAPIOutput, error)
 	ExpertInvokeAPIRequest(*ExpertInvokeAPIInput) (*request.Request, *ExpertInvokeAPIOutput)
+
+	GetBrandCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetBrandCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetBrandCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetBrand(*GetBrandInput) (*GetBrandOutput, error)
+	GetBrandWithContext(volcengine.Context, *GetBrandInput, ...request.Option) (*GetBrandOutput, error)
+	GetBrandRequest(*GetBrandInput) (*request.Request, *GetBrandOutput)
+
+	GetDiagnosisInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetDiagnosisInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetDiagnosisInstanceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetDiagnosisInstance(*GetDiagnosisInstanceInput) (*GetDiagnosisInstanceOutput, error)
+	GetDiagnosisInstanceWithContext(volcengine.Context, *GetDiagnosisInstanceInput, ...request.Option) (*GetDiagnosisInstanceOutput, error)
+	GetDiagnosisInstanceRequest(*GetDiagnosisInstanceInput) (*request.Request, *GetDiagnosisInstanceOutput)
+
+	GetMonitorTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetMonitorTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetMonitorTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetMonitorTask(*GetMonitorTaskInput) (*GetMonitorTaskOutput, error)
+	GetMonitorTaskWithContext(volcengine.Context, *GetMonitorTaskInput, ...request.Option) (*GetMonitorTaskOutput, error)
+	GetMonitorTaskRequest(*GetMonitorTaskInput) (*request.Request, *GetMonitorTaskOutput)
+
+	GetPostEngagementCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPostEngagementCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPostEngagementCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPostEngagement(*GetPostEngagementInput) (*GetPostEngagementOutput, error)
+	GetPostEngagementWithContext(volcengine.Context, *GetPostEngagementInput, ...request.Option) (*GetPostEngagementOutput, error)
+	GetPostEngagementRequest(*GetPostEngagementInput) (*request.Request, *GetPostEngagementOutput)
+
+	GetPublishingTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPublishingTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPublishingTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPublishingTask(*GetPublishingTaskInput) (*GetPublishingTaskOutput, error)
+	GetPublishingTaskWithContext(volcengine.Context, *GetPublishingTaskInput, ...request.Option) (*GetPublishingTaskOutput, error)
+	GetPublishingTaskRequest(*GetPublishingTaskInput) (*request.Request, *GetPublishingTaskOutput)
 
 	GetTaskListCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetTaskListCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -62,6 +150,14 @@ type INSIGHTAPI interface {
 	GetTaskResultWithContext(volcengine.Context, *GetTaskResultInput, ...request.Option) (*GetTaskResultOutput, error)
 	GetTaskResultRequest(*GetTaskResultInput) (*request.Request, *GetTaskResultOutput)
 
+	ListBrandCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListBrandCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListBrandCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListBrand(*ListBrandInput) (*ListBrandOutput, error)
+	ListBrandWithContext(volcengine.Context, *ListBrandInput, ...request.Option) (*ListBrandOutput, error)
+	ListBrandRequest(*ListBrandInput) (*request.Request, *ListBrandOutput)
+
 	ListCustomSubsTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListCustomSubsTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListCustomSubsTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -69,6 +165,22 @@ type INSIGHTAPI interface {
 	ListCustomSubsTask(*ListCustomSubsTaskInput) (*ListCustomSubsTaskOutput, error)
 	ListCustomSubsTaskWithContext(volcengine.Context, *ListCustomSubsTaskInput, ...request.Option) (*ListCustomSubsTaskOutput, error)
 	ListCustomSubsTaskRequest(*ListCustomSubsTaskInput) (*request.Request, *ListCustomSubsTaskOutput)
+
+	ListDiagnosisInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListDiagnosisInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListDiagnosisInstancesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListDiagnosisInstances(*ListDiagnosisInstancesInput) (*ListDiagnosisInstancesOutput, error)
+	ListDiagnosisInstancesWithContext(volcengine.Context, *ListDiagnosisInstancesInput, ...request.Option) (*ListDiagnosisInstancesOutput, error)
+	ListDiagnosisInstancesRequest(*ListDiagnosisInstancesInput) (*request.Request, *ListDiagnosisInstancesOutput)
+
+	ListPublishingChannelsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPublishingChannelsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPublishingChannelsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPublishingChannels(*ListPublishingChannelsInput) (*ListPublishingChannelsOutput, error)
+	ListPublishingChannelsWithContext(volcengine.Context, *ListPublishingChannelsInput, ...request.Option) (*ListPublishingChannelsOutput, error)
+	ListPublishingChannelsRequest(*ListPublishingChannelsInput) (*request.Request, *ListPublishingChannelsOutput)
 
 	ListSubsTaskAPICommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListSubsTaskAPICommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -93,6 +205,46 @@ type INSIGHTAPI interface {
 	QueryClueInfo(*QueryClueInfoInput) (*QueryClueInfoOutput, error)
 	QueryClueInfoWithContext(volcengine.Context, *QueryClueInfoInput, ...request.Option) (*QueryClueInfoOutput, error)
 	QueryClueInfoRequest(*QueryClueInfoInput) (*request.Request, *QueryClueInfoOutput)
+
+	RefreshPostEngagementCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	RefreshPostEngagementCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	RefreshPostEngagementCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	RefreshPostEngagement(*RefreshPostEngagementInput) (*RefreshPostEngagementOutput, error)
+	RefreshPostEngagementWithContext(volcengine.Context, *RefreshPostEngagementInput, ...request.Option) (*RefreshPostEngagementOutput, error)
+	RefreshPostEngagementRequest(*RefreshPostEngagementInput) (*request.Request, *RefreshPostEngagementOutput)
+
+	SubmitDiagnosisInstanceWithTopQueryCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	SubmitDiagnosisInstanceWithTopQueryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	SubmitDiagnosisInstanceWithTopQueryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	SubmitDiagnosisInstanceWithTopQuery(*SubmitDiagnosisInstanceWithTopQueryInput) (*SubmitDiagnosisInstanceWithTopQueryOutput, error)
+	SubmitDiagnosisInstanceWithTopQueryWithContext(volcengine.Context, *SubmitDiagnosisInstanceWithTopQueryInput, ...request.Option) (*SubmitDiagnosisInstanceWithTopQueryOutput, error)
+	SubmitDiagnosisInstanceWithTopQueryRequest(*SubmitDiagnosisInstanceWithTopQueryInput) (*request.Request, *SubmitDiagnosisInstanceWithTopQueryOutput)
+
+	UpdateBrandCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateBrandCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateBrandCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateBrand(*UpdateBrandInput) (*UpdateBrandOutput, error)
+	UpdateBrandWithContext(volcengine.Context, *UpdateBrandInput, ...request.Option) (*UpdateBrandOutput, error)
+	UpdateBrandRequest(*UpdateBrandInput) (*request.Request, *UpdateBrandOutput)
+
+	UpdateMonitorTaskConfigCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateMonitorTaskConfigCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateMonitorTaskConfigCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateMonitorTaskConfig(*UpdateMonitorTaskConfigInput) (*UpdateMonitorTaskConfigOutput, error)
+	UpdateMonitorTaskConfigWithContext(volcengine.Context, *UpdateMonitorTaskConfigInput, ...request.Option) (*UpdateMonitorTaskConfigOutput, error)
+	UpdateMonitorTaskConfigRequest(*UpdateMonitorTaskConfigInput) (*request.Request, *UpdateMonitorTaskConfigOutput)
+
+	UpdateMonitorTaskStatusCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateMonitorTaskStatusCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateMonitorTaskStatusCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateMonitorTaskStatus(*UpdateMonitorTaskStatusInput) (*UpdateMonitorTaskStatusOutput, error)
+	UpdateMonitorTaskStatusWithContext(volcengine.Context, *UpdateMonitorTaskStatusInput, ...request.Option) (*UpdateMonitorTaskStatusOutput, error)
+	UpdateMonitorTaskStatusRequest(*UpdateMonitorTaskStatusInput) (*request.Request, *UpdateMonitorTaskStatusOutput)
 }
 
 var _ INSIGHTAPI = (*INSIGHT)(nil)
