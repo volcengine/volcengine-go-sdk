@@ -141,6 +141,52 @@ func (c *AGENTKIT) ListSessionsWithContext(ctx volcengine.Context, input *ListSe
 	return out, req.Send()
 }
 
+type EfsMountConfigForListSessionsOutput struct {
+	_ struct{} `type:"structure"`
+
+	FilespaceId *string `type:"string"`
+
+	FilespaceName *string `type:"string"`
+
+	LocalMountPath *string `type:"string"`
+
+	ReadOnly *bool `type:"boolean"`
+}
+
+// String returns the string representation
+func (s EfsMountConfigForListSessionsOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EfsMountConfigForListSessionsOutput) GoString() string {
+	return s.String()
+}
+
+// SetFilespaceId sets the FilespaceId field's value.
+func (s *EfsMountConfigForListSessionsOutput) SetFilespaceId(v string) *EfsMountConfigForListSessionsOutput {
+	s.FilespaceId = &v
+	return s
+}
+
+// SetFilespaceName sets the FilespaceName field's value.
+func (s *EfsMountConfigForListSessionsOutput) SetFilespaceName(v string) *EfsMountConfigForListSessionsOutput {
+	s.FilespaceName = &v
+	return s
+}
+
+// SetLocalMountPath sets the LocalMountPath field's value.
+func (s *EfsMountConfigForListSessionsOutput) SetLocalMountPath(v string) *EfsMountConfigForListSessionsOutput {
+	s.LocalMountPath = &v
+	return s
+}
+
+// SetReadOnly sets the ReadOnly field's value.
+func (s *EfsMountConfigForListSessionsOutput) SetReadOnly(v bool) *EfsMountConfigForListSessionsOutput {
+	s.ReadOnly = &v
+	return s
+}
+
 type FilterForListSessionsInput struct {
 	_ struct{} `type:"structure"`
 
@@ -198,6 +244,10 @@ type ListSessionsInput struct {
 
 	NextToken *string `type:"string"`
 
+	PageNumber *int32 `min:"1" type:"int32"`
+
+	PageSize *int32 `min:"1" max:"100" type:"int32"`
+
 	Source *string `type:"string"`
 
 	// ToolId is a required field
@@ -222,6 +272,15 @@ func (s *ListSessionsInput) Validate() error {
 	}
 	if s.MaxResults != nil && *s.MaxResults > 100 {
 		invalidParams.Add(request.NewErrParamMaxValue("MaxResults", 100))
+	}
+	if s.PageNumber != nil && *s.PageNumber < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("PageNumber", 1))
+	}
+	if s.PageSize != nil && *s.PageSize < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("PageSize", 1))
+	}
+	if s.PageSize != nil && *s.PageSize > 100 {
+		invalidParams.Add(request.NewErrParamMaxValue("PageSize", 100))
 	}
 	if s.ToolId == nil {
 		invalidParams.Add(request.NewErrParamRequired("ToolId"))
@@ -291,6 +350,18 @@ func (s *ListSessionsInput) SetNextToken(v string) *ListSessionsInput {
 	return s
 }
 
+// SetPageNumber sets the PageNumber field's value.
+func (s *ListSessionsInput) SetPageNumber(v int32) *ListSessionsInput {
+	s.PageNumber = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *ListSessionsInput) SetPageSize(v int32) *ListSessionsInput {
+	s.PageSize = &v
+	return s
+}
+
 // SetSource sets the Source field's value.
 func (s *ListSessionsInput) SetSource(v string) *ListSessionsInput {
 	s.Source = &v
@@ -310,7 +381,13 @@ type ListSessionsOutput struct {
 
 	NextToken *string `type:"string"`
 
+	PageNumber *int32 `type:"int32"`
+
+	PageSize *int32 `type:"int32"`
+
 	SessionInfos []*SessionInfoForListSessionsOutput `type:"list"`
+
+	TotalCount *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -329,9 +406,27 @@ func (s *ListSessionsOutput) SetNextToken(v string) *ListSessionsOutput {
 	return s
 }
 
+// SetPageNumber sets the PageNumber field's value.
+func (s *ListSessionsOutput) SetPageNumber(v int32) *ListSessionsOutput {
+	s.PageNumber = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *ListSessionsOutput) SetPageSize(v int32) *ListSessionsOutput {
+	s.PageSize = &v
+	return s
+}
+
 // SetSessionInfos sets the SessionInfos field's value.
 func (s *ListSessionsOutput) SetSessionInfos(v []*SessionInfoForListSessionsOutput) *ListSessionsOutput {
 	s.SessionInfos = v
+	return s
+}
+
+// SetTotalCount sets the TotalCount field's value.
+func (s *ListSessionsOutput) SetTotalCount(v int32) *ListSessionsOutput {
+	s.TotalCount = &v
 	return s
 }
 
@@ -428,7 +523,13 @@ func (s *MetadataForListSessionsOutput) SetValue(v string) *MetadataForListSessi
 type SessionInfoForListSessionsOutput struct {
 	_ struct{} `type:"structure"`
 
+	AssignStatus *string `type:"string"`
+
 	CreatedAt *string `type:"string"`
+
+	E2BSandboxId *string `type:"string"`
+
+	EfsMountConfigs []*EfsMountConfigForListSessionsOutput `type:"list"`
 
 	Endpoint *string `type:"string"`
 
@@ -441,6 +542,8 @@ type SessionInfoForListSessionsOutput struct {
 	SessionId *string `type:"string"`
 
 	SessionMeta *SessionMetaForListSessionsOutput `type:"structure"`
+
+	Source *string `type:"string"`
 
 	Status *string `type:"string"`
 
@@ -461,9 +564,27 @@ func (s SessionInfoForListSessionsOutput) GoString() string {
 	return s.String()
 }
 
+// SetAssignStatus sets the AssignStatus field's value.
+func (s *SessionInfoForListSessionsOutput) SetAssignStatus(v string) *SessionInfoForListSessionsOutput {
+	s.AssignStatus = &v
+	return s
+}
+
 // SetCreatedAt sets the CreatedAt field's value.
 func (s *SessionInfoForListSessionsOutput) SetCreatedAt(v string) *SessionInfoForListSessionsOutput {
 	s.CreatedAt = &v
+	return s
+}
+
+// SetE2BSandboxId sets the E2BSandboxId field's value.
+func (s *SessionInfoForListSessionsOutput) SetE2BSandboxId(v string) *SessionInfoForListSessionsOutput {
+	s.E2BSandboxId = &v
+	return s
+}
+
+// SetEfsMountConfigs sets the EfsMountConfigs field's value.
+func (s *SessionInfoForListSessionsOutput) SetEfsMountConfigs(v []*EfsMountConfigForListSessionsOutput) *SessionInfoForListSessionsOutput {
+	s.EfsMountConfigs = v
 	return s
 }
 
@@ -500,6 +621,12 @@ func (s *SessionInfoForListSessionsOutput) SetSessionId(v string) *SessionInfoFo
 // SetSessionMeta sets the SessionMeta field's value.
 func (s *SessionInfoForListSessionsOutput) SetSessionMeta(v *SessionMetaForListSessionsOutput) *SessionInfoForListSessionsOutput {
 	s.SessionMeta = v
+	return s
+}
+
+// SetSource sets the Source field's value.
+func (s *SessionInfoForListSessionsOutput) SetSource(v string) *SessionInfoForListSessionsOutput {
+	s.Source = &v
 	return s
 }
 

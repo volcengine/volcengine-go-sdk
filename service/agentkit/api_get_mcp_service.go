@@ -311,6 +311,8 @@ type CustomConfigurationForGetMCPServiceOutput struct {
 	Port *int32 `type:"int32" json:",omitempty"`
 
 	ProtocolType *string `type:"string" json:",omitempty"`
+
+	TlsSettings *TlsSettingsForGetMCPServiceOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -338,6 +340,12 @@ func (s *CustomConfigurationForGetMCPServiceOutput) SetPort(v int32) *CustomConf
 // SetProtocolType sets the ProtocolType field's value.
 func (s *CustomConfigurationForGetMCPServiceOutput) SetProtocolType(v string) *CustomConfigurationForGetMCPServiceOutput {
 	s.ProtocolType = &v
+	return s
+}
+
+// SetTlsSettings sets the TlsSettings field's value.
+func (s *CustomConfigurationForGetMCPServiceOutput) SetTlsSettings(v *TlsSettingsForGetMCPServiceOutput) *CustomConfigurationForGetMCPServiceOutput {
+	s.TlsSettings = v
 	return s
 }
 
@@ -777,6 +785,8 @@ type MCPServiceForGetMCPServiceOutput struct {
 
 	GatewayMode *string `type:"string" json:",omitempty"`
 
+	GatewayType *string `type:"string" json:",omitempty"`
+
 	InboundAuthorizerConfiguration *InboundAuthorizerConfigurationForGetMCPServiceOutput `type:"structure" json:",omitempty"`
 
 	MCPServiceId *string `type:"string" json:",omitempty"`
@@ -879,6 +889,12 @@ func (s *MCPServiceForGetMCPServiceOutput) SetGatewayInstanceName(v string) *MCP
 // SetGatewayMode sets the GatewayMode field's value.
 func (s *MCPServiceForGetMCPServiceOutput) SetGatewayMode(v string) *MCPServiceForGetMCPServiceOutput {
 	s.GatewayMode = &v
+	return s
+}
+
+// SetGatewayType sets the GatewayType field's value.
+func (s *MCPServiceForGetMCPServiceOutput) SetGatewayType(v string) *MCPServiceForGetMCPServiceOutput {
+	s.GatewayType = &v
 	return s
 }
 
@@ -1178,6 +1194,36 @@ func (s *TagForGetMCPServiceOutput) SetValue(v string) *TagForGetMCPServiceOutpu
 	return s
 }
 
+type TlsSettingsForGetMCPServiceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Sni *string `type:"string" json:",omitempty"`
+
+	TlsMode *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TlsSettingsForGetMCPServiceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TlsSettingsForGetMCPServiceOutput) GoString() string {
+	return s.String()
+}
+
+// SetSni sets the Sni field's value.
+func (s *TlsSettingsForGetMCPServiceOutput) SetSni(v string) *TlsSettingsForGetMCPServiceOutput {
+	s.Sni = &v
+	return s
+}
+
+// SetTlsMode sets the TlsMode field's value.
+func (s *TlsSettingsForGetMCPServiceOutput) SetTlsMode(v string) *TlsSettingsForGetMCPServiceOutput {
+	s.TlsMode = &v
+	return s
+}
+
 type VkeConfigurationForGetMCPServiceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -1227,6 +1273,8 @@ func (s *VkeConfigurationForGetMCPServiceOutput) SetServiceName(v string) *VkeCo
 type VpcConfigurationForGetMCPServiceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	SecurityGroupIds []*string `type:"list"`
+
 	SubnetIds []*string `type:"list"`
 
 	VpcId *string `type:"string" json:",omitempty"`
@@ -1240,6 +1288,12 @@ func (s VpcConfigurationForGetMCPServiceOutput) String() string {
 // GoString returns the string representation
 func (s VpcConfigurationForGetMCPServiceOutput) GoString() string {
 	return s.String()
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *VpcConfigurationForGetMCPServiceOutput) SetSecurityGroupIds(v []*string) *VpcConfigurationForGetMCPServiceOutput {
+	s.SecurityGroupIds = v
+	return s
 }
 
 // SetSubnetIds sets the SubnetIds field's value.

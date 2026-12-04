@@ -143,20 +143,6 @@ func (c *AGENTKIT) DeleteAPIKeyWithContext(ctx volcengine.Context, input *Delete
 	return out, req.Send()
 }
 
-type DataForDeleteAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForDeleteAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForDeleteAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
 type DeleteAPIKeyInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -206,9 +192,7 @@ type DeleteAPIKeyOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForDeleteAPIKeyOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForDeleteAPIKeyOutput `type:"structure" json:",omitempty"`
+	ApiKeyId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -221,144 +205,8 @@ func (s DeleteAPIKeyOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *DeleteAPIKeyOutput) SetResponseMetadata(v *ResponseMetadataForDeleteAPIKeyOutput) *DeleteAPIKeyOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *DeleteAPIKeyOutput) SetResult(v *ResultForDeleteAPIKeyOutput) *DeleteAPIKeyOutput {
-	s.Result = v
-	return s
-}
-
-type ErrorForDeleteAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForDeleteAPIKeyOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForDeleteAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForDeleteAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForDeleteAPIKeyOutput) SetCode(v string) *ErrorForDeleteAPIKeyOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForDeleteAPIKeyOutput) SetData(v *DataForDeleteAPIKeyOutput) *ErrorForDeleteAPIKeyOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForDeleteAPIKeyOutput) SetHTTPCode(v int64) *ErrorForDeleteAPIKeyOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForDeleteAPIKeyOutput) SetMessage(v string) *ErrorForDeleteAPIKeyOutput {
-	s.Message = &v
-	return s
-}
-
-type ResponseMetadataForDeleteAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForDeleteAPIKeyOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForDeleteAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForDeleteAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForDeleteAPIKeyOutput) SetAction(v string) *ResponseMetadataForDeleteAPIKeyOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForDeleteAPIKeyOutput) SetError(v *ErrorForDeleteAPIKeyOutput) *ResponseMetadataForDeleteAPIKeyOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForDeleteAPIKeyOutput) SetRegion(v string) *ResponseMetadataForDeleteAPIKeyOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForDeleteAPIKeyOutput) SetRequestId(v string) *ResponseMetadataForDeleteAPIKeyOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForDeleteAPIKeyOutput) SetService(v string) *ResponseMetadataForDeleteAPIKeyOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForDeleteAPIKeyOutput) SetVersion(v string) *ResponseMetadataForDeleteAPIKeyOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForDeleteAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ApiKeyId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForDeleteAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForDeleteAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
 // SetApiKeyId sets the ApiKeyId field's value.
-func (s *ResultForDeleteAPIKeyOutput) SetApiKeyId(v string) *ResultForDeleteAPIKeyOutput {
+func (s *DeleteAPIKeyOutput) SetApiKeyId(v string) *DeleteAPIKeyOutput {
 	s.ApiKeyId = &v
 	return s
 }

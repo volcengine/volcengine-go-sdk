@@ -22,13 +22,13 @@ const opCreateHarnessCommon = "CreateHarness"
 // See CreateHarnessCommon for more information on using the CreateHarnessCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateHarnessCommonRequest method.
-//    req, resp := client.CreateHarnessCommonRequest(params)
+//	// Example sending a request using the CreateHarnessCommonRequest method.
+//	req, resp := client.CreateHarnessCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateHarnessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateHarnessCommon,
@@ -89,13 +89,13 @@ const opCreateHarness = "CreateHarness"
 // See CreateHarness for more information on using the CreateHarness
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateHarnessRequest method.
-//    req, resp := client.CreateHarnessRequest(params)
+//	// Example sending a request using the CreateHarnessRequest method.
+//	req, resp := client.CreateHarnessRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateHarnessRequest(input *CreateHarnessInput) (req *request.Request, output *CreateHarnessOutput) {
 	op := &request.Operation{
 		Name:       opCreateHarness,
@@ -145,6 +145,7 @@ func (c *AGENTKIT) CreateHarnessWithContext(ctx volcengine.Context, input *Creat
 
 type AdditionalFieldsForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -183,9 +184,9 @@ type CreateHarnessInput struct {
 
 	Payload *PayloadForCreateHarnessInput `type:"structure" json:",omitempty"`
 
-	RuntimeId *string `type:"string" json:",omitempty"`
+	ProjectName *string `type:"string" json:",omitempty"`
 
-	RuntimeTemplateId *string `type:"string" json:",omitempty"`
+	RuntimeId *string `type:"string" json:",omitempty"`
 
 	Skills []*SkillForCreateHarnessInput `type:"list"`
 
@@ -193,12 +194,17 @@ type CreateHarnessInput struct {
 
 	Tools []*ToolForCreateHarnessInput `type:"list"`
 
-	WorkspaceId *string `type:"string" json:",omitempty"`
+	Type *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
 func (s CreateHarnessInput) String() string {
 	return volcengineutil.Prettify(s)
+}
+
+func (s CreateHarnessInput) MarshalJSON() ([]byte, error) {
+	type plain CreateHarnessInput
+	return marshalInputLists(plain(s))
 }
 
 // GoString returns the string representation
@@ -285,15 +291,15 @@ func (s *CreateHarnessInput) SetPayload(v *PayloadForCreateHarnessInput) *Create
 	return s
 }
 
-// SetRuntimeId sets the RuntimeId field's value.
-func (s *CreateHarnessInput) SetRuntimeId(v string) *CreateHarnessInput {
-	s.RuntimeId = &v
+// SetProjectName sets the ProjectName field's value.
+func (s *CreateHarnessInput) SetProjectName(v string) *CreateHarnessInput {
+	s.ProjectName = &v
 	return s
 }
 
-// SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *CreateHarnessInput) SetRuntimeTemplateId(v string) *CreateHarnessInput {
-	s.RuntimeTemplateId = &v
+// SetRuntimeId sets the RuntimeId field's value.
+func (s *CreateHarnessInput) SetRuntimeId(v string) *CreateHarnessInput {
+	s.RuntimeId = &v
 	return s
 }
 
@@ -315,336 +321,16 @@ func (s *CreateHarnessInput) SetTools(v []*ToolForCreateHarnessInput) *CreateHar
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *CreateHarnessInput) SetWorkspaceId(v string) *CreateHarnessInput {
-	s.WorkspaceId = &v
+// SetType sets the Type field's value.
+func (s *CreateHarnessInput) SetType(v string) *CreateHarnessInput {
+	s.Type = &v
 	return s
 }
 
 type CreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
-
-	ResponseMetadata *ResponseMetadataForCreateHarnessOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForCreateHarnessOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s CreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s CreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateHarnessOutput) SetResponseMetadata(v *ResponseMetadataForCreateHarnessOutput) *CreateHarnessOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *CreateHarnessOutput) SetResult(v *ResultForCreateHarnessOutput) *CreateHarnessOutput {
-	s.Result = v
-	return s
-}
-
-type DataForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForCreateHarnessOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForCreateHarnessOutput) SetCode(v string) *ErrorForCreateHarnessOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForCreateHarnessOutput) SetData(v *DataForCreateHarnessOutput) *ErrorForCreateHarnessOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForCreateHarnessOutput) SetHTTPCode(v int64) *ErrorForCreateHarnessOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreateHarnessOutput) SetMessage(v string) *ErrorForCreateHarnessOutput {
-	s.Message = &v
-	return s
-}
-
-type KnowledgeContextForCreateHarnessInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s KnowledgeContextForCreateHarnessInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s KnowledgeContextForCreateHarnessInput) GoString() string {
-	return s.String()
-}
-
-type KnowledgeContextForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s KnowledgeContextForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s KnowledgeContextForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type McpServerForCreateHarnessInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s McpServerForCreateHarnessInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s McpServerForCreateHarnessInput) GoString() string {
-	return s.String()
-}
-
-type McpServerForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s McpServerForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s McpServerForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type MetadataForCreateHarnessInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s MetadataForCreateHarnessInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s MetadataForCreateHarnessInput) GoString() string {
-	return s.String()
-}
-
-type MetadataForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s MetadataForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s MetadataForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type ModelForCreateHarnessInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ModelForCreateHarnessInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ModelForCreateHarnessInput) GoString() string {
-	return s.String()
-}
-
-type ModelForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ModelForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ModelForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type MultiAgentForCreateHarnessInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s MultiAgentForCreateHarnessInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s MultiAgentForCreateHarnessInput) GoString() string {
-	return s.String()
-}
-
-type MultiAgentForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s MultiAgentForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s MultiAgentForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type PayloadForCreateHarnessInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s PayloadForCreateHarnessInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s PayloadForCreateHarnessInput) GoString() string {
-	return s.String()
-}
-
-type PayloadForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s PayloadForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s PayloadForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-type ResponseMetadataForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateHarnessOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateHarnessOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateHarnessOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateHarnessOutput) SetAction(v string) *ResponseMetadataForCreateHarnessOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateHarnessOutput) SetError(v *ErrorForCreateHarnessOutput) *ResponseMetadataForCreateHarnessOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateHarnessOutput) SetRegion(v string) *ResponseMetadataForCreateHarnessOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateHarnessOutput) SetRequestId(v string) *ResponseMetadataForCreateHarnessOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateHarnessOutput) SetService(v string) *ResponseMetadataForCreateHarnessOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateHarnessOutput) SetVersion(v string) *ResponseMetadataForCreateHarnessOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AdditionalFields *AdditionalFieldsForCreateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -666,7 +352,7 @@ type ResultForCreateHarnessOutput struct {
 
 	McpServers []*McpServerForCreateHarnessOutput `type:"list"`
 
-	Metadata *MetadataForCreateHarnessOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForCreateHarnessOutput `type:"map" json:"Metadata,omitempty"`
 
 	Model *ModelForCreateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -688,161 +374,347 @@ type ResultForCreateHarnessOutput struct {
 
 	Tools []*ToolForCreateHarnessOutput `type:"list"`
 
+	Type *string `type:"string" json:",omitempty"`
+
 	UpdatedAt *string `type:"string" json:",omitempty"`
 
 	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s ResultForCreateHarnessOutput) String() string {
+func (s CreateHarnessOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ResultForCreateHarnessOutput) GoString() string {
+func (s CreateHarnessOutput) GoString() string {
 	return s.String()
 }
 
 // SetAdditionalFields sets the AdditionalFields field's value.
-func (s *ResultForCreateHarnessOutput) SetAdditionalFields(v *AdditionalFieldsForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetAdditionalFields(v *AdditionalFieldsForCreateHarnessOutput) *CreateHarnessOutput {
 	s.AdditionalFields = v
 	return s
 }
 
 // SetAgentLoop sets the AgentLoop field's value.
-func (s *ResultForCreateHarnessOutput) SetAgentLoop(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetAgentLoop(v string) *CreateHarnessOutput {
 	s.AgentLoop = &v
 	return s
 }
 
 // SetArchivedAt sets the ArchivedAt field's value.
-func (s *ResultForCreateHarnessOutput) SetArchivedAt(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetArchivedAt(v string) *CreateHarnessOutput {
 	s.ArchivedAt = &v
 	return s
 }
 
 // SetCreatedAt sets the CreatedAt field's value.
-func (s *ResultForCreateHarnessOutput) SetCreatedAt(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetCreatedAt(v string) *CreateHarnessOutput {
 	s.CreatedAt = &v
 	return s
 }
 
 // SetDescription sets the Description field's value.
-func (s *ResultForCreateHarnessOutput) SetDescription(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetDescription(v string) *CreateHarnessOutput {
 	s.Description = &v
 	return s
 }
 
 // SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForCreateHarnessOutput) SetEnvironmentId(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetEnvironmentId(v string) *CreateHarnessOutput {
 	s.EnvironmentId = &v
 	return s
 }
 
 // SetHarnessId sets the HarnessId field's value.
-func (s *ResultForCreateHarnessOutput) SetHarnessId(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetHarnessId(v string) *CreateHarnessOutput {
 	s.HarnessId = &v
 	return s
 }
 
 // SetHarnessVersion sets the HarnessVersion field's value.
-func (s *ResultForCreateHarnessOutput) SetHarnessVersion(v int64) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetHarnessVersion(v int64) *CreateHarnessOutput {
 	s.HarnessVersion = &v
 	return s
 }
 
 // SetKnowledgeContexts sets the KnowledgeContexts field's value.
-func (s *ResultForCreateHarnessOutput) SetKnowledgeContexts(v []*KnowledgeContextForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetKnowledgeContexts(v []*KnowledgeContextForCreateHarnessOutput) *CreateHarnessOutput {
 	s.KnowledgeContexts = v
 	return s
 }
 
 // SetMcpServers sets the McpServers field's value.
-func (s *ResultForCreateHarnessOutput) SetMcpServers(v []*McpServerForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetMcpServers(v []*McpServerForCreateHarnessOutput) *CreateHarnessOutput {
 	s.McpServers = v
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
-func (s *ResultForCreateHarnessOutput) SetMetadata(v *MetadataForCreateHarnessOutput) *ResultForCreateHarnessOutput {
-	s.Metadata = v
+// SetMetadata sets the business ServiceMetadata field's value.
+func (s *CreateHarnessOutput) SetMetadata(v *MetadataForCreateHarnessOutput) *CreateHarnessOutput {
+	s.ServiceMetadata = v
 	return s
 }
 
 // SetModel sets the Model field's value.
-func (s *ResultForCreateHarnessOutput) SetModel(v *ModelForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetModel(v *ModelForCreateHarnessOutput) *CreateHarnessOutput {
 	s.Model = v
 	return s
 }
 
 // SetMultiAgent sets the MultiAgent field's value.
-func (s *ResultForCreateHarnessOutput) SetMultiAgent(v *MultiAgentForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetMultiAgent(v *MultiAgentForCreateHarnessOutput) *CreateHarnessOutput {
 	s.MultiAgent = v
 	return s
 }
 
 // SetName sets the Name field's value.
-func (s *ResultForCreateHarnessOutput) SetName(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetName(v string) *CreateHarnessOutput {
 	s.Name = &v
 	return s
 }
 
 // SetPayload sets the Payload field's value.
-func (s *ResultForCreateHarnessOutput) SetPayload(v *PayloadForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetPayload(v *PayloadForCreateHarnessOutput) *CreateHarnessOutput {
 	s.Payload = v
 	return s
 }
 
 // SetRuntimeId sets the RuntimeId field's value.
-func (s *ResultForCreateHarnessOutput) SetRuntimeId(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetRuntimeId(v string) *CreateHarnessOutput {
 	s.RuntimeId = &v
 	return s
 }
 
 // SetRuntimeTemplateId sets the RuntimeTemplateId field's value.
-func (s *ResultForCreateHarnessOutput) SetRuntimeTemplateId(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetRuntimeTemplateId(v string) *CreateHarnessOutput {
 	s.RuntimeTemplateId = &v
 	return s
 }
 
 // SetSkills sets the Skills field's value.
-func (s *ResultForCreateHarnessOutput) SetSkills(v []*SkillForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetSkills(v []*SkillForCreateHarnessOutput) *CreateHarnessOutput {
 	s.Skills = v
 	return s
 }
 
 // SetStatus sets the Status field's value.
-func (s *ResultForCreateHarnessOutput) SetStatus(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetStatus(v string) *CreateHarnessOutput {
 	s.Status = &v
 	return s
 }
 
 // SetSystem sets the System field's value.
-func (s *ResultForCreateHarnessOutput) SetSystem(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetSystem(v string) *CreateHarnessOutput {
 	s.System = &v
 	return s
 }
 
 // SetTools sets the Tools field's value.
-func (s *ResultForCreateHarnessOutput) SetTools(v []*ToolForCreateHarnessOutput) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetTools(v []*ToolForCreateHarnessOutput) *CreateHarnessOutput {
 	s.Tools = v
 	return s
 }
 
+// SetType sets the Type field's value.
+func (s *CreateHarnessOutput) SetType(v string) *CreateHarnessOutput {
+	s.Type = &v
+	return s
+}
+
 // SetUpdatedAt sets the UpdatedAt field's value.
-func (s *ResultForCreateHarnessOutput) SetUpdatedAt(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetUpdatedAt(v string) *CreateHarnessOutput {
 	s.UpdatedAt = &v
 	return s
 }
 
 // SetWorkspaceId sets the WorkspaceId field's value.
-func (s *ResultForCreateHarnessOutput) SetWorkspaceId(v string) *ResultForCreateHarnessOutput {
+func (s *CreateHarnessOutput) SetWorkspaceId(v string) *CreateHarnessOutput {
 	s.WorkspaceId = &v
 	return s
 }
 
+type KnowledgeContextForCreateHarnessInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s KnowledgeContextForCreateHarnessInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s KnowledgeContextForCreateHarnessInput) GoString() string {
+	return s.String()
+}
+
+type KnowledgeContextForCreateHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s KnowledgeContextForCreateHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s KnowledgeContextForCreateHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type McpServerForCreateHarnessInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s McpServerForCreateHarnessInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s McpServerForCreateHarnessInput) GoString() string {
+	return s.String()
+}
+
+type McpServerForCreateHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s McpServerForCreateHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s McpServerForCreateHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type MetadataForCreateHarnessInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s MetadataForCreateHarnessInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MetadataForCreateHarnessInput) GoString() string {
+	return s.String()
+}
+
+type MetadataForCreateHarnessOutput map[string]interface{}
+
+// String returns the string representation
+func (s MetadataForCreateHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MetadataForCreateHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type ModelForCreateHarnessInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s ModelForCreateHarnessInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ModelForCreateHarnessInput) GoString() string {
+	return s.String()
+}
+
+type ModelForCreateHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s ModelForCreateHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ModelForCreateHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type MultiAgentForCreateHarnessInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s MultiAgentForCreateHarnessInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MultiAgentForCreateHarnessInput) GoString() string {
+	return s.String()
+}
+
+type MultiAgentForCreateHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s MultiAgentForCreateHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MultiAgentForCreateHarnessOutput) GoString() string {
+	return s.String()
+}
+
+type PayloadForCreateHarnessInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s PayloadForCreateHarnessInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PayloadForCreateHarnessInput) GoString() string {
+	return s.String()
+}
+
+type PayloadForCreateHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
+}
+
+// String returns the string representation
+func (s PayloadForCreateHarnessOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PayloadForCreateHarnessOutput) GoString() string {
+	return s.String()
+}
+
 type SkillForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -857,6 +729,7 @@ func (s SkillForCreateHarnessInput) GoString() string {
 
 type SkillForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -871,6 +744,7 @@ func (s SkillForCreateHarnessOutput) GoString() string {
 
 type ToolForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -885,6 +759,7 @@ func (s ToolForCreateHarnessInput) GoString() string {
 
 type ToolForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

@@ -146,6 +146,8 @@ type AuthorizerForUpdateMCPServiceInput struct {
 
 	CustomJwtAuthorizer *CustomJwtAuthorizerForUpdateMCPServiceInput `type:"structure"`
 
+	IdentityAuthorizer *IdentityAuthorizerForUpdateMCPServiceInput `type:"structure"`
+
 	KeyAuth *KeyAuthForUpdateMCPServiceInput `type:"structure"`
 }
 
@@ -182,6 +184,12 @@ func (s *AuthorizerForUpdateMCPServiceInput) Validate() error {
 // SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
 func (s *AuthorizerForUpdateMCPServiceInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForUpdateMCPServiceInput) *AuthorizerForUpdateMCPServiceInput {
 	s.CustomJwtAuthorizer = v
+	return s
+}
+
+// SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
+func (s *AuthorizerForUpdateMCPServiceInput) SetIdentityAuthorizer(v *IdentityAuthorizerForUpdateMCPServiceInput) *AuthorizerForUpdateMCPServiceInput {
+	s.IdentityAuthorizer = v
 	return s
 }
 
@@ -1008,6 +1016,8 @@ func (s *PublicPackageForUpdateMCPServiceInput) SetRawConfig(v string) *PublicPa
 type TlsSettingsForUpdateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
+	Sni *string `type:"string"`
+
 	// TlsMode is a required field
 	TlsMode *string `type:"string" required:"true"`
 }
@@ -1033,6 +1043,12 @@ func (s *TlsSettingsForUpdateMCPServiceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetSni sets the Sni field's value.
+func (s *TlsSettingsForUpdateMCPServiceInput) SetSni(v string) *TlsSettingsForUpdateMCPServiceInput {
+	s.Sni = &v
+	return s
 }
 
 // SetTlsMode sets the TlsMode field's value.

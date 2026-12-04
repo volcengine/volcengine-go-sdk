@@ -178,6 +178,8 @@ type GetMemoryCollectionInput struct {
 
 	// MemoryId is a required field
 	MemoryId *string `type:"string" json:",omitempty" required:"true"`
+
+	OpenVikingAccountId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -209,6 +211,12 @@ func (s *GetMemoryCollectionInput) SetMemoryId(v string) *GetMemoryCollectionInp
 	return s
 }
 
+// SetOpenVikingAccountId sets the OpenVikingAccountId field's value.
+func (s *GetMemoryCollectionInput) SetOpenVikingAccountId(v string) *GetMemoryCollectionInput {
+	s.OpenVikingAccountId = &v
+	return s
+}
+
 type GetMemoryCollectionOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -229,6 +237,8 @@ type GetMemoryCollectionOutput struct {
 	MemoryId *string `type:"string" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
+
+	OpenVikingMemoryTemplates *OpenVikingMemoryTemplatesForGetMemoryCollectionOutput `type:"structure" json:",omitempty"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
@@ -305,6 +315,12 @@ func (s *GetMemoryCollectionOutput) SetName(v string) *GetMemoryCollectionOutput
 	return s
 }
 
+// SetOpenVikingMemoryTemplates sets the OpenVikingMemoryTemplates field's value.
+func (s *GetMemoryCollectionOutput) SetOpenVikingMemoryTemplates(v *OpenVikingMemoryTemplatesForGetMemoryCollectionOutput) *GetMemoryCollectionOutput {
+	s.OpenVikingMemoryTemplates = v
+	return s
+}
+
 // SetProjectName sets the ProjectName field's value.
 func (s *GetMemoryCollectionOutput) SetProjectName(v string) *GetMemoryCollectionOutput {
 	s.ProjectName = &v
@@ -372,6 +388,36 @@ func (s LongTermConfigurationForGetMemoryCollectionOutput) GoString() string {
 // SetStrategies sets the Strategies field's value.
 func (s *LongTermConfigurationForGetMemoryCollectionOutput) SetStrategies(v []*StrategyForGetMemoryCollectionOutput) *LongTermConfigurationForGetMemoryCollectionOutput {
 	s.Strategies = v
+	return s
+}
+
+type OpenVikingMemoryTemplatesForGetMemoryCollectionOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	OpenVikingAccountId *string `type:"string" json:",omitempty"`
+
+	Templates []*TemplateForGetMemoryCollectionOutput `type:"list"`
+}
+
+// String returns the string representation
+func (s OpenVikingMemoryTemplatesForGetMemoryCollectionOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s OpenVikingMemoryTemplatesForGetMemoryCollectionOutput) GoString() string {
+	return s.String()
+}
+
+// SetOpenVikingAccountId sets the OpenVikingAccountId field's value.
+func (s *OpenVikingMemoryTemplatesForGetMemoryCollectionOutput) SetOpenVikingAccountId(v string) *OpenVikingMemoryTemplatesForGetMemoryCollectionOutput {
+	s.OpenVikingAccountId = &v
+	return s
+}
+
+// SetTemplates sets the Templates field's value.
+func (s *OpenVikingMemoryTemplatesForGetMemoryCollectionOutput) SetTemplates(v []*TemplateForGetMemoryCollectionOutput) *OpenVikingMemoryTemplatesForGetMemoryCollectionOutput {
+	s.Templates = v
 	return s
 }
 
@@ -448,6 +494,36 @@ func (s *TagForGetMemoryCollectionOutput) SetType(v string) *TagForGetMemoryColl
 // SetValue sets the Value field's value.
 func (s *TagForGetMemoryCollectionOutput) SetValue(v string) *TagForGetMemoryCollectionOutput {
 	s.Value = &v
+	return s
+}
+
+type TemplateForGetMemoryCollectionOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ExtractionInstructions *string `type:"string" json:",omitempty"`
+
+	MemoryType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TemplateForGetMemoryCollectionOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TemplateForGetMemoryCollectionOutput) GoString() string {
+	return s.String()
+}
+
+// SetExtractionInstructions sets the ExtractionInstructions field's value.
+func (s *TemplateForGetMemoryCollectionOutput) SetExtractionInstructions(v string) *TemplateForGetMemoryCollectionOutput {
+	s.ExtractionInstructions = &v
+	return s
+}
+
+// SetMemoryType sets the MemoryType field's value.
+func (s *TemplateForGetMemoryCollectionOutput) SetMemoryType(v string) *TemplateForGetMemoryCollectionOutput {
+	s.MemoryType = &v
 	return s
 }
 

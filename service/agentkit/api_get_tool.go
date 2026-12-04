@@ -203,6 +203,90 @@ func (s *AuthorizerConfigurationForGetToolOutput) SetKeyAuth(v *KeyAuthForGetToo
 	return s
 }
 
+type BackendForGetToolOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	MountTarget *string `type:"string" json:",omitempty"`
+
+	ZoneId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s BackendForGetToolOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s BackendForGetToolOutput) GoString() string {
+	return s.String()
+}
+
+// SetMountTarget sets the MountTarget field's value.
+func (s *BackendForGetToolOutput) SetMountTarget(v string) *BackendForGetToolOutput {
+	s.MountTarget = &v
+	return s
+}
+
+// SetZoneId sets the ZoneId field's value.
+func (s *BackendForGetToolOutput) SetZoneId(v string) *BackendForGetToolOutput {
+	s.ZoneId = &v
+	return s
+}
+
+type ConvertMountPointForGetToolOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	BucketName *string `type:"string" json:",omitempty"`
+
+	BucketPath *string `type:"string" json:",omitempty"`
+
+	Endpoint *string `type:"string" json:",omitempty"`
+
+	LocalMountPath *string `type:"string" json:",omitempty"`
+
+	ReadOnly *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertMountPointForGetToolOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertMountPointForGetToolOutput) GoString() string {
+	return s.String()
+}
+
+// SetBucketName sets the BucketName field's value.
+func (s *ConvertMountPointForGetToolOutput) SetBucketName(v string) *ConvertMountPointForGetToolOutput {
+	s.BucketName = &v
+	return s
+}
+
+// SetBucketPath sets the BucketPath field's value.
+func (s *ConvertMountPointForGetToolOutput) SetBucketPath(v string) *ConvertMountPointForGetToolOutput {
+	s.BucketPath = &v
+	return s
+}
+
+// SetEndpoint sets the Endpoint field's value.
+func (s *ConvertMountPointForGetToolOutput) SetEndpoint(v string) *ConvertMountPointForGetToolOutput {
+	s.Endpoint = &v
+	return s
+}
+
+// SetLocalMountPath sets the LocalMountPath field's value.
+func (s *ConvertMountPointForGetToolOutput) SetLocalMountPath(v string) *ConvertMountPointForGetToolOutput {
+	s.LocalMountPath = &v
+	return s
+}
+
+// SetReadOnly sets the ReadOnly field's value.
+func (s *ConvertMountPointForGetToolOutput) SetReadOnly(v bool) *ConvertMountPointForGetToolOutput {
+	s.ReadOnly = &v
+	return s
+}
+
 type CredentialsForGetToolOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -260,6 +344,50 @@ func (s *CustomJwtAuthorizerForGetToolOutput) SetAllowedClients(v []*string) *Cu
 // SetDiscoveryUrl sets the DiscoveryUrl field's value.
 func (s *CustomJwtAuthorizerForGetToolOutput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForGetToolOutput {
 	s.DiscoveryUrl = &v
+	return s
+}
+
+type DnsConfigForGetToolOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Nameservers []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s DnsConfigForGetToolOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigForGetToolOutput) GoString() string {
+	return s.String()
+}
+
+// SetNameservers sets the Nameservers field's value.
+func (s *DnsConfigForGetToolOutput) SetNameservers(v []*string) *DnsConfigForGetToolOutput {
+	s.Nameservers = v
+	return s
+}
+
+type EfsMountConfigForGetToolOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	MountPoints []*MountPointForGetToolOutput `type:"list"`
+}
+
+// String returns the string representation
+func (s EfsMountConfigForGetToolOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EfsMountConfigForGetToolOutput) GoString() string {
+	return s.String()
+}
+
+// SetMountPoints sets the MountPoints field's value.
+func (s *EfsMountConfigForGetToolOutput) SetMountPoints(v []*MountPointForGetToolOutput) *EfsMountConfigForGetToolOutput {
+	s.MountPoints = v
 	return s
 }
 
@@ -348,21 +476,39 @@ type GetToolOutput struct {
 
 	Description *string `type:"string" json:",omitempty"`
 
+	DiskMB *int32 `type:"int32" json:",omitempty"`
+
+	DnsConfig *DnsConfigForGetToolOutput `type:"structure" json:",omitempty"`
+
 	E2BTemplateId *string `type:"string" json:",omitempty"`
+
+	EfsMountConfig *EfsMountConfigForGetToolOutput `type:"structure" json:",omitempty"`
 
 	EnableE2B *bool `type:"boolean" json:",omitempty"`
 
+	EnableEfs *bool `type:"boolean" json:",omitempty"`
+
 	EnableMcp *bool `type:"boolean" json:",omitempty"`
 
+	EnableSecurity *bool `type:"boolean" json:",omitempty"`
+
 	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
+
+	Endpoint *string `type:"string" json:",omitempty"`
 
 	Envs []*EnvForGetToolOutput `type:"list"`
 
 	ErrorCode *string `type:"string" json:",omitempty"`
 
+	GatewayInstanceId *string `type:"string" json:",omitempty"`
+
+	GatewayMode *string `type:"string" json:",omitempty"`
+
 	IdleInstance *int32 `type:"int32" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
+
+	LarkAppId *string `type:"string" json:",omitempty"`
 
 	MaxInstance *int32 `type:"int32" json:",omitempty"`
 
@@ -388,6 +534,8 @@ type GetToolOutput struct {
 
 	Tags []*TagForGetToolOutput `type:"list"`
 
+	TlsConfiguration *TlsConfigurationForGetToolOutput `type:"structure" json:",omitempty"`
+
 	ToolId *string `type:"string" json:",omitempty"`
 
 	ToolType *string `type:"string" json:",omitempty"`
@@ -395,6 +543,8 @@ type GetToolOutput struct {
 	TosMountConfig *TosMountConfigForGetToolOutput `type:"structure" json:",omitempty"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
+
+	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
 
 	WorkspaceId *string `type:"string" json:",omitempty"`
 }
@@ -451,9 +601,27 @@ func (s *GetToolOutput) SetDescription(v string) *GetToolOutput {
 	return s
 }
 
+// SetDiskMB sets the DiskMB field's value.
+func (s *GetToolOutput) SetDiskMB(v int32) *GetToolOutput {
+	s.DiskMB = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *GetToolOutput) SetDnsConfig(v *DnsConfigForGetToolOutput) *GetToolOutput {
+	s.DnsConfig = v
+	return s
+}
+
 // SetE2BTemplateId sets the E2BTemplateId field's value.
 func (s *GetToolOutput) SetE2BTemplateId(v string) *GetToolOutput {
 	s.E2BTemplateId = &v
+	return s
+}
+
+// SetEfsMountConfig sets the EfsMountConfig field's value.
+func (s *GetToolOutput) SetEfsMountConfig(v *EfsMountConfigForGetToolOutput) *GetToolOutput {
+	s.EfsMountConfig = v
 	return s
 }
 
@@ -463,15 +631,33 @@ func (s *GetToolOutput) SetEnableE2B(v bool) *GetToolOutput {
 	return s
 }
 
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *GetToolOutput) SetEnableEfs(v bool) *GetToolOutput {
+	s.EnableEfs = &v
+	return s
+}
+
 // SetEnableMcp sets the EnableMcp field's value.
 func (s *GetToolOutput) SetEnableMcp(v bool) *GetToolOutput {
 	s.EnableMcp = &v
 	return s
 }
 
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *GetToolOutput) SetEnableSecurity(v bool) *GetToolOutput {
+	s.EnableSecurity = &v
+	return s
+}
+
 // SetEnableSnapshot sets the EnableSnapshot field's value.
 func (s *GetToolOutput) SetEnableSnapshot(v bool) *GetToolOutput {
 	s.EnableSnapshot = &v
+	return s
+}
+
+// SetEndpoint sets the Endpoint field's value.
+func (s *GetToolOutput) SetEndpoint(v string) *GetToolOutput {
+	s.Endpoint = &v
 	return s
 }
 
@@ -487,6 +673,18 @@ func (s *GetToolOutput) SetErrorCode(v string) *GetToolOutput {
 	return s
 }
 
+// SetGatewayInstanceId sets the GatewayInstanceId field's value.
+func (s *GetToolOutput) SetGatewayInstanceId(v string) *GetToolOutput {
+	s.GatewayInstanceId = &v
+	return s
+}
+
+// SetGatewayMode sets the GatewayMode field's value.
+func (s *GetToolOutput) SetGatewayMode(v string) *GetToolOutput {
+	s.GatewayMode = &v
+	return s
+}
+
 // SetIdleInstance sets the IdleInstance field's value.
 func (s *GetToolOutput) SetIdleInstance(v int32) *GetToolOutput {
 	s.IdleInstance = &v
@@ -496,6 +694,12 @@ func (s *GetToolOutput) SetIdleInstance(v int32) *GetToolOutput {
 // SetImageUrl sets the ImageUrl field's value.
 func (s *GetToolOutput) SetImageUrl(v string) *GetToolOutput {
 	s.ImageUrl = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *GetToolOutput) SetLarkAppId(v string) *GetToolOutput {
+	s.LarkAppId = &v
 	return s
 }
 
@@ -571,6 +775,12 @@ func (s *GetToolOutput) SetTags(v []*TagForGetToolOutput) *GetToolOutput {
 	return s
 }
 
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *GetToolOutput) SetTlsConfiguration(v *TlsConfigurationForGetToolOutput) *GetToolOutput {
+	s.TlsConfiguration = v
+	return s
+}
+
 // SetToolId sets the ToolId field's value.
 func (s *GetToolOutput) SetToolId(v string) *GetToolOutput {
 	s.ToolId = &v
@@ -592,6 +802,12 @@ func (s *GetToolOutput) SetTosMountConfig(v *TosMountConfigForGetToolOutput) *Ge
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *GetToolOutput) SetUpdatedAt(v string) *GetToolOutput {
 	s.UpdatedAt = &v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *GetToolOutput) SetUseCodingPlan(v bool) *GetToolOutput {
+	s.UseCodingPlan = &v
 	return s
 }
 
@@ -642,11 +858,7 @@ func (s *KeyAuthForGetToolOutput) SetApiKeyName(v string) *KeyAuthForGetToolOutp
 type MountPointForGetToolOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	BucketName *string `type:"string" json:",omitempty"`
-
-	BucketPath *string `type:"string" json:",omitempty"`
-
-	Endpoint *string `type:"string" json:",omitempty"`
+	Backend *BackendForGetToolOutput `type:"structure" json:",omitempty"`
 
 	LocalMountPath *string `type:"string" json:",omitempty"`
 
@@ -663,21 +875,9 @@ func (s MountPointForGetToolOutput) GoString() string {
 	return s.String()
 }
 
-// SetBucketName sets the BucketName field's value.
-func (s *MountPointForGetToolOutput) SetBucketName(v string) *MountPointForGetToolOutput {
-	s.BucketName = &v
-	return s
-}
-
-// SetBucketPath sets the BucketPath field's value.
-func (s *MountPointForGetToolOutput) SetBucketPath(v string) *MountPointForGetToolOutput {
-	s.BucketPath = &v
-	return s
-}
-
-// SetEndpoint sets the Endpoint field's value.
-func (s *MountPointForGetToolOutput) SetEndpoint(v string) *MountPointForGetToolOutput {
-	s.Endpoint = &v
+// SetBackend sets the Backend field's value.
+func (s *MountPointForGetToolOutput) SetBackend(v *BackendForGetToolOutput) *MountPointForGetToolOutput {
+	s.Backend = v
 	return s
 }
 
@@ -769,14 +969,54 @@ func (s *TagForGetToolOutput) SetValue(v string) *TagForGetToolOutput {
 	return s
 }
 
+type TlsConfigurationForGetToolOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableLog *bool `type:"boolean" json:",omitempty"`
+
+	TlsProjectId *string `type:"string" json:",omitempty"`
+
+	TlsTopicId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TlsConfigurationForGetToolOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TlsConfigurationForGetToolOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnableLog sets the EnableLog field's value.
+func (s *TlsConfigurationForGetToolOutput) SetEnableLog(v bool) *TlsConfigurationForGetToolOutput {
+	s.EnableLog = &v
+	return s
+}
+
+// SetTlsProjectId sets the TlsProjectId field's value.
+func (s *TlsConfigurationForGetToolOutput) SetTlsProjectId(v string) *TlsConfigurationForGetToolOutput {
+	s.TlsProjectId = &v
+	return s
+}
+
+// SetTlsTopicId sets the TlsTopicId field's value.
+func (s *TlsConfigurationForGetToolOutput) SetTlsTopicId(v string) *TlsConfigurationForGetToolOutput {
+	s.TlsTopicId = &v
+	return s
+}
+
 type TosMountConfigForGetToolOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	CredentialType *string `type:"string" json:",omitempty"`
 
 	Credentials *CredentialsForGetToolOutput `type:"structure" json:",omitempty"`
 
 	EnableTos *bool `type:"boolean" json:",omitempty"`
 
-	MountPoints []*MountPointForGetToolOutput `type:"list"`
+	MountPoints []*ConvertMountPointForGetToolOutput `type:"list"`
 }
 
 // String returns the string representation
@@ -787,6 +1027,12 @@ func (s TosMountConfigForGetToolOutput) String() string {
 // GoString returns the string representation
 func (s TosMountConfigForGetToolOutput) GoString() string {
 	return s.String()
+}
+
+// SetCredentialType sets the CredentialType field's value.
+func (s *TosMountConfigForGetToolOutput) SetCredentialType(v string) *TosMountConfigForGetToolOutput {
+	s.CredentialType = &v
+	return s
 }
 
 // SetCredentials sets the Credentials field's value.
@@ -802,7 +1048,7 @@ func (s *TosMountConfigForGetToolOutput) SetEnableTos(v bool) *TosMountConfigFor
 }
 
 // SetMountPoints sets the MountPoints field's value.
-func (s *TosMountConfigForGetToolOutput) SetMountPoints(v []*MountPointForGetToolOutput) *TosMountConfigForGetToolOutput {
+func (s *TosMountConfigForGetToolOutput) SetMountPoints(v []*ConvertMountPointForGetToolOutput) *TosMountConfigForGetToolOutput {
 	s.MountPoints = v
 	return s
 }

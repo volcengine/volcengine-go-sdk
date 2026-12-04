@@ -146,8 +146,9 @@ func (c *AGENTKIT) GetMCPToolsWithContext(ctx volcengine.Context, input *GetMCPT
 type GetMCPToolsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	// MCPToolsetId is a required field
-	MCPToolsetId *string `type:"string" json:",omitempty" required:"true"`
+	MCPServiceId *string `type:"string" json:",omitempty"`
+
+	MCPToolsetId *string `type:"string" json:",omitempty"`
 
 	WorkspaceId *string `max:"255" type:"string" json:",omitempty"`
 }
@@ -165,9 +166,6 @@ func (s GetMCPToolsInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *GetMCPToolsInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "GetMCPToolsInput"}
-	if s.MCPToolsetId == nil {
-		invalidParams.Add(request.NewErrParamRequired("MCPToolsetId"))
-	}
 	if s.WorkspaceId != nil && len(*s.WorkspaceId) > 255 {
 		invalidParams.Add(request.NewErrParamMaxLen("WorkspaceId", 255, *s.WorkspaceId))
 	}
@@ -176,6 +174,12 @@ func (s *GetMCPToolsInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetMCPServiceId sets the MCPServiceId field's value.
+func (s *GetMCPToolsInput) SetMCPServiceId(v string) *GetMCPToolsInput {
+	s.MCPServiceId = &v
+	return s
 }
 
 // SetMCPToolsetId sets the MCPToolsetId field's value.

@@ -268,6 +268,8 @@ type ConvertAuthorizerForCreateMCPServiceInput struct {
 
 	CustomJwtAuthorizer *CustomJwtAuthorizerForCreateMCPServiceInput `type:"structure"`
 
+	IdentityAuthorizer *IdentityAuthorizerForCreateMCPServiceInput `type:"structure"`
+
 	KeyAuth *KeyAuthForCreateMCPServiceInput `type:"structure"`
 }
 
@@ -307,6 +309,12 @@ func (s *ConvertAuthorizerForCreateMCPServiceInput) SetCustomJwtAuthorizer(v *Cu
 	return s
 }
 
+// SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
+func (s *ConvertAuthorizerForCreateMCPServiceInput) SetIdentityAuthorizer(v *IdentityAuthorizerForCreateMCPServiceInput) *ConvertAuthorizerForCreateMCPServiceInput {
+	s.IdentityAuthorizer = v
+	return s
+}
+
 // SetKeyAuth sets the KeyAuth field's value.
 func (s *ConvertAuthorizerForCreateMCPServiceInput) SetKeyAuth(v *KeyAuthForCreateMCPServiceInput) *ConvertAuthorizerForCreateMCPServiceInput {
 	s.KeyAuth = v
@@ -329,7 +337,11 @@ type CreateMCPServiceInput struct {
 
 	GatewayMode *string `type:"string"`
 
+	GatewayType *string `type:"string"`
+
 	InboundAuthorizerConfiguration *InboundAuthorizerConfigurationForCreateMCPServiceInput `type:"structure"`
+
+	InstanceConfiguration *InstanceConfigurationForCreateMCPServiceInput `type:"structure"`
 
 	// Name is a required field
 	Name *string `type:"string" required:"true"`
@@ -456,9 +468,21 @@ func (s *CreateMCPServiceInput) SetGatewayMode(v string) *CreateMCPServiceInput 
 	return s
 }
 
+// SetGatewayType sets the GatewayType field's value.
+func (s *CreateMCPServiceInput) SetGatewayType(v string) *CreateMCPServiceInput {
+	s.GatewayType = &v
+	return s
+}
+
 // SetInboundAuthorizerConfiguration sets the InboundAuthorizerConfiguration field's value.
 func (s *CreateMCPServiceInput) SetInboundAuthorizerConfiguration(v *InboundAuthorizerConfigurationForCreateMCPServiceInput) *CreateMCPServiceInput {
 	s.InboundAuthorizerConfiguration = v
+	return s
+}
+
+// SetInstanceConfiguration sets the InstanceConfiguration field's value.
+func (s *CreateMCPServiceInput) SetInstanceConfiguration(v *InstanceConfigurationForCreateMCPServiceInput) *CreateMCPServiceInput {
+	s.InstanceConfiguration = v
 	return s
 }
 
@@ -912,6 +936,60 @@ func (s *InboundAuthorizerConfigurationForCreateMCPServiceInput) SetAuthorizerTy
 	return s
 }
 
+type InstanceConfigurationForCreateMCPServiceInput struct {
+	_ struct{} `type:"structure"`
+
+	CpuMilli *int32 `type:"int32"`
+
+	MaxConcurrency *int32 `type:"int32"`
+
+	MaxInstance *int32 `type:"int32"`
+
+	MemoryMb *int32 `type:"int32"`
+
+	MinInstance *int32 `type:"int32"`
+}
+
+// String returns the string representation
+func (s InstanceConfigurationForCreateMCPServiceInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InstanceConfigurationForCreateMCPServiceInput) GoString() string {
+	return s.String()
+}
+
+// SetCpuMilli sets the CpuMilli field's value.
+func (s *InstanceConfigurationForCreateMCPServiceInput) SetCpuMilli(v int32) *InstanceConfigurationForCreateMCPServiceInput {
+	s.CpuMilli = &v
+	return s
+}
+
+// SetMaxConcurrency sets the MaxConcurrency field's value.
+func (s *InstanceConfigurationForCreateMCPServiceInput) SetMaxConcurrency(v int32) *InstanceConfigurationForCreateMCPServiceInput {
+	s.MaxConcurrency = &v
+	return s
+}
+
+// SetMaxInstance sets the MaxInstance field's value.
+func (s *InstanceConfigurationForCreateMCPServiceInput) SetMaxInstance(v int32) *InstanceConfigurationForCreateMCPServiceInput {
+	s.MaxInstance = &v
+	return s
+}
+
+// SetMemoryMb sets the MemoryMb field's value.
+func (s *InstanceConfigurationForCreateMCPServiceInput) SetMemoryMb(v int32) *InstanceConfigurationForCreateMCPServiceInput {
+	s.MemoryMb = &v
+	return s
+}
+
+// SetMinInstance sets the MinInstance field's value.
+func (s *InstanceConfigurationForCreateMCPServiceInput) SetMinInstance(v int32) *InstanceConfigurationForCreateMCPServiceInput {
+	s.MinInstance = &v
+	return s
+}
+
 type KeyAuthApiKeyForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
@@ -1299,6 +1377,8 @@ func (s *TagForCreateMCPServiceInput) SetValue(v string) *TagForCreateMCPService
 type TlsSettingsForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
+	Sni *string `type:"string"`
+
 	// TlsMode is a required field
 	TlsMode *string `type:"string" required:"true"`
 }
@@ -1324,6 +1404,12 @@ func (s *TlsSettingsForCreateMCPServiceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetSni sets the Sni field's value.
+func (s *TlsSettingsForCreateMCPServiceInput) SetSni(v string) *TlsSettingsForCreateMCPServiceInput {
+	s.Sni = &v
+	return s
 }
 
 // SetTlsMode sets the TlsMode field's value.
@@ -1381,6 +1467,8 @@ func (s *VkeConfigurationForCreateMCPServiceInput) SetServiceName(v string) *Vke
 type VpcConfigurationForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
+	SecurityGroupIds []*string `type:"list"`
+
 	SubnetIds []*string `type:"list"`
 
 	// VpcId is a required field
@@ -1408,6 +1496,12 @@ func (s *VpcConfigurationForCreateMCPServiceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *VpcConfigurationForCreateMCPServiceInput) SetSecurityGroupIds(v []*string) *VpcConfigurationForCreateMCPServiceInput {
+	s.SecurityGroupIds = v
+	return s
 }
 
 // SetSubnetIds sets the SubnetIds field's value.

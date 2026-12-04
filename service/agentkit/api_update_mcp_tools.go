@@ -149,8 +149,7 @@ type UpdateMCPToolsInput struct {
 	// MCPServiceId is a required field
 	MCPServiceId *string `type:"string" json:",omitempty" required:"true"`
 
-	// MCPToolsetId is a required field
-	MCPToolsetId *string `type:"string" json:",omitempty" required:"true"`
+	MCPToolsetId *string `type:"string" json:",omitempty"`
 
 	// Tools is a required field
 	Tools *string `type:"string" json:",omitempty" required:"true"`
@@ -171,9 +170,6 @@ func (s *UpdateMCPToolsInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "UpdateMCPToolsInput"}
 	if s.MCPServiceId == nil {
 		invalidParams.Add(request.NewErrParamRequired("MCPServiceId"))
-	}
-	if s.MCPToolsetId == nil {
-		invalidParams.Add(request.NewErrParamRequired("MCPToolsetId"))
 	}
 	if s.Tools == nil {
 		invalidParams.Add(request.NewErrParamRequired("Tools"))

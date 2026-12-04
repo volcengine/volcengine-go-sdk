@@ -143,20 +143,6 @@ func (c *AGENTKIT) DeleteMemoryStoreWithContext(ctx volcengine.Context, input *D
 	return out, req.Send()
 }
 
-type DataForDeleteMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForDeleteMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForDeleteMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
 type DeleteMemoryStoreInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -164,8 +150,6 @@ type DeleteMemoryStoreInput struct {
 
 	// MemoryStoreId is a required field
 	MemoryStoreId *string `type:"string" json:",omitempty" required:"true"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -203,20 +187,14 @@ func (s *DeleteMemoryStoreInput) SetMemoryStoreId(v string) *DeleteMemoryStoreIn
 	return s
 }
 
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *DeleteMemoryStoreInput) SetWorkspaceId(v string) *DeleteMemoryStoreInput {
-	s.WorkspaceId = &v
-	return s
-}
-
 type DeleteMemoryStoreOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForDeleteMemoryStoreOutput `type:"structure" json:",omitempty"`
+	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	Result *ResultForDeleteMemoryStoreOutput `type:"structure" json:",omitempty"`
+	Type *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -229,152 +207,14 @@ func (s DeleteMemoryStoreOutput) GoString() string {
 	return s.String()
 }
 
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *DeleteMemoryStoreOutput) SetResponseMetadata(v *ResponseMetadataForDeleteMemoryStoreOutput) *DeleteMemoryStoreOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *DeleteMemoryStoreOutput) SetResult(v *ResultForDeleteMemoryStoreOutput) *DeleteMemoryStoreOutput {
-	s.Result = v
-	return s
-}
-
-type ErrorForDeleteMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForDeleteMemoryStoreOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForDeleteMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForDeleteMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForDeleteMemoryStoreOutput) SetCode(v string) *ErrorForDeleteMemoryStoreOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForDeleteMemoryStoreOutput) SetData(v *DataForDeleteMemoryStoreOutput) *ErrorForDeleteMemoryStoreOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForDeleteMemoryStoreOutput) SetHTTPCode(v int64) *ErrorForDeleteMemoryStoreOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForDeleteMemoryStoreOutput) SetMessage(v string) *ErrorForDeleteMemoryStoreOutput {
-	s.Message = &v
-	return s
-}
-
-type ResponseMetadataForDeleteMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForDeleteMemoryStoreOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForDeleteMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForDeleteMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForDeleteMemoryStoreOutput) SetAction(v string) *ResponseMetadataForDeleteMemoryStoreOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForDeleteMemoryStoreOutput) SetError(v *ErrorForDeleteMemoryStoreOutput) *ResponseMetadataForDeleteMemoryStoreOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForDeleteMemoryStoreOutput) SetRegion(v string) *ResponseMetadataForDeleteMemoryStoreOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForDeleteMemoryStoreOutput) SetRequestId(v string) *ResponseMetadataForDeleteMemoryStoreOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForDeleteMemoryStoreOutput) SetService(v string) *ResponseMetadataForDeleteMemoryStoreOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForDeleteMemoryStoreOutput) SetVersion(v string) *ResponseMetadataForDeleteMemoryStoreOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForDeleteMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	MemoryStoreId *string `type:"string" json:",omitempty"`
-
-	Type *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForDeleteMemoryStoreOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForDeleteMemoryStoreOutput) GoString() string {
-	return s.String()
-}
-
 // SetMemoryStoreId sets the MemoryStoreId field's value.
-func (s *ResultForDeleteMemoryStoreOutput) SetMemoryStoreId(v string) *ResultForDeleteMemoryStoreOutput {
+func (s *DeleteMemoryStoreOutput) SetMemoryStoreId(v string) *DeleteMemoryStoreOutput {
 	s.MemoryStoreId = &v
 	return s
 }
 
 // SetType sets the Type field's value.
-func (s *ResultForDeleteMemoryStoreOutput) SetType(v string) *ResultForDeleteMemoryStoreOutput {
+func (s *DeleteMemoryStoreOutput) SetType(v string) *DeleteMemoryStoreOutput {
 	s.Type = &v
 	return s
 }

@@ -224,158 +224,6 @@ type CreateAPIKeyOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	ResponseMetadata *ResponseMetadataForCreateAPIKeyOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForCreateAPIKeyOutput `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s CreateAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s CreateAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateAPIKeyOutput) SetResponseMetadata(v *ResponseMetadataForCreateAPIKeyOutput) *CreateAPIKeyOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *CreateAPIKeyOutput) SetResult(v *ResultForCreateAPIKeyOutput) *CreateAPIKeyOutput {
-	s.Result = v
-	return s
-}
-
-type DataForCreateAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s DataForCreateAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DataForCreateAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
-type ErrorForCreateAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Code *string `type:"string" json:",omitempty"`
-
-	Data *DataForCreateAPIKeyOutput `type:"structure" json:",omitempty"`
-
-	HTTPCode *int64 `type:"int64" json:",omitempty"`
-
-	Message *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreateAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreateAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
-// SetCode sets the Code field's value.
-func (s *ErrorForCreateAPIKeyOutput) SetCode(v string) *ErrorForCreateAPIKeyOutput {
-	s.Code = &v
-	return s
-}
-
-// SetData sets the Data field's value.
-func (s *ErrorForCreateAPIKeyOutput) SetData(v *DataForCreateAPIKeyOutput) *ErrorForCreateAPIKeyOutput {
-	s.Data = v
-	return s
-}
-
-// SetHTTPCode sets the HTTPCode field's value.
-func (s *ErrorForCreateAPIKeyOutput) SetHTTPCode(v int64) *ErrorForCreateAPIKeyOutput {
-	s.HTTPCode = &v
-	return s
-}
-
-// SetMessage sets the Message field's value.
-func (s *ErrorForCreateAPIKeyOutput) SetMessage(v string) *ErrorForCreateAPIKeyOutput {
-	s.Message = &v
-	return s
-}
-
-type ResponseMetadataForCreateAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateAPIKeyOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateAPIKeyOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateAPIKeyOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateAPIKeyOutput) SetAction(v string) *ResponseMetadataForCreateAPIKeyOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateAPIKeyOutput) SetError(v *ErrorForCreateAPIKeyOutput) *ResponseMetadataForCreateAPIKeyOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateAPIKeyOutput) SetRegion(v string) *ResponseMetadataForCreateAPIKeyOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateAPIKeyOutput) SetRequestId(v string) *ResponseMetadataForCreateAPIKeyOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateAPIKeyOutput) SetService(v string) *ResponseMetadataForCreateAPIKeyOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateAPIKeyOutput) SetVersion(v string) *ResponseMetadataForCreateAPIKeyOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateAPIKeyOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
 	ApiKeyId *string `type:"string" json:",omitempty"`
 
 	Description *string `type:"string" json:",omitempty"`
@@ -390,47 +238,47 @@ type ResultForCreateAPIKeyOutput struct {
 }
 
 // String returns the string representation
-func (s ResultForCreateAPIKeyOutput) String() string {
+func (s CreateAPIKeyOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ResultForCreateAPIKeyOutput) GoString() string {
+func (s CreateAPIKeyOutput) GoString() string {
 	return s.String()
 }
 
 // SetApiKeyId sets the ApiKeyId field's value.
-func (s *ResultForCreateAPIKeyOutput) SetApiKeyId(v string) *ResultForCreateAPIKeyOutput {
+func (s *CreateAPIKeyOutput) SetApiKeyId(v string) *CreateAPIKeyOutput {
 	s.ApiKeyId = &v
 	return s
 }
 
 // SetDescription sets the Description field's value.
-func (s *ResultForCreateAPIKeyOutput) SetDescription(v string) *ResultForCreateAPIKeyOutput {
+func (s *CreateAPIKeyOutput) SetDescription(v string) *CreateAPIKeyOutput {
 	s.Description = &v
 	return s
 }
 
 // SetEndpointId sets the EndpointId field's value.
-func (s *ResultForCreateAPIKeyOutput) SetEndpointId(v string) *ResultForCreateAPIKeyOutput {
+func (s *CreateAPIKeyOutput) SetEndpointId(v string) *CreateAPIKeyOutput {
 	s.EndpointId = &v
 	return s
 }
 
 // SetEnvironmentId sets the EnvironmentId field's value.
-func (s *ResultForCreateAPIKeyOutput) SetEnvironmentId(v string) *ResultForCreateAPIKeyOutput {
+func (s *CreateAPIKeyOutput) SetEnvironmentId(v string) *CreateAPIKeyOutput {
 	s.EnvironmentId = &v
 	return s
 }
 
 // SetName sets the Name field's value.
-func (s *ResultForCreateAPIKeyOutput) SetName(v string) *ResultForCreateAPIKeyOutput {
+func (s *CreateAPIKeyOutput) SetName(v string) *CreateAPIKeyOutput {
 	s.Name = &v
 	return s
 }
 
 // SetReplayed sets the Replayed field's value.
-func (s *ResultForCreateAPIKeyOutput) SetReplayed(v bool) *ResultForCreateAPIKeyOutput {
+func (s *CreateAPIKeyOutput) SetReplayed(v bool) *CreateAPIKeyOutput {
 	s.Replayed = &v
 	return s
 }
