@@ -480,13 +480,27 @@ func (s *ConvertFeatureGatesForUpdateClusterConfigInput) SetStatefulSetAutoDelet
 type FeatureGatesForUpdateClusterConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ClusterTrustBundle *bool `type:"boolean" json:",omitempty"`
+
+	ClusterTrustBundleProjection *bool `type:"boolean" json:",omitempty"`
+
+	ImageVolume *bool `type:"boolean" json:",omitempty"`
+
 	InPlacePodVerticalScaling *bool `type:"boolean" json:",omitempty"`
 
 	MaxUnavailableStatefulSet *bool `type:"boolean" json:",omitempty"`
 
+	PodCertificateRequest *bool `type:"boolean" json:",omitempty"`
+
+	ServerSideApply *bool `type:"boolean" json:",omitempty"`
+
 	SidecarContainers *bool `type:"boolean" json:",omitempty"`
 
+	SidecarSetServerlessPod *bool `type:"boolean" json:",omitempty"`
+
 	StatefulSetAutoDeletePVC *bool `type:"boolean" json:",omitempty"`
+
+	TTLAfterFinished *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -497,6 +511,24 @@ func (s FeatureGatesForUpdateClusterConfigInput) String() string {
 // GoString returns the string representation
 func (s FeatureGatesForUpdateClusterConfigInput) GoString() string {
 	return s.String()
+}
+
+// SetClusterTrustBundle sets the ClusterTrustBundle field's value.
+func (s *FeatureGatesForUpdateClusterConfigInput) SetClusterTrustBundle(v bool) *FeatureGatesForUpdateClusterConfigInput {
+	s.ClusterTrustBundle = &v
+	return s
+}
+
+// SetClusterTrustBundleProjection sets the ClusterTrustBundleProjection field's value.
+func (s *FeatureGatesForUpdateClusterConfigInput) SetClusterTrustBundleProjection(v bool) *FeatureGatesForUpdateClusterConfigInput {
+	s.ClusterTrustBundleProjection = &v
+	return s
+}
+
+// SetImageVolume sets the ImageVolume field's value.
+func (s *FeatureGatesForUpdateClusterConfigInput) SetImageVolume(v bool) *FeatureGatesForUpdateClusterConfigInput {
+	s.ImageVolume = &v
+	return s
 }
 
 // SetInPlacePodVerticalScaling sets the InPlacePodVerticalScaling field's value.
@@ -511,15 +543,39 @@ func (s *FeatureGatesForUpdateClusterConfigInput) SetMaxUnavailableStatefulSet(v
 	return s
 }
 
+// SetPodCertificateRequest sets the PodCertificateRequest field's value.
+func (s *FeatureGatesForUpdateClusterConfigInput) SetPodCertificateRequest(v bool) *FeatureGatesForUpdateClusterConfigInput {
+	s.PodCertificateRequest = &v
+	return s
+}
+
+// SetServerSideApply sets the ServerSideApply field's value.
+func (s *FeatureGatesForUpdateClusterConfigInput) SetServerSideApply(v bool) *FeatureGatesForUpdateClusterConfigInput {
+	s.ServerSideApply = &v
+	return s
+}
+
 // SetSidecarContainers sets the SidecarContainers field's value.
 func (s *FeatureGatesForUpdateClusterConfigInput) SetSidecarContainers(v bool) *FeatureGatesForUpdateClusterConfigInput {
 	s.SidecarContainers = &v
 	return s
 }
 
+// SetSidecarSetServerlessPod sets the SidecarSetServerlessPod field's value.
+func (s *FeatureGatesForUpdateClusterConfigInput) SetSidecarSetServerlessPod(v bool) *FeatureGatesForUpdateClusterConfigInput {
+	s.SidecarSetServerlessPod = &v
+	return s
+}
+
 // SetStatefulSetAutoDeletePVC sets the StatefulSetAutoDeletePVC field's value.
 func (s *FeatureGatesForUpdateClusterConfigInput) SetStatefulSetAutoDeletePVC(v bool) *FeatureGatesForUpdateClusterConfigInput {
 	s.StatefulSetAutoDeletePVC = &v
+	return s
+}
+
+// SetTTLAfterFinished sets the TTLAfterFinished field's value.
+func (s *FeatureGatesForUpdateClusterConfigInput) SetTTLAfterFinished(v bool) *FeatureGatesForUpdateClusterConfigInput {
+	s.TTLAfterFinished = &v
 	return s
 }
 

@@ -516,7 +516,13 @@ func (s *EvictionHardForListNodePoolsOutput) SetValue(v string) *EvictionHardFor
 type FeatureGatesForListNodePoolsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ClusterTrustBundle *bool `type:"boolean" json:",omitempty"`
+
+	ClusterTrustBundleProjection *bool `type:"boolean" json:",omitempty"`
+
 	InPlacePodVerticalScaling *bool `type:"boolean" json:",omitempty"`
+
+	PodCertificateRequest *bool `type:"boolean" json:",omitempty"`
 
 	QoSResourceManager *bool `type:"boolean" json:",omitempty"`
 }
@@ -531,9 +537,27 @@ func (s FeatureGatesForListNodePoolsOutput) GoString() string {
 	return s.String()
 }
 
+// SetClusterTrustBundle sets the ClusterTrustBundle field's value.
+func (s *FeatureGatesForListNodePoolsOutput) SetClusterTrustBundle(v bool) *FeatureGatesForListNodePoolsOutput {
+	s.ClusterTrustBundle = &v
+	return s
+}
+
+// SetClusterTrustBundleProjection sets the ClusterTrustBundleProjection field's value.
+func (s *FeatureGatesForListNodePoolsOutput) SetClusterTrustBundleProjection(v bool) *FeatureGatesForListNodePoolsOutput {
+	s.ClusterTrustBundleProjection = &v
+	return s
+}
+
 // SetInPlacePodVerticalScaling sets the InPlacePodVerticalScaling field's value.
 func (s *FeatureGatesForListNodePoolsOutput) SetInPlacePodVerticalScaling(v bool) *FeatureGatesForListNodePoolsOutput {
 	s.InPlacePodVerticalScaling = &v
+	return s
+}
+
+// SetPodCertificateRequest sets the PodCertificateRequest field's value.
+func (s *FeatureGatesForListNodePoolsOutput) SetPodCertificateRequest(v bool) *FeatureGatesForListNodePoolsOutput {
+	s.PodCertificateRequest = &v
 	return s
 }
 
@@ -828,9 +852,13 @@ type KubeletConfigForListNodePoolsOutput struct {
 
 	FeatureGates *FeatureGatesForListNodePoolsOutput `type:"structure" json:",omitempty"`
 
-	ImageGCHighThresholdPercent *int32 `type:"int32" json:",omitempty"`
+	ImageGcHighThresholdPercent *int32 `type:"int32" json:",omitempty"`
 
-	ImageGCLowThresholdPercent *int32 `type:"int32" json:",omitempty"`
+	ImageGcLowThresholdPercent *int32 `type:"int32" json:",omitempty"`
+
+	ImageMaximumGcAge *string `type:"string" json:",omitempty"`
+
+	ImageMinimumGcAge *string `type:"string" json:",omitempty"`
 
 	KubeApiBurst *int32 `type:"int32" json:",omitempty"`
 
@@ -839,6 +867,8 @@ type KubeletConfigForListNodePoolsOutput struct {
 	KubeReserved []*KubeReservedForListNodePoolsOutput `type:"list" json:",omitempty"`
 
 	MaxPods *int32 `type:"int32" json:",omitempty"`
+
+	PodPidsLimit *int32 `type:"int32" json:",omitempty"`
 
 	RegistryBurst *int32 `type:"int32" json:",omitempty"`
 
@@ -893,15 +923,27 @@ func (s *KubeletConfigForListNodePoolsOutput) SetFeatureGates(v *FeatureGatesFor
 	return s
 }
 
-// SetImageGCHighThresholdPercent sets the ImageGCHighThresholdPercent field's value.
-func (s *KubeletConfigForListNodePoolsOutput) SetImageGCHighThresholdPercent(v int32) *KubeletConfigForListNodePoolsOutput {
-	s.ImageGCHighThresholdPercent = &v
+// SetImageGcHighThresholdPercent sets the ImageGcHighThresholdPercent field's value.
+func (s *KubeletConfigForListNodePoolsOutput) SetImageGcHighThresholdPercent(v int32) *KubeletConfigForListNodePoolsOutput {
+	s.ImageGcHighThresholdPercent = &v
 	return s
 }
 
-// SetImageGCLowThresholdPercent sets the ImageGCLowThresholdPercent field's value.
-func (s *KubeletConfigForListNodePoolsOutput) SetImageGCLowThresholdPercent(v int32) *KubeletConfigForListNodePoolsOutput {
-	s.ImageGCLowThresholdPercent = &v
+// SetImageGcLowThresholdPercent sets the ImageGcLowThresholdPercent field's value.
+func (s *KubeletConfigForListNodePoolsOutput) SetImageGcLowThresholdPercent(v int32) *KubeletConfigForListNodePoolsOutput {
+	s.ImageGcLowThresholdPercent = &v
+	return s
+}
+
+// SetImageMaximumGcAge sets the ImageMaximumGcAge field's value.
+func (s *KubeletConfigForListNodePoolsOutput) SetImageMaximumGcAge(v string) *KubeletConfigForListNodePoolsOutput {
+	s.ImageMaximumGcAge = &v
+	return s
+}
+
+// SetImageMinimumGcAge sets the ImageMinimumGcAge field's value.
+func (s *KubeletConfigForListNodePoolsOutput) SetImageMinimumGcAge(v string) *KubeletConfigForListNodePoolsOutput {
+	s.ImageMinimumGcAge = &v
 	return s
 }
 
@@ -926,6 +968,12 @@ func (s *KubeletConfigForListNodePoolsOutput) SetKubeReserved(v []*KubeReservedF
 // SetMaxPods sets the MaxPods field's value.
 func (s *KubeletConfigForListNodePoolsOutput) SetMaxPods(v int32) *KubeletConfigForListNodePoolsOutput {
 	s.MaxPods = &v
+	return s
+}
+
+// SetPodPidsLimit sets the PodPidsLimit field's value.
+func (s *KubeletConfigForListNodePoolsOutput) SetPodPidsLimit(v int32) *KubeletConfigForListNodePoolsOutput {
+	s.PodPidsLimit = &v
 	return s
 }
 
