@@ -222,7 +222,13 @@ type GetBackfillInstancesOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	Result *ResultForGetBackfillInstancesOutput `type:"structure" json:",omitempty"`
+	List []*ListForGetBackfillInstancesOutput `type:"list" json:",omitempty"`
+
+	PageNum *int32 `type:"int32" json:",omitempty"`
+
+	PageSize *int32 `type:"int32" json:",omitempty"`
+
+	Total *int64 `type:"int64" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -235,9 +241,27 @@ func (s GetBackfillInstancesOutput) GoString() string {
 	return s.String()
 }
 
-// SetResult sets the Result field's value.
-func (s *GetBackfillInstancesOutput) SetResult(v *ResultForGetBackfillInstancesOutput) *GetBackfillInstancesOutput {
-	s.Result = v
+// SetList sets the List field's value.
+func (s *GetBackfillInstancesOutput) SetList(v []*ListForGetBackfillInstancesOutput) *GetBackfillInstancesOutput {
+	s.List = v
+	return s
+}
+
+// SetPageNum sets the PageNum field's value.
+func (s *GetBackfillInstancesOutput) SetPageNum(v int32) *GetBackfillInstancesOutput {
+	s.PageNum = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *GetBackfillInstancesOutput) SetPageSize(v int32) *GetBackfillInstancesOutput {
+	s.PageSize = &v
+	return s
+}
+
+// SetTotal sets the Total field's value.
+func (s *GetBackfillInstancesOutput) SetTotal(v int64) *GetBackfillInstancesOutput {
+	s.Total = &v
 	return s
 }
 
@@ -324,51 +348,5 @@ func (s *ListForGetBackfillInstancesOutput) SetTaskName(v string) *ListForGetBac
 // SetTaskTime sets the TaskTime field's value.
 func (s *ListForGetBackfillInstancesOutput) SetTaskTime(v string) *ListForGetBackfillInstancesOutput {
 	s.TaskTime = &v
-	return s
-}
-
-type ResultForGetBackfillInstancesOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	List []*ListForGetBackfillInstancesOutput `type:"list" json:",omitempty"`
-
-	PageNum *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
-	Total *int32 `type:"int32" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForGetBackfillInstancesOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForGetBackfillInstancesOutput) GoString() string {
-	return s.String()
-}
-
-// SetList sets the List field's value.
-func (s *ResultForGetBackfillInstancesOutput) SetList(v []*ListForGetBackfillInstancesOutput) *ResultForGetBackfillInstancesOutput {
-	s.List = v
-	return s
-}
-
-// SetPageNum sets the PageNum field's value.
-func (s *ResultForGetBackfillInstancesOutput) SetPageNum(v int32) *ResultForGetBackfillInstancesOutput {
-	s.PageNum = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ResultForGetBackfillInstancesOutput) SetPageSize(v int32) *ResultForGetBackfillInstancesOutput {
-	s.PageSize = &v
-	return s
-}
-
-// SetTotal sets the Total field's value.
-func (s *ResultForGetBackfillInstancesOutput) SetTotal(v int32) *ResultForGetBackfillInstancesOutput {
-	s.Total = &v
 	return s
 }

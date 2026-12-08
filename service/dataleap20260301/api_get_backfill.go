@@ -184,7 +184,11 @@ type GetBackfillOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	Result *ResultForGetBackfillOutput `type:"structure" json:",omitempty"`
+	BackfillId *int64 `type:"int64" json:",omitempty"`
+
+	BackfillStatus *string `type:"string" json:",omitempty"`
+
+	ErrorMsg *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -197,46 +201,20 @@ func (s GetBackfillOutput) GoString() string {
 	return s.String()
 }
 
-// SetResult sets the Result field's value.
-func (s *GetBackfillOutput) SetResult(v *ResultForGetBackfillOutput) *GetBackfillOutput {
-	s.Result = v
-	return s
-}
-
-type ResultForGetBackfillOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	BackfillId *int64 `type:"int64" json:",omitempty"`
-
-	BackfillStatus *string `type:"string" json:",omitempty"`
-
-	InstanceGenerationCompleted *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForGetBackfillOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForGetBackfillOutput) GoString() string {
-	return s.String()
-}
-
 // SetBackfillId sets the BackfillId field's value.
-func (s *ResultForGetBackfillOutput) SetBackfillId(v int64) *ResultForGetBackfillOutput {
+func (s *GetBackfillOutput) SetBackfillId(v int64) *GetBackfillOutput {
 	s.BackfillId = &v
 	return s
 }
 
 // SetBackfillStatus sets the BackfillStatus field's value.
-func (s *ResultForGetBackfillOutput) SetBackfillStatus(v string) *ResultForGetBackfillOutput {
+func (s *GetBackfillOutput) SetBackfillStatus(v string) *GetBackfillOutput {
 	s.BackfillStatus = &v
 	return s
 }
 
-// SetInstanceGenerationCompleted sets the InstanceGenerationCompleted field's value.
-func (s *ResultForGetBackfillOutput) SetInstanceGenerationCompleted(v string) *ResultForGetBackfillOutput {
-	s.InstanceGenerationCompleted = &v
+// SetErrorMsg sets the ErrorMsg field's value.
+func (s *GetBackfillOutput) SetErrorMsg(v string) *GetBackfillOutput {
+	s.ErrorMsg = &v
 	return s
 }
