@@ -150,11 +150,11 @@ type AuthorizeSecurityGroupEgressInput struct {
 
 	Policy *string `type:"string"`
 
-	// PortEnd is a required field
-	PortEnd *int64 `type:"integer" required:"true"`
+	PortEnd *int64 `type:"integer"`
 
-	// PortStart is a required field
-	PortStart *int64 `type:"integer" required:"true"`
+	PortRangeListId *string `type:"string"`
+
+	PortStart *int64 `type:"integer"`
 
 	PrefixListId *string `type:"string"`
 
@@ -182,12 +182,6 @@ func (s AuthorizeSecurityGroupEgressInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *AuthorizeSecurityGroupEgressInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "AuthorizeSecurityGroupEgressInput"}
-	if s.PortEnd == nil {
-		invalidParams.Add(request.NewErrParamRequired("PortEnd"))
-	}
-	if s.PortStart == nil {
-		invalidParams.Add(request.NewErrParamRequired("PortStart"))
-	}
 	if s.Protocol == nil {
 		invalidParams.Add(request.NewErrParamRequired("Protocol"))
 	}
@@ -228,6 +222,12 @@ func (s *AuthorizeSecurityGroupEgressInput) SetPolicy(v string) *AuthorizeSecuri
 // SetPortEnd sets the PortEnd field's value.
 func (s *AuthorizeSecurityGroupEgressInput) SetPortEnd(v int64) *AuthorizeSecurityGroupEgressInput {
 	s.PortEnd = &v
+	return s
+}
+
+// SetPortRangeListId sets the PortRangeListId field's value.
+func (s *AuthorizeSecurityGroupEgressInput) SetPortRangeListId(v string) *AuthorizeSecurityGroupEgressInput {
+	s.PortRangeListId = &v
 	return s
 }
 
