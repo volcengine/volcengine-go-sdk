@@ -182,7 +182,7 @@ func (s *GetDeploymentInput) SetDeploymentId(v string) *GetDeploymentInput {
 type GetDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -202,7 +202,7 @@ type GetDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForGetDeploymentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForGetDeploymentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForGetDeploymentOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -291,9 +291,9 @@ func (s *GetDeploymentOutput) SetInitialEvents(v []*InitialEventForGetDeployment
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *GetDeploymentOutput) SetMetadata(v *MetadataForGetDeploymentOutput) *GetDeploymentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -365,7 +365,6 @@ func (s *GetDeploymentOutput) SetWorkspaceId(v string) *GetDeploymentOutput {
 
 type InitialEventForGetDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -378,7 +377,9 @@ func (s InitialEventForGetDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForGetDeploymentOutput map[string]interface{}
+type MetadataForGetDeploymentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForGetDeploymentOutput) String() string {
@@ -392,7 +393,6 @@ func (s MetadataForGetDeploymentOutput) GoString() string {
 
 type PausedReasonForGetDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

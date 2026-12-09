@@ -301,6 +301,74 @@ func (s *BudgetLimitConfigForBatchUpdateModelGatewayConsumerConfigInput) SetEnab
 	return s
 }
 
+type ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CustomPeriod *int64 `type:"int64" json:",omitempty"`
+
+	PeriodType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput) GoString() string {
+	return s.String()
+}
+
+// SetCustomPeriod sets the CustomPeriod field's value.
+func (s *ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput) SetCustomPeriod(v int64) *ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput {
+	s.CustomPeriod = &v
+	return s
+}
+
+// SetPeriodType sets the PeriodType field's value.
+func (s *ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput) SetPeriodType(v string) *ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput {
+	s.PeriodType = &v
+	return s
+}
+
+type ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Period *ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput `type:"structure" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *int64 `type:"int64" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput) GoString() string {
+	return s.String()
+}
+
+// SetPeriod sets the Period field's value.
+func (s *ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput) SetPeriod(v *ConvertPeriodForBatchUpdateModelGatewayConsumerConfigInput) *ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput {
+	s.Period = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput) SetType(v string) *ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput) SetValue(v int64) *ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput {
+	s.Value = &v
+	return s
+}
+
 type ErrorForBatchUpdateModelGatewayConsumerConfigOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -334,8 +402,6 @@ func (s *ErrorForBatchUpdateModelGatewayConsumerConfigOutput) SetMessage(v strin
 type PeriodForBatchUpdateModelGatewayConsumerConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CustomPeriod *int64 `type:"int64" json:",omitempty"`
-
 	PeriodType *string `type:"string" json:",omitempty"`
 }
 
@@ -347,12 +413,6 @@ func (s PeriodForBatchUpdateModelGatewayConsumerConfigInput) String() string {
 // GoString returns the string representation
 func (s PeriodForBatchUpdateModelGatewayConsumerConfigInput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForBatchUpdateModelGatewayConsumerConfigInput) SetCustomPeriod(v int64) *PeriodForBatchUpdateModelGatewayConsumerConfigInput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -572,7 +632,7 @@ type UsageLimitConfigForBatchUpdateModelGatewayConsumerConfigInput struct {
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
-	Rules []*RuleForBatchUpdateModelGatewayConsumerConfigInput `type:"list"`
+	Rules []*ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput `type:"list"`
 }
 
 // String returns the string representation
@@ -592,7 +652,7 @@ func (s *UsageLimitConfigForBatchUpdateModelGatewayConsumerConfigInput) SetEnabl
 }
 
 // SetRules sets the Rules field's value.
-func (s *UsageLimitConfigForBatchUpdateModelGatewayConsumerConfigInput) SetRules(v []*RuleForBatchUpdateModelGatewayConsumerConfigInput) *UsageLimitConfigForBatchUpdateModelGatewayConsumerConfigInput {
+func (s *UsageLimitConfigForBatchUpdateModelGatewayConsumerConfigInput) SetRules(v []*ConvertRuleForBatchUpdateModelGatewayConsumerConfigInput) *UsageLimitConfigForBatchUpdateModelGatewayConsumerConfigInput {
 	s.Rules = v
 	return s
 }

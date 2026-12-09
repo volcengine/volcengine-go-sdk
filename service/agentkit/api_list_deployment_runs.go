@@ -145,7 +145,6 @@ func (c *AGENTKIT) ListDeploymentRunsWithContext(ctx volcengine.Context, input *
 
 type ErrorForListDeploymentRunsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -340,7 +339,6 @@ func (s *ListDeploymentRunsOutput) SetNextToken(v string) *ListDeploymentRunsOut
 
 type TriggerContextForListDeploymentRunsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

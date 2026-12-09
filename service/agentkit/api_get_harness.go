@@ -145,7 +145,6 @@ func (c *AGENTKIT) GetHarnessWithContext(ctx volcengine.Context, input *GetHarne
 
 type AdditionalFieldsForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -205,7 +204,7 @@ func (s *GetHarnessInput) SetHarnessVersion(v int64) *GetHarnessInput {
 type GetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForGetHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -227,7 +226,7 @@ type GetHarnessOutput struct {
 
 	McpServers []*McpServerForGetHarnessOutput `type:"list"`
 
-	ServiceMetadata *MetadataForGetHarnessOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForGetHarnessOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForGetHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -326,9 +325,9 @@ func (s *GetHarnessOutput) SetMcpServers(v []*McpServerForGetHarnessOutput) *Get
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *GetHarnessOutput) SetMetadata(v *MetadataForGetHarnessOutput) *GetHarnessOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -412,7 +411,6 @@ func (s *GetHarnessOutput) SetWorkspaceId(v string) *GetHarnessOutput {
 
 type KnowledgeContextForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -427,7 +425,6 @@ func (s KnowledgeContextForGetHarnessOutput) GoString() string {
 
 type McpServerForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -440,7 +437,9 @@ func (s McpServerForGetHarnessOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForGetHarnessOutput map[string]interface{}
+type MetadataForGetHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForGetHarnessOutput) String() string {
@@ -454,7 +453,6 @@ func (s MetadataForGetHarnessOutput) GoString() string {
 
 type ModelForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -469,7 +467,6 @@ func (s ModelForGetHarnessOutput) GoString() string {
 
 type MultiAgentForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -484,7 +481,6 @@ func (s MultiAgentForGetHarnessOutput) GoString() string {
 
 type PayloadForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -499,7 +495,6 @@ func (s PayloadForGetHarnessOutput) GoString() string {
 
 type SkillForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -514,7 +509,6 @@ func (s SkillForGetHarnessOutput) GoString() string {
 
 type ToolForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

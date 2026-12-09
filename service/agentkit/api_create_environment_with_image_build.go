@@ -146,7 +146,49 @@ func (c *AGENTKIT) CreateEnvironmentWithImageBuildWithContext(ctx volcengine.Con
 type AgentKitForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
+
+	AuthorizerConfiguration *AuthorizerConfigurationForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
+
+	Command *string `type:"string" json:",omitempty"`
+
+	DnsConfig *DnsConfigForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
+
+	EnableE2B *bool `type:"boolean" json:",omitempty"`
+
+	EnableEfs *bool `type:"boolean" json:",omitempty"`
+
+	EnableMcp *bool `type:"boolean" json:",omitempty"`
+
+	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
+
+	EnableSecurity *bool `type:"boolean" json:",omitempty"`
+
+	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
+
+	IdleInstance *int64 `type:"int64" json:",omitempty"`
+
+	LarkAppId *string `type:"string" json:",omitempty"`
+
+	LarkAppSecret *string `type:"string" json:",omitempty"`
+
+	MaxInstance *int64 `type:"int64" json:",omitempty"`
+
+	ModelAgentName *string `type:"string" json:",omitempty"`
+
 	Networking *NetworkingForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
+
+	Port *int64 `type:"int64" json:",omitempty"`
+
+	SkillSpaceId *string `type:"string" json:",omitempty"`
+
+	Tags []*TagForCreateEnvironmentWithImageBuildInput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
+
+	ToolType *string `type:"string" json:",omitempty"`
+
+	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -159,9 +201,135 @@ func (s AgentKitForCreateEnvironmentWithImageBuildInput) GoString() string {
 	return s.String()
 }
 
+// SetApmplusEnable sets the ApmplusEnable field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetApmplusEnable(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.ApmplusEnable = &v
+	return s
+}
+
+// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForCreateEnvironmentWithImageBuildInput) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.AuthorizerConfiguration = v
+	return s
+}
+
+// SetCommand sets the Command field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetCommand(v string) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.Command = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetDnsConfig(v *DnsConfigForCreateEnvironmentWithImageBuildInput) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.DnsConfig = v
+	return s
+}
+
+// SetEnableE2B sets the EnableE2B field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetEnableE2B(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetEnableEfs(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.EnableEfs = &v
+	return s
+}
+
+// SetEnableMcp sets the EnableMcp field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetEnableMcp(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.EnableMcp = &v
+	return s
+}
+
+// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetEnableObjectSetIsolation(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.EnableObjectSetIsolation = &v
+	return s
+}
+
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetEnableSecurity(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.EnableSecurity = &v
+	return s
+}
+
+// SetEnableSnapshot sets the EnableSnapshot field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetEnableSnapshot(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.EnableSnapshot = &v
+	return s
+}
+
+// SetIdleInstance sets the IdleInstance field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetIdleInstance(v int64) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.IdleInstance = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetLarkAppId(v string) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetLarkAppSecret sets the LarkAppSecret field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetLarkAppSecret(v string) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.LarkAppSecret = &v
+	return s
+}
+
+// SetMaxInstance sets the MaxInstance field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetMaxInstance(v int64) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.MaxInstance = &v
+	return s
+}
+
+// SetModelAgentName sets the ModelAgentName field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetModelAgentName(v string) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.ModelAgentName = &v
+	return s
+}
+
 // SetNetworking sets the Networking field's value.
 func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetNetworking(v *NetworkingForCreateEnvironmentWithImageBuildInput) *AgentKitForCreateEnvironmentWithImageBuildInput {
 	s.Networking = v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetPort(v int64) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.Port = &v
+	return s
+}
+
+// SetSkillSpaceId sets the SkillSpaceId field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetSkillSpaceId(v string) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.SkillSpaceId = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetTags(v []*TagForCreateEnvironmentWithImageBuildInput) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.Tags = v
+	return s
+}
+
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetTlsConfiguration(v *TlsConfigurationForCreateEnvironmentWithImageBuildInput) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.TlsConfiguration = v
+	return s
+}
+
+// SetToolType sets the ToolType field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetToolType(v string) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.ToolType = &v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *AgentKitForCreateEnvironmentWithImageBuildInput) SetUseCodingPlan(v bool) *AgentKitForCreateEnvironmentWithImageBuildInput {
+	s.UseCodingPlan = &v
 	return s
 }
 
@@ -227,8 +395,6 @@ type ConfigForCreateEnvironmentWithImageBuildInput struct {
 	Resources *ResourcesForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
 
 	Storage *StorageForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
-
-	Tool *ToolForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 }
@@ -330,12 +496,6 @@ func (s *ConfigForCreateEnvironmentWithImageBuildInput) SetResources(v *Resource
 // SetStorage sets the Storage field's value.
 func (s *ConfigForCreateEnvironmentWithImageBuildInput) SetStorage(v *StorageForCreateEnvironmentWithImageBuildInput) *ConfigForCreateEnvironmentWithImageBuildInput {
 	s.Storage = v
-	return s
-}
-
-// SetTool sets the Tool field's value.
-func (s *ConfigForCreateEnvironmentWithImageBuildInput) SetTool(v *ToolForCreateEnvironmentWithImageBuildInput) *ConfigForCreateEnvironmentWithImageBuildInput {
-	s.Tool = v
 	return s
 }
 
@@ -575,7 +735,6 @@ func (s *EfsMountConfigForCreateEnvironmentWithImageBuildInput) SetReadOnly(v bo
 
 type EnvVarsForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -590,7 +749,6 @@ func (s EnvVarsForCreateEnvironmentWithImageBuildInput) GoString() string {
 
 type EnvironmentForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -695,7 +853,6 @@ func (s *LifecycleForCreateEnvironmentWithImageBuildInput) SetPreUp(v *PreUpForC
 
 type MetadataForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -1015,8 +1172,6 @@ type ResourcesForCreateEnvironmentWithImageBuildInput struct {
 
 	CpuMilli *int64 `type:"int64" json:",omitempty"`
 
-	DiskMB *int64 `type:"int64" json:",omitempty"`
-
 	DiskSize *string `type:"string" json:",omitempty"`
 
 	MemoryMb *int64 `type:"int64" json:",omitempty"`
@@ -1038,12 +1193,6 @@ func (s *ResourcesForCreateEnvironmentWithImageBuildInput) SetCpuMilli(v int64) 
 	return s
 }
 
-// SetDiskMB sets the DiskMB field's value.
-func (s *ResourcesForCreateEnvironmentWithImageBuildInput) SetDiskMB(v int64) *ResourcesForCreateEnvironmentWithImageBuildInput {
-	s.DiskMB = &v
-	return s
-}
-
 // SetDiskSize sets the DiskSize field's value.
 func (s *ResourcesForCreateEnvironmentWithImageBuildInput) SetDiskSize(v string) *ResourcesForCreateEnvironmentWithImageBuildInput {
 	s.DiskSize = &v
@@ -1060,6 +1209,8 @@ type StorageForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	EfsMountConfigs []*EfsMountConfigForCreateEnvironmentWithImageBuildInput `type:"list"`
+
+	TosMountConfig *TosMountConfigForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -1078,10 +1229,14 @@ func (s *StorageForCreateEnvironmentWithImageBuildInput) SetEfsMountConfigs(v []
 	return s
 }
 
+// SetTosMountConfig sets the TosMountConfig field's value.
+func (s *StorageForCreateEnvironmentWithImageBuildInput) SetTosMountConfig(v *TosMountConfigForCreateEnvironmentWithImageBuildInput) *StorageForCreateEnvironmentWithImageBuildInput {
+	s.TosMountConfig = v
+	return s
+}
+
 type TagForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	Key *string `type:"string" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 
@@ -1096,12 +1251,6 @@ func (s TagForCreateEnvironmentWithImageBuildInput) String() string {
 // GoString returns the string representation
 func (s TagForCreateEnvironmentWithImageBuildInput) GoString() string {
 	return s.String()
-}
-
-// SetKey sets the Key field's value.
-func (s *TagForCreateEnvironmentWithImageBuildInput) SetKey(v string) *TagForCreateEnvironmentWithImageBuildInput {
-	s.Key = &v
-	return s
 }
 
 // SetType sets the Type field's value.
@@ -1151,196 +1300,6 @@ func (s *TlsConfigurationForCreateEnvironmentWithImageBuildInput) SetTlsProjectI
 // SetTlsTopicId sets the TlsTopicId field's value.
 func (s *TlsConfigurationForCreateEnvironmentWithImageBuildInput) SetTlsTopicId(v string) *TlsConfigurationForCreateEnvironmentWithImageBuildInput {
 	s.TlsTopicId = &v
-	return s
-}
-
-type ToolForCreateEnvironmentWithImageBuildInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
-
-	AuthorizerConfiguration *AuthorizerConfigurationForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
-
-	Command *string `type:"string" json:",omitempty"`
-
-	DnsConfig *DnsConfigForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
-
-	EnableE2B *bool `type:"boolean" json:",omitempty"`
-
-	EnableEfs *bool `type:"boolean" json:",omitempty"`
-
-	EnableMcp *bool `type:"boolean" json:",omitempty"`
-
-	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
-
-	EnableSecurity *bool `type:"boolean" json:",omitempty"`
-
-	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
-
-	IdleInstance *int64 `type:"int64" json:",omitempty"`
-
-	LarkAppId *string `type:"string" json:",omitempty"`
-
-	LarkAppSecret *string `type:"string" json:",omitempty"`
-
-	MaxInstance *int64 `type:"int64" json:",omitempty"`
-
-	ModelAgentName *string `type:"string" json:",omitempty"`
-
-	Port *int64 `type:"int64" json:",omitempty"`
-
-	SkillSpaceId *string `type:"string" json:",omitempty"`
-
-	Tags []*TagForCreateEnvironmentWithImageBuildInput `type:"list"`
-
-	TlsConfiguration *TlsConfigurationForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
-
-	ToolType *string `type:"string" json:",omitempty"`
-
-	TosMountConfig *TosMountConfigForCreateEnvironmentWithImageBuildInput `type:"structure" json:",omitempty"`
-
-	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ToolForCreateEnvironmentWithImageBuildInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ToolForCreateEnvironmentWithImageBuildInput) GoString() string {
-	return s.String()
-}
-
-// SetApmplusEnable sets the ApmplusEnable field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetApmplusEnable(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.ApmplusEnable = &v
-	return s
-}
-
-// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForCreateEnvironmentWithImageBuildInput) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.AuthorizerConfiguration = v
-	return s
-}
-
-// SetCommand sets the Command field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetCommand(v string) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.Command = &v
-	return s
-}
-
-// SetDnsConfig sets the DnsConfig field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetDnsConfig(v *DnsConfigForCreateEnvironmentWithImageBuildInput) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.DnsConfig = v
-	return s
-}
-
-// SetEnableE2B sets the EnableE2B field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetEnableE2B(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.EnableE2B = &v
-	return s
-}
-
-// SetEnableEfs sets the EnableEfs field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetEnableEfs(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.EnableEfs = &v
-	return s
-}
-
-// SetEnableMcp sets the EnableMcp field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetEnableMcp(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.EnableMcp = &v
-	return s
-}
-
-// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetEnableObjectSetIsolation(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.EnableObjectSetIsolation = &v
-	return s
-}
-
-// SetEnableSecurity sets the EnableSecurity field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetEnableSecurity(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.EnableSecurity = &v
-	return s
-}
-
-// SetEnableSnapshot sets the EnableSnapshot field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetEnableSnapshot(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.EnableSnapshot = &v
-	return s
-}
-
-// SetIdleInstance sets the IdleInstance field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetIdleInstance(v int64) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.IdleInstance = &v
-	return s
-}
-
-// SetLarkAppId sets the LarkAppId field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetLarkAppId(v string) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.LarkAppId = &v
-	return s
-}
-
-// SetLarkAppSecret sets the LarkAppSecret field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetLarkAppSecret(v string) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.LarkAppSecret = &v
-	return s
-}
-
-// SetMaxInstance sets the MaxInstance field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetMaxInstance(v int64) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.MaxInstance = &v
-	return s
-}
-
-// SetModelAgentName sets the ModelAgentName field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetModelAgentName(v string) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.ModelAgentName = &v
-	return s
-}
-
-// SetPort sets the Port field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetPort(v int64) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.Port = &v
-	return s
-}
-
-// SetSkillSpaceId sets the SkillSpaceId field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetSkillSpaceId(v string) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.SkillSpaceId = &v
-	return s
-}
-
-// SetTags sets the Tags field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetTags(v []*TagForCreateEnvironmentWithImageBuildInput) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.Tags = v
-	return s
-}
-
-// SetTlsConfiguration sets the TlsConfiguration field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetTlsConfiguration(v *TlsConfigurationForCreateEnvironmentWithImageBuildInput) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.TlsConfiguration = v
-	return s
-}
-
-// SetToolType sets the ToolType field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetToolType(v string) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.ToolType = &v
-	return s
-}
-
-// SetTosMountConfig sets the TosMountConfig field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetTosMountConfig(v *TosMountConfigForCreateEnvironmentWithImageBuildInput) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.TosMountConfig = v
-	return s
-}
-
-// SetUseCodingPlan sets the UseCodingPlan field's value.
-func (s *ToolForCreateEnvironmentWithImageBuildInput) SetUseCodingPlan(v bool) *ToolForCreateEnvironmentWithImageBuildInput {
-	s.UseCodingPlan = &v
 	return s
 }
 

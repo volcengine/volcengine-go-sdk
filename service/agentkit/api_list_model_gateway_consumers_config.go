@@ -274,7 +274,7 @@ type ConsumerForListModelGatewayConsumersConfigOutput struct {
 
 	RateLimitConfig *RateLimitConfigForListModelGatewayConsumersConfigOutput `type:"structure" json:",omitempty"`
 
-	Tags []*string `type:"list"`
+	Tags []*TagForListModelGatewayConsumersConfigOutput `type:"list"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
 
@@ -340,7 +340,7 @@ func (s *ConsumerForListModelGatewayConsumersConfigOutput) SetRateLimitConfig(v 
 }
 
 // SetTags sets the Tags field's value.
-func (s *ConsumerForListModelGatewayConsumersConfigOutput) SetTags(v []*string) *ConsumerForListModelGatewayConsumersConfigOutput {
+func (s *ConsumerForListModelGatewayConsumersConfigOutput) SetTags(v []*TagForListModelGatewayConsumersConfigOutput) *ConsumerForListModelGatewayConsumersConfigOutput {
 	s.Tags = v
 	return s
 }
@@ -390,6 +390,8 @@ func (s *ConsumerSourceForListModelGatewayConsumersConfigInput) SetType(v string
 type ConsumerSourceForListModelGatewayConsumersConfigOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ResourceId *string `type:"string" json:",omitempty"`
+
 	ResourceName *string `type:"string" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
@@ -405,6 +407,12 @@ func (s ConsumerSourceForListModelGatewayConsumersConfigOutput) GoString() strin
 	return s.String()
 }
 
+// SetResourceId sets the ResourceId field's value.
+func (s *ConsumerSourceForListModelGatewayConsumersConfigOutput) SetResourceId(v string) *ConsumerSourceForListModelGatewayConsumersConfigOutput {
+	s.ResourceId = &v
+	return s
+}
+
 // SetResourceName sets the ResourceName field's value.
 func (s *ConsumerSourceForListModelGatewayConsumersConfigOutput) SetResourceName(v string) *ConsumerSourceForListModelGatewayConsumersConfigOutput {
 	s.ResourceName = &v
@@ -414,6 +422,74 @@ func (s *ConsumerSourceForListModelGatewayConsumersConfigOutput) SetResourceName
 // SetType sets the Type field's value.
 func (s *ConsumerSourceForListModelGatewayConsumersConfigOutput) SetType(v string) *ConsumerSourceForListModelGatewayConsumersConfigOutput {
 	s.Type = &v
+	return s
+}
+
+type ConvertPeriodForListModelGatewayConsumersConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CustomPeriod *int64 `type:"int64" json:",omitempty"`
+
+	PeriodType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertPeriodForListModelGatewayConsumersConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertPeriodForListModelGatewayConsumersConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetCustomPeriod sets the CustomPeriod field's value.
+func (s *ConvertPeriodForListModelGatewayConsumersConfigOutput) SetCustomPeriod(v int64) *ConvertPeriodForListModelGatewayConsumersConfigOutput {
+	s.CustomPeriod = &v
+	return s
+}
+
+// SetPeriodType sets the PeriodType field's value.
+func (s *ConvertPeriodForListModelGatewayConsumersConfigOutput) SetPeriodType(v string) *ConvertPeriodForListModelGatewayConsumersConfigOutput {
+	s.PeriodType = &v
+	return s
+}
+
+type ConvertRuleForListModelGatewayConsumersConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Period *ConvertPeriodForListModelGatewayConsumersConfigOutput `type:"structure" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *int64 `type:"int64" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertRuleForListModelGatewayConsumersConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertRuleForListModelGatewayConsumersConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetPeriod sets the Period field's value.
+func (s *ConvertRuleForListModelGatewayConsumersConfigOutput) SetPeriod(v *ConvertPeriodForListModelGatewayConsumersConfigOutput) *ConvertRuleForListModelGatewayConsumersConfigOutput {
+	s.Period = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *ConvertRuleForListModelGatewayConsumersConfigOutput) SetType(v string) *ConvertRuleForListModelGatewayConsumersConfigOutput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *ConvertRuleForListModelGatewayConsumersConfigOutput) SetValue(v int64) *ConvertRuleForListModelGatewayConsumersConfigOutput {
+	s.Value = &v
 	return s
 }
 
@@ -428,7 +504,7 @@ type ListModelGatewayConsumersConfigInput struct {
 
 	PageSize *int32 `type:"int32" json:",omitempty"`
 
-	TagFilters []*string `type:"list"`
+	TagFilters []*TagFilterForListModelGatewayConsumersConfigInput `type:"list"`
 }
 
 // String returns the string representation
@@ -466,7 +542,7 @@ func (s *ListModelGatewayConsumersConfigInput) SetPageSize(v int32) *ListModelGa
 }
 
 // SetTagFilters sets the TagFilters field's value.
-func (s *ListModelGatewayConsumersConfigInput) SetTagFilters(v []*string) *ListModelGatewayConsumersConfigInput {
+func (s *ListModelGatewayConsumersConfigInput) SetTagFilters(v []*TagFilterForListModelGatewayConsumersConfigInput) *ListModelGatewayConsumersConfigInput {
 	s.TagFilters = v
 	return s
 }
@@ -506,8 +582,6 @@ func (s *ListModelGatewayConsumersConfigOutput) SetTotal(v int32) *ListModelGate
 type PeriodForListModelGatewayConsumersConfigOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CustomPeriod *int64 `type:"int64" json:",omitempty"`
-
 	PeriodType *string `type:"string" json:",omitempty"`
 }
 
@@ -519,12 +593,6 @@ func (s PeriodForListModelGatewayConsumersConfigOutput) String() string {
 // GoString returns the string representation
 func (s PeriodForListModelGatewayConsumersConfigOutput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForListModelGatewayConsumersConfigOutput) SetCustomPeriod(v int64) *PeriodForListModelGatewayConsumersConfigOutput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -647,12 +715,72 @@ func (s *RuleForListModelGatewayConsumersConfigOutput) SetValue(v int64) *RuleFo
 	return s
 }
 
+type TagFilterForListModelGatewayConsumersConfigInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Values []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s TagFilterForListModelGatewayConsumersConfigInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagFilterForListModelGatewayConsumersConfigInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagFilterForListModelGatewayConsumersConfigInput) SetKey(v string) *TagFilterForListModelGatewayConsumersConfigInput {
+	s.Key = &v
+	return s
+}
+
+// SetValues sets the Values field's value.
+func (s *TagFilterForListModelGatewayConsumersConfigInput) SetValues(v []*string) *TagFilterForListModelGatewayConsumersConfigInput {
+	s.Values = v
+	return s
+}
+
+type TagForListModelGatewayConsumersConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForListModelGatewayConsumersConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForListModelGatewayConsumersConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForListModelGatewayConsumersConfigOutput) SetKey(v string) *TagForListModelGatewayConsumersConfigOutput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForListModelGatewayConsumersConfigOutput) SetValue(v string) *TagForListModelGatewayConsumersConfigOutput {
+	s.Value = &v
+	return s
+}
+
 type UsageLimitConfigForListModelGatewayConsumersConfigOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
-	Rules []*RuleForListModelGatewayConsumersConfigOutput `type:"list"`
+	Rules []*ConvertRuleForListModelGatewayConsumersConfigOutput `type:"list"`
 }
 
 // String returns the string representation
@@ -672,7 +800,7 @@ func (s *UsageLimitConfigForListModelGatewayConsumersConfigOutput) SetEnable(v b
 }
 
 // SetRules sets the Rules field's value.
-func (s *UsageLimitConfigForListModelGatewayConsumersConfigOutput) SetRules(v []*RuleForListModelGatewayConsumersConfigOutput) *UsageLimitConfigForListModelGatewayConsumersConfigOutput {
+func (s *UsageLimitConfigForListModelGatewayConsumersConfigOutput) SetRules(v []*ConvertRuleForListModelGatewayConsumersConfigOutput) *UsageLimitConfigForListModelGatewayConsumersConfigOutput {
 	s.Rules = v
 	return s
 }

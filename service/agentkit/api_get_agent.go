@@ -145,7 +145,6 @@ func (c *AGENTKIT) GetAgentWithContext(ctx volcengine.Context, input *GetAgentIn
 
 type AdditionalFieldsForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -205,7 +204,7 @@ func (s *GetAgentInput) SetAgentVersion(v int64) *GetAgentInput {
 type GetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForGetAgentOutput `type:"structure" json:",omitempty"`
 
@@ -227,7 +226,7 @@ type GetAgentOutput struct {
 
 	McpServers []*McpServerForGetAgentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForGetAgentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForGetAgentOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForGetAgentOutput `type:"structure" json:",omitempty"`
 
@@ -326,9 +325,9 @@ func (s *GetAgentOutput) SetMcpServers(v []*McpServerForGetAgentOutput) *GetAgen
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *GetAgentOutput) SetMetadata(v *MetadataForGetAgentOutput) *GetAgentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -412,7 +411,6 @@ func (s *GetAgentOutput) SetWorkspaceId(v string) *GetAgentOutput {
 
 type KnowledgeContextForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -427,7 +425,6 @@ func (s KnowledgeContextForGetAgentOutput) GoString() string {
 
 type McpServerForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -440,7 +437,9 @@ func (s McpServerForGetAgentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForGetAgentOutput map[string]interface{}
+type MetadataForGetAgentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForGetAgentOutput) String() string {
@@ -454,7 +453,6 @@ func (s MetadataForGetAgentOutput) GoString() string {
 
 type ModelForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -469,7 +467,6 @@ func (s ModelForGetAgentOutput) GoString() string {
 
 type MultiAgentForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -484,7 +481,6 @@ func (s MultiAgentForGetAgentOutput) GoString() string {
 
 type PayloadForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -499,7 +495,6 @@ func (s PayloadForGetAgentOutput) GoString() string {
 
 type SkillForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -514,7 +509,6 @@ func (s SkillForGetAgentOutput) GoString() string {
 
 type ToolForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

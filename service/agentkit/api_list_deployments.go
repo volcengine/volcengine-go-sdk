@@ -145,7 +145,6 @@ func (c *AGENTKIT) ListDeploymentsWithContext(ctx volcengine.Context, input *Lis
 
 type InitialEventForListDeploymentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -179,7 +178,7 @@ type ItemForListDeploymentsOutput struct {
 
 	InitialEvents []*InitialEventForListDeploymentsOutput `type:"list"`
 
-	Metadata *MetadataForListDeploymentsOutput `type:"map" json:",omitempty"`
+	Metadata *MetadataForListDeploymentsOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -442,7 +441,9 @@ func (s *ListDeploymentsOutput) SetNextToken(v string) *ListDeploymentsOutput {
 	return s
 }
 
-type MetadataForListDeploymentsOutput map[string]interface{}
+type MetadataForListDeploymentsOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForListDeploymentsOutput) String() string {
@@ -456,7 +457,6 @@ func (s MetadataForListDeploymentsOutput) GoString() string {
 
 type PausedReasonForListDeploymentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

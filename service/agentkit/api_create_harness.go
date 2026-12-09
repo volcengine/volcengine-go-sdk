@@ -22,13 +22,13 @@ const opCreateHarnessCommon = "CreateHarness"
 // See CreateHarnessCommon for more information on using the CreateHarnessCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateHarnessCommonRequest method.
-//	req, resp := client.CreateHarnessCommonRequest(params)
+//    // Example sending a request using the CreateHarnessCommonRequest method.
+//    req, resp := client.CreateHarnessCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateHarnessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateHarnessCommon,
@@ -89,13 +89,13 @@ const opCreateHarness = "CreateHarness"
 // See CreateHarness for more information on using the CreateHarness
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateHarnessRequest method.
-//	req, resp := client.CreateHarnessRequest(params)
+//    // Example sending a request using the CreateHarnessRequest method.
+//    req, resp := client.CreateHarnessRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateHarnessRequest(input *CreateHarnessInput) (req *request.Request, output *CreateHarnessOutput) {
 	op := &request.Operation{
 		Name:       opCreateHarness,
@@ -145,7 +145,6 @@ func (c *AGENTKIT) CreateHarnessWithContext(ctx volcengine.Context, input *Creat
 
 type AdditionalFieldsForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -200,11 +199,6 @@ type CreateHarnessInput struct {
 // String returns the string representation
 func (s CreateHarnessInput) String() string {
 	return volcengineutil.Prettify(s)
-}
-
-func (s CreateHarnessInput) MarshalJSON() ([]byte, error) {
-	type plain CreateHarnessInput
-	return marshalInputLists(plain(s))
 }
 
 // GoString returns the string representation
@@ -330,7 +324,7 @@ func (s *CreateHarnessInput) SetType(v string) *CreateHarnessInput {
 type CreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForCreateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -352,7 +346,7 @@ type CreateHarnessOutput struct {
 
 	McpServers []*McpServerForCreateHarnessOutput `type:"list"`
 
-	ServiceMetadata *MetadataForCreateHarnessOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForCreateHarnessOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForCreateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -451,9 +445,9 @@ func (s *CreateHarnessOutput) SetMcpServers(v []*McpServerForCreateHarnessOutput
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *CreateHarnessOutput) SetMetadata(v *MetadataForCreateHarnessOutput) *CreateHarnessOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -537,7 +531,6 @@ func (s *CreateHarnessOutput) SetWorkspaceId(v string) *CreateHarnessOutput {
 
 type KnowledgeContextForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -552,7 +545,6 @@ func (s KnowledgeContextForCreateHarnessInput) GoString() string {
 
 type KnowledgeContextForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -567,7 +559,6 @@ func (s KnowledgeContextForCreateHarnessOutput) GoString() string {
 
 type McpServerForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -582,7 +573,6 @@ func (s McpServerForCreateHarnessInput) GoString() string {
 
 type McpServerForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -597,7 +587,6 @@ func (s McpServerForCreateHarnessOutput) GoString() string {
 
 type MetadataForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -610,7 +599,9 @@ func (s MetadataForCreateHarnessInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForCreateHarnessOutput map[string]interface{}
+type MetadataForCreateHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForCreateHarnessOutput) String() string {
@@ -624,7 +615,6 @@ func (s MetadataForCreateHarnessOutput) GoString() string {
 
 type ModelForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -639,7 +629,6 @@ func (s ModelForCreateHarnessInput) GoString() string {
 
 type ModelForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -654,7 +643,6 @@ func (s ModelForCreateHarnessOutput) GoString() string {
 
 type MultiAgentForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -669,7 +657,6 @@ func (s MultiAgentForCreateHarnessInput) GoString() string {
 
 type MultiAgentForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -684,7 +671,6 @@ func (s MultiAgentForCreateHarnessOutput) GoString() string {
 
 type PayloadForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -699,7 +685,6 @@ func (s PayloadForCreateHarnessInput) GoString() string {
 
 type PayloadForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -714,7 +699,6 @@ func (s PayloadForCreateHarnessOutput) GoString() string {
 
 type SkillForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -729,7 +713,6 @@ func (s SkillForCreateHarnessInput) GoString() string {
 
 type SkillForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -744,7 +727,6 @@ func (s SkillForCreateHarnessOutput) GoString() string {
 
 type ToolForCreateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -759,7 +741,6 @@ func (s ToolForCreateHarnessInput) GoString() string {
 
 type ToolForCreateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

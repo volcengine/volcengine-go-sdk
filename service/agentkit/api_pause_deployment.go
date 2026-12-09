@@ -145,7 +145,6 @@ func (c *AGENTKIT) PauseDeploymentWithContext(ctx volcengine.Context, input *Pau
 
 type InitialEventForPauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -158,7 +157,9 @@ func (s InitialEventForPauseDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForPauseDeploymentOutput map[string]interface{}
+type MetadataForPauseDeploymentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForPauseDeploymentOutput) String() string {
@@ -225,7 +226,7 @@ func (s *PauseDeploymentInput) SetReason(v *ReasonForPauseDeploymentInput) *Paus
 type PauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -245,7 +246,7 @@ type PauseDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForPauseDeploymentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForPauseDeploymentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForPauseDeploymentOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -334,9 +335,9 @@ func (s *PauseDeploymentOutput) SetInitialEvents(v []*InitialEventForPauseDeploy
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *PauseDeploymentOutput) SetMetadata(v *MetadataForPauseDeploymentOutput) *PauseDeploymentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -408,7 +409,6 @@ func (s *PauseDeploymentOutput) SetWorkspaceId(v string) *PauseDeploymentOutput 
 
 type PausedReasonForPauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -423,7 +423,6 @@ func (s PausedReasonForPauseDeploymentOutput) GoString() string {
 
 type ReasonForPauseDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

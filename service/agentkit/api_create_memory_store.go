@@ -222,7 +222,7 @@ func (s *CreateMemoryStoreInput) SetProjectName(v string) *CreateMemoryStoreInpu
 type CreateMemoryStoreOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -232,7 +232,7 @@ type CreateMemoryStoreOutput struct {
 
 	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	ServiceMetadata *MetadataForCreateMemoryStoreOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForCreateMemoryStoreOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -279,9 +279,9 @@ func (s *CreateMemoryStoreOutput) SetMemoryStoreId(v string) *CreateMemoryStoreO
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *CreateMemoryStoreOutput) SetMetadata(v *MetadataForCreateMemoryStoreOutput) *CreateMemoryStoreOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -393,7 +393,6 @@ func (s *CredentialRefForCreateMemoryStoreOutput) SetType(v string) *CredentialR
 
 type MetadataForCreateMemoryStoreInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -406,7 +405,9 @@ func (s MetadataForCreateMemoryStoreInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForCreateMemoryStoreOutput map[string]interface{}
+type MetadataForCreateMemoryStoreOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForCreateMemoryStoreOutput) String() string {

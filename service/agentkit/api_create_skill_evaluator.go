@@ -307,7 +307,6 @@ func (s *CreateSkillEvaluatorOutput) SetVersion(v int32) *CreateSkillEvaluatorOu
 
 type EnvForCreateSkillEvaluatorInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

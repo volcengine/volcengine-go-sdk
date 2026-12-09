@@ -544,6 +544,8 @@ type NetworkSpecForUpdateModelGatewayProviderInput struct {
 
 	EgressConfig *EgressConfigForUpdateModelGatewayProviderInput `type:"structure" json:",omitempty"`
 
+	ProxyConfig *ProxyConfigForUpdateModelGatewayProviderInput `type:"structure" json:",omitempty"`
+
 	Type *string `type:"string" json:",omitempty"`
 }
 
@@ -560,6 +562,12 @@ func (s NetworkSpecForUpdateModelGatewayProviderInput) GoString() string {
 // SetEgressConfig sets the EgressConfig field's value.
 func (s *NetworkSpecForUpdateModelGatewayProviderInput) SetEgressConfig(v *EgressConfigForUpdateModelGatewayProviderInput) *NetworkSpecForUpdateModelGatewayProviderInput {
 	s.EgressConfig = v
+	return s
+}
+
+// SetProxyConfig sets the ProxyConfig field's value.
+func (s *NetworkSpecForUpdateModelGatewayProviderInput) SetProxyConfig(v *ProxyConfigForUpdateModelGatewayProviderInput) *NetworkSpecForUpdateModelGatewayProviderInput {
+	s.ProxyConfig = v
 	return s
 }
 
@@ -780,8 +788,6 @@ func (s *PeakRuleForUpdateModelGatewayProviderInput) SetWeekdays(v []*int32) *Pe
 type PeriodForUpdateModelGatewayProviderInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CustomPeriod *int64 `type:"int64" json:",omitempty"`
-
 	PeriodType *string `type:"string" json:",omitempty"`
 }
 
@@ -793,12 +799,6 @@ func (s PeriodForUpdateModelGatewayProviderInput) String() string {
 // GoString returns the string representation
 func (s PeriodForUpdateModelGatewayProviderInput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForUpdateModelGatewayProviderInput) SetCustomPeriod(v int64) *PeriodForUpdateModelGatewayProviderInput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -896,6 +896,44 @@ func (s *ProviderSpecForUpdateModelGatewayProviderInput) SetBaseUrl(v string) *P
 // SetNetworkSpec sets the NetworkSpec field's value.
 func (s *ProviderSpecForUpdateModelGatewayProviderInput) SetNetworkSpec(v *NetworkSpecForUpdateModelGatewayProviderInput) *ProviderSpecForUpdateModelGatewayProviderInput {
 	s.NetworkSpec = v
+	return s
+}
+
+type ProxyConfigForUpdateModelGatewayProviderInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Endpoint *string `type:"string" json:",omitempty"`
+
+	Password *string `type:"string" json:",omitempty"`
+
+	Username *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ProxyConfigForUpdateModelGatewayProviderInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ProxyConfigForUpdateModelGatewayProviderInput) GoString() string {
+	return s.String()
+}
+
+// SetEndpoint sets the Endpoint field's value.
+func (s *ProxyConfigForUpdateModelGatewayProviderInput) SetEndpoint(v string) *ProxyConfigForUpdateModelGatewayProviderInput {
+	s.Endpoint = &v
+	return s
+}
+
+// SetPassword sets the Password field's value.
+func (s *ProxyConfigForUpdateModelGatewayProviderInput) SetPassword(v string) *ProxyConfigForUpdateModelGatewayProviderInput {
+	s.Password = &v
+	return s
+}
+
+// SetUsername sets the Username field's value.
+func (s *ProxyConfigForUpdateModelGatewayProviderInput) SetUsername(v string) *ProxyConfigForUpdateModelGatewayProviderInput {
+	s.Username = &v
 	return s
 }
 

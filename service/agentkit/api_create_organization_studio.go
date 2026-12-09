@@ -333,7 +333,6 @@ func (s *CreateOrganizationStudioOutput) SetStudioId(v string) *CreateOrganizati
 
 type EnvForCreateOrganizationStudioInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

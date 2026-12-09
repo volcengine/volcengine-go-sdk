@@ -147,6 +147,8 @@ type ConfigForUpdateModelGatewayInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	MaxSSEEventSize *int64 `type:"int64" json:",omitempty"`
+
+	RequestTimeout *int64 `type:"int64" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -162,6 +164,12 @@ func (s ConfigForUpdateModelGatewayInput) GoString() string {
 // SetMaxSSEEventSize sets the MaxSSEEventSize field's value.
 func (s *ConfigForUpdateModelGatewayInput) SetMaxSSEEventSize(v int64) *ConfigForUpdateModelGatewayInput {
 	s.MaxSSEEventSize = &v
+	return s
+}
+
+// SetRequestTimeout sets the RequestTimeout field's value.
+func (s *ConfigForUpdateModelGatewayInput) SetRequestTimeout(v int64) *ConfigForUpdateModelGatewayInput {
+	s.RequestTimeout = &v
 	return s
 }
 

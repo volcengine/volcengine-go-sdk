@@ -255,10 +255,76 @@ func (s *BudgetLimitConfigForUpdateModelGatewayConsumerConfigInput) SetEnable(v 
 	return s
 }
 
-type PeriodForUpdateModelGatewayConsumerConfigInput struct {
+type ConvertPeriodForUpdateModelGatewayConsumerConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	CustomPeriod *int64 `type:"int64" json:",omitempty"`
+
+	PeriodType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertPeriodForUpdateModelGatewayConsumerConfigInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertPeriodForUpdateModelGatewayConsumerConfigInput) GoString() string {
+	return s.String()
+}
+
+// SetCustomPeriod sets the CustomPeriod field's value.
+func (s *ConvertPeriodForUpdateModelGatewayConsumerConfigInput) SetCustomPeriod(v int64) *ConvertPeriodForUpdateModelGatewayConsumerConfigInput {
+	s.CustomPeriod = &v
+	return s
+}
+
+// SetPeriodType sets the PeriodType field's value.
+func (s *ConvertPeriodForUpdateModelGatewayConsumerConfigInput) SetPeriodType(v string) *ConvertPeriodForUpdateModelGatewayConsumerConfigInput {
+	s.PeriodType = &v
+	return s
+}
+
+type ConvertRuleForUpdateModelGatewayConsumerConfigInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Period *ConvertPeriodForUpdateModelGatewayConsumerConfigInput `type:"structure" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *int64 `type:"int64" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertRuleForUpdateModelGatewayConsumerConfigInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertRuleForUpdateModelGatewayConsumerConfigInput) GoString() string {
+	return s.String()
+}
+
+// SetPeriod sets the Period field's value.
+func (s *ConvertRuleForUpdateModelGatewayConsumerConfigInput) SetPeriod(v *ConvertPeriodForUpdateModelGatewayConsumerConfigInput) *ConvertRuleForUpdateModelGatewayConsumerConfigInput {
+	s.Period = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *ConvertRuleForUpdateModelGatewayConsumerConfigInput) SetType(v string) *ConvertRuleForUpdateModelGatewayConsumerConfigInput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *ConvertRuleForUpdateModelGatewayConsumerConfigInput) SetValue(v int64) *ConvertRuleForUpdateModelGatewayConsumerConfigInput {
+	s.Value = &v
+	return s
+}
+
+type PeriodForUpdateModelGatewayConsumerConfigInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
 
 	PeriodType *string `type:"string" json:",omitempty"`
 }
@@ -271,12 +337,6 @@ func (s PeriodForUpdateModelGatewayConsumerConfigInput) String() string {
 // GoString returns the string representation
 func (s PeriodForUpdateModelGatewayConsumerConfigInput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForUpdateModelGatewayConsumerConfigInput) SetCustomPeriod(v int64) *PeriodForUpdateModelGatewayConsumerConfigInput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -496,7 +556,7 @@ type UsageLimitConfigForUpdateModelGatewayConsumerConfigInput struct {
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
-	Rules []*RuleForUpdateModelGatewayConsumerConfigInput `type:"list"`
+	Rules []*ConvertRuleForUpdateModelGatewayConsumerConfigInput `type:"list"`
 }
 
 // String returns the string representation
@@ -516,7 +576,7 @@ func (s *UsageLimitConfigForUpdateModelGatewayConsumerConfigInput) SetEnable(v b
 }
 
 // SetRules sets the Rules field's value.
-func (s *UsageLimitConfigForUpdateModelGatewayConsumerConfigInput) SetRules(v []*RuleForUpdateModelGatewayConsumerConfigInput) *UsageLimitConfigForUpdateModelGatewayConsumerConfigInput {
+func (s *UsageLimitConfigForUpdateModelGatewayConsumerConfigInput) SetRules(v []*ConvertRuleForUpdateModelGatewayConsumerConfigInput) *UsageLimitConfigForUpdateModelGatewayConsumerConfigInput {
 	s.Rules = v
 	return s
 }

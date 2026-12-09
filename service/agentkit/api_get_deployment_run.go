@@ -145,7 +145,6 @@ func (c *AGENTKIT) GetDeploymentRunWithContext(ctx volcengine.Context, input *Ge
 
 type ErrorForGetDeploymentRunOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -284,7 +283,6 @@ func (s *GetDeploymentRunOutput) SetType(v string) *GetDeploymentRunOutput {
 
 type TriggerContextForGetDeploymentRunOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

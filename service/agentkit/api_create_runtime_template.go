@@ -485,7 +485,6 @@ func (s *CustomJwtAuthorizerForCreateRuntimeTemplateInput) SetDiscoveryUrl(v str
 
 type EnvsForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -530,7 +529,6 @@ func (s *KeyAuthForCreateRuntimeTemplateInput) SetApiKeyName(v string) *KeyAuthF
 
 type MetaForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

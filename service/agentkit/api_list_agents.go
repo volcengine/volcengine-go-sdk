@@ -145,7 +145,6 @@ func (c *AGENTKIT) ListAgentsWithContext(ctx volcengine.Context, input *ListAgen
 
 type AdditionalFieldsForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -211,7 +210,7 @@ type ItemForListAgentsOutput struct {
 
 	McpServers []*McpServerForListAgentsOutput `type:"list"`
 
-	Metadata *MetadataForListAgentsOutput `type:"map" json:",omitempty"`
+	Metadata *MetadataForListAgentsOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForListAgentsOutput `type:"structure" json:",omitempty"`
 
@@ -396,7 +395,6 @@ func (s *ItemForListAgentsOutput) SetWorkspaceId(v string) *ItemForListAgentsOut
 
 type KnowledgeContextForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -412,7 +410,7 @@ func (s KnowledgeContextForListAgentsOutput) GoString() string {
 type ListAgentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Filters []*FilterForListAgentsInput `type:"list" json:",omitempty"`
+	Filters []*FilterForListAgentsInput `type:"list"`
 
 	IncludeArchived *bool `type:"boolean" json:",omitempty"`
 
@@ -561,7 +559,6 @@ func (s *ListAgentsOutput) SetTotalCount(v int64) *ListAgentsOutput {
 
 type McpServerForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -576,7 +573,6 @@ func (s McpServerForListAgentsOutput) GoString() string {
 
 type MetadataForListAgentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -589,7 +585,9 @@ func (s MetadataForListAgentsInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForListAgentsOutput map[string]interface{}
+type MetadataForListAgentsOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForListAgentsOutput) String() string {
@@ -603,7 +601,6 @@ func (s MetadataForListAgentsOutput) GoString() string {
 
 type ModelForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -618,7 +615,6 @@ func (s ModelForListAgentsOutput) GoString() string {
 
 type MultiAgentForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -633,7 +629,6 @@ func (s MultiAgentForListAgentsOutput) GoString() string {
 
 type PayloadForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -648,7 +643,6 @@ func (s PayloadForListAgentsOutput) GoString() string {
 
 type SkillForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -663,7 +657,6 @@ func (s SkillForListAgentsOutput) GoString() string {
 
 type ToolForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
