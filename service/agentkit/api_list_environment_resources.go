@@ -22,13 +22,13 @@ const opListEnvironmentResourcesCommon = "ListEnvironmentResources"
 // See ListEnvironmentResourcesCommon for more information on using the ListEnvironmentResourcesCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListEnvironmentResourcesCommonRequest method.
-//    req, resp := client.ListEnvironmentResourcesCommonRequest(params)
+//	// Example sending a request using the ListEnvironmentResourcesCommonRequest method.
+//	req, resp := client.ListEnvironmentResourcesCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListEnvironmentResourcesCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListEnvironmentResourcesCommon,
@@ -89,13 +89,13 @@ const opListEnvironmentResources = "ListEnvironmentResources"
 // See ListEnvironmentResources for more information on using the ListEnvironmentResources
 // API call, and error handling.
 //
-//    // Example sending a request using the ListEnvironmentResourcesRequest method.
-//    req, resp := client.ListEnvironmentResourcesRequest(params)
+//	// Example sending a request using the ListEnvironmentResourcesRequest method.
+//	req, resp := client.ListEnvironmentResourcesRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListEnvironmentResourcesRequest(input *ListEnvironmentResourcesInput) (req *request.Request, output *ListEnvironmentResourcesOutput) {
 	op := &request.Operation{
 		Name:       opListEnvironmentResources,
@@ -627,6 +627,7 @@ func (s *EfsMountConfigForListEnvironmentResourcesOutput) SetReadOnly(v bool) *E
 
 type EnvVarsForListEnvironmentResourcesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -641,6 +642,7 @@ func (s EnvVarsForListEnvironmentResourcesOutput) GoString() string {
 
 type EnvironmentForListEnvironmentResourcesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

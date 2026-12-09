@@ -22,13 +22,13 @@ const opPublishSkillEvaluatorVersionCommon = "PublishSkillEvaluatorVersion"
 // See PublishSkillEvaluatorVersionCommon for more information on using the PublishSkillEvaluatorVersionCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the PublishSkillEvaluatorVersionCommonRequest method.
-//    req, resp := client.PublishSkillEvaluatorVersionCommonRequest(params)
+//	// Example sending a request using the PublishSkillEvaluatorVersionCommonRequest method.
+//	req, resp := client.PublishSkillEvaluatorVersionCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) PublishSkillEvaluatorVersionCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opPublishSkillEvaluatorVersionCommon,
@@ -89,13 +89,13 @@ const opPublishSkillEvaluatorVersion = "PublishSkillEvaluatorVersion"
 // See PublishSkillEvaluatorVersion for more information on using the PublishSkillEvaluatorVersion
 // API call, and error handling.
 //
-//    // Example sending a request using the PublishSkillEvaluatorVersionRequest method.
-//    req, resp := client.PublishSkillEvaluatorVersionRequest(params)
+//	// Example sending a request using the PublishSkillEvaluatorVersionRequest method.
+//	req, resp := client.PublishSkillEvaluatorVersionRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) PublishSkillEvaluatorVersionRequest(input *PublishSkillEvaluatorVersionInput) (req *request.Request, output *PublishSkillEvaluatorVersionOutput) {
 	op := &request.Operation{
 		Name:       opPublishSkillEvaluatorVersion,
@@ -175,6 +175,7 @@ func (s *ChoiceForPublishSkillEvaluatorVersionInput) SetScore(v float64) *Choice
 
 type EnvForPublishSkillEvaluatorVersionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

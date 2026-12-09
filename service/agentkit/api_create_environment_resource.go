@@ -22,13 +22,13 @@ const opCreateEnvironmentResourceCommon = "CreateEnvironmentResource"
 // See CreateEnvironmentResourceCommon for more information on using the CreateEnvironmentResourceCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateEnvironmentResourceCommonRequest method.
-//    req, resp := client.CreateEnvironmentResourceCommonRequest(params)
+//	// Example sending a request using the CreateEnvironmentResourceCommonRequest method.
+//	req, resp := client.CreateEnvironmentResourceCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateEnvironmentResourceCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateEnvironmentResourceCommon,
@@ -89,13 +89,13 @@ const opCreateEnvironmentResource = "CreateEnvironmentResource"
 // See CreateEnvironmentResource for more information on using the CreateEnvironmentResource
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateEnvironmentResourceRequest method.
-//    req, resp := client.CreateEnvironmentResourceRequest(params)
+//	// Example sending a request using the CreateEnvironmentResourceRequest method.
+//	req, resp := client.CreateEnvironmentResourceRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateEnvironmentResourceRequest(input *CreateEnvironmentResourceInput) (req *request.Request, output *CreateEnvironmentResourceOutput) {
 	op := &request.Operation{
 		Name:       opCreateEnvironmentResource,
@@ -939,6 +939,7 @@ func (s *EfsMountConfigForCreateEnvironmentResourceOutput) SetReadOnly(v bool) *
 
 type EnvVarsForCreateEnvironmentResourceInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -953,6 +954,7 @@ func (s EnvVarsForCreateEnvironmentResourceInput) GoString() string {
 
 type EnvVarsForCreateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -967,6 +969,7 @@ func (s EnvVarsForCreateEnvironmentResourceOutput) GoString() string {
 
 type EnvironmentForCreateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

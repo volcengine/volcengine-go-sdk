@@ -22,13 +22,13 @@ const opUpdateEnvironmentCommon = "UpdateEnvironment"
 // See UpdateEnvironmentCommon for more information on using the UpdateEnvironmentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateEnvironmentCommonRequest method.
-//    req, resp := client.UpdateEnvironmentCommonRequest(params)
+//	// Example sending a request using the UpdateEnvironmentCommonRequest method.
+//	req, resp := client.UpdateEnvironmentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateEnvironmentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateEnvironmentCommon,
@@ -89,13 +89,13 @@ const opUpdateEnvironment = "UpdateEnvironment"
 // See UpdateEnvironment for more information on using the UpdateEnvironment
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateEnvironmentRequest method.
-//    req, resp := client.UpdateEnvironmentRequest(params)
+//	// Example sending a request using the UpdateEnvironmentRequest method.
+//	req, resp := client.UpdateEnvironmentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateEnvironmentRequest(input *UpdateEnvironmentInput) (req *request.Request, output *UpdateEnvironmentOutput) {
 	op := &request.Operation{
 		Name:       opUpdateEnvironment,
@@ -1063,6 +1063,7 @@ func (s *EfsMountConfigForUpdateEnvironmentOutput) SetReadOnly(v bool) *EfsMount
 
 type EnvVarsForUpdateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1077,6 +1078,7 @@ func (s EnvVarsForUpdateEnvironmentInput) GoString() string {
 
 type EnvVarsForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1091,6 +1093,7 @@ func (s EnvVarsForUpdateEnvironmentOutput) GoString() string {
 
 type EnvironmentForUpdateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1105,6 +1108,7 @@ func (s EnvironmentForUpdateEnvironmentInput) GoString() string {
 
 type EnvironmentForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1291,6 +1295,7 @@ func (s *LifecycleForUpdateEnvironmentOutput) SetPreUp(v *PreUpForUpdateEnvironm
 
 type MetadataForUpdateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1303,9 +1308,7 @@ func (s MetadataForUpdateEnvironmentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateEnvironmentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForUpdateEnvironmentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForUpdateEnvironmentOutput) String() string {
@@ -2195,6 +2198,7 @@ func (s *TlsConfigurationForUpdateEnvironmentOutput) SetTlsTopicId(v string) *Tl
 
 type ToolForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -2378,7 +2382,7 @@ func (s *UpdateEnvironmentInput) SetStatus(v string) *UpdateEnvironmentInput {
 type UpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -2390,7 +2394,7 @@ type UpdateEnvironmentOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForUpdateEnvironmentOutput `type:"map" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -2447,9 +2451,9 @@ func (s *UpdateEnvironmentOutput) SetEnvironmentId(v string) *UpdateEnvironmentO
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *UpdateEnvironmentOutput) SetMetadata(v *MetadataForUpdateEnvironmentOutput) *UpdateEnvironmentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 

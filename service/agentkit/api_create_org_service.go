@@ -22,13 +22,13 @@ const opCreateOrgServiceCommon = "CreateOrgService"
 // See CreateOrgServiceCommon for more information on using the CreateOrgServiceCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateOrgServiceCommonRequest method.
-//    req, resp := client.CreateOrgServiceCommonRequest(params)
+//	// Example sending a request using the CreateOrgServiceCommonRequest method.
+//	req, resp := client.CreateOrgServiceCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateOrgServiceCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateOrgServiceCommon,
@@ -89,13 +89,13 @@ const opCreateOrgService = "CreateOrgService"
 // See CreateOrgService for more information on using the CreateOrgService
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateOrgServiceRequest method.
-//    req, resp := client.CreateOrgServiceRequest(params)
+//	// Example sending a request using the CreateOrgServiceRequest method.
+//	req, resp := client.CreateOrgServiceRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateOrgServiceRequest(input *CreateOrgServiceInput) (req *request.Request, output *CreateOrgServiceOutput) {
 	op := &request.Operation{
 		Name:       opCreateOrgService,
@@ -169,6 +169,11 @@ func (s ApigConfigForCreateOrgServiceInput) String() string {
 // GoString returns the string representation
 func (s ApigConfigForCreateOrgServiceInput) GoString() string {
 	return s.String()
+}
+
+func (s ApigConfigForCreateOrgServiceInput) MarshalJSON() ([]byte, error) {
+	type plain ApigConfigForCreateOrgServiceInput
+	return marshalInputLists(plain(s))
 }
 
 // SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.

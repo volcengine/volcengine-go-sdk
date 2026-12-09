@@ -22,13 +22,13 @@ const opCreateMemoryStoreCommon = "CreateMemoryStore"
 // See CreateMemoryStoreCommon for more information on using the CreateMemoryStoreCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateMemoryStoreCommonRequest method.
-//    req, resp := client.CreateMemoryStoreCommonRequest(params)
+//	// Example sending a request using the CreateMemoryStoreCommonRequest method.
+//	req, resp := client.CreateMemoryStoreCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateMemoryStoreCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateMemoryStoreCommon,
@@ -89,13 +89,13 @@ const opCreateMemoryStore = "CreateMemoryStore"
 // See CreateMemoryStore for more information on using the CreateMemoryStore
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateMemoryStoreRequest method.
-//    req, resp := client.CreateMemoryStoreRequest(params)
+//	// Example sending a request using the CreateMemoryStoreRequest method.
+//	req, resp := client.CreateMemoryStoreRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateMemoryStoreRequest(input *CreateMemoryStoreInput) (req *request.Request, output *CreateMemoryStoreOutput) {
 	op := &request.Operation{
 		Name:       opCreateMemoryStore,
@@ -222,7 +222,7 @@ func (s *CreateMemoryStoreInput) SetProjectName(v string) *CreateMemoryStoreInpu
 type CreateMemoryStoreOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -232,7 +232,7 @@ type CreateMemoryStoreOutput struct {
 
 	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForCreateMemoryStoreOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForCreateMemoryStoreOutput `type:"map" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -279,9 +279,9 @@ func (s *CreateMemoryStoreOutput) SetMemoryStoreId(v string) *CreateMemoryStoreO
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *CreateMemoryStoreOutput) SetMetadata(v *MetadataForCreateMemoryStoreOutput) *CreateMemoryStoreOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -393,6 +393,7 @@ func (s *CredentialRefForCreateMemoryStoreOutput) SetType(v string) *CredentialR
 
 type MetadataForCreateMemoryStoreInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -405,9 +406,7 @@ func (s MetadataForCreateMemoryStoreInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForCreateMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForCreateMemoryStoreOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForCreateMemoryStoreOutput) String() string {

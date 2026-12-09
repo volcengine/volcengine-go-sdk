@@ -22,13 +22,13 @@ const opUpdateDeploymentCommon = "UpdateDeployment"
 // See UpdateDeploymentCommon for more information on using the UpdateDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateDeploymentCommonRequest method.
-//    req, resp := client.UpdateDeploymentCommonRequest(params)
+//	// Example sending a request using the UpdateDeploymentCommonRequest method.
+//	req, resp := client.UpdateDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateDeploymentCommon,
@@ -89,13 +89,13 @@ const opUpdateDeployment = "UpdateDeployment"
 // See UpdateDeployment for more information on using the UpdateDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateDeploymentRequest method.
-//    req, resp := client.UpdateDeploymentRequest(params)
+//	// Example sending a request using the UpdateDeploymentRequest method.
+//	req, resp := client.UpdateDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateDeploymentRequest(input *UpdateDeploymentInput) (req *request.Request, output *UpdateDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opUpdateDeployment,
@@ -145,6 +145,7 @@ func (c *AGENTKIT) UpdateDeploymentWithContext(ctx volcengine.Context, input *Up
 
 type InitialEventForUpdateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -159,6 +160,7 @@ func (s InitialEventForUpdateDeploymentInput) GoString() string {
 
 type InitialEventForUpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -173,6 +175,7 @@ func (s InitialEventForUpdateDeploymentOutput) GoString() string {
 
 type MetadataForUpdateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -185,9 +188,7 @@ func (s MetadataForUpdateDeploymentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForUpdateDeploymentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForUpdateDeploymentOutput) String() string {
@@ -201,6 +202,7 @@ func (s MetadataForUpdateDeploymentOutput) GoString() string {
 
 type PausedReasonForUpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -456,7 +458,7 @@ func (s *UpdateDeploymentInput) SetSchedule(v *ScheduleForUpdateDeploymentInput)
 type UpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -476,7 +478,7 @@ type UpdateDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForUpdateDeploymentOutput `type:"list"`
 
-	Metadata *MetadataForUpdateDeploymentOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForUpdateDeploymentOutput `type:"map" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -565,9 +567,9 @@ func (s *UpdateDeploymentOutput) SetInitialEvents(v []*InitialEventForUpdateDepl
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets the business ServiceMetadata field's value.
 func (s *UpdateDeploymentOutput) SetMetadata(v *MetadataForUpdateDeploymentOutput) *UpdateDeploymentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 

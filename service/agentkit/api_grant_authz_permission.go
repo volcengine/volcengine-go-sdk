@@ -22,13 +22,13 @@ const opGrantAuthzPermissionCommon = "GrantAuthzPermission"
 // See GrantAuthzPermissionCommon for more information on using the GrantAuthzPermissionCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GrantAuthzPermissionCommonRequest method.
-//    req, resp := client.GrantAuthzPermissionCommonRequest(params)
+//	// Example sending a request using the GrantAuthzPermissionCommonRequest method.
+//	req, resp := client.GrantAuthzPermissionCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GrantAuthzPermissionCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGrantAuthzPermissionCommon,
@@ -89,13 +89,13 @@ const opGrantAuthzPermission = "GrantAuthzPermission"
 // See GrantAuthzPermission for more information on using the GrantAuthzPermission
 // API call, and error handling.
 //
-//    // Example sending a request using the GrantAuthzPermissionRequest method.
-//    req, resp := client.GrantAuthzPermissionRequest(params)
+//	// Example sending a request using the GrantAuthzPermissionRequest method.
+//	req, resp := client.GrantAuthzPermissionRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GrantAuthzPermissionRequest(input *GrantAuthzPermissionInput) (req *request.Request, output *GrantAuthzPermissionOutput) {
 	op := &request.Operation{
 		Name:       opGrantAuthzPermission,
@@ -173,6 +173,11 @@ func (s GrantAuthzPermissionInput) String() string {
 // GoString returns the string representation
 func (s GrantAuthzPermissionInput) GoString() string {
 	return s.String()
+}
+
+func (s GrantAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain GrantAuthzPermissionInput
+	return marshalInputLists(plain(s))
 }
 
 // Validate inspects the fields of the type to determine if they are valid.
@@ -299,6 +304,11 @@ func (s GroupForGrantAuthzPermissionInput) String() string {
 // GoString returns the string representation
 func (s GroupForGrantAuthzPermissionInput) GoString() string {
 	return s.String()
+}
+
+func (s GroupForGrantAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain GroupForGrantAuthzPermissionInput
+	return marshalInputLists(plain(s))
 }
 
 // SetActionKeys sets the ActionKeys field's value.

@@ -22,13 +22,13 @@ const opUpdateAuthzPermissionCommon = "UpdateAuthzPermission"
 // See UpdateAuthzPermissionCommon for more information on using the UpdateAuthzPermissionCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateAuthzPermissionCommonRequest method.
-//    req, resp := client.UpdateAuthzPermissionCommonRequest(params)
+//	// Example sending a request using the UpdateAuthzPermissionCommonRequest method.
+//	req, resp := client.UpdateAuthzPermissionCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateAuthzPermissionCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateAuthzPermissionCommon,
@@ -89,13 +89,13 @@ const opUpdateAuthzPermission = "UpdateAuthzPermission"
 // See UpdateAuthzPermission for more information on using the UpdateAuthzPermission
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateAuthzPermissionRequest method.
-//    req, resp := client.UpdateAuthzPermissionRequest(params)
+//	// Example sending a request using the UpdateAuthzPermissionRequest method.
+//	req, resp := client.UpdateAuthzPermissionRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateAuthzPermissionRequest(input *UpdateAuthzPermissionInput) (req *request.Request, output *UpdateAuthzPermissionOutput) {
 	op := &request.Operation{
 		Name:       opUpdateAuthzPermission,
@@ -165,6 +165,11 @@ func (s AddForUpdateAuthzPermissionInput) GoString() string {
 	return s.String()
 }
 
+func (s AddForUpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain AddForUpdateAuthzPermissionInput
+	return marshalInputLists(plain(s))
+}
+
 // SetActionKeys sets the ActionKeys field's value.
 func (s *AddForUpdateAuthzPermissionInput) SetActionKeys(v []*string) *AddForUpdateAuthzPermissionInput {
 	s.ActionKeys = v
@@ -213,6 +218,11 @@ func (s ChangeForUpdateAuthzPermissionInput) String() string {
 // GoString returns the string representation
 func (s ChangeForUpdateAuthzPermissionInput) GoString() string {
 	return s.String()
+}
+
+func (s ChangeForUpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain ChangeForUpdateAuthzPermissionInput
+	return marshalInputLists(plain(s))
 }
 
 // SetAdd sets the Add field's value.
@@ -341,6 +351,11 @@ func (s RemoveForUpdateAuthzPermissionInput) GoString() string {
 	return s.String()
 }
 
+func (s RemoveForUpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain RemoveForUpdateAuthzPermissionInput
+	return marshalInputLists(plain(s))
+}
+
 // SetActionKeys sets the ActionKeys field's value.
 func (s *RemoveForUpdateAuthzPermissionInput) SetActionKeys(v []*string) *RemoveForUpdateAuthzPermissionInput {
 	s.ActionKeys = v
@@ -415,6 +430,11 @@ func (s UpdateAuthzPermissionInput) String() string {
 // GoString returns the string representation
 func (s UpdateAuthzPermissionInput) GoString() string {
 	return s.String()
+}
+
+func (s UpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateAuthzPermissionInput
+	return marshalInputLists(plain(s))
 }
 
 // SetChanges sets the Changes field's value.

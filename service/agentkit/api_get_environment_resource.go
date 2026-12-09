@@ -22,13 +22,13 @@ const opGetEnvironmentResourceCommon = "GetEnvironmentResource"
 // See GetEnvironmentResourceCommon for more information on using the GetEnvironmentResourceCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GetEnvironmentResourceCommonRequest method.
-//    req, resp := client.GetEnvironmentResourceCommonRequest(params)
+//	// Example sending a request using the GetEnvironmentResourceCommonRequest method.
+//	req, resp := client.GetEnvironmentResourceCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetEnvironmentResourceCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetEnvironmentResourceCommon,
@@ -89,13 +89,13 @@ const opGetEnvironmentResource = "GetEnvironmentResource"
 // See GetEnvironmentResource for more information on using the GetEnvironmentResource
 // API call, and error handling.
 //
-//    // Example sending a request using the GetEnvironmentResourceRequest method.
-//    req, resp := client.GetEnvironmentResourceRequest(params)
+//	// Example sending a request using the GetEnvironmentResourceRequest method.
+//	req, resp := client.GetEnvironmentResourceRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetEnvironmentResourceRequest(input *GetEnvironmentResourceInput) (req *request.Request, output *GetEnvironmentResourceOutput) {
 	op := &request.Operation{
 		Name:       opGetEnvironmentResource,
@@ -627,6 +627,7 @@ func (s *EfsMountConfigForGetEnvironmentResourceOutput) SetReadOnly(v bool) *Efs
 
 type EnvVarsForGetEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -641,6 +642,7 @@ func (s EnvVarsForGetEnvironmentResourceOutput) GoString() string {
 
 type EnvironmentForGetEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

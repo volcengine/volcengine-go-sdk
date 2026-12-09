@@ -22,13 +22,13 @@ const opCheckAuthzAccessCommon = "CheckAuthzAccess"
 // See CheckAuthzAccessCommon for more information on using the CheckAuthzAccessCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CheckAuthzAccessCommonRequest method.
-//    req, resp := client.CheckAuthzAccessCommonRequest(params)
+//	// Example sending a request using the CheckAuthzAccessCommonRequest method.
+//	req, resp := client.CheckAuthzAccessCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CheckAuthzAccessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCheckAuthzAccessCommon,
@@ -89,13 +89,13 @@ const opCheckAuthzAccess = "CheckAuthzAccess"
 // See CheckAuthzAccess for more information on using the CheckAuthzAccess
 // API call, and error handling.
 //
-//    // Example sending a request using the CheckAuthzAccessRequest method.
-//    req, resp := client.CheckAuthzAccessRequest(params)
+//	// Example sending a request using the CheckAuthzAccessRequest method.
+//	req, resp := client.CheckAuthzAccessRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CheckAuthzAccessRequest(input *CheckAuthzAccessInput) (req *request.Request, output *CheckAuthzAccessOutput) {
 	op := &request.Operation{
 		Name:       opCheckAuthzAccess,
@@ -202,6 +202,11 @@ func (s CheckAuthzAccessInput) String() string {
 // GoString returns the string representation
 func (s CheckAuthzAccessInput) GoString() string {
 	return s.String()
+}
+
+func (s CheckAuthzAccessInput) MarshalJSON() ([]byte, error) {
+	type plain CheckAuthzAccessInput
+	return marshalInputLists(plain(s))
 }
 
 // Validate inspects the fields of the type to determine if they are valid.
@@ -565,6 +570,11 @@ func (s ReferenceForCheckAuthzAccessInput) String() string {
 // GoString returns the string representation
 func (s ReferenceForCheckAuthzAccessInput) GoString() string {
 	return s.String()
+}
+
+func (s ReferenceForCheckAuthzAccessInput) MarshalJSON() ([]byte, error) {
+	type plain ReferenceForCheckAuthzAccessInput
+	return marshalInputLists(plain(s))
 }
 
 // SetEntity sets the Entity field's value.

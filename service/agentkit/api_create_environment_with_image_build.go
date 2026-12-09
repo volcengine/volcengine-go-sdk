@@ -22,13 +22,13 @@ const opCreateEnvironmentWithImageBuildCommon = "CreateEnvironmentWithImageBuild
 // See CreateEnvironmentWithImageBuildCommon for more information on using the CreateEnvironmentWithImageBuildCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateEnvironmentWithImageBuildCommonRequest method.
-//    req, resp := client.CreateEnvironmentWithImageBuildCommonRequest(params)
+//	// Example sending a request using the CreateEnvironmentWithImageBuildCommonRequest method.
+//	req, resp := client.CreateEnvironmentWithImageBuildCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateEnvironmentWithImageBuildCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateEnvironmentWithImageBuildCommon,
@@ -89,13 +89,13 @@ const opCreateEnvironmentWithImageBuild = "CreateEnvironmentWithImageBuild"
 // See CreateEnvironmentWithImageBuild for more information on using the CreateEnvironmentWithImageBuild
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateEnvironmentWithImageBuildRequest method.
-//    req, resp := client.CreateEnvironmentWithImageBuildRequest(params)
+//	// Example sending a request using the CreateEnvironmentWithImageBuildRequest method.
+//	req, resp := client.CreateEnvironmentWithImageBuildRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateEnvironmentWithImageBuildRequest(input *CreateEnvironmentWithImageBuildInput) (req *request.Request, output *CreateEnvironmentWithImageBuildOutput) {
 	op := &request.Operation{
 		Name:       opCreateEnvironmentWithImageBuild,
@@ -735,6 +735,7 @@ func (s *EfsMountConfigForCreateEnvironmentWithImageBuildInput) SetReadOnly(v bo
 
 type EnvVarsForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -749,6 +750,7 @@ func (s EnvVarsForCreateEnvironmentWithImageBuildInput) GoString() string {
 
 type EnvironmentForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -853,6 +855,7 @@ func (s *LifecycleForCreateEnvironmentWithImageBuildInput) SetPreUp(v *PreUpForC
 
 type MetadataForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

@@ -22,13 +22,13 @@ const opGetDeploymentRunCommon = "GetDeploymentRun"
 // See GetDeploymentRunCommon for more information on using the GetDeploymentRunCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GetDeploymentRunCommonRequest method.
-//    req, resp := client.GetDeploymentRunCommonRequest(params)
+//	// Example sending a request using the GetDeploymentRunCommonRequest method.
+//	req, resp := client.GetDeploymentRunCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetDeploymentRunCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetDeploymentRunCommon,
@@ -89,13 +89,13 @@ const opGetDeploymentRun = "GetDeploymentRun"
 // See GetDeploymentRun for more information on using the GetDeploymentRun
 // API call, and error handling.
 //
-//    // Example sending a request using the GetDeploymentRunRequest method.
-//    req, resp := client.GetDeploymentRunRequest(params)
+//	// Example sending a request using the GetDeploymentRunRequest method.
+//	req, resp := client.GetDeploymentRunRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetDeploymentRunRequest(input *GetDeploymentRunInput) (req *request.Request, output *GetDeploymentRunOutput) {
 	op := &request.Operation{
 		Name:       opGetDeploymentRun,
@@ -145,6 +145,7 @@ func (c *AGENTKIT) GetDeploymentRunWithContext(ctx volcengine.Context, input *Ge
 
 type ErrorForGetDeploymentRunOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -283,6 +284,7 @@ func (s *GetDeploymentRunOutput) SetType(v string) *GetDeploymentRunOutput {
 
 type TriggerContextForGetDeploymentRunOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation

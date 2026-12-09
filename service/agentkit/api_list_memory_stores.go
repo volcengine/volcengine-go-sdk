@@ -22,13 +22,13 @@ const opListMemoryStoresCommon = "ListMemoryStores"
 // See ListMemoryStoresCommon for more information on using the ListMemoryStoresCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListMemoryStoresCommonRequest method.
-//    req, resp := client.ListMemoryStoresCommonRequest(params)
+//	// Example sending a request using the ListMemoryStoresCommonRequest method.
+//	req, resp := client.ListMemoryStoresCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListMemoryStoresCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListMemoryStoresCommon,
@@ -89,13 +89,13 @@ const opListMemoryStores = "ListMemoryStores"
 // See ListMemoryStores for more information on using the ListMemoryStores
 // API call, and error handling.
 //
-//    // Example sending a request using the ListMemoryStoresRequest method.
-//    req, resp := client.ListMemoryStoresRequest(params)
+//	// Example sending a request using the ListMemoryStoresRequest method.
+//	req, resp := client.ListMemoryStoresRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListMemoryStoresRequest(input *ListMemoryStoresInput) (req *request.Request, output *ListMemoryStoresOutput) {
 	op := &request.Operation{
 		Name:       opListMemoryStores,
@@ -192,7 +192,7 @@ type ItemForListMemoryStoresOutput struct {
 
 	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForListMemoryStoresOutput `type:"structure" json:",omitempty"`
+	Metadata *MetadataForListMemoryStoresOutput `type:"map" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -353,9 +353,7 @@ func (s *ListMemoryStoresOutput) SetNextToken(v string) *ListMemoryStoresOutput 
 	return s
 }
 
-type MetadataForListMemoryStoresOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForListMemoryStoresOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForListMemoryStoresOutput) String() string {
