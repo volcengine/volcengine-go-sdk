@@ -7,6 +7,7 @@
     "ListPipelineGroups",
     "UnbindPipelineWithParameterGroups",
     "ListPipelines",
+    "ListServiceConnections",
     "BindPipelineWithConcurrentLock",
     "ListTriggers",
     "CreateParameterGroup",
@@ -30,7 +31,7 @@
     "DeleteDeployResource",
     "CleanupConcurrentLockRunningQueue"
   ],
-  "description": "CP: 新增 DeleteParameterGroup, ListParameterGroups, ApproveTask, CreateParameterGroup, CreatePipelineGroup, ListPipelineRunLockQueueItems, UpdateConcurrentLock, CreateConcurrentLock, DeleteConcurrentLock, ListApprovalTasks, ListConcurrentLocks, UpdatePipelineGroup, CreateDeployResource, ListPipelineBindedParameterGroups, ListPipelineGroups, MovePipeline, BindPipelineWithConcurrentLock, BindPipelineWithParameterGroups, DeleteDeployResource, CleanupConcurrentLockRunningQueue, CreatePipeline, UnbindPipelineWithParameterGroups, DeletePipelineGroup, UnbindPipelineWithConcurrentLock, UpdateDeployResource, UpdateParameterGroup；修改 ListManagedAppChangeRecords, ListPipelines, ListTriggers",
+  "description": "CP: 新增 DeleteParameterGroup, ListParameterGroups, ApproveTask, CreateParameterGroup, CreatePipelineGroup, ListPipelineRunLockQueueItems, UpdateConcurrentLock, CreateConcurrentLock, DeleteConcurrentLock, ListApprovalTasks, ListConcurrentLocks, UpdatePipelineGroup, CreateDeployResource, ListPipelineBindedParameterGroups, ListPipelineGroups, MovePipeline, BindPipelineWithConcurrentLock, BindPipelineWithParameterGroups, DeleteDeployResource, CleanupConcurrentLockRunningQueue, CreatePipeline, UnbindPipelineWithParameterGroups, DeletePipelineGroup, UnbindPipelineWithConcurrentLock, UpdateDeployResource, UpdateParameterGroup；修改 ListManagedAppChangeRecords, ListPipelines, ListTriggers；修正 ListServiceConnections 的 Filter.Ids 为字符串数组，SetIds 改为接收 []*string",
   "modules": "service/cp",
   "type": "feature"
 }
