@@ -146,12 +146,19 @@ type ModifyNatProxyRuleAttributesInput struct {
 
 	DomainPatterns *string `type:"string"`
 
+	EgressType *string `type:"string"`
+
+	// EipIds is a required field
+	EipIds *string `type:"string" required:"true"`
+
+	Priority *int64 `type:"integer"`
+
 	ProxyRuleAction *string `type:"string"`
 
-	// RuleId is a required field
-	RuleId *string `type:"string" required:"true"`
+	// ProxyRuleId is a required field
+	ProxyRuleId *string `type:"string" required:"true"`
 
-	RuleName *string `type:"string"`
+	ProxyRuleName *string `type:"string"`
 
 	SourceCidrs *string `type:"string"`
 }
@@ -169,8 +176,11 @@ func (s ModifyNatProxyRuleAttributesInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *ModifyNatProxyRuleAttributesInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ModifyNatProxyRuleAttributesInput"}
-	if s.RuleId == nil {
-		invalidParams.Add(request.NewErrParamRequired("RuleId"))
+	if s.EipIds == nil {
+		invalidParams.Add(request.NewErrParamRequired("EipIds"))
+	}
+	if s.ProxyRuleId == nil {
+		invalidParams.Add(request.NewErrParamRequired("ProxyRuleId"))
 	}
 
 	if invalidParams.Len() > 0 {
@@ -191,21 +201,39 @@ func (s *ModifyNatProxyRuleAttributesInput) SetDomainPatterns(v string) *ModifyN
 	return s
 }
 
+// SetEgressType sets the EgressType field's value.
+func (s *ModifyNatProxyRuleAttributesInput) SetEgressType(v string) *ModifyNatProxyRuleAttributesInput {
+	s.EgressType = &v
+	return s
+}
+
+// SetEipIds sets the EipIds field's value.
+func (s *ModifyNatProxyRuleAttributesInput) SetEipIds(v string) *ModifyNatProxyRuleAttributesInput {
+	s.EipIds = &v
+	return s
+}
+
+// SetPriority sets the Priority field's value.
+func (s *ModifyNatProxyRuleAttributesInput) SetPriority(v int64) *ModifyNatProxyRuleAttributesInput {
+	s.Priority = &v
+	return s
+}
+
 // SetProxyRuleAction sets the ProxyRuleAction field's value.
 func (s *ModifyNatProxyRuleAttributesInput) SetProxyRuleAction(v string) *ModifyNatProxyRuleAttributesInput {
 	s.ProxyRuleAction = &v
 	return s
 }
 
-// SetRuleId sets the RuleId field's value.
-func (s *ModifyNatProxyRuleAttributesInput) SetRuleId(v string) *ModifyNatProxyRuleAttributesInput {
-	s.RuleId = &v
+// SetProxyRuleId sets the ProxyRuleId field's value.
+func (s *ModifyNatProxyRuleAttributesInput) SetProxyRuleId(v string) *ModifyNatProxyRuleAttributesInput {
+	s.ProxyRuleId = &v
 	return s
 }
 
-// SetRuleName sets the RuleName field's value.
-func (s *ModifyNatProxyRuleAttributesInput) SetRuleName(v string) *ModifyNatProxyRuleAttributesInput {
-	s.RuleName = &v
+// SetProxyRuleName sets the ProxyRuleName field's value.
+func (s *ModifyNatProxyRuleAttributesInput) SetProxyRuleName(v string) *ModifyNatProxyRuleAttributesInput {
+	s.ProxyRuleName = &v
 	return s
 }
 

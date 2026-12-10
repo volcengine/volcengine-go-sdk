@@ -145,7 +145,7 @@ type BatchDeleteNatProxyRulesInput struct {
 	// NatGatewayId is a required field
 	NatGatewayId *string `type:"string" required:"true"`
 
-	RuleIds []*string `type:"list"`
+	ProxyRuleIds []*string `type:"list"`
 }
 
 // String returns the string representation
@@ -177,9 +177,9 @@ func (s *BatchDeleteNatProxyRulesInput) SetNatGatewayId(v string) *BatchDeleteNa
 	return s
 }
 
-// SetRuleIds sets the RuleIds field's value.
-func (s *BatchDeleteNatProxyRulesInput) SetRuleIds(v []*string) *BatchDeleteNatProxyRulesInput {
-	s.RuleIds = v
+// SetProxyRuleIds sets the ProxyRuleIds field's value.
+func (s *BatchDeleteNatProxyRulesInput) SetProxyRuleIds(v []*string) *BatchDeleteNatProxyRulesInput {
+	s.ProxyRuleIds = v
 	return s
 }
 
