@@ -321,6 +321,8 @@ type RouterTableListForDescribeRouteTableListOutput struct {
 
 	Description *string `type:"string"`
 
+	EnablePropagation *bool `type:"boolean"`
+
 	Ipv4GatewayId *string `type:"string"`
 
 	Ipv6GatewayId *string `type:"string"`
@@ -375,6 +377,12 @@ func (s *RouterTableListForDescribeRouteTableListOutput) SetCreationTime(v strin
 // SetDescription sets the Description field's value.
 func (s *RouterTableListForDescribeRouteTableListOutput) SetDescription(v string) *RouterTableListForDescribeRouteTableListOutput {
 	s.Description = &v
+	return s
+}
+
+// SetEnablePropagation sets the EnablePropagation field's value.
+func (s *RouterTableListForDescribeRouteTableListOutput) SetEnablePropagation(v bool) *RouterTableListForDescribeRouteTableListOutput {
+	s.EnablePropagation = &v
 	return s
 }
 

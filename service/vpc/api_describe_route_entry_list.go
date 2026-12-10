@@ -343,6 +343,8 @@ type RouteEntryForDescribeRouteEntryListOutput struct {
 
 	DestinationCidrBlock *string `type:"string"`
 
+	DxgwPublishStatus *string `type:"string"`
+
 	NextHopId *string `type:"string"`
 
 	NextHopName *string `type:"string"`
@@ -383,6 +385,12 @@ func (s *RouteEntryForDescribeRouteEntryListOutput) SetDescription(v string) *Ro
 // SetDestinationCidrBlock sets the DestinationCidrBlock field's value.
 func (s *RouteEntryForDescribeRouteEntryListOutput) SetDestinationCidrBlock(v string) *RouteEntryForDescribeRouteEntryListOutput {
 	s.DestinationCidrBlock = &v
+	return s
+}
+
+// SetDxgwPublishStatus sets the DxgwPublishStatus field's value.
+func (s *RouteEntryForDescribeRouteEntryListOutput) SetDxgwPublishStatus(v string) *RouteEntryForDescribeRouteEntryListOutput {
+	s.DxgwPublishStatus = &v
 	return s
 }
 

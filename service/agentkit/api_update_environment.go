@@ -22,13 +22,13 @@ const opUpdateEnvironmentCommon = "UpdateEnvironment"
 // See UpdateEnvironmentCommon for more information on using the UpdateEnvironmentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateEnvironmentCommonRequest method.
-//    req, resp := client.UpdateEnvironmentCommonRequest(params)
+//	// Example sending a request using the UpdateEnvironmentCommonRequest method.
+//	req, resp := client.UpdateEnvironmentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateEnvironmentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateEnvironmentCommon,
@@ -89,13 +89,13 @@ const opUpdateEnvironment = "UpdateEnvironment"
 // See UpdateEnvironment for more information on using the UpdateEnvironment
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateEnvironmentRequest method.
-//    req, resp := client.UpdateEnvironmentRequest(params)
+//	// Example sending a request using the UpdateEnvironmentRequest method.
+//	req, resp := client.UpdateEnvironmentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateEnvironmentRequest(input *UpdateEnvironmentInput) (req *request.Request, output *UpdateEnvironmentOutput) {
 	op := &request.Operation{
 		Name:       opUpdateEnvironment,
@@ -146,7 +146,49 @@ func (c *AGENTKIT) UpdateEnvironmentWithContext(ctx volcengine.Context, input *U
 type AgentKitForUpdateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
+
+	AuthorizerConfiguration *AuthorizerConfigurationForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	Command *string `type:"string" json:",omitempty"`
+
+	DnsConfig *DnsConfigForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	EnableE2B *bool `type:"boolean" json:",omitempty"`
+
+	EnableEfs *bool `type:"boolean" json:",omitempty"`
+
+	EnableMcp *bool `type:"boolean" json:",omitempty"`
+
+	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
+
+	EnableSecurity *bool `type:"boolean" json:",omitempty"`
+
+	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
+
+	IdleInstance *int64 `type:"int64" json:",omitempty"`
+
+	LarkAppId *string `type:"string" json:",omitempty"`
+
+	LarkAppSecret *string `type:"string" json:",omitempty"`
+
+	MaxInstance *int64 `type:"int64" json:",omitempty"`
+
+	ModelAgentName *string `type:"string" json:",omitempty"`
+
 	Networking *NetworkingForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	Port *int64 `type:"int64" json:",omitempty"`
+
+	SkillSpaceId *string `type:"string" json:",omitempty"`
+
+	Tags []*TagForUpdateEnvironmentInput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
+
+	ToolType *string `type:"string" json:",omitempty"`
+
+	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -159,16 +201,184 @@ func (s AgentKitForUpdateEnvironmentInput) GoString() string {
 	return s.String()
 }
 
+// SetApmplusEnable sets the ApmplusEnable field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetApmplusEnable(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.ApmplusEnable = &v
+	return s
+}
+
+// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForUpdateEnvironmentInput) *AgentKitForUpdateEnvironmentInput {
+	s.AuthorizerConfiguration = v
+	return s
+}
+
+// SetCommand sets the Command field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetCommand(v string) *AgentKitForUpdateEnvironmentInput {
+	s.Command = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetDnsConfig(v *DnsConfigForUpdateEnvironmentInput) *AgentKitForUpdateEnvironmentInput {
+	s.DnsConfig = v
+	return s
+}
+
+// SetEnableE2B sets the EnableE2B field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetEnableE2B(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetEnableEfs(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.EnableEfs = &v
+	return s
+}
+
+// SetEnableMcp sets the EnableMcp field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetEnableMcp(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.EnableMcp = &v
+	return s
+}
+
+// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetEnableObjectSetIsolation(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.EnableObjectSetIsolation = &v
+	return s
+}
+
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetEnableSecurity(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.EnableSecurity = &v
+	return s
+}
+
+// SetEnableSnapshot sets the EnableSnapshot field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetEnableSnapshot(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.EnableSnapshot = &v
+	return s
+}
+
+// SetIdleInstance sets the IdleInstance field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetIdleInstance(v int64) *AgentKitForUpdateEnvironmentInput {
+	s.IdleInstance = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetLarkAppId(v string) *AgentKitForUpdateEnvironmentInput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetLarkAppSecret sets the LarkAppSecret field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetLarkAppSecret(v string) *AgentKitForUpdateEnvironmentInput {
+	s.LarkAppSecret = &v
+	return s
+}
+
+// SetMaxInstance sets the MaxInstance field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetMaxInstance(v int64) *AgentKitForUpdateEnvironmentInput {
+	s.MaxInstance = &v
+	return s
+}
+
+// SetModelAgentName sets the ModelAgentName field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetModelAgentName(v string) *AgentKitForUpdateEnvironmentInput {
+	s.ModelAgentName = &v
+	return s
+}
+
 // SetNetworking sets the Networking field's value.
 func (s *AgentKitForUpdateEnvironmentInput) SetNetworking(v *NetworkingForUpdateEnvironmentInput) *AgentKitForUpdateEnvironmentInput {
 	s.Networking = v
 	return s
 }
 
+// SetPort sets the Port field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetPort(v int64) *AgentKitForUpdateEnvironmentInput {
+	s.Port = &v
+	return s
+}
+
+// SetSkillSpaceId sets the SkillSpaceId field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetSkillSpaceId(v string) *AgentKitForUpdateEnvironmentInput {
+	s.SkillSpaceId = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetTags(v []*TagForUpdateEnvironmentInput) *AgentKitForUpdateEnvironmentInput {
+	s.Tags = v
+	return s
+}
+
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetTlsConfiguration(v *TlsConfigurationForUpdateEnvironmentInput) *AgentKitForUpdateEnvironmentInput {
+	s.TlsConfiguration = v
+	return s
+}
+
+// SetToolType sets the ToolType field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetToolType(v string) *AgentKitForUpdateEnvironmentInput {
+	s.ToolType = &v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *AgentKitForUpdateEnvironmentInput) SetUseCodingPlan(v bool) *AgentKitForUpdateEnvironmentInput {
+	s.UseCodingPlan = &v
+	return s
+}
+
 type AgentKitForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
+
+	AuthorizerConfiguration *AuthorizerConfigurationForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	Command *string `type:"string" json:",omitempty"`
+
+	DnsConfig *DnsConfigForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	EnableE2B *bool `type:"boolean" json:",omitempty"`
+
+	EnableEfs *bool `type:"boolean" json:",omitempty"`
+
+	EnableMcp *bool `type:"boolean" json:",omitempty"`
+
+	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
+
+	EnableSecurity *bool `type:"boolean" json:",omitempty"`
+
+	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
+
+	IdleInstance *int64 `type:"int64" json:",omitempty"`
+
+	LarkAppId *string `type:"string" json:",omitempty"`
+
+	MaxInstance *int64 `type:"int64" json:",omitempty"`
+
+	ModelAgentName *string `type:"string" json:",omitempty"`
+
 	Networking *NetworkingForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	Port *int64 `type:"int64" json:",omitempty"`
+
+	SkillSpaceId *string `type:"string" json:",omitempty"`
+
+	Tags []*TagForUpdateEnvironmentOutput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	Tool *ToolForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
+
+	ToolType *string `type:"string" json:",omitempty"`
+
+	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -181,9 +391,135 @@ func (s AgentKitForUpdateEnvironmentOutput) GoString() string {
 	return s.String()
 }
 
+// SetApmplusEnable sets the ApmplusEnable field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetApmplusEnable(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.ApmplusEnable = &v
+	return s
+}
+
+// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForUpdateEnvironmentOutput) *AgentKitForUpdateEnvironmentOutput {
+	s.AuthorizerConfiguration = v
+	return s
+}
+
+// SetCommand sets the Command field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetCommand(v string) *AgentKitForUpdateEnvironmentOutput {
+	s.Command = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetDnsConfig(v *DnsConfigForUpdateEnvironmentOutput) *AgentKitForUpdateEnvironmentOutput {
+	s.DnsConfig = v
+	return s
+}
+
+// SetEnableE2B sets the EnableE2B field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetEnableE2B(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetEnableEfs(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.EnableEfs = &v
+	return s
+}
+
+// SetEnableMcp sets the EnableMcp field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetEnableMcp(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.EnableMcp = &v
+	return s
+}
+
+// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetEnableObjectSetIsolation(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.EnableObjectSetIsolation = &v
+	return s
+}
+
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetEnableSecurity(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.EnableSecurity = &v
+	return s
+}
+
+// SetEnableSnapshot sets the EnableSnapshot field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetEnableSnapshot(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.EnableSnapshot = &v
+	return s
+}
+
+// SetIdleInstance sets the IdleInstance field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetIdleInstance(v int64) *AgentKitForUpdateEnvironmentOutput {
+	s.IdleInstance = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetLarkAppId(v string) *AgentKitForUpdateEnvironmentOutput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetMaxInstance sets the MaxInstance field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetMaxInstance(v int64) *AgentKitForUpdateEnvironmentOutput {
+	s.MaxInstance = &v
+	return s
+}
+
+// SetModelAgentName sets the ModelAgentName field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetModelAgentName(v string) *AgentKitForUpdateEnvironmentOutput {
+	s.ModelAgentName = &v
+	return s
+}
+
 // SetNetworking sets the Networking field's value.
 func (s *AgentKitForUpdateEnvironmentOutput) SetNetworking(v *NetworkingForUpdateEnvironmentOutput) *AgentKitForUpdateEnvironmentOutput {
 	s.Networking = v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetPort(v int64) *AgentKitForUpdateEnvironmentOutput {
+	s.Port = &v
+	return s
+}
+
+// SetSkillSpaceId sets the SkillSpaceId field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetSkillSpaceId(v string) *AgentKitForUpdateEnvironmentOutput {
+	s.SkillSpaceId = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetTags(v []*TagForUpdateEnvironmentOutput) *AgentKitForUpdateEnvironmentOutput {
+	s.Tags = v
+	return s
+}
+
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetTlsConfiguration(v *TlsConfigurationForUpdateEnvironmentOutput) *AgentKitForUpdateEnvironmentOutput {
+	s.TlsConfiguration = v
+	return s
+}
+
+// SetTool sets the Tool field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetTool(v *ToolForUpdateEnvironmentOutput) *AgentKitForUpdateEnvironmentOutput {
+	s.Tool = v
+	return s
+}
+
+// SetToolType sets the ToolType field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetToolType(v string) *AgentKitForUpdateEnvironmentOutput {
+	s.ToolType = &v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *AgentKitForUpdateEnvironmentOutput) SetUseCodingPlan(v bool) *AgentKitForUpdateEnvironmentOutput {
+	s.UseCodingPlan = &v
 	return s
 }
 
@@ -279,8 +615,6 @@ type ConfigForUpdateEnvironmentInput struct {
 	Resources *ResourcesForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
 
 	Storage *StorageForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
-
-	Tool *ToolForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 }
@@ -385,12 +719,6 @@ func (s *ConfigForUpdateEnvironmentInput) SetStorage(v *StorageForUpdateEnvironm
 	return s
 }
 
-// SetTool sets the Tool field's value.
-func (s *ConfigForUpdateEnvironmentInput) SetTool(v *ToolForUpdateEnvironmentInput) *ConfigForUpdateEnvironmentInput {
-	s.Tool = v
-	return s
-}
-
 // SetType sets the Type field's value.
 func (s *ConfigForUpdateEnvironmentInput) SetType(v string) *ConfigForUpdateEnvironmentInput {
 	s.Type = &v
@@ -425,8 +753,6 @@ type ConfigForUpdateEnvironmentOutput struct {
 	Resources *ResourcesForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
 
 	Storage *StorageForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	Tool *ToolForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 }
@@ -516,12 +842,6 @@ func (s *ConfigForUpdateEnvironmentOutput) SetResources(v *ResourcesForUpdateEnv
 // SetStorage sets the Storage field's value.
 func (s *ConfigForUpdateEnvironmentOutput) SetStorage(v *StorageForUpdateEnvironmentOutput) *ConfigForUpdateEnvironmentOutput {
 	s.Storage = v
-	return s
-}
-
-// SetTool sets the Tool field's value.
-func (s *ConfigForUpdateEnvironmentOutput) SetTool(v *ToolForUpdateEnvironmentOutput) *ConfigForUpdateEnvironmentOutput {
-	s.Tool = v
 	return s
 }
 
@@ -1609,8 +1929,6 @@ type ResourcesForUpdateEnvironmentInput struct {
 
 	CpuMilli *int64 `type:"int64" json:",omitempty"`
 
-	DiskMB *int64 `type:"int64" json:",omitempty"`
-
 	DiskSize *string `type:"string" json:",omitempty"`
 
 	MemoryMb *int64 `type:"int64" json:",omitempty"`
@@ -1632,12 +1950,6 @@ func (s *ResourcesForUpdateEnvironmentInput) SetCpuMilli(v int64) *ResourcesForU
 	return s
 }
 
-// SetDiskMB sets the DiskMB field's value.
-func (s *ResourcesForUpdateEnvironmentInput) SetDiskMB(v int64) *ResourcesForUpdateEnvironmentInput {
-	s.DiskMB = &v
-	return s
-}
-
 // SetDiskSize sets the DiskSize field's value.
 func (s *ResourcesForUpdateEnvironmentInput) SetDiskSize(v string) *ResourcesForUpdateEnvironmentInput {
 	s.DiskSize = &v
@@ -1654,8 +1966,6 @@ type ResourcesForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	CpuMilli *int64 `type:"int64" json:",omitempty"`
-
-	DiskMB *int64 `type:"int64" json:",omitempty"`
 
 	DiskSize *string `type:"string" json:",omitempty"`
 
@@ -1678,12 +1988,6 @@ func (s *ResourcesForUpdateEnvironmentOutput) SetCpuMilli(v int64) *ResourcesFor
 	return s
 }
 
-// SetDiskMB sets the DiskMB field's value.
-func (s *ResourcesForUpdateEnvironmentOutput) SetDiskMB(v int64) *ResourcesForUpdateEnvironmentOutput {
-	s.DiskMB = &v
-	return s
-}
-
 // SetDiskSize sets the DiskSize field's value.
 func (s *ResourcesForUpdateEnvironmentOutput) SetDiskSize(v string) *ResourcesForUpdateEnvironmentOutput {
 	s.DiskSize = &v
@@ -1700,6 +2004,8 @@ type StorageForUpdateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	EfsMountConfigs []*EfsMountConfigForUpdateEnvironmentInput `type:"list"`
+
+	TosMountConfig *TosMountConfigForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -1718,10 +2024,18 @@ func (s *StorageForUpdateEnvironmentInput) SetEfsMountConfigs(v []*EfsMountConfi
 	return s
 }
 
+// SetTosMountConfig sets the TosMountConfig field's value.
+func (s *StorageForUpdateEnvironmentInput) SetTosMountConfig(v *TosMountConfigForUpdateEnvironmentInput) *StorageForUpdateEnvironmentInput {
+	s.TosMountConfig = v
+	return s
+}
+
 type StorageForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	EfsMountConfigs []*EfsMountConfigForUpdateEnvironmentOutput `type:"list"`
+
+	TosMountConfig *TosMountConfigForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -1740,10 +2054,14 @@ func (s *StorageForUpdateEnvironmentOutput) SetEfsMountConfigs(v []*EfsMountConf
 	return s
 }
 
+// SetTosMountConfig sets the TosMountConfig field's value.
+func (s *StorageForUpdateEnvironmentOutput) SetTosMountConfig(v *TosMountConfigForUpdateEnvironmentOutput) *StorageForUpdateEnvironmentOutput {
+	s.TosMountConfig = v
+	return s
+}
+
 type TagForUpdateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	Key *string `type:"string" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 
@@ -1758,12 +2076,6 @@ func (s TagForUpdateEnvironmentInput) String() string {
 // GoString returns the string representation
 func (s TagForUpdateEnvironmentInput) GoString() string {
 	return s.String()
-}
-
-// SetKey sets the Key field's value.
-func (s *TagForUpdateEnvironmentInput) SetKey(v string) *TagForUpdateEnvironmentInput {
-	s.Key = &v
-	return s
 }
 
 // SetType sets the Type field's value.
@@ -1781,8 +2093,6 @@ func (s *TagForUpdateEnvironmentInput) SetValue(v string) *TagForUpdateEnvironme
 type TagForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Key *string `type:"string" json:",omitempty"`
-
 	Type *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
@@ -1796,12 +2106,6 @@ func (s TagForUpdateEnvironmentOutput) String() string {
 // GoString returns the string representation
 func (s TagForUpdateEnvironmentOutput) GoString() string {
 	return s.String()
-}
-
-// SetKey sets the Key field's value.
-func (s *TagForUpdateEnvironmentOutput) SetKey(v string) *TagForUpdateEnvironmentOutput {
-	s.Key = &v
-	return s
 }
 
 // SetType sets the Type field's value.
@@ -1892,240 +2196,9 @@ func (s *TlsConfigurationForUpdateEnvironmentOutput) SetTlsTopicId(v string) *Tl
 	return s
 }
 
-type ToolForUpdateEnvironmentInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
-
-	AuthorizerConfiguration *AuthorizerConfigurationForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
-
-	Command *string `type:"string" json:",omitempty"`
-
-	DnsConfig *DnsConfigForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
-
-	EnableE2B *bool `type:"boolean" json:",omitempty"`
-
-	EnableEfs *bool `type:"boolean" json:",omitempty"`
-
-	EnableMcp *bool `type:"boolean" json:",omitempty"`
-
-	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
-
-	EnableSecurity *bool `type:"boolean" json:",omitempty"`
-
-	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
-
-	IdleInstance *int64 `type:"int64" json:",omitempty"`
-
-	LarkAppId *string `type:"string" json:",omitempty"`
-
-	LarkAppSecret *string `type:"string" json:",omitempty"`
-
-	MaxInstance *int64 `type:"int64" json:",omitempty"`
-
-	ModelAgentName *string `type:"string" json:",omitempty"`
-
-	Port *int64 `type:"int64" json:",omitempty"`
-
-	SkillSpaceId *string `type:"string" json:",omitempty"`
-
-	Tags []*TagForUpdateEnvironmentInput `type:"list"`
-
-	TlsConfiguration *TlsConfigurationForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
-
-	ToolType *string `type:"string" json:",omitempty"`
-
-	TosMountConfig *TosMountConfigForUpdateEnvironmentInput `type:"structure" json:",omitempty"`
-
-	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ToolForUpdateEnvironmentInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ToolForUpdateEnvironmentInput) GoString() string {
-	return s.String()
-}
-
-// SetApmplusEnable sets the ApmplusEnable field's value.
-func (s *ToolForUpdateEnvironmentInput) SetApmplusEnable(v bool) *ToolForUpdateEnvironmentInput {
-	s.ApmplusEnable = &v
-	return s
-}
-
-// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
-func (s *ToolForUpdateEnvironmentInput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForUpdateEnvironmentInput) *ToolForUpdateEnvironmentInput {
-	s.AuthorizerConfiguration = v
-	return s
-}
-
-// SetCommand sets the Command field's value.
-func (s *ToolForUpdateEnvironmentInput) SetCommand(v string) *ToolForUpdateEnvironmentInput {
-	s.Command = &v
-	return s
-}
-
-// SetDnsConfig sets the DnsConfig field's value.
-func (s *ToolForUpdateEnvironmentInput) SetDnsConfig(v *DnsConfigForUpdateEnvironmentInput) *ToolForUpdateEnvironmentInput {
-	s.DnsConfig = v
-	return s
-}
-
-// SetEnableE2B sets the EnableE2B field's value.
-func (s *ToolForUpdateEnvironmentInput) SetEnableE2B(v bool) *ToolForUpdateEnvironmentInput {
-	s.EnableE2B = &v
-	return s
-}
-
-// SetEnableEfs sets the EnableEfs field's value.
-func (s *ToolForUpdateEnvironmentInput) SetEnableEfs(v bool) *ToolForUpdateEnvironmentInput {
-	s.EnableEfs = &v
-	return s
-}
-
-// SetEnableMcp sets the EnableMcp field's value.
-func (s *ToolForUpdateEnvironmentInput) SetEnableMcp(v bool) *ToolForUpdateEnvironmentInput {
-	s.EnableMcp = &v
-	return s
-}
-
-// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
-func (s *ToolForUpdateEnvironmentInput) SetEnableObjectSetIsolation(v bool) *ToolForUpdateEnvironmentInput {
-	s.EnableObjectSetIsolation = &v
-	return s
-}
-
-// SetEnableSecurity sets the EnableSecurity field's value.
-func (s *ToolForUpdateEnvironmentInput) SetEnableSecurity(v bool) *ToolForUpdateEnvironmentInput {
-	s.EnableSecurity = &v
-	return s
-}
-
-// SetEnableSnapshot sets the EnableSnapshot field's value.
-func (s *ToolForUpdateEnvironmentInput) SetEnableSnapshot(v bool) *ToolForUpdateEnvironmentInput {
-	s.EnableSnapshot = &v
-	return s
-}
-
-// SetIdleInstance sets the IdleInstance field's value.
-func (s *ToolForUpdateEnvironmentInput) SetIdleInstance(v int64) *ToolForUpdateEnvironmentInput {
-	s.IdleInstance = &v
-	return s
-}
-
-// SetLarkAppId sets the LarkAppId field's value.
-func (s *ToolForUpdateEnvironmentInput) SetLarkAppId(v string) *ToolForUpdateEnvironmentInput {
-	s.LarkAppId = &v
-	return s
-}
-
-// SetLarkAppSecret sets the LarkAppSecret field's value.
-func (s *ToolForUpdateEnvironmentInput) SetLarkAppSecret(v string) *ToolForUpdateEnvironmentInput {
-	s.LarkAppSecret = &v
-	return s
-}
-
-// SetMaxInstance sets the MaxInstance field's value.
-func (s *ToolForUpdateEnvironmentInput) SetMaxInstance(v int64) *ToolForUpdateEnvironmentInput {
-	s.MaxInstance = &v
-	return s
-}
-
-// SetModelAgentName sets the ModelAgentName field's value.
-func (s *ToolForUpdateEnvironmentInput) SetModelAgentName(v string) *ToolForUpdateEnvironmentInput {
-	s.ModelAgentName = &v
-	return s
-}
-
-// SetPort sets the Port field's value.
-func (s *ToolForUpdateEnvironmentInput) SetPort(v int64) *ToolForUpdateEnvironmentInput {
-	s.Port = &v
-	return s
-}
-
-// SetSkillSpaceId sets the SkillSpaceId field's value.
-func (s *ToolForUpdateEnvironmentInput) SetSkillSpaceId(v string) *ToolForUpdateEnvironmentInput {
-	s.SkillSpaceId = &v
-	return s
-}
-
-// SetTags sets the Tags field's value.
-func (s *ToolForUpdateEnvironmentInput) SetTags(v []*TagForUpdateEnvironmentInput) *ToolForUpdateEnvironmentInput {
-	s.Tags = v
-	return s
-}
-
-// SetTlsConfiguration sets the TlsConfiguration field's value.
-func (s *ToolForUpdateEnvironmentInput) SetTlsConfiguration(v *TlsConfigurationForUpdateEnvironmentInput) *ToolForUpdateEnvironmentInput {
-	s.TlsConfiguration = v
-	return s
-}
-
-// SetToolType sets the ToolType field's value.
-func (s *ToolForUpdateEnvironmentInput) SetToolType(v string) *ToolForUpdateEnvironmentInput {
-	s.ToolType = &v
-	return s
-}
-
-// SetTosMountConfig sets the TosMountConfig field's value.
-func (s *ToolForUpdateEnvironmentInput) SetTosMountConfig(v *TosMountConfigForUpdateEnvironmentInput) *ToolForUpdateEnvironmentInput {
-	s.TosMountConfig = v
-	return s
-}
-
-// SetUseCodingPlan sets the UseCodingPlan field's value.
-func (s *ToolForUpdateEnvironmentInput) SetUseCodingPlan(v bool) *ToolForUpdateEnvironmentInput {
-	s.UseCodingPlan = &v
-	return s
-}
-
 type ToolForUpdateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
-
-	AuthorizerConfiguration *AuthorizerConfigurationForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	Command *string `type:"string" json:",omitempty"`
-
-	DnsConfig *DnsConfigForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	EnableE2B *bool `type:"boolean" json:",omitempty"`
-
-	EnableEfs *bool `type:"boolean" json:",omitempty"`
-
-	EnableMcp *bool `type:"boolean" json:",omitempty"`
-
-	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
-
-	EnableSecurity *bool `type:"boolean" json:",omitempty"`
-
-	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
-
-	IdleInstance *int64 `type:"int64" json:",omitempty"`
-
-	LarkAppId *string `type:"string" json:",omitempty"`
-
-	MaxInstance *int64 `type:"int64" json:",omitempty"`
-
-	ModelAgentName *string `type:"string" json:",omitempty"`
-
-	Port *int64 `type:"int64" json:",omitempty"`
-
-	SkillSpaceId *string `type:"string" json:",omitempty"`
-
-	Tags []*TagForUpdateEnvironmentOutput `type:"list"`
-
-	TlsConfiguration *TlsConfigurationForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	ToolType *string `type:"string" json:",omitempty"`
-
-	TosMountConfig *TosMountConfigForUpdateEnvironmentOutput `type:"structure" json:",omitempty"`
-
-	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -2136,132 +2209,6 @@ func (s ToolForUpdateEnvironmentOutput) String() string {
 // GoString returns the string representation
 func (s ToolForUpdateEnvironmentOutput) GoString() string {
 	return s.String()
-}
-
-// SetApmplusEnable sets the ApmplusEnable field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetApmplusEnable(v bool) *ToolForUpdateEnvironmentOutput {
-	s.ApmplusEnable = &v
-	return s
-}
-
-// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForUpdateEnvironmentOutput) *ToolForUpdateEnvironmentOutput {
-	s.AuthorizerConfiguration = v
-	return s
-}
-
-// SetCommand sets the Command field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetCommand(v string) *ToolForUpdateEnvironmentOutput {
-	s.Command = &v
-	return s
-}
-
-// SetDnsConfig sets the DnsConfig field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetDnsConfig(v *DnsConfigForUpdateEnvironmentOutput) *ToolForUpdateEnvironmentOutput {
-	s.DnsConfig = v
-	return s
-}
-
-// SetEnableE2B sets the EnableE2B field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetEnableE2B(v bool) *ToolForUpdateEnvironmentOutput {
-	s.EnableE2B = &v
-	return s
-}
-
-// SetEnableEfs sets the EnableEfs field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetEnableEfs(v bool) *ToolForUpdateEnvironmentOutput {
-	s.EnableEfs = &v
-	return s
-}
-
-// SetEnableMcp sets the EnableMcp field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetEnableMcp(v bool) *ToolForUpdateEnvironmentOutput {
-	s.EnableMcp = &v
-	return s
-}
-
-// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetEnableObjectSetIsolation(v bool) *ToolForUpdateEnvironmentOutput {
-	s.EnableObjectSetIsolation = &v
-	return s
-}
-
-// SetEnableSecurity sets the EnableSecurity field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetEnableSecurity(v bool) *ToolForUpdateEnvironmentOutput {
-	s.EnableSecurity = &v
-	return s
-}
-
-// SetEnableSnapshot sets the EnableSnapshot field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetEnableSnapshot(v bool) *ToolForUpdateEnvironmentOutput {
-	s.EnableSnapshot = &v
-	return s
-}
-
-// SetIdleInstance sets the IdleInstance field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetIdleInstance(v int64) *ToolForUpdateEnvironmentOutput {
-	s.IdleInstance = &v
-	return s
-}
-
-// SetLarkAppId sets the LarkAppId field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetLarkAppId(v string) *ToolForUpdateEnvironmentOutput {
-	s.LarkAppId = &v
-	return s
-}
-
-// SetMaxInstance sets the MaxInstance field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetMaxInstance(v int64) *ToolForUpdateEnvironmentOutput {
-	s.MaxInstance = &v
-	return s
-}
-
-// SetModelAgentName sets the ModelAgentName field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetModelAgentName(v string) *ToolForUpdateEnvironmentOutput {
-	s.ModelAgentName = &v
-	return s
-}
-
-// SetPort sets the Port field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetPort(v int64) *ToolForUpdateEnvironmentOutput {
-	s.Port = &v
-	return s
-}
-
-// SetSkillSpaceId sets the SkillSpaceId field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetSkillSpaceId(v string) *ToolForUpdateEnvironmentOutput {
-	s.SkillSpaceId = &v
-	return s
-}
-
-// SetTags sets the Tags field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetTags(v []*TagForUpdateEnvironmentOutput) *ToolForUpdateEnvironmentOutput {
-	s.Tags = v
-	return s
-}
-
-// SetTlsConfiguration sets the TlsConfiguration field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetTlsConfiguration(v *TlsConfigurationForUpdateEnvironmentOutput) *ToolForUpdateEnvironmentOutput {
-	s.TlsConfiguration = v
-	return s
-}
-
-// SetToolType sets the ToolType field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetToolType(v string) *ToolForUpdateEnvironmentOutput {
-	s.ToolType = &v
-	return s
-}
-
-// SetTosMountConfig sets the TosMountConfig field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetTosMountConfig(v *TosMountConfigForUpdateEnvironmentOutput) *ToolForUpdateEnvironmentOutput {
-	s.TosMountConfig = v
-	return s
-}
-
-// SetUseCodingPlan sets the UseCodingPlan field's value.
-func (s *ToolForUpdateEnvironmentOutput) SetUseCodingPlan(v bool) *ToolForUpdateEnvironmentOutput {
-	s.UseCodingPlan = &v
-	return s
 }
 
 type TosMountConfigForUpdateEnvironmentInput struct {

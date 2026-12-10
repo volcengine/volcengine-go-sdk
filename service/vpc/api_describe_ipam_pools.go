@@ -152,6 +152,8 @@ type DescribeIpamPoolsInput struct {
 
 	IpamScopeId *string `type:"string"`
 
+	IsShared *bool `type:"boolean"`
+
 	MaxResults *int64 `type:"integer"`
 
 	NextToken *string `type:"string"`
@@ -218,6 +220,12 @@ func (s *DescribeIpamPoolsInput) SetIpamPoolOwnerId(v string) *DescribeIpamPools
 // SetIpamScopeId sets the IpamScopeId field's value.
 func (s *DescribeIpamPoolsInput) SetIpamScopeId(v string) *DescribeIpamPoolsInput {
 	s.IpamScopeId = &v
+	return s
+}
+
+// SetIsShared sets the IsShared field's value.
+func (s *DescribeIpamPoolsInput) SetIsShared(v bool) *DescribeIpamPoolsInput {
+	s.IsShared = &v
 	return s
 }
 

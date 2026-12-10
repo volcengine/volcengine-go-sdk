@@ -22,13 +22,13 @@ const opArchiveDeploymentCommon = "ArchiveDeployment"
 // See ArchiveDeploymentCommon for more information on using the ArchiveDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveDeploymentCommonRequest method.
-//    req, resp := client.ArchiveDeploymentCommonRequest(params)
+//	// Example sending a request using the ArchiveDeploymentCommonRequest method.
+//	req, resp := client.ArchiveDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opArchiveDeploymentCommon,
@@ -89,13 +89,13 @@ const opArchiveDeployment = "ArchiveDeployment"
 // See ArchiveDeployment for more information on using the ArchiveDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveDeploymentRequest method.
-//    req, resp := client.ArchiveDeploymentRequest(params)
+//	// Example sending a request using the ArchiveDeploymentRequest method.
+//	req, resp := client.ArchiveDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveDeploymentRequest(input *ArchiveDeploymentInput) (req *request.Request, output *ArchiveDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opArchiveDeployment,

@@ -19,7 +19,7 @@ import (
 //    // volcengine sdk func uses an SDK service client to make a request to
 //    // DATALEAP20260301.
 //    func myFunc(svc DATALEAP20260301API) bool {
-//        // Make svc.CreateDataSource request
+//        // Make svc.AbortAdhocInstanceStatus request
 //    }
 //
 //    func main() {
@@ -30,6 +30,70 @@ import (
 //    }
 //
 type DATALEAP20260301API interface {
+	AbortAdhocInstanceStatusCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	AbortAdhocInstanceStatusCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	AbortAdhocInstanceStatusCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	AbortAdhocInstanceStatus(*AbortAdhocInstanceStatusInput) (*AbortAdhocInstanceStatusOutput, error)
+	AbortAdhocInstanceStatusWithContext(volcengine.Context, *AbortAdhocInstanceStatusInput, ...request.Option) (*AbortAdhocInstanceStatusOutput, error)
+	AbortAdhocInstanceStatusRequest(*AbortAdhocInstanceStatusInput) (*request.Request, *AbortAdhocInstanceStatusOutput)
+
+	AbortTaskDebugInstanceStatusCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	AbortTaskDebugInstanceStatusCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	AbortTaskDebugInstanceStatusCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	AbortTaskDebugInstanceStatus(*AbortTaskDebugInstanceStatusInput) (*AbortTaskDebugInstanceStatusOutput, error)
+	AbortTaskDebugInstanceStatusWithContext(volcengine.Context, *AbortTaskDebugInstanceStatusInput, ...request.Option) (*AbortTaskDebugInstanceStatusOutput, error)
+	AbortTaskDebugInstanceStatusRequest(*AbortTaskDebugInstanceStatusInput) (*request.Request, *AbortTaskDebugInstanceStatusOutput)
+
+	AddSecurityUserGroupMembersCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	AddSecurityUserGroupMembersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	AddSecurityUserGroupMembersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	AddSecurityUserGroupMembers(*AddSecurityUserGroupMembersInput) (*AddSecurityUserGroupMembersOutput, error)
+	AddSecurityUserGroupMembersWithContext(volcengine.Context, *AddSecurityUserGroupMembersInput, ...request.Option) (*AddSecurityUserGroupMembersOutput, error)
+	AddSecurityUserGroupMembersRequest(*AddSecurityUserGroupMembersInput) (*request.Request, *AddSecurityUserGroupMembersOutput)
+
+	AsyncLaunchBackfillCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	AsyncLaunchBackfillCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	AsyncLaunchBackfillCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	AsyncLaunchBackfill(*AsyncLaunchBackfillInput) (*AsyncLaunchBackfillOutput, error)
+	AsyncLaunchBackfillWithContext(volcengine.Context, *AsyncLaunchBackfillInput, ...request.Option) (*AsyncLaunchBackfillOutput, error)
+	AsyncLaunchBackfillRequest(*AsyncLaunchBackfillInput) (*request.Request, *AsyncLaunchBackfillOutput)
+
+	AttachEngineToProjectCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	AttachEngineToProjectCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	AttachEngineToProjectCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	AttachEngineToProject(*AttachEngineToProjectInput) (*AttachEngineToProjectOutput, error)
+	AttachEngineToProjectWithContext(volcengine.Context, *AttachEngineToProjectInput, ...request.Option) (*AttachEngineToProjectOutput, error)
+	AttachEngineToProjectRequest(*AttachEngineToProjectInput) (*request.Request, *AttachEngineToProjectOutput)
+
+	CreateAdHocTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateAdHocTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateAdHocTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateAdHocTask(*CreateAdHocTaskInput) (*CreateAdHocTaskOutput, error)
+	CreateAdHocTaskWithContext(volcengine.Context, *CreateAdHocTaskInput, ...request.Option) (*CreateAdHocTaskOutput, error)
+	CreateAdHocTaskRequest(*CreateAdHocTaskInput) (*request.Request, *CreateAdHocTaskOutput)
+
+	CreateAndSaveDevelopCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateAndSaveDevelopCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateAndSaveDevelopCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateAndSaveDevelop(*CreateAndSaveDevelopInput) (*CreateAndSaveDevelopOutput, error)
+	CreateAndSaveDevelopWithContext(volcengine.Context, *CreateAndSaveDevelopInput, ...request.Option) (*CreateAndSaveDevelopOutput, error)
+	CreateAndSaveDevelopRequest(*CreateAndSaveDevelopInput) (*request.Request, *CreateAndSaveDevelopOutput)
+
+	CreateDataRepositoriesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateDataRepositoriesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateDataRepositoriesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateDataRepositories(*CreateDataRepositoriesInput) (*CreateDataRepositoriesOutput, error)
+	CreateDataRepositoriesWithContext(volcengine.Context, *CreateDataRepositoriesInput, ...request.Option) (*CreateDataRepositoriesOutput, error)
+	CreateDataRepositoriesRequest(*CreateDataRepositoriesInput) (*request.Request, *CreateDataRepositoriesOutput)
+
 	CreateDataSourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateDataSourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateDataSourceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -37,6 +101,30 @@ type DATALEAP20260301API interface {
 	CreateDataSource(*CreateDataSourceInput) (*CreateDataSourceOutput, error)
 	CreateDataSourceWithContext(volcengine.Context, *CreateDataSourceInput, ...request.Option) (*CreateDataSourceOutput, error)
 	CreateDataSourceRequest(*CreateDataSourceInput) (*request.Request, *CreateDataSourceOutput)
+
+	CreateDataStoreCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateDataStoreCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateDataStoreCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateDataStore(*CreateDataStoreInput) (*CreateDataStoreOutput, error)
+	CreateDataStoreWithContext(volcengine.Context, *CreateDataStoreInput, ...request.Option) (*CreateDataStoreOutput, error)
+	CreateDataStoreRequest(*CreateDataStoreInput) (*request.Request, *CreateDataStoreOutput)
+
+	CreateDeployParameterCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateDeployParameterCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateDeployParameterCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateDeployParameter(*CreateDeployParameterInput) (*CreateDeployParameterOutput, error)
+	CreateDeployParameterWithContext(volcengine.Context, *CreateDeployParameterInput, ...request.Option) (*CreateDeployParameterOutput, error)
+	CreateDeployParameterRequest(*CreateDeployParameterInput) (*request.Request, *CreateDeployParameterOutput)
+
+	CreateDraftTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateDraftTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateDraftTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateDraftTask(*CreateDraftTaskInput) (*CreateDraftTaskOutput, error)
+	CreateDraftTaskWithContext(volcengine.Context, *CreateDraftTaskInput, ...request.Option) (*CreateDraftTaskOutput, error)
+	CreateDraftTaskRequest(*CreateDraftTaskInput) (*request.Request, *CreateDraftTaskOutput)
 
 	CreateExclusiveComputeResourceGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateExclusiveComputeResourceGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -54,6 +142,62 @@ type DATALEAP20260301API interface {
 	CreateExclusiveScheduleResourceGroupWithContext(volcengine.Context, *CreateExclusiveScheduleResourceGroupInput, ...request.Option) (*CreateExclusiveScheduleResourceGroupOutput, error)
 	CreateExclusiveScheduleResourceGroupRequest(*CreateExclusiveScheduleResourceGroupInput) (*request.Request, *CreateExclusiveScheduleResourceGroupOutput)
 
+	CreateFolderCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateFolderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateFolderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateFolder(*CreateFolderInput) (*CreateFolderOutput, error)
+	CreateFolderWithContext(volcengine.Context, *CreateFolderInput, ...request.Option) (*CreateFolderOutput, error)
+	CreateFolderRequest(*CreateFolderInput) (*request.Request, *CreateFolderOutput)
+
+	CreatePipelineAlarmRuleCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreatePipelineAlarmRuleCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreatePipelineAlarmRuleCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreatePipelineAlarmRule(*CreatePipelineAlarmRuleInput) (*CreatePipelineAlarmRuleOutput, error)
+	CreatePipelineAlarmRuleWithContext(volcengine.Context, *CreatePipelineAlarmRuleInput, ...request.Option) (*CreatePipelineAlarmRuleOutput, error)
+	CreatePipelineAlarmRuleRequest(*CreatePipelineAlarmRuleInput) (*request.Request, *CreatePipelineAlarmRuleOutput)
+
+	CreateProfileCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateProfileCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateProfileCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateProfile(*CreateProfileInput) (*CreateProfileOutput, error)
+	CreateProfileWithContext(volcengine.Context, *CreateProfileInput, ...request.Option) (*CreateProfileOutput, error)
+	CreateProfileRequest(*CreateProfileInput) (*request.Request, *CreateProfileOutput)
+
+	CreateProjectCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateProjectCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateProjectCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateProject(*CreateProjectInput) (*CreateProjectOutput, error)
+	CreateProjectWithContext(volcengine.Context, *CreateProjectInput, ...request.Option) (*CreateProjectOutput, error)
+	CreateProjectRequest(*CreateProjectInput) (*request.Request, *CreateProjectOutput)
+
+	CreateProjectMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateProjectMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateProjectMemberCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateProjectMember(*CreateProjectMemberInput) (*CreateProjectMemberOutput, error)
+	CreateProjectMemberWithContext(volcengine.Context, *CreateProjectMemberInput, ...request.Option) (*CreateProjectMemberOutput, error)
+	CreateProjectMemberRequest(*CreateProjectMemberInput) (*request.Request, *CreateProjectMemberOutput)
+
+	CreateProjectParamCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateProjectParamCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateProjectParamCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateProjectParam(*CreateProjectParamInput) (*CreateProjectParamOutput, error)
+	CreateProjectParamWithContext(volcengine.Context, *CreateProjectParamInput, ...request.Option) (*CreateProjectParamOutput, error)
+	CreateProjectParamRequest(*CreateProjectParamInput) (*request.Request, *CreateProjectParamOutput)
+
+	CreateSecurityApplicationsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateSecurityApplicationsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateSecurityApplicationsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateSecurityApplications(*CreateSecurityApplicationsInput) (*CreateSecurityApplicationsOutput, error)
+	CreateSecurityApplicationsWithContext(volcengine.Context, *CreateSecurityApplicationsInput, ...request.Option) (*CreateSecurityApplicationsOutput, error)
+	CreateSecurityApplicationsRequest(*CreateSecurityApplicationsInput) (*request.Request, *CreateSecurityApplicationsOutput)
+
 	CreateSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateSolutionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -62,6 +206,30 @@ type DATALEAP20260301API interface {
 	CreateSolutionWithContext(volcengine.Context, *CreateSolutionInput, ...request.Option) (*CreateSolutionOutput, error)
 	CreateSolutionRequest(*CreateSolutionInput) (*request.Request, *CreateSolutionOutput)
 
+	DebugDraftTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DebugDraftTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DebugDraftTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DebugDraftTask(*DebugDraftTaskInput) (*DebugDraftTaskOutput, error)
+	DebugDraftTaskWithContext(volcengine.Context, *DebugDraftTaskInput, ...request.Option) (*DebugDraftTaskOutput, error)
+	DebugDraftTaskRequest(*DebugDraftTaskInput) (*request.Request, *DebugDraftTaskOutput)
+
+	DebugDraftTaskByIdCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DebugDraftTaskByIdCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DebugDraftTaskByIdCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DebugDraftTaskById(*DebugDraftTaskByIdInput) (*DebugDraftTaskByIdOutput, error)
+	DebugDraftTaskByIdWithContext(volcengine.Context, *DebugDraftTaskByIdInput, ...request.Option) (*DebugDraftTaskByIdOutput, error)
+	DebugDraftTaskByIdRequest(*DebugDraftTaskByIdInput) (*request.Request, *DebugDraftTaskByIdOutput)
+
+	DeleteAdHocTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteAdHocTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteAdHocTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteAdHocTask(*DeleteAdHocTaskInput) (*DeleteAdHocTaskOutput, error)
+	DeleteAdHocTaskWithContext(volcengine.Context, *DeleteAdHocTaskInput, ...request.Option) (*DeleteAdHocTaskOutput, error)
+	DeleteAdHocTaskRequest(*DeleteAdHocTaskInput) (*request.Request, *DeleteAdHocTaskOutput)
+
 	DeleteDataSourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteDataSourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeleteDataSourceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -69,6 +237,14 @@ type DATALEAP20260301API interface {
 	DeleteDataSource(*DeleteDataSourceInput) (*DeleteDataSourceOutput, error)
 	DeleteDataSourceWithContext(volcengine.Context, *DeleteDataSourceInput, ...request.Option) (*DeleteDataSourceOutput, error)
 	DeleteDataSourceRequest(*DeleteDataSourceInput) (*request.Request, *DeleteDataSourceOutput)
+
+	DeleteDeployParameterCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteDeployParameterCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteDeployParameterCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteDeployParameter(*DeleteDeployParameterInput) (*DeleteDeployParameterOutput, error)
+	DeleteDeployParameterWithContext(volcengine.Context, *DeleteDeployParameterInput, ...request.Option) (*DeleteDeployParameterOutput, error)
+	DeleteDeployParameterRequest(*DeleteDeployParameterInput) (*request.Request, *DeleteDeployParameterOutput)
 
 	DeleteEmrAccountRelationCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteEmrAccountRelationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -102,6 +278,54 @@ type DATALEAP20260301API interface {
 	DeleteExclusiveScheduleResourceGroupWithContext(volcengine.Context, *DeleteExclusiveScheduleResourceGroupInput, ...request.Option) (*DeleteExclusiveScheduleResourceGroupOutput, error)
 	DeleteExclusiveScheduleResourceGroupRequest(*DeleteExclusiveScheduleResourceGroupInput) (*request.Request, *DeleteExclusiveScheduleResourceGroupOutput)
 
+	DeleteFolderCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteFolderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteFolderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteFolder(*DeleteFolderInput) (*DeleteFolderOutput, error)
+	DeleteFolderWithContext(volcengine.Context, *DeleteFolderInput, ...request.Option) (*DeleteFolderOutput, error)
+	DeleteFolderRequest(*DeleteFolderInput) (*request.Request, *DeleteFolderOutput)
+
+	DeletePipelineAlarmRuleCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeletePipelineAlarmRuleCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeletePipelineAlarmRuleCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeletePipelineAlarmRule(*DeletePipelineAlarmRuleInput) (*DeletePipelineAlarmRuleOutput, error)
+	DeletePipelineAlarmRuleWithContext(volcengine.Context, *DeletePipelineAlarmRuleInput, ...request.Option) (*DeletePipelineAlarmRuleOutput, error)
+	DeletePipelineAlarmRuleRequest(*DeletePipelineAlarmRuleInput) (*request.Request, *DeletePipelineAlarmRuleOutput)
+
+	DeleteProfileCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteProfileCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteProfileCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteProfile(*DeleteProfileInput) (*DeleteProfileOutput, error)
+	DeleteProfileWithContext(volcengine.Context, *DeleteProfileInput, ...request.Option) (*DeleteProfileOutput, error)
+	DeleteProfileRequest(*DeleteProfileInput) (*request.Request, *DeleteProfileOutput)
+
+	DeleteProjectCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteProjectCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteProjectCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteProject(*DeleteProjectInput) (*DeleteProjectOutput, error)
+	DeleteProjectWithContext(volcengine.Context, *DeleteProjectInput, ...request.Option) (*DeleteProjectOutput, error)
+	DeleteProjectRequest(*DeleteProjectInput) (*request.Request, *DeleteProjectOutput)
+
+	DeleteProjectMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteProjectMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteProjectMemberCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteProjectMember(*DeleteProjectMemberInput) (*DeleteProjectMemberOutput, error)
+	DeleteProjectMemberWithContext(volcengine.Context, *DeleteProjectMemberInput, ...request.Option) (*DeleteProjectMemberOutput, error)
+	DeleteProjectMemberRequest(*DeleteProjectMemberInput) (*request.Request, *DeleteProjectMemberOutput)
+
+	DeleteProjectParamCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteProjectParamCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteProjectParamCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteProjectParam(*DeleteProjectParamInput) (*DeleteProjectParamOutput, error)
+	DeleteProjectParamWithContext(volcengine.Context, *DeleteProjectParamInput, ...request.Option) (*DeleteProjectParamOutput, error)
+	DeleteProjectParamRequest(*DeleteProjectParamInput) (*request.Request, *DeleteProjectParamOutput)
+
 	DeleteSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeleteSolutionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -109,6 +333,102 @@ type DATALEAP20260301API interface {
 	DeleteSolution(*DeleteSolutionInput) (*DeleteSolutionOutput, error)
 	DeleteSolutionWithContext(volcengine.Context, *DeleteSolutionInput, ...request.Option) (*DeleteSolutionOutput, error)
 	DeleteSolutionRequest(*DeleteSolutionInput) (*request.Request, *DeleteSolutionOutput)
+
+	DeleteTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteTask(*DeleteTaskInput) (*DeleteTaskOutput, error)
+	DeleteTaskWithContext(volcengine.Context, *DeleteTaskInput, ...request.Option) (*DeleteTaskOutput, error)
+	DeleteTaskRequest(*DeleteTaskInput) (*request.Request, *DeleteTaskOutput)
+
+	DeployPipelineAsyncCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeployPipelineAsyncCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeployPipelineAsyncCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeployPipelineAsync(*DeployPipelineAsyncInput) (*DeployPipelineAsyncOutput, error)
+	DeployPipelineAsyncWithContext(volcengine.Context, *DeployPipelineAsyncInput, ...request.Option) (*DeployPipelineAsyncOutput, error)
+	DeployPipelineAsyncRequest(*DeployPipelineAsyncInput) (*request.Request, *DeployPipelineAsyncOutput)
+
+	DeployTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeployTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeployTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeployTask(*DeployTaskInput) (*DeployTaskOutput, error)
+	DeployTaskWithContext(volcengine.Context, *DeployTaskInput, ...request.Option) (*DeployTaskOutput, error)
+	DeployTaskRequest(*DeployTaskInput) (*request.Request, *DeployTaskOutput)
+
+	DescribeSecurityPermissionRenewalCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeSecurityPermissionRenewalCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeSecurityPermissionRenewalCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeSecurityPermissionRenewal(*DescribeSecurityPermissionRenewalInput) (*DescribeSecurityPermissionRenewalOutput, error)
+	DescribeSecurityPermissionRenewalWithContext(volcengine.Context, *DescribeSecurityPermissionRenewalInput, ...request.Option) (*DescribeSecurityPermissionRenewalOutput, error)
+	DescribeSecurityPermissionRenewalRequest(*DescribeSecurityPermissionRenewalInput) (*request.Request, *DescribeSecurityPermissionRenewalOutput)
+
+	DisableTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DisableTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DisableTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DisableTask(*DisableTaskInput) (*DisableTaskOutput, error)
+	DisableTaskWithContext(volcengine.Context, *DisableTaskInput, ...request.Option) (*DisableTaskOutput, error)
+	DisableTaskRequest(*DisableTaskInput) (*request.Request, *DisableTaskOutput)
+
+	EnableTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	EnableTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	EnableTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	EnableTask(*EnableTaskInput) (*EnableTaskOutput, error)
+	EnableTaskWithContext(volcengine.Context, *EnableTaskInput, ...request.Option) (*EnableTaskOutput, error)
+	EnableTaskRequest(*EnableTaskInput) (*request.Request, *EnableTaskOutput)
+
+	ExplainTaskSQLCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ExplainTaskSQLCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ExplainTaskSQLCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ExplainTaskSQL(*ExplainTaskSQLInput) (*ExplainTaskSQLOutput, error)
+	ExplainTaskSQLWithContext(volcengine.Context, *ExplainTaskSQLInput, ...request.Option) (*ExplainTaskSQLOutput, error)
+	ExplainTaskSQLRequest(*ExplainTaskSQLInput) (*request.Request, *ExplainTaskSQLOutput)
+
+	ForceInstanceSucCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ForceInstanceSucCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ForceInstanceSucCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ForceInstanceSuc(*ForceInstanceSucInput) (*ForceInstanceSucOutput, error)
+	ForceInstanceSucWithContext(volcengine.Context, *ForceInstanceSucInput, ...request.Option) (*ForceInstanceSucOutput, error)
+	ForceInstanceSucRequest(*ForceInstanceSucInput) (*request.Request, *ForceInstanceSucOutput)
+
+	GetAdHocTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetAdHocTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetAdHocTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetAdHocTask(*GetAdHocTaskInput) (*GetAdHocTaskOutput, error)
+	GetAdHocTaskWithContext(volcengine.Context, *GetAdHocTaskInput, ...request.Option) (*GetAdHocTaskOutput, error)
+	GetAdHocTaskRequest(*GetAdHocTaskInput) (*request.Request, *GetAdHocTaskOutput)
+
+	GetAdHocTaskRunResultCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetAdHocTaskRunResultCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetAdHocTaskRunResultCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetAdHocTaskRunResult(*GetAdHocTaskRunResultInput) (*GetAdHocTaskRunResultOutput, error)
+	GetAdHocTaskRunResultWithContext(volcengine.Context, *GetAdHocTaskRunResultInput, ...request.Option) (*GetAdHocTaskRunResultOutput, error)
+	GetAdHocTaskRunResultRequest(*GetAdHocTaskRunResultInput) (*request.Request, *GetAdHocTaskRunResultOutput)
+
+	GetAdHocTaskRunResultDownloadUrlCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetAdHocTaskRunResultDownloadUrlCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetAdHocTaskRunResultDownloadUrlCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetAdHocTaskRunResultDownloadUrl(*GetAdHocTaskRunResultDownloadUrlInput) (*GetAdHocTaskRunResultDownloadUrlOutput, error)
+	GetAdHocTaskRunResultDownloadUrlWithContext(volcengine.Context, *GetAdHocTaskRunResultDownloadUrlInput, ...request.Option) (*GetAdHocTaskRunResultDownloadUrlOutput, error)
+	GetAdHocTaskRunResultDownloadUrlRequest(*GetAdHocTaskRunResultDownloadUrlInput) (*request.Request, *GetAdHocTaskRunResultDownloadUrlOutput)
+
+	GetAdhocInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetAdhocInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetAdhocInstanceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetAdhocInstance(*GetAdhocInstanceInput) (*GetAdhocInstanceOutput, error)
+	GetAdhocInstanceWithContext(volcengine.Context, *GetAdhocInstanceInput, ...request.Option) (*GetAdhocInstanceOutput, error)
+	GetAdhocInstanceRequest(*GetAdhocInstanceInput) (*request.Request, *GetAdhocInstanceOutput)
 
 	GetBackfillCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetBackfillCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -134,6 +454,46 @@ type DATALEAP20260301API interface {
 	GetDataSourceWithContext(volcengine.Context, *GetDataSourceInput, ...request.Option) (*GetDataSourceOutput, error)
 	GetDataSourceRequest(*GetDataSourceInput) (*request.Request, *GetDataSourceOutput)
 
+	GetDeployParameterCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetDeployParameterCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetDeployParameterCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetDeployParameter(*GetDeployParameterInput) (*GetDeployParameterOutput, error)
+	GetDeployParameterWithContext(volcengine.Context, *GetDeployParameterInput, ...request.Option) (*GetDeployParameterOutput, error)
+	GetDeployParameterRequest(*GetDeployParameterInput) (*request.Request, *GetDeployParameterOutput)
+
+	GetDeployPipelineStatusCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetDeployPipelineStatusCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetDeployPipelineStatusCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetDeployPipelineStatus(*GetDeployPipelineStatusInput) (*GetDeployPipelineStatusOutput, error)
+	GetDeployPipelineStatusWithContext(volcengine.Context, *GetDeployPipelineStatusInput, ...request.Option) (*GetDeployPipelineStatusOutput, error)
+	GetDeployPipelineStatusRequest(*GetDeployPipelineStatusInput) (*request.Request, *GetDeployPipelineStatusOutput)
+
+	GetDeploymentCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetDeploymentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetDeploymentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetDeployment(*GetDeploymentInput) (*GetDeploymentOutput, error)
+	GetDeploymentWithContext(volcengine.Context, *GetDeploymentInput, ...request.Option) (*GetDeploymentOutput, error)
+	GetDeploymentRequest(*GetDeploymentInput) (*request.Request, *GetDeploymentOutput)
+
+	GetDeploymentTaskDiffCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetDeploymentTaskDiffCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetDeploymentTaskDiffCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetDeploymentTaskDiff(*GetDeploymentTaskDiffInput) (*GetDeploymentTaskDiffOutput, error)
+	GetDeploymentTaskDiffWithContext(volcengine.Context, *GetDeploymentTaskDiffInput, ...request.Option) (*GetDeploymentTaskDiffOutput, error)
+	GetDeploymentTaskDiffRequest(*GetDeploymentTaskDiffInput) (*request.Request, *GetDeploymentTaskDiffOutput)
+
+	GetDraftTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetDraftTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetDraftTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetDraftTask(*GetDraftTaskInput) (*GetDraftTaskOutput, error)
+	GetDraftTaskWithContext(volcengine.Context, *GetDraftTaskInput, ...request.Option) (*GetDraftTaskOutput, error)
+	GetDraftTaskRequest(*GetDraftTaskInput) (*request.Request, *GetDraftTaskOutput)
+
 	GetEmrAccountRelationByInternalIdCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetEmrAccountRelationByInternalIdCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetEmrAccountRelationByInternalIdCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -158,6 +518,86 @@ type DATALEAP20260301API interface {
 	GetExclusiveScheduleResourceGroupWithContext(volcengine.Context, *GetExclusiveScheduleResourceGroupInput, ...request.Option) (*GetExclusiveScheduleResourceGroupOutput, error)
 	GetExclusiveScheduleResourceGroupRequest(*GetExclusiveScheduleResourceGroupInput) (*request.Request, *GetExclusiveScheduleResourceGroupOutput)
 
+	GetFolderCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetFolderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetFolderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetFolder(*GetFolderInput) (*GetFolderOutput, error)
+	GetFolderWithContext(volcengine.Context, *GetFolderInput, ...request.Option) (*GetFolderOutput, error)
+	GetFolderRequest(*GetFolderInput) (*request.Request, *GetFolderOutput)
+
+	GetInstanceExecutionLogCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetInstanceExecutionLogCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetInstanceExecutionLogCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetInstanceExecutionLog(*GetInstanceExecutionLogInput) (*GetInstanceExecutionLogOutput, error)
+	GetInstanceExecutionLogWithContext(volcengine.Context, *GetInstanceExecutionLogInput, ...request.Option) (*GetInstanceExecutionLogOutput, error)
+	GetInstanceExecutionLogRequest(*GetInstanceExecutionLogInput) (*request.Request, *GetInstanceExecutionLogOutput)
+
+	GetInstanceScheduleLogCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetInstanceScheduleLogCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetInstanceScheduleLogCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetInstanceScheduleLog(*GetInstanceScheduleLogInput) (*GetInstanceScheduleLogOutput, error)
+	GetInstanceScheduleLogWithContext(volcengine.Context, *GetInstanceScheduleLogInput, ...request.Option) (*GetInstanceScheduleLogOutput, error)
+	GetInstanceScheduleLogRequest(*GetInstanceScheduleLogInput) (*request.Request, *GetInstanceScheduleLogOutput)
+
+	GetPipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPipeline(*GetPipelineInput) (*GetPipelineOutput, error)
+	GetPipelineWithContext(volcengine.Context, *GetPipelineInput, ...request.Option) (*GetPipelineOutput, error)
+	GetPipelineRequest(*GetPipelineInput) (*request.Request, *GetPipelineOutput)
+
+	GetPipelineAlarmRuleCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPipelineAlarmRuleCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPipelineAlarmRuleCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPipelineAlarmRule(*GetPipelineAlarmRuleInput) (*GetPipelineAlarmRuleOutput, error)
+	GetPipelineAlarmRuleWithContext(volcengine.Context, *GetPipelineAlarmRuleInput, ...request.Option) (*GetPipelineAlarmRuleOutput, error)
+	GetPipelineAlarmRuleRequest(*GetPipelineAlarmRuleInput) (*request.Request, *GetPipelineAlarmRuleOutput)
+
+	GetPreCheckPipelineStatusCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPreCheckPipelineStatusCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPreCheckPipelineStatusCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPreCheckPipelineStatus(*GetPreCheckPipelineStatusInput) (*GetPreCheckPipelineStatusOutput, error)
+	GetPreCheckPipelineStatusWithContext(volcengine.Context, *GetPreCheckPipelineStatusInput, ...request.Option) (*GetPreCheckPipelineStatusOutput, error)
+	GetPreCheckPipelineStatusRequest(*GetPreCheckPipelineStatusInput) (*request.Request, *GetPreCheckPipelineStatusOutput)
+
+	GetProjectCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetProjectCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetProjectCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetProject(*GetProjectInput) (*GetProjectOutput, error)
+	GetProjectWithContext(volcengine.Context, *GetProjectInput, ...request.Option) (*GetProjectOutput, error)
+	GetProjectRequest(*GetProjectInput) (*request.Request, *GetProjectOutput)
+
+	GetProjectMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetProjectMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetProjectMemberCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetProjectMember(*GetProjectMemberInput) (*GetProjectMemberOutput, error)
+	GetProjectMemberWithContext(volcengine.Context, *GetProjectMemberInput, ...request.Option) (*GetProjectMemberOutput, error)
+	GetProjectMemberRequest(*GetProjectMemberInput) (*request.Request, *GetProjectMemberOutput)
+
+	GetProjectParamCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetProjectParamCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetProjectParamCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetProjectParam(*GetProjectParamInput) (*GetProjectParamOutput, error)
+	GetProjectParamWithContext(volcengine.Context, *GetProjectParamInput, ...request.Option) (*GetProjectParamOutput, error)
+	GetProjectParamRequest(*GetProjectParamInput) (*request.Request, *GetProjectParamOutput)
+
+	GetPublishPipelineStatusCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPublishPipelineStatusCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPublishPipelineStatusCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPublishPipelineStatus(*GetPublishPipelineStatusInput) (*GetPublishPipelineStatusOutput, error)
+	GetPublishPipelineStatusWithContext(volcengine.Context, *GetPublishPipelineStatusInput, ...request.Option) (*GetPublishPipelineStatusOutput, error)
+	GetPublishPipelineStatusRequest(*GetPublishPipelineStatusInput) (*request.Request, *GetPublishPipelineStatusOutput)
+
 	GetSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetSolutionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -174,6 +614,86 @@ type DATALEAP20260301API interface {
 	GetSolutionExecutionWithContext(volcengine.Context, *GetSolutionExecutionInput, ...request.Option) (*GetSolutionExecutionOutput, error)
 	GetSolutionExecutionRequest(*GetSolutionExecutionInput) (*request.Request, *GetSolutionExecutionOutput)
 
+	GetTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTask(*GetTaskInput) (*GetTaskOutput, error)
+	GetTaskWithContext(volcengine.Context, *GetTaskInput, ...request.Option) (*GetTaskOutput, error)
+	GetTaskRequest(*GetTaskInput) (*request.Request, *GetTaskOutput)
+
+	GetTaskDebugInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTaskDebugInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTaskDebugInstanceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTaskDebugInstance(*GetTaskDebugInstanceInput) (*GetTaskDebugInstanceOutput, error)
+	GetTaskDebugInstanceWithContext(volcengine.Context, *GetTaskDebugInstanceInput, ...request.Option) (*GetTaskDebugInstanceOutput, error)
+	GetTaskDebugInstanceRequest(*GetTaskDebugInstanceInput) (*request.Request, *GetTaskDebugInstanceOutput)
+
+	GetTaskDebugResultCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTaskDebugResultCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTaskDebugResultCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTaskDebugResult(*GetTaskDebugResultInput) (*GetTaskDebugResultOutput, error)
+	GetTaskDebugResultWithContext(volcengine.Context, *GetTaskDebugResultInput, ...request.Option) (*GetTaskDebugResultOutput, error)
+	GetTaskDebugResultRequest(*GetTaskDebugResultInput) (*request.Request, *GetTaskDebugResultOutput)
+
+	GetTaskDebugResultDownloadUrlCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTaskDebugResultDownloadUrlCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTaskDebugResultDownloadUrlCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTaskDebugResultDownloadUrl(*GetTaskDebugResultDownloadUrlInput) (*GetTaskDebugResultDownloadUrlOutput, error)
+	GetTaskDebugResultDownloadUrlWithContext(volcengine.Context, *GetTaskDebugResultDownloadUrlInput, ...request.Option) (*GetTaskDebugResultDownloadUrlOutput, error)
+	GetTaskDebugResultDownloadUrlRequest(*GetTaskDebugResultDownloadUrlInput) (*request.Request, *GetTaskDebugResultDownloadUrlOutput)
+
+	GetTaskInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTaskInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTaskInstanceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTaskInstance(*GetTaskInstanceInput) (*GetTaskInstanceOutput, error)
+	GetTaskInstanceWithContext(volcengine.Context, *GetTaskInstanceInput, ...request.Option) (*GetTaskInstanceOutput, error)
+	GetTaskInstanceRequest(*GetTaskInstanceInput) (*request.Request, *GetTaskInstanceOutput)
+
+	GetTaskInstanceDiagnosisCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTaskInstanceDiagnosisCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTaskInstanceDiagnosisCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTaskInstanceDiagnosis(*GetTaskInstanceDiagnosisInput) (*GetTaskInstanceDiagnosisOutput, error)
+	GetTaskInstanceDiagnosisWithContext(volcengine.Context, *GetTaskInstanceDiagnosisInput, ...request.Option) (*GetTaskInstanceDiagnosisOutput, error)
+	GetTaskInstanceDiagnosisRequest(*GetTaskInstanceDiagnosisInput) (*request.Request, *GetTaskInstanceDiagnosisOutput)
+
+	GetTaskInstanceTrackingUrlsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTaskInstanceTrackingUrlsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTaskInstanceTrackingUrlsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTaskInstanceTrackingUrls(*GetTaskInstanceTrackingUrlsInput) (*GetTaskInstanceTrackingUrlsOutput, error)
+	GetTaskInstanceTrackingUrlsWithContext(volcengine.Context, *GetTaskInstanceTrackingUrlsInput, ...request.Option) (*GetTaskInstanceTrackingUrlsOutput, error)
+	GetTaskInstanceTrackingUrlsRequest(*GetTaskInstanceTrackingUrlsInput) (*request.Request, *GetTaskInstanceTrackingUrlsOutput)
+
+	GetUploadFilePresingedUrlCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetUploadFilePresingedUrlCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetUploadFilePresingedUrlCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetUploadFilePresingedUrl(*GetUploadFilePresingedUrlInput) (*GetUploadFilePresingedUrlOutput, error)
+	GetUploadFilePresingedUrlWithContext(volcengine.Context, *GetUploadFilePresingedUrlInput, ...request.Option) (*GetUploadFilePresingedUrlOutput, error)
+	GetUploadFilePresingedUrlRequest(*GetUploadFilePresingedUrlInput) (*request.Request, *GetUploadFilePresingedUrlOutput)
+
+	GrantSecurityPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GrantSecurityPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GrantSecurityPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GrantSecurityPermission(*GrantSecurityPermissionInput) (*GrantSecurityPermissionOutput, error)
+	GrantSecurityPermissionWithContext(volcengine.Context, *GrantSecurityPermissionInput, ...request.Option) (*GrantSecurityPermissionOutput, error)
+	GrantSecurityPermissionRequest(*GrantSecurityPermissionInput) (*request.Request, *GrantSecurityPermissionOutput)
+
+	KillInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	KillInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	KillInstanceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	KillInstance(*KillInstanceInput) (*KillInstanceOutput, error)
+	KillInstanceWithContext(volcengine.Context, *KillInstanceInput, ...request.Option) (*KillInstanceOutput, error)
+	KillInstanceRequest(*KillInstanceInput) (*request.Request, *KillInstanceOutput)
+
 	LaunchBackfillCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	LaunchBackfillCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	LaunchBackfillCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -182,6 +702,30 @@ type DATALEAP20260301API interface {
 	LaunchBackfillWithContext(volcengine.Context, *LaunchBackfillInput, ...request.Option) (*LaunchBackfillOutput, error)
 	LaunchBackfillRequest(*LaunchBackfillInput) (*request.Request, *LaunchBackfillOutput)
 
+	ListAdHocTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListAdHocTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListAdHocTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListAdHocTasks(*ListAdHocTasksInput) (*ListAdHocTasksOutput, error)
+	ListAdHocTasksWithContext(volcengine.Context, *ListAdHocTasksInput, ...request.Option) (*ListAdHocTasksOutput, error)
+	ListAdHocTasksRequest(*ListAdHocTasksInput) (*request.Request, *ListAdHocTasksOutput)
+
+	ListAdhocInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListAdhocInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListAdhocInstancesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListAdhocInstances(*ListAdhocInstancesInput) (*ListAdhocInstancesOutput, error)
+	ListAdhocInstancesWithContext(volcengine.Context, *ListAdhocInstancesInput, ...request.Option) (*ListAdhocInstancesOutput, error)
+	ListAdhocInstancesRequest(*ListAdhocInstancesInput) (*request.Request, *ListAdhocInstancesOutput)
+
+	ListBatchTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListBatchTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListBatchTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListBatchTasks(*ListBatchTasksInput) (*ListBatchTasksOutput, error)
+	ListBatchTasksWithContext(volcengine.Context, *ListBatchTasksInput, ...request.Option) (*ListBatchTasksOutput, error)
+	ListBatchTasksRequest(*ListBatchTasksInput) (*request.Request, *ListBatchTasksOutput)
+
 	ListDataSourcesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListDataSourcesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListDataSourcesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -189,6 +733,30 @@ type DATALEAP20260301API interface {
 	ListDataSources(*ListDataSourcesInput) (*ListDataSourcesOutput, error)
 	ListDataSourcesWithContext(volcengine.Context, *ListDataSourcesInput, ...request.Option) (*ListDataSourcesOutput, error)
 	ListDataSourcesRequest(*ListDataSourcesInput) (*request.Request, *ListDataSourcesOutput)
+
+	ListDeployParametersCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListDeployParametersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListDeployParametersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListDeployParameters(*ListDeployParametersInput) (*ListDeployParametersOutput, error)
+	ListDeployParametersWithContext(volcengine.Context, *ListDeployParametersInput, ...request.Option) (*ListDeployParametersOutput, error)
+	ListDeployParametersRequest(*ListDeployParametersInput) (*request.Request, *ListDeployParametersOutput)
+
+	ListDeploymentsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListDeploymentsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListDeploymentsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListDeployments(*ListDeploymentsInput) (*ListDeploymentsOutput, error)
+	ListDeploymentsWithContext(volcengine.Context, *ListDeploymentsInput, ...request.Option) (*ListDeploymentsOutput, error)
+	ListDeploymentsRequest(*ListDeploymentsInput) (*request.Request, *ListDeploymentsOutput)
+
+	ListDraftTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListDraftTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListDraftTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListDraftTasks(*ListDraftTasksInput) (*ListDraftTasksOutput, error)
+	ListDraftTasksWithContext(volcengine.Context, *ListDraftTasksInput, ...request.Option) (*ListDraftTasksOutput, error)
+	ListDraftTasksRequest(*ListDraftTasksInput) (*request.Request, *ListDraftTasksOutput)
 
 	ListEntityTagsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListEntityTagsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -213,6 +781,102 @@ type DATALEAP20260301API interface {
 	ListExclusiveScheduleResourceGroups(*ListExclusiveScheduleResourceGroupsInput) (*ListExclusiveScheduleResourceGroupsOutput, error)
 	ListExclusiveScheduleResourceGroupsWithContext(volcengine.Context, *ListExclusiveScheduleResourceGroupsInput, ...request.Option) (*ListExclusiveScheduleResourceGroupsOutput, error)
 	ListExclusiveScheduleResourceGroupsRequest(*ListExclusiveScheduleResourceGroupsInput) (*request.Request, *ListExclusiveScheduleResourceGroupsOutput)
+
+	ListFoldersCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListFoldersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListFoldersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListFolders(*ListFoldersInput) (*ListFoldersOutput, error)
+	ListFoldersWithContext(volcengine.Context, *ListFoldersInput, ...request.Option) (*ListFoldersOutput, error)
+	ListFoldersRequest(*ListFoldersInput) (*request.Request, *ListFoldersOutput)
+
+	ListInstanceQueryByPageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListInstanceQueryByPageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListInstanceQueryByPageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListInstanceQueryByPage(*ListInstanceQueryByPageInput) (*ListInstanceQueryByPageOutput, error)
+	ListInstanceQueryByPageWithContext(volcengine.Context, *ListInstanceQueryByPageInput, ...request.Option) (*ListInstanceQueryByPageOutput, error)
+	ListInstanceQueryByPageRequest(*ListInstanceQueryByPageInput) (*request.Request, *ListInstanceQueryByPageOutput)
+
+	ListPipelineAlarmInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPipelineAlarmInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPipelineAlarmInstancesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPipelineAlarmInstances(*ListPipelineAlarmInstancesInput) (*ListPipelineAlarmInstancesOutput, error)
+	ListPipelineAlarmInstancesWithContext(volcengine.Context, *ListPipelineAlarmInstancesInput, ...request.Option) (*ListPipelineAlarmInstancesOutput, error)
+	ListPipelineAlarmInstancesRequest(*ListPipelineAlarmInstancesInput) (*request.Request, *ListPipelineAlarmInstancesOutput)
+
+	ListPipelineAlarmRulesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPipelineAlarmRulesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPipelineAlarmRulesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPipelineAlarmRules(*ListPipelineAlarmRulesInput) (*ListPipelineAlarmRulesOutput, error)
+	ListPipelineAlarmRulesWithContext(volcengine.Context, *ListPipelineAlarmRulesInput, ...request.Option) (*ListPipelineAlarmRulesOutput, error)
+	ListPipelineAlarmRulesRequest(*ListPipelineAlarmRulesInput) (*request.Request, *ListPipelineAlarmRulesOutput)
+
+	ListPipelinesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPipelinesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPipelinesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPipelines(*ListPipelinesInput) (*ListPipelinesOutput, error)
+	ListPipelinesWithContext(volcengine.Context, *ListPipelinesInput, ...request.Option) (*ListPipelinesOutput, error)
+	ListPipelinesRequest(*ListPipelinesInput) (*request.Request, *ListPipelinesOutput)
+
+	ListProfileCategoriesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListProfileCategoriesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListProfileCategoriesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListProfileCategories(*ListProfileCategoriesInput) (*ListProfileCategoriesOutput, error)
+	ListProfileCategoriesWithContext(volcengine.Context, *ListProfileCategoriesInput, ...request.Option) (*ListProfileCategoriesOutput, error)
+	ListProfileCategoriesRequest(*ListProfileCategoriesInput) (*request.Request, *ListProfileCategoriesOutput)
+
+	ListProfilesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListProfilesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListProfilesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListProfiles(*ListProfilesInput) (*ListProfilesOutput, error)
+	ListProfilesWithContext(volcengine.Context, *ListProfilesInput, ...request.Option) (*ListProfilesOutput, error)
+	ListProfilesRequest(*ListProfilesInput) (*request.Request, *ListProfilesOutput)
+
+	ListProjectMembersCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListProjectMembersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListProjectMembersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListProjectMembers(*ListProjectMembersInput) (*ListProjectMembersOutput, error)
+	ListProjectMembersWithContext(volcengine.Context, *ListProjectMembersInput, ...request.Option) (*ListProjectMembersOutput, error)
+	ListProjectMembersRequest(*ListProjectMembersInput) (*request.Request, *ListProjectMembersOutput)
+
+	ListProjectParamsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListProjectParamsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListProjectParamsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListProjectParams(*ListProjectParamsInput) (*ListProjectParamsOutput, error)
+	ListProjectParamsWithContext(volcengine.Context, *ListProjectParamsInput, ...request.Option) (*ListProjectParamsOutput, error)
+	ListProjectParamsRequest(*ListProjectParamsInput) (*request.Request, *ListProjectParamsOutput)
+
+	ListProjectsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListProjectsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListProjectsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListProjects(*ListProjectsInput) (*ListProjectsOutput, error)
+	ListProjectsWithContext(volcengine.Context, *ListProjectsInput, ...request.Option) (*ListProjectsOutput, error)
+	ListProjectsRequest(*ListProjectsInput) (*request.Request, *ListProjectsOutput)
+
+	ListSecurityGranteePermissionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListSecurityGranteePermissionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListSecurityGranteePermissionsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListSecurityGranteePermissions(*ListSecurityGranteePermissionsInput) (*ListSecurityGranteePermissionsOutput, error)
+	ListSecurityGranteePermissionsWithContext(volcengine.Context, *ListSecurityGranteePermissionsInput, ...request.Option) (*ListSecurityGranteePermissionsOutput, error)
+	ListSecurityGranteePermissionsRequest(*ListSecurityGranteePermissionsInput) (*request.Request, *ListSecurityGranteePermissionsOutput)
+
+	ListSecurityResourcePermissionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListSecurityResourcePermissionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListSecurityResourcePermissionsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListSecurityResourcePermissions(*ListSecurityResourcePermissionsInput) (*ListSecurityResourcePermissionsOutput, error)
+	ListSecurityResourcePermissionsWithContext(volcengine.Context, *ListSecurityResourcePermissionsInput, ...request.Option) (*ListSecurityResourcePermissionsOutput, error)
+	ListSecurityResourcePermissionsRequest(*ListSecurityResourcePermissionsInput) (*request.Request, *ListSecurityResourcePermissionsOutput)
 
 	ListSolutionBatchTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListSolutionBatchTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -246,6 +910,38 @@ type DATALEAP20260301API interface {
 	ListSolutionsWithContext(volcengine.Context, *ListSolutionsInput, ...request.Option) (*ListSolutionsOutput, error)
 	ListSolutionsRequest(*ListSolutionsInput) (*request.Request, *ListSolutionsOutput)
 
+	ListStreamTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListStreamTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListStreamTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListStreamTasks(*ListStreamTasksInput) (*ListStreamTasksOutput, error)
+	ListStreamTasksWithContext(volcengine.Context, *ListStreamTasksInput, ...request.Option) (*ListStreamTasksOutput, error)
+	ListStreamTasksRequest(*ListStreamTasksInput) (*request.Request, *ListStreamTasksOutput)
+
+	ListTaskDebugInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListTaskDebugInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListTaskDebugInstancesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListTaskDebugInstances(*ListTaskDebugInstancesInput) (*ListTaskDebugInstancesOutput, error)
+	ListTaskDebugInstancesWithContext(volcengine.Context, *ListTaskDebugInstancesInput, ...request.Option) (*ListTaskDebugInstancesOutput, error)
+	ListTaskDebugInstancesRequest(*ListTaskDebugInstancesInput) (*request.Request, *ListTaskDebugInstancesOutput)
+
+	ListTaskInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListTaskInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListTaskInstancesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListTaskInstances(*ListTaskInstancesInput) (*ListTaskInstancesOutput, error)
+	ListTaskInstancesWithContext(volcengine.Context, *ListTaskInstancesInput, ...request.Option) (*ListTaskInstancesOutput, error)
+	ListTaskInstancesRequest(*ListTaskInstancesInput) (*request.Request, *ListTaskInstancesOutput)
+
+	ListTaskVersionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListTaskVersionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListTaskVersionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListTaskVersion(*ListTaskVersionInput) (*ListTaskVersionOutput, error)
+	ListTaskVersionWithContext(volcengine.Context, *ListTaskVersionInput, ...request.Option) (*ListTaskVersionOutput, error)
+	ListTaskVersionRequest(*ListTaskVersionInput) (*request.Request, *ListTaskVersionOutput)
+
 	ModifyEmrAccountRelationCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ModifyEmrAccountRelationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ModifyEmrAccountRelationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -253,6 +949,78 @@ type DATALEAP20260301API interface {
 	ModifyEmrAccountRelation(*ModifyEmrAccountRelationInput) (*ModifyEmrAccountRelationOutput, error)
 	ModifyEmrAccountRelationWithContext(volcengine.Context, *ModifyEmrAccountRelationInput, ...request.Option) (*ModifyEmrAccountRelationOutput, error)
 	ModifyEmrAccountRelationRequest(*ModifyEmrAccountRelationInput) (*request.Request, *ModifyEmrAccountRelationOutput)
+
+	ModifyTaskInstanceStatusCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ModifyTaskInstanceStatusCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ModifyTaskInstanceStatusCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ModifyTaskInstanceStatus(*ModifyTaskInstanceStatusInput) (*ModifyTaskInstanceStatusOutput, error)
+	ModifyTaskInstanceStatusWithContext(volcengine.Context, *ModifyTaskInstanceStatusInput, ...request.Option) (*ModifyTaskInstanceStatusOutput, error)
+	ModifyTaskInstanceStatusRequest(*ModifyTaskInstanceStatusInput) (*request.Request, *ModifyTaskInstanceStatusOutput)
+
+	PreCheckPipelineAsyncCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	PreCheckPipelineAsyncCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	PreCheckPipelineAsyncCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	PreCheckPipelineAsync(*PreCheckPipelineAsyncInput) (*PreCheckPipelineAsyncOutput, error)
+	PreCheckPipelineAsyncWithContext(volcengine.Context, *PreCheckPipelineAsyncInput, ...request.Option) (*PreCheckPipelineAsyncOutput, error)
+	PreCheckPipelineAsyncRequest(*PreCheckPipelineAsyncInput) (*request.Request, *PreCheckPipelineAsyncOutput)
+
+	PublishPipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	PublishPipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	PublishPipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	PublishPipeline(*PublishPipelineInput) (*PublishPipelineOutput, error)
+	PublishPipelineWithContext(volcengine.Context, *PublishPipelineInput, ...request.Option) (*PublishPipelineOutput, error)
+	PublishPipelineRequest(*PublishPipelineInput) (*request.Request, *PublishPipelineOutput)
+
+	QueryBackfillInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	QueryBackfillInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	QueryBackfillInstancesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	QueryBackfillInstances(*QueryBackfillInstancesInput) (*QueryBackfillInstancesOutput, error)
+	QueryBackfillInstancesWithContext(volcengine.Context, *QueryBackfillInstancesInput, ...request.Option) (*QueryBackfillInstancesOutput, error)
+	QueryBackfillInstancesRequest(*QueryBackfillInstancesInput) (*request.Request, *QueryBackfillInstancesOutput)
+
+	RenameFolderCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	RenameFolderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	RenameFolderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	RenameFolder(*RenameFolderInput) (*RenameFolderOutput, error)
+	RenameFolderWithContext(volcengine.Context, *RenameFolderInput, ...request.Option) (*RenameFolderOutput, error)
+	RenameFolderRequest(*RenameFolderInput) (*request.Request, *RenameFolderOutput)
+
+	RenewSecurityPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	RenewSecurityPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	RenewSecurityPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	RenewSecurityPermission(*RenewSecurityPermissionInput) (*RenewSecurityPermissionOutput, error)
+	RenewSecurityPermissionWithContext(volcengine.Context, *RenewSecurityPermissionInput, ...request.Option) (*RenewSecurityPermissionOutput, error)
+	RenewSecurityPermissionRequest(*RenewSecurityPermissionInput) (*request.Request, *RenewSecurityPermissionOutput)
+
+	ReviewDeploymentCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ReviewDeploymentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ReviewDeploymentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ReviewDeployment(*ReviewDeploymentInput) (*ReviewDeploymentOutput, error)
+	ReviewDeploymentWithContext(volcengine.Context, *ReviewDeploymentInput, ...request.Option) (*ReviewDeploymentOutput, error)
+	ReviewDeploymentRequest(*ReviewDeploymentInput) (*request.Request, *ReviewDeploymentOutput)
+
+	RevokeSecurityPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	RevokeSecurityPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	RevokeSecurityPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	RevokeSecurityPermission(*RevokeSecurityPermissionInput) (*RevokeSecurityPermissionOutput, error)
+	RevokeSecurityPermissionWithContext(volcengine.Context, *RevokeSecurityPermissionInput, ...request.Option) (*RevokeSecurityPermissionOutput, error)
+	RevokeSecurityPermissionRequest(*RevokeSecurityPermissionInput) (*request.Request, *RevokeSecurityPermissionOutput)
+
+	RunAdHocTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	RunAdHocTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	RunAdHocTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	RunAdHocTask(*RunAdHocTaskInput) (*RunAdHocTaskOutput, error)
+	RunAdHocTaskWithContext(volcengine.Context, *RunAdHocTaskInput, ...request.Option) (*RunAdHocTaskOutput, error)
+	RunAdHocTaskRequest(*RunAdHocTaskInput) (*request.Request, *RunAdHocTaskOutput)
 
 	StartSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	StartSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -270,6 +1038,14 @@ type DATALEAP20260301API interface {
 	StartSolutionSubTaskWithContext(volcengine.Context, *StartSolutionSubTaskInput, ...request.Option) (*StartSolutionSubTaskOutput, error)
 	StartSolutionSubTaskRequest(*StartSolutionSubTaskInput) (*request.Request, *StartSolutionSubTaskOutput)
 
+	StudioListTaskBasicInfosCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	StudioListTaskBasicInfosCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	StudioListTaskBasicInfosCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	StudioListTaskBasicInfos(*StudioListTaskBasicInfosInput) (*StudioListTaskBasicInfosOutput, error)
+	StudioListTaskBasicInfosWithContext(volcengine.Context, *StudioListTaskBasicInfosInput, ...request.Option) (*StudioListTaskBasicInfosOutput, error)
+	StudioListTaskBasicInfosRequest(*StudioListTaskBasicInfosInput) (*request.Request, *StudioListTaskBasicInfosOutput)
+
 	SubmitSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	SubmitSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	SubmitSolutionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -277,6 +1053,22 @@ type DATALEAP20260301API interface {
 	SubmitSolution(*SubmitSolutionInput) (*SubmitSolutionOutput, error)
 	SubmitSolutionWithContext(volcengine.Context, *SubmitSolutionInput, ...request.Option) (*SubmitSolutionOutput, error)
 	SubmitSolutionRequest(*SubmitSolutionInput) (*request.Request, *SubmitSolutionOutput)
+
+	TriggerPipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	TriggerPipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	TriggerPipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	TriggerPipeline(*TriggerPipelineInput) (*TriggerPipelineOutput, error)
+	TriggerPipelineWithContext(volcengine.Context, *TriggerPipelineInput, ...request.Option) (*TriggerPipelineOutput, error)
+	TriggerPipelineRequest(*TriggerPipelineInput) (*request.Request, *TriggerPipelineOutput)
+
+	UpdateAdHocTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateAdHocTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateAdHocTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateAdHocTask(*UpdateAdHocTaskInput) (*UpdateAdHocTaskOutput, error)
+	UpdateAdHocTaskWithContext(volcengine.Context, *UpdateAdHocTaskInput, ...request.Option) (*UpdateAdHocTaskOutput, error)
+	UpdateAdHocTaskRequest(*UpdateAdHocTaskInput) (*request.Request, *UpdateAdHocTaskOutput)
 
 	UpdateDataSourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateDataSourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -286,6 +1078,22 @@ type DATALEAP20260301API interface {
 	UpdateDataSourceWithContext(volcengine.Context, *UpdateDataSourceInput, ...request.Option) (*UpdateDataSourceOutput, error)
 	UpdateDataSourceRequest(*UpdateDataSourceInput) (*request.Request, *UpdateDataSourceOutput)
 
+	UpdateDeployParameterCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateDeployParameterCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateDeployParameterCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateDeployParameter(*UpdateDeployParameterInput) (*UpdateDeployParameterOutput, error)
+	UpdateDeployParameterWithContext(volcengine.Context, *UpdateDeployParameterInput, ...request.Option) (*UpdateDeployParameterOutput, error)
+	UpdateDeployParameterRequest(*UpdateDeployParameterInput) (*request.Request, *UpdateDeployParameterOutput)
+
+	UpdateDraftTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateDraftTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateDraftTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateDraftTask(*UpdateDraftTaskInput) (*UpdateDraftTaskOutput, error)
+	UpdateDraftTaskWithContext(volcengine.Context, *UpdateDraftTaskInput, ...request.Option) (*UpdateDraftTaskOutput, error)
+	UpdateDraftTaskRequest(*UpdateDraftTaskInput) (*request.Request, *UpdateDraftTaskOutput)
+
 	UpdateEntityTagCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateEntityTagCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdateEntityTagCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -293,6 +1101,46 @@ type DATALEAP20260301API interface {
 	UpdateEntityTag(*UpdateEntityTagInput) (*UpdateEntityTagOutput, error)
 	UpdateEntityTagWithContext(volcengine.Context, *UpdateEntityTagInput, ...request.Option) (*UpdateEntityTagOutput, error)
 	UpdateEntityTagRequest(*UpdateEntityTagInput) (*request.Request, *UpdateEntityTagOutput)
+
+	UpdatePipelineAlarmRuleCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdatePipelineAlarmRuleCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdatePipelineAlarmRuleCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdatePipelineAlarmRule(*UpdatePipelineAlarmRuleInput) (*UpdatePipelineAlarmRuleOutput, error)
+	UpdatePipelineAlarmRuleWithContext(volcengine.Context, *UpdatePipelineAlarmRuleInput, ...request.Option) (*UpdatePipelineAlarmRuleOutput, error)
+	UpdatePipelineAlarmRuleRequest(*UpdatePipelineAlarmRuleInput) (*request.Request, *UpdatePipelineAlarmRuleOutput)
+
+	UpdateProjectCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateProjectCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateProjectCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateProject(*UpdateProjectInput) (*UpdateProjectOutput, error)
+	UpdateProjectWithContext(volcengine.Context, *UpdateProjectInput, ...request.Option) (*UpdateProjectOutput, error)
+	UpdateProjectRequest(*UpdateProjectInput) (*request.Request, *UpdateProjectOutput)
+
+	UpdateProjectMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateProjectMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateProjectMemberCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateProjectMember(*UpdateProjectMemberInput) (*UpdateProjectMemberOutput, error)
+	UpdateProjectMemberWithContext(volcengine.Context, *UpdateProjectMemberInput, ...request.Option) (*UpdateProjectMemberOutput, error)
+	UpdateProjectMemberRequest(*UpdateProjectMemberInput) (*request.Request, *UpdateProjectMemberOutput)
+
+	UpdateProjectParamCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateProjectParamCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateProjectParamCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateProjectParam(*UpdateProjectParamInput) (*UpdateProjectParamOutput, error)
+	UpdateProjectParamWithContext(volcengine.Context, *UpdateProjectParamInput, ...request.Option) (*UpdateProjectParamOutput, error)
+	UpdateProjectParamRequest(*UpdateProjectParamInput) (*request.Request, *UpdateProjectParamOutput)
+
+	UpdateSecurityResourceSettingCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateSecurityResourceSettingCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateSecurityResourceSettingCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateSecurityResourceSetting(*UpdateSecurityResourceSettingInput) (*UpdateSecurityResourceSettingOutput, error)
+	UpdateSecurityResourceSettingWithContext(volcengine.Context, *UpdateSecurityResourceSettingInput, ...request.Option) (*UpdateSecurityResourceSettingOutput, error)
+	UpdateSecurityResourceSettingRequest(*UpdateSecurityResourceSettingInput) (*request.Request, *UpdateSecurityResourceSettingOutput)
 
 	UpdateSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

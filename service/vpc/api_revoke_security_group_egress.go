@@ -148,11 +148,11 @@ type RevokeSecurityGroupEgressInput struct {
 
 	Policy *string `type:"string"`
 
-	// PortEnd is a required field
-	PortEnd *int64 `type:"integer" required:"true"`
+	PortEnd *int64 `type:"integer"`
 
-	// PortStart is a required field
-	PortStart *int64 `type:"integer" required:"true"`
+	PortRangeListId *string `type:"string"`
+
+	PortStart *int64 `type:"integer"`
 
 	PrefixListId *string `type:"string"`
 
@@ -180,12 +180,6 @@ func (s RevokeSecurityGroupEgressInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *RevokeSecurityGroupEgressInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "RevokeSecurityGroupEgressInput"}
-	if s.PortEnd == nil {
-		invalidParams.Add(request.NewErrParamRequired("PortEnd"))
-	}
-	if s.PortStart == nil {
-		invalidParams.Add(request.NewErrParamRequired("PortStart"))
-	}
 	if s.Protocol == nil {
 		invalidParams.Add(request.NewErrParamRequired("Protocol"))
 	}
@@ -220,6 +214,12 @@ func (s *RevokeSecurityGroupEgressInput) SetPolicy(v string) *RevokeSecurityGrou
 // SetPortEnd sets the PortEnd field's value.
 func (s *RevokeSecurityGroupEgressInput) SetPortEnd(v int64) *RevokeSecurityGroupEgressInput {
 	s.PortEnd = &v
+	return s
+}
+
+// SetPortRangeListId sets the PortRangeListId field's value.
+func (s *RevokeSecurityGroupEgressInput) SetPortRangeListId(v string) *RevokeSecurityGroupEgressInput {
+	s.PortRangeListId = &v
 	return s
 }
 

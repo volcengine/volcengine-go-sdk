@@ -22,13 +22,13 @@ const opPauseDeploymentCommon = "PauseDeployment"
 // See PauseDeploymentCommon for more information on using the PauseDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the PauseDeploymentCommonRequest method.
-//    req, resp := client.PauseDeploymentCommonRequest(params)
+//	// Example sending a request using the PauseDeploymentCommonRequest method.
+//	req, resp := client.PauseDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) PauseDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opPauseDeploymentCommon,
@@ -89,13 +89,13 @@ const opPauseDeployment = "PauseDeployment"
 // See PauseDeployment for more information on using the PauseDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the PauseDeploymentRequest method.
-//    req, resp := client.PauseDeploymentRequest(params)
+//	// Example sending a request using the PauseDeploymentRequest method.
+//	req, resp := client.PauseDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) PauseDeploymentRequest(input *PauseDeploymentInput) (req *request.Request, output *PauseDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opPauseDeployment,

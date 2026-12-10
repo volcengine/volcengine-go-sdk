@@ -147,6 +147,8 @@ type ConfigForListModelGatewaysOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	MaxSSEEventSize *int64 `type:"int64" json:",omitempty"`
+
+	RequestTimeout *int64 `type:"int64" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -165,6 +167,12 @@ func (s *ConfigForListModelGatewaysOutput) SetMaxSSEEventSize(v int64) *ConfigFo
 	return s
 }
 
+// SetRequestTimeout sets the RequestTimeout field's value.
+func (s *ConfigForListModelGatewaysOutput) SetRequestTimeout(v int64) *ConfigForListModelGatewaysOutput {
+	s.RequestTimeout = &v
+	return s
+}
+
 type ListModelGatewaysInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -178,7 +186,7 @@ type ListModelGatewaysInput struct {
 
 	Status *string `type:"string" json:",omitempty"`
 
-	TagFilters []*string `type:"list"`
+	TagFilters []*TagFilterForListModelGatewaysInput `type:"list"`
 }
 
 // String returns the string representation
@@ -222,7 +230,7 @@ func (s *ListModelGatewaysInput) SetStatus(v string) *ListModelGatewaysInput {
 }
 
 // SetTagFilters sets the TagFilters field's value.
-func (s *ListModelGatewaysInput) SetTagFilters(v []*string) *ListModelGatewaysInput {
+func (s *ListModelGatewaysInput) SetTagFilters(v []*TagFilterForListModelGatewaysInput) *ListModelGatewaysInput {
 	s.TagFilters = v
 	return s
 }
@@ -282,7 +290,7 @@ type ModelGatewayForListModelGatewaysOutput struct {
 
 	Status *string `type:"string" json:",omitempty"`
 
-	Tags []*string `type:"list"`
+	Tags []*TagForListModelGatewaysOutput `type:"list"`
 
 	Type *string `type:"string" json:",omitempty"`
 
@@ -360,7 +368,7 @@ func (s *ModelGatewayForListModelGatewaysOutput) SetStatus(v string) *ModelGatew
 }
 
 // SetTags sets the Tags field's value.
-func (s *ModelGatewayForListModelGatewaysOutput) SetTags(v []*string) *ModelGatewayForListModelGatewaysOutput {
+func (s *ModelGatewayForListModelGatewaysOutput) SetTags(v []*TagForListModelGatewaysOutput) *ModelGatewayForListModelGatewaysOutput {
 	s.Tags = v
 	return s
 }
@@ -404,5 +412,65 @@ func (s *RetryPolicyForListModelGatewaysOutput) SetEnable(v bool) *RetryPolicyFo
 // SetMaxRetries sets the MaxRetries field's value.
 func (s *RetryPolicyForListModelGatewaysOutput) SetMaxRetries(v int32) *RetryPolicyForListModelGatewaysOutput {
 	s.MaxRetries = &v
+	return s
+}
+
+type TagFilterForListModelGatewaysInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Values []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s TagFilterForListModelGatewaysInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagFilterForListModelGatewaysInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagFilterForListModelGatewaysInput) SetKey(v string) *TagFilterForListModelGatewaysInput {
+	s.Key = &v
+	return s
+}
+
+// SetValues sets the Values field's value.
+func (s *TagFilterForListModelGatewaysInput) SetValues(v []*string) *TagFilterForListModelGatewaysInput {
+	s.Values = v
+	return s
+}
+
+type TagForListModelGatewaysOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForListModelGatewaysOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForListModelGatewaysOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForListModelGatewaysOutput) SetKey(v string) *TagForListModelGatewaysOutput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForListModelGatewaysOutput) SetValue(v string) *TagForListModelGatewaysOutput {
+	s.Value = &v
 	return s
 }

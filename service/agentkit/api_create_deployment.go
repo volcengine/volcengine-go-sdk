@@ -22,13 +22,13 @@ const opCreateDeploymentCommon = "CreateDeployment"
 // See CreateDeploymentCommon for more information on using the CreateDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateDeploymentCommonRequest method.
-//    req, resp := client.CreateDeploymentCommonRequest(params)
+//	// Example sending a request using the CreateDeploymentCommonRequest method.
+//	req, resp := client.CreateDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateDeploymentCommon,
@@ -89,13 +89,13 @@ const opCreateDeployment = "CreateDeployment"
 // See CreateDeployment for more information on using the CreateDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateDeploymentRequest method.
-//    req, resp := client.CreateDeploymentRequest(params)
+//	// Example sending a request using the CreateDeploymentRequest method.
+//	req, resp := client.CreateDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateDeploymentRequest(input *CreateDeploymentInput) (req *request.Request, output *CreateDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opCreateDeployment,

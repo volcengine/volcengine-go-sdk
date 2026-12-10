@@ -163,6 +163,8 @@ type CreateIpamPoolInput struct {
 	PoolRegionId *string `type:"string"`
 
 	SourceIpamPoolId *string `type:"string"`
+
+	Tags []*TagForCreateIpamPoolInput `type:"list"`
 }
 
 // String returns the string representation
@@ -275,6 +277,12 @@ func (s *CreateIpamPoolInput) SetSourceIpamPoolId(v string) *CreateIpamPoolInput
 	return s
 }
 
+// SetTags sets the Tags field's value.
+func (s *CreateIpamPoolInput) SetTags(v []*TagForCreateIpamPoolInput) *CreateIpamPoolInput {
+	s.Tags = v
+	return s
+}
+
 type CreateIpamPoolOutput struct {
 	_ struct{} `type:"structure"`
 
@@ -312,5 +320,35 @@ func (s *CreateIpamPoolOutput) SetIpamPoolId(v string) *CreateIpamPoolOutput {
 // SetRequestId sets the RequestId field's value.
 func (s *CreateIpamPoolOutput) SetRequestId(v string) *CreateIpamPoolOutput {
 	s.RequestId = &v
+	return s
+}
+
+type TagForCreateIpamPoolInput struct {
+	_ struct{} `type:"structure"`
+
+	Key *string `type:"string"`
+
+	Value *string `type:"string"`
+}
+
+// String returns the string representation
+func (s TagForCreateIpamPoolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForCreateIpamPoolInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForCreateIpamPoolInput) SetKey(v string) *TagForCreateIpamPoolInput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForCreateIpamPoolInput) SetValue(v string) *TagForCreateIpamPoolInput {
+	s.Value = &v
 	return s
 }

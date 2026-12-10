@@ -180,6 +180,8 @@ type DisassociateIpamResourceDiscoveryOutput struct {
 
 	Metadata *response.ResponseMetadata
 
+	AsyncTaskId *string `type:"string"`
+
 	RequestId *string `type:"string"`
 }
 
@@ -191,6 +193,12 @@ func (s DisassociateIpamResourceDiscoveryOutput) String() string {
 // GoString returns the string representation
 func (s DisassociateIpamResourceDiscoveryOutput) GoString() string {
 	return s.String()
+}
+
+// SetAsyncTaskId sets the AsyncTaskId field's value.
+func (s *DisassociateIpamResourceDiscoveryOutput) SetAsyncTaskId(v string) *DisassociateIpamResourceDiscoveryOutput {
+	s.AsyncTaskId = &v
+	return s
 }
 
 // SetRequestId sets the RequestId field's value.

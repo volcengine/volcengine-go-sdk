@@ -19,7 +19,7 @@ import (
 //    // volcengine sdk func uses an SDK service client to make a request to
 //    // CP.
 //    func myFunc(svc CPAPI) bool {
-//        // Make svc.CancelManagedAppChangeRecord request
+//        // Make svc.ApproveTask request
 //    }
 //
 //    func main() {
@@ -30,6 +30,30 @@ import (
 //    }
 //
 type CPAPI interface {
+	ApproveTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ApproveTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ApproveTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ApproveTask(*ApproveTaskInput) (*ApproveTaskOutput, error)
+	ApproveTaskWithContext(volcengine.Context, *ApproveTaskInput, ...request.Option) (*ApproveTaskOutput, error)
+	ApproveTaskRequest(*ApproveTaskInput) (*request.Request, *ApproveTaskOutput)
+
+	BindPipelineWithConcurrentLockCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	BindPipelineWithConcurrentLockCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	BindPipelineWithConcurrentLockCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	BindPipelineWithConcurrentLock(*BindPipelineWithConcurrentLockInput) (*BindPipelineWithConcurrentLockOutput, error)
+	BindPipelineWithConcurrentLockWithContext(volcengine.Context, *BindPipelineWithConcurrentLockInput, ...request.Option) (*BindPipelineWithConcurrentLockOutput, error)
+	BindPipelineWithConcurrentLockRequest(*BindPipelineWithConcurrentLockInput) (*request.Request, *BindPipelineWithConcurrentLockOutput)
+
+	BindPipelineWithParameterGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	BindPipelineWithParameterGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	BindPipelineWithParameterGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	BindPipelineWithParameterGroups(*BindPipelineWithParameterGroupsInput) (*BindPipelineWithParameterGroupsOutput, error)
+	BindPipelineWithParameterGroupsWithContext(volcengine.Context, *BindPipelineWithParameterGroupsInput, ...request.Option) (*BindPipelineWithParameterGroupsOutput, error)
+	BindPipelineWithParameterGroupsRequest(*BindPipelineWithParameterGroupsInput) (*request.Request, *BindPipelineWithParameterGroupsOutput)
+
 	CancelManagedAppChangeRecordCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CancelManagedAppChangeRecordCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CancelManagedAppChangeRecordCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -46,6 +70,14 @@ type CPAPI interface {
 	CancelPipelineRunWithContext(volcengine.Context, *CancelPipelineRunInput, ...request.Option) (*CancelPipelineRunOutput, error)
 	CancelPipelineRunRequest(*CancelPipelineRunInput) (*request.Request, *CancelPipelineRunOutput)
 
+	CleanupConcurrentLockRunningQueueCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CleanupConcurrentLockRunningQueueCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CleanupConcurrentLockRunningQueueCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CleanupConcurrentLockRunningQueue(*CleanupConcurrentLockRunningQueueInput) (*CleanupConcurrentLockRunningQueueOutput, error)
+	CleanupConcurrentLockRunningQueueWithContext(volcengine.Context, *CleanupConcurrentLockRunningQueueInput, ...request.Option) (*CleanupConcurrentLockRunningQueueOutput, error)
+	CleanupConcurrentLockRunningQueueRequest(*CleanupConcurrentLockRunningQueueInput) (*request.Request, *CleanupConcurrentLockRunningQueueOutput)
+
 	CreateComponentStepCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateComponentStepCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateComponentStepCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -54,6 +86,22 @@ type CPAPI interface {
 	CreateComponentStepWithContext(volcengine.Context, *CreateComponentStepInput, ...request.Option) (*CreateComponentStepOutput, error)
 	CreateComponentStepRequest(*CreateComponentStepInput) (*request.Request, *CreateComponentStepOutput)
 
+	CreateConcurrentLockCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateConcurrentLockCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateConcurrentLockCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateConcurrentLock(*CreateConcurrentLockInput) (*CreateConcurrentLockOutput, error)
+	CreateConcurrentLockWithContext(volcengine.Context, *CreateConcurrentLockInput, ...request.Option) (*CreateConcurrentLockOutput, error)
+	CreateConcurrentLockRequest(*CreateConcurrentLockInput) (*request.Request, *CreateConcurrentLockOutput)
+
+	CreateDeployResourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateDeployResourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateDeployResourceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateDeployResource(*CreateDeployResourceInput) (*CreateDeployResourceOutput, error)
+	CreateDeployResourceWithContext(volcengine.Context, *CreateDeployResourceInput, ...request.Option) (*CreateDeployResourceOutput, error)
+	CreateDeployResourceRequest(*CreateDeployResourceInput) (*request.Request, *CreateDeployResourceOutput)
+
 	CreateManagedAppCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateManagedAppCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateManagedAppCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -61,6 +109,30 @@ type CPAPI interface {
 	CreateManagedApp(*CreateManagedAppInput) (*CreateManagedAppOutput, error)
 	CreateManagedAppWithContext(volcengine.Context, *CreateManagedAppInput, ...request.Option) (*CreateManagedAppOutput, error)
 	CreateManagedAppRequest(*CreateManagedAppInput) (*request.Request, *CreateManagedAppOutput)
+
+	CreateParameterGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateParameterGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateParameterGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateParameterGroup(*CreateParameterGroupInput) (*CreateParameterGroupOutput, error)
+	CreateParameterGroupWithContext(volcengine.Context, *CreateParameterGroupInput, ...request.Option) (*CreateParameterGroupOutput, error)
+	CreateParameterGroupRequest(*CreateParameterGroupInput) (*request.Request, *CreateParameterGroupOutput)
+
+	CreatePipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreatePipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreatePipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreatePipeline(*CreatePipelineInput) (*CreatePipelineOutput, error)
+	CreatePipelineWithContext(volcengine.Context, *CreatePipelineInput, ...request.Option) (*CreatePipelineOutput, error)
+	CreatePipelineRequest(*CreatePipelineInput) (*request.Request, *CreatePipelineOutput)
+
+	CreatePipelineGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreatePipelineGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreatePipelineGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreatePipelineGroup(*CreatePipelineGroupInput) (*CreatePipelineGroupOutput, error)
+	CreatePipelineGroupWithContext(volcengine.Context, *CreatePipelineGroupInput, ...request.Option) (*CreatePipelineGroupOutput, error)
+	CreatePipelineGroupRequest(*CreatePipelineGroupInput) (*request.Request, *CreatePipelineGroupOutput)
 
 	CreatePipelineWebhookURLCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreatePipelineWebhookURLCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -118,6 +190,30 @@ type CPAPI interface {
 	DeleteComponentStepWithContext(volcengine.Context, *DeleteComponentStepInput, ...request.Option) (*DeleteComponentStepOutput, error)
 	DeleteComponentStepRequest(*DeleteComponentStepInput) (*request.Request, *DeleteComponentStepOutput)
 
+	DeleteConcurrentLockCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteConcurrentLockCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteConcurrentLockCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteConcurrentLock(*DeleteConcurrentLockInput) (*DeleteConcurrentLockOutput, error)
+	DeleteConcurrentLockWithContext(volcengine.Context, *DeleteConcurrentLockInput, ...request.Option) (*DeleteConcurrentLockOutput, error)
+	DeleteConcurrentLockRequest(*DeleteConcurrentLockInput) (*request.Request, *DeleteConcurrentLockOutput)
+
+	DeleteDeployResourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteDeployResourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteDeployResourceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteDeployResource(*DeleteDeployResourceInput) (*DeleteDeployResourceOutput, error)
+	DeleteDeployResourceWithContext(volcengine.Context, *DeleteDeployResourceInput, ...request.Option) (*DeleteDeployResourceOutput, error)
+	DeleteDeployResourceRequest(*DeleteDeployResourceInput) (*request.Request, *DeleteDeployResourceOutput)
+
+	DeleteParameterGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteParameterGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteParameterGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteParameterGroup(*DeleteParameterGroupInput) (*DeleteParameterGroupOutput, error)
+	DeleteParameterGroupWithContext(volcengine.Context, *DeleteParameterGroupInput, ...request.Option) (*DeleteParameterGroupOutput, error)
+	DeleteParameterGroupRequest(*DeleteParameterGroupInput) (*request.Request, *DeleteParameterGroupOutput)
+
 	DeletePipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeletePipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeletePipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -125,6 +221,14 @@ type CPAPI interface {
 	DeletePipeline(*DeletePipelineInput) (*DeletePipelineOutput, error)
 	DeletePipelineWithContext(volcengine.Context, *DeletePipelineInput, ...request.Option) (*DeletePipelineOutput, error)
 	DeletePipelineRequest(*DeletePipelineInput) (*request.Request, *DeletePipelineOutput)
+
+	DeletePipelineGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeletePipelineGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeletePipelineGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeletePipelineGroup(*DeletePipelineGroupInput) (*DeletePipelineGroupOutput, error)
+	DeletePipelineGroupWithContext(volcengine.Context, *DeletePipelineGroupInput, ...request.Option) (*DeletePipelineGroupOutput, error)
+	DeletePipelineGroupRequest(*DeletePipelineGroupInput) (*request.Request, *DeletePipelineGroupOutput)
 
 	DeleteResourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteResourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -190,6 +294,14 @@ type CPAPI interface {
 	GetTaskRunLogDownloadURIWithContext(volcengine.Context, *GetTaskRunLogDownloadURIInput, ...request.Option) (*GetTaskRunLogDownloadURIOutput, error)
 	GetTaskRunLogDownloadURIRequest(*GetTaskRunLogDownloadURIInput) (*request.Request, *GetTaskRunLogDownloadURIOutput)
 
+	ListApprovalTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListApprovalTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListApprovalTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListApprovalTasks(*ListApprovalTasksInput) (*ListApprovalTasksOutput, error)
+	ListApprovalTasksWithContext(volcengine.Context, *ListApprovalTasksInput, ...request.Option) (*ListApprovalTasksOutput, error)
+	ListApprovalTasksRequest(*ListApprovalTasksInput) (*request.Request, *ListApprovalTasksOutput)
+
 	ListComponentStepCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListComponentStepCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListComponentStepCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -197,6 +309,14 @@ type CPAPI interface {
 	ListComponentStep(*ListComponentStepInput) (*ListComponentStepOutput, error)
 	ListComponentStepWithContext(volcengine.Context, *ListComponentStepInput, ...request.Option) (*ListComponentStepOutput, error)
 	ListComponentStepRequest(*ListComponentStepInput) (*request.Request, *ListComponentStepOutput)
+
+	ListConcurrentLocksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListConcurrentLocksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListConcurrentLocksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListConcurrentLocks(*ListConcurrentLocksInput) (*ListConcurrentLocksOutput, error)
+	ListConcurrentLocksWithContext(volcengine.Context, *ListConcurrentLocksInput, ...request.Option) (*ListConcurrentLocksOutput, error)
+	ListConcurrentLocksRequest(*ListConcurrentLocksInput) (*request.Request, *ListConcurrentLocksOutput)
 
 	ListDeployResourcesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListDeployResourcesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -229,6 +349,38 @@ type CPAPI interface {
 	ListManagedAppPods(*ListManagedAppPodsInput) (*ListManagedAppPodsOutput, error)
 	ListManagedAppPodsWithContext(volcengine.Context, *ListManagedAppPodsInput, ...request.Option) (*ListManagedAppPodsOutput, error)
 	ListManagedAppPodsRequest(*ListManagedAppPodsInput) (*request.Request, *ListManagedAppPodsOutput)
+
+	ListParameterGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListParameterGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListParameterGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListParameterGroups(*ListParameterGroupsInput) (*ListParameterGroupsOutput, error)
+	ListParameterGroupsWithContext(volcengine.Context, *ListParameterGroupsInput, ...request.Option) (*ListParameterGroupsOutput, error)
+	ListParameterGroupsRequest(*ListParameterGroupsInput) (*request.Request, *ListParameterGroupsOutput)
+
+	ListPipelineBindedParameterGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPipelineBindedParameterGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPipelineBindedParameterGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPipelineBindedParameterGroups(*ListPipelineBindedParameterGroupsInput) (*ListPipelineBindedParameterGroupsOutput, error)
+	ListPipelineBindedParameterGroupsWithContext(volcengine.Context, *ListPipelineBindedParameterGroupsInput, ...request.Option) (*ListPipelineBindedParameterGroupsOutput, error)
+	ListPipelineBindedParameterGroupsRequest(*ListPipelineBindedParameterGroupsInput) (*request.Request, *ListPipelineBindedParameterGroupsOutput)
+
+	ListPipelineGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPipelineGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPipelineGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPipelineGroups(*ListPipelineGroupsInput) (*ListPipelineGroupsOutput, error)
+	ListPipelineGroupsWithContext(volcengine.Context, *ListPipelineGroupsInput, ...request.Option) (*ListPipelineGroupsOutput, error)
+	ListPipelineGroupsRequest(*ListPipelineGroupsInput) (*request.Request, *ListPipelineGroupsOutput)
+
+	ListPipelineRunLockQueueItemsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPipelineRunLockQueueItemsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPipelineRunLockQueueItemsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPipelineRunLockQueueItems(*ListPipelineRunLockQueueItemsInput) (*ListPipelineRunLockQueueItemsOutput, error)
+	ListPipelineRunLockQueueItemsWithContext(volcengine.Context, *ListPipelineRunLockQueueItemsInput, ...request.Option) (*ListPipelineRunLockQueueItemsOutput, error)
+	ListPipelineRunLockQueueItemsRequest(*ListPipelineRunLockQueueItemsInput) (*request.Request, *ListPipelineRunLockQueueItemsOutput)
 
 	ListPipelineRunsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListPipelineRunsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -286,6 +438,14 @@ type CPAPI interface {
 	ListWorkspacesWithContext(volcengine.Context, *ListWorkspacesInput, ...request.Option) (*ListWorkspacesOutput, error)
 	ListWorkspacesRequest(*ListWorkspacesInput) (*request.Request, *ListWorkspacesOutput)
 
+	MovePipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	MovePipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	MovePipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	MovePipeline(*MovePipelineInput) (*MovePipelineOutput, error)
+	MovePipelineWithContext(volcengine.Context, *MovePipelineInput, ...request.Option) (*MovePipelineOutput, error)
+	MovePipelineRequest(*MovePipelineInput) (*request.Request, *MovePipelineOutput)
+
 	RunPipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RunPipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	RunPipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -318,6 +478,22 @@ type CPAPI interface {
 	TriggerManagedAppScalingWithContext(volcengine.Context, *TriggerManagedAppScalingInput, ...request.Option) (*TriggerManagedAppScalingOutput, error)
 	TriggerManagedAppScalingRequest(*TriggerManagedAppScalingInput) (*request.Request, *TriggerManagedAppScalingOutput)
 
+	UnbindPipelineWithConcurrentLockCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UnbindPipelineWithConcurrentLockCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UnbindPipelineWithConcurrentLockCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UnbindPipelineWithConcurrentLock(*UnbindPipelineWithConcurrentLockInput) (*UnbindPipelineWithConcurrentLockOutput, error)
+	UnbindPipelineWithConcurrentLockWithContext(volcengine.Context, *UnbindPipelineWithConcurrentLockInput, ...request.Option) (*UnbindPipelineWithConcurrentLockOutput, error)
+	UnbindPipelineWithConcurrentLockRequest(*UnbindPipelineWithConcurrentLockInput) (*request.Request, *UnbindPipelineWithConcurrentLockOutput)
+
+	UnbindPipelineWithParameterGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UnbindPipelineWithParameterGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UnbindPipelineWithParameterGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UnbindPipelineWithParameterGroups(*UnbindPipelineWithParameterGroupsInput) (*UnbindPipelineWithParameterGroupsOutput, error)
+	UnbindPipelineWithParameterGroupsWithContext(volcengine.Context, *UnbindPipelineWithParameterGroupsInput, ...request.Option) (*UnbindPipelineWithParameterGroupsOutput, error)
+	UnbindPipelineWithParameterGroupsRequest(*UnbindPipelineWithParameterGroupsInput) (*request.Request, *UnbindPipelineWithParameterGroupsOutput)
+
 	UpdateComponentStepCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateComponentStepCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdateComponentStepCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -325,6 +501,38 @@ type CPAPI interface {
 	UpdateComponentStep(*UpdateComponentStepInput) (*UpdateComponentStepOutput, error)
 	UpdateComponentStepWithContext(volcengine.Context, *UpdateComponentStepInput, ...request.Option) (*UpdateComponentStepOutput, error)
 	UpdateComponentStepRequest(*UpdateComponentStepInput) (*request.Request, *UpdateComponentStepOutput)
+
+	UpdateConcurrentLockCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateConcurrentLockCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateConcurrentLockCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateConcurrentLock(*UpdateConcurrentLockInput) (*UpdateConcurrentLockOutput, error)
+	UpdateConcurrentLockWithContext(volcengine.Context, *UpdateConcurrentLockInput, ...request.Option) (*UpdateConcurrentLockOutput, error)
+	UpdateConcurrentLockRequest(*UpdateConcurrentLockInput) (*request.Request, *UpdateConcurrentLockOutput)
+
+	UpdateDeployResourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateDeployResourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateDeployResourceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateDeployResource(*UpdateDeployResourceInput) (*UpdateDeployResourceOutput, error)
+	UpdateDeployResourceWithContext(volcengine.Context, *UpdateDeployResourceInput, ...request.Option) (*UpdateDeployResourceOutput, error)
+	UpdateDeployResourceRequest(*UpdateDeployResourceInput) (*request.Request, *UpdateDeployResourceOutput)
+
+	UpdateParameterGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateParameterGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateParameterGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateParameterGroup(*UpdateParameterGroupInput) (*UpdateParameterGroupOutput, error)
+	UpdateParameterGroupWithContext(volcengine.Context, *UpdateParameterGroupInput, ...request.Option) (*UpdateParameterGroupOutput, error)
+	UpdateParameterGroupRequest(*UpdateParameterGroupInput) (*request.Request, *UpdateParameterGroupOutput)
+
+	UpdatePipelineGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdatePipelineGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdatePipelineGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdatePipelineGroup(*UpdatePipelineGroupInput) (*UpdatePipelineGroupOutput, error)
+	UpdatePipelineGroupWithContext(volcengine.Context, *UpdatePipelineGroupInput, ...request.Option) (*UpdatePipelineGroupOutput, error)
+	UpdatePipelineGroupRequest(*UpdatePipelineGroupInput) (*request.Request, *UpdatePipelineGroupOutput)
 
 	UpdateResourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateResourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

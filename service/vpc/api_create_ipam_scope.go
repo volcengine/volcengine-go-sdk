@@ -150,6 +150,8 @@ type CreateIpamScopeInput struct {
 	IpamScopeName *string `min:"1" max:"128" type:"string"`
 
 	IpamScopeType *string `type:"string"`
+
+	Tags []*TagForCreateIpamScopeInput `type:"list"`
 }
 
 // String returns the string representation
@@ -214,6 +216,12 @@ func (s *CreateIpamScopeInput) SetIpamScopeType(v string) *CreateIpamScopeInput 
 	return s
 }
 
+// SetTags sets the Tags field's value.
+func (s *CreateIpamScopeInput) SetTags(v []*TagForCreateIpamScopeInput) *CreateIpamScopeInput {
+	s.Tags = v
+	return s
+}
+
 type CreateIpamScopeOutput struct {
 	_ struct{} `type:"structure"`
 
@@ -251,5 +259,35 @@ func (s *CreateIpamScopeOutput) SetIpamScopeId(v string) *CreateIpamScopeOutput 
 // SetRequestId sets the RequestId field's value.
 func (s *CreateIpamScopeOutput) SetRequestId(v string) *CreateIpamScopeOutput {
 	s.RequestId = &v
+	return s
+}
+
+type TagForCreateIpamScopeInput struct {
+	_ struct{} `type:"structure"`
+
+	Key *string `type:"string"`
+
+	Value *string `type:"string"`
+}
+
+// String returns the string representation
+func (s TagForCreateIpamScopeInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForCreateIpamScopeInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForCreateIpamScopeInput) SetKey(v string) *TagForCreateIpamScopeInput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForCreateIpamScopeInput) SetValue(v string) *TagForCreateIpamScopeInput {
+	s.Value = &v
 	return s
 }

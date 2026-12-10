@@ -22,13 +22,13 @@ const opArchiveHarnessCommon = "ArchiveHarness"
 // See ArchiveHarnessCommon for more information on using the ArchiveHarnessCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveHarnessCommonRequest method.
-//    req, resp := client.ArchiveHarnessCommonRequest(params)
+//	// Example sending a request using the ArchiveHarnessCommonRequest method.
+//	req, resp := client.ArchiveHarnessCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveHarnessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opArchiveHarnessCommon,
@@ -89,13 +89,13 @@ const opArchiveHarness = "ArchiveHarness"
 // See ArchiveHarness for more information on using the ArchiveHarness
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveHarnessRequest method.
-//    req, resp := client.ArchiveHarnessRequest(params)
+//	// Example sending a request using the ArchiveHarnessRequest method.
+//	req, resp := client.ArchiveHarnessRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveHarnessRequest(input *ArchiveHarnessInput) (req *request.Request, output *ArchiveHarnessOutput) {
 	op := &request.Operation{
 		Name:       opArchiveHarness,

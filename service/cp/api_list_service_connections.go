@@ -230,7 +230,7 @@ func (s *CredentialForListServiceConnectionsOutput) SetUsername(v string) *Crede
 type FilterForListServiceConnectionsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Ids *string `type:"string" json:",omitempty"`
+	Ids []*string `type:"list" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -250,8 +250,8 @@ func (s FilterForListServiceConnectionsInput) GoString() string {
 }
 
 // SetIds sets the Ids field's value.
-func (s *FilterForListServiceConnectionsInput) SetIds(v string) *FilterForListServiceConnectionsInput {
-	s.Ids = &v
+func (s *FilterForListServiceConnectionsInput) SetIds(v []*string) *FilterForListServiceConnectionsInput {
+	s.Ids = v
 	return s
 }
 

@@ -22,13 +22,13 @@ const opListDeploymentRunsCommon = "ListDeploymentRuns"
 // See ListDeploymentRunsCommon for more information on using the ListDeploymentRunsCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListDeploymentRunsCommonRequest method.
-//    req, resp := client.ListDeploymentRunsCommonRequest(params)
+//	// Example sending a request using the ListDeploymentRunsCommonRequest method.
+//	req, resp := client.ListDeploymentRunsCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListDeploymentRunsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListDeploymentRunsCommon,
@@ -89,13 +89,13 @@ const opListDeploymentRuns = "ListDeploymentRuns"
 // See ListDeploymentRuns for more information on using the ListDeploymentRuns
 // API call, and error handling.
 //
-//    // Example sending a request using the ListDeploymentRunsRequest method.
-//    req, resp := client.ListDeploymentRunsRequest(params)
+//	// Example sending a request using the ListDeploymentRunsRequest method.
+//	req, resp := client.ListDeploymentRunsRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListDeploymentRunsRequest(input *ListDeploymentRunsInput) (req *request.Request, output *ListDeploymentRunsOutput) {
 	op := &request.Operation{
 		Name:       opListDeploymentRuns,

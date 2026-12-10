@@ -147,6 +147,8 @@ type ConfigForGetModelGatewayOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	MaxSSEEventSize *int64 `type:"int64" json:",omitempty"`
+
+	RequestTimeout *int64 `type:"int64" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -162,6 +164,12 @@ func (s ConfigForGetModelGatewayOutput) GoString() string {
 // SetMaxSSEEventSize sets the MaxSSEEventSize field's value.
 func (s *ConfigForGetModelGatewayOutput) SetMaxSSEEventSize(v int64) *ConfigForGetModelGatewayOutput {
 	s.MaxSSEEventSize = &v
+	return s
+}
+
+// SetRequestTimeout sets the RequestTimeout field's value.
+func (s *ConfigForGetModelGatewayOutput) SetRequestTimeout(v int64) *ConfigForGetModelGatewayOutput {
+	s.RequestTimeout = &v
 	return s
 }
 
@@ -248,7 +256,7 @@ type ModelGatewayForGetModelGatewayOutput struct {
 
 	Status *string `type:"string" json:",omitempty"`
 
-	Tags []*string `type:"list"`
+	Tags []*TagForGetModelGatewayOutput `type:"list"`
 
 	Type *string `type:"string" json:",omitempty"`
 
@@ -326,7 +334,7 @@ func (s *ModelGatewayForGetModelGatewayOutput) SetStatus(v string) *ModelGateway
 }
 
 // SetTags sets the Tags field's value.
-func (s *ModelGatewayForGetModelGatewayOutput) SetTags(v []*string) *ModelGatewayForGetModelGatewayOutput {
+func (s *ModelGatewayForGetModelGatewayOutput) SetTags(v []*TagForGetModelGatewayOutput) *ModelGatewayForGetModelGatewayOutput {
 	s.Tags = v
 	return s
 }
@@ -370,5 +378,35 @@ func (s *RetryPolicyForGetModelGatewayOutput) SetEnable(v bool) *RetryPolicyForG
 // SetMaxRetries sets the MaxRetries field's value.
 func (s *RetryPolicyForGetModelGatewayOutput) SetMaxRetries(v int32) *RetryPolicyForGetModelGatewayOutput {
 	s.MaxRetries = &v
+	return s
+}
+
+type TagForGetModelGatewayOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForGetModelGatewayOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForGetModelGatewayOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForGetModelGatewayOutput) SetKey(v string) *TagForGetModelGatewayOutput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForGetModelGatewayOutput) SetValue(v string) *TagForGetModelGatewayOutput {
+	s.Value = &v
 	return s
 }

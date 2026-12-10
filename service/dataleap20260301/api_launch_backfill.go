@@ -154,6 +154,10 @@ type LaunchBackfillInput struct {
 
 	ExcludeSelfDependency *bool `type:"boolean" json:",omitempty"`
 
+	LookBackEngineQueues []*LookBackEngineQueueForLaunchBackfillInput `type:"list" json:",omitempty"`
+
+	LookBackQueueMode *string `type:"string" json:",omitempty"`
+
 	MaxParallelism *int32 `type:"int32" json:",omitempty"`
 
 	Message *string `type:"string" json:",omitempty"`
@@ -164,6 +168,8 @@ type LaunchBackfillInput struct {
 	RootTaskIds []*int64 `type:"list" json:",omitempty"`
 
 	SkipRootCheck *bool `type:"boolean" json:",omitempty"`
+
+	SpecifyQueueForLookback *bool `type:"boolean" json:",omitempty"`
 
 	// StartBizDay is a required field
 	StartBizDay *string `type:"string" json:",omitempty" required:"true"`
@@ -225,6 +231,18 @@ func (s *LaunchBackfillInput) SetExcludeSelfDependency(v bool) *LaunchBackfillIn
 	return s
 }
 
+// SetLookBackEngineQueues sets the LookBackEngineQueues field's value.
+func (s *LaunchBackfillInput) SetLookBackEngineQueues(v []*LookBackEngineQueueForLaunchBackfillInput) *LaunchBackfillInput {
+	s.LookBackEngineQueues = v
+	return s
+}
+
+// SetLookBackQueueMode sets the LookBackQueueMode field's value.
+func (s *LaunchBackfillInput) SetLookBackQueueMode(v string) *LaunchBackfillInput {
+	s.LookBackQueueMode = &v
+	return s
+}
+
 // SetMaxParallelism sets the MaxParallelism field's value.
 func (s *LaunchBackfillInput) SetMaxParallelism(v int32) *LaunchBackfillInput {
 	s.MaxParallelism = &v
@@ -252,6 +270,12 @@ func (s *LaunchBackfillInput) SetRootTaskIds(v []*int64) *LaunchBackfillInput {
 // SetSkipRootCheck sets the SkipRootCheck field's value.
 func (s *LaunchBackfillInput) SetSkipRootCheck(v bool) *LaunchBackfillInput {
 	s.SkipRootCheck = &v
+	return s
+}
+
+// SetSpecifyQueueForLookback sets the SpecifyQueueForLookback field's value.
+func (s *LaunchBackfillInput) SetSpecifyQueueForLookback(v bool) *LaunchBackfillInput {
+	s.SpecifyQueueForLookback = &v
 	return s
 }
 
@@ -288,6 +312,36 @@ func (s LaunchBackfillOutput) GoString() string {
 // SetResult sets the Result field's value.
 func (s *LaunchBackfillOutput) SetResult(v int64) *LaunchBackfillOutput {
 	s.Result = &v
+	return s
+}
+
+type LookBackEngineQueueForLaunchBackfillInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EngineId *int64 `type:"int64" json:",omitempty"`
+
+	Queue *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s LookBackEngineQueueForLaunchBackfillInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s LookBackEngineQueueForLaunchBackfillInput) GoString() string {
+	return s.String()
+}
+
+// SetEngineId sets the EngineId field's value.
+func (s *LookBackEngineQueueForLaunchBackfillInput) SetEngineId(v int64) *LookBackEngineQueueForLaunchBackfillInput {
+	s.EngineId = &v
+	return s
+}
+
+// SetQueue sets the Queue field's value.
+func (s *LookBackEngineQueueForLaunchBackfillInput) SetQueue(v string) *LookBackEngineQueueForLaunchBackfillInput {
+	s.Queue = &v
 	return s
 }
 

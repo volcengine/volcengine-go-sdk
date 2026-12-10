@@ -22,13 +22,13 @@ const opUnpauseDeploymentCommon = "UnpauseDeployment"
 // See UnpauseDeploymentCommon for more information on using the UnpauseDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the UnpauseDeploymentCommonRequest method.
-//    req, resp := client.UnpauseDeploymentCommonRequest(params)
+//	// Example sending a request using the UnpauseDeploymentCommonRequest method.
+//	req, resp := client.UnpauseDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UnpauseDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUnpauseDeploymentCommon,
@@ -89,13 +89,13 @@ const opUnpauseDeployment = "UnpauseDeployment"
 // See UnpauseDeployment for more information on using the UnpauseDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the UnpauseDeploymentRequest method.
-//    req, resp := client.UnpauseDeploymentRequest(params)
+//	// Example sending a request using the UnpauseDeploymentRequest method.
+//	req, resp := client.UnpauseDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UnpauseDeploymentRequest(input *UnpauseDeploymentInput) (req *request.Request, output *UnpauseDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opUnpauseDeployment,

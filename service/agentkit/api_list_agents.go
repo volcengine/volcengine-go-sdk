@@ -22,13 +22,13 @@ const opListAgentsCommon = "ListAgents"
 // See ListAgentsCommon for more information on using the ListAgentsCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListAgentsCommonRequest method.
-//    req, resp := client.ListAgentsCommonRequest(params)
+//	// Example sending a request using the ListAgentsCommonRequest method.
+//	req, resp := client.ListAgentsCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListAgentsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListAgentsCommon,
@@ -89,13 +89,13 @@ const opListAgents = "ListAgents"
 // See ListAgents for more information on using the ListAgents
 // API call, and error handling.
 //
-//    // Example sending a request using the ListAgentsRequest method.
-//    req, resp := client.ListAgentsRequest(params)
+//	// Example sending a request using the ListAgentsRequest method.
+//	req, resp := client.ListAgentsRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListAgentsRequest(input *ListAgentsInput) (req *request.Request, output *ListAgentsOutput) {
 	op := &request.Operation{
 		Name:       opListAgents,

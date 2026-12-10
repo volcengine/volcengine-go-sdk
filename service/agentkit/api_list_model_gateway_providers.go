@@ -486,7 +486,7 @@ type ListModelGatewayProvidersInput struct {
 
 	ProviderName *string `type:"string" json:",omitempty"`
 
-	TagFilters []*string `type:"list"`
+	TagFilters []*TagFilterForListModelGatewayProvidersInput `type:"list"`
 }
 
 // String returns the string representation
@@ -524,7 +524,7 @@ func (s *ListModelGatewayProvidersInput) SetProviderName(v string) *ListModelGat
 }
 
 // SetTagFilters sets the TagFilters field's value.
-func (s *ListModelGatewayProvidersInput) SetTagFilters(v []*string) *ListModelGatewayProvidersInput {
+func (s *ListModelGatewayProvidersInput) SetTagFilters(v []*TagFilterForListModelGatewayProvidersInput) *ListModelGatewayProvidersInput {
 	s.TagFilters = v
 	return s
 }
@@ -676,6 +676,8 @@ type NetworkSpecForListModelGatewayProvidersOutput struct {
 
 	EgressConfig *EgressConfigForListModelGatewayProvidersOutput `type:"structure" json:",omitempty"`
 
+	ProxyConfig *ProxyConfigForListModelGatewayProvidersOutput `type:"structure" json:",omitempty"`
+
 	Type *string `type:"string" json:",omitempty"`
 }
 
@@ -692,6 +694,12 @@ func (s NetworkSpecForListModelGatewayProvidersOutput) GoString() string {
 // SetEgressConfig sets the EgressConfig field's value.
 func (s *NetworkSpecForListModelGatewayProvidersOutput) SetEgressConfig(v *EgressConfigForListModelGatewayProvidersOutput) *NetworkSpecForListModelGatewayProvidersOutput {
 	s.EgressConfig = v
+	return s
+}
+
+// SetProxyConfig sets the ProxyConfig field's value.
+func (s *NetworkSpecForListModelGatewayProvidersOutput) SetProxyConfig(v *ProxyConfigForListModelGatewayProvidersOutput) *NetworkSpecForListModelGatewayProvidersOutput {
+	s.ProxyConfig = v
 	return s
 }
 
@@ -912,8 +920,6 @@ func (s *PeakRuleForListModelGatewayProvidersOutput) SetWeekdays(v []*int32) *Pe
 type PeriodForListModelGatewayProvidersOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CustomPeriod *int64 `type:"int64" json:",omitempty"`
-
 	PeriodType *string `type:"string" json:",omitempty"`
 }
 
@@ -925,12 +931,6 @@ func (s PeriodForListModelGatewayProvidersOutput) String() string {
 // GoString returns the string representation
 func (s PeriodForListModelGatewayProvidersOutput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForListModelGatewayProvidersOutput) SetCustomPeriod(v int64) *PeriodForListModelGatewayProvidersOutput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -970,7 +970,7 @@ type ProviderForListModelGatewayProvidersOutput struct {
 
 	ProviderType *string `type:"string" json:",omitempty"`
 
-	Tags []*string `type:"list"`
+	Tags []*TagForListModelGatewayProvidersOutput `type:"list"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
 }
@@ -1070,7 +1070,7 @@ func (s *ProviderForListModelGatewayProvidersOutput) SetProviderType(v string) *
 }
 
 // SetTags sets the Tags field's value.
-func (s *ProviderForListModelGatewayProvidersOutput) SetTags(v []*string) *ProviderForListModelGatewayProvidersOutput {
+func (s *ProviderForListModelGatewayProvidersOutput) SetTags(v []*TagForListModelGatewayProvidersOutput) *ProviderForListModelGatewayProvidersOutput {
 	s.Tags = v
 	return s
 }
@@ -1170,6 +1170,44 @@ func (s *ProviderSpecForListModelGatewayProvidersOutput) SetBaseUrl(v string) *P
 // SetNetworkSpec sets the NetworkSpec field's value.
 func (s *ProviderSpecForListModelGatewayProvidersOutput) SetNetworkSpec(v *NetworkSpecForListModelGatewayProvidersOutput) *ProviderSpecForListModelGatewayProvidersOutput {
 	s.NetworkSpec = v
+	return s
+}
+
+type ProxyConfigForListModelGatewayProvidersOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Endpoint *string `type:"string" json:",omitempty"`
+
+	Password *string `type:"string" json:",omitempty"`
+
+	Username *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ProxyConfigForListModelGatewayProvidersOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ProxyConfigForListModelGatewayProvidersOutput) GoString() string {
+	return s.String()
+}
+
+// SetEndpoint sets the Endpoint field's value.
+func (s *ProxyConfigForListModelGatewayProvidersOutput) SetEndpoint(v string) *ProxyConfigForListModelGatewayProvidersOutput {
+	s.Endpoint = &v
+	return s
+}
+
+// SetPassword sets the Password field's value.
+func (s *ProxyConfigForListModelGatewayProvidersOutput) SetPassword(v string) *ProxyConfigForListModelGatewayProvidersOutput {
+	s.Password = &v
+	return s
+}
+
+// SetUsername sets the Username field's value.
+func (s *ProxyConfigForListModelGatewayProvidersOutput) SetUsername(v string) *ProxyConfigForListModelGatewayProvidersOutput {
+	s.Username = &v
 	return s
 }
 
@@ -1275,6 +1313,66 @@ func (s *RuleForListModelGatewayProvidersOutput) SetType(v string) *RuleForListM
 
 // SetValue sets the Value field's value.
 func (s *RuleForListModelGatewayProvidersOutput) SetValue(v int64) *RuleForListModelGatewayProvidersOutput {
+	s.Value = &v
+	return s
+}
+
+type TagFilterForListModelGatewayProvidersInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Values []*string `type:"list"`
+}
+
+// String returns the string representation
+func (s TagFilterForListModelGatewayProvidersInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagFilterForListModelGatewayProvidersInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagFilterForListModelGatewayProvidersInput) SetKey(v string) *TagFilterForListModelGatewayProvidersInput {
+	s.Key = &v
+	return s
+}
+
+// SetValues sets the Values field's value.
+func (s *TagFilterForListModelGatewayProvidersInput) SetValues(v []*string) *TagFilterForListModelGatewayProvidersInput {
+	s.Values = v
+	return s
+}
+
+type TagForListModelGatewayProvidersOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForListModelGatewayProvidersOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForListModelGatewayProvidersOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForListModelGatewayProvidersOutput) SetKey(v string) *TagForListModelGatewayProvidersOutput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForListModelGatewayProvidersOutput) SetValue(v string) *TagForListModelGatewayProvidersOutput {
 	s.Value = &v
 	return s
 }

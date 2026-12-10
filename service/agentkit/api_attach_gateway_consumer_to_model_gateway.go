@@ -203,7 +203,7 @@ type AttachGatewayConsumerToModelGatewayInput struct {
 
 	RateLimitConfig *RateLimitConfigForAttachGatewayConsumerToModelGatewayInput `type:"structure" json:",omitempty"`
 
-	Tags []*string `type:"list"`
+	Tags []*TagForAttachGatewayConsumerToModelGatewayInput `type:"list"`
 
 	UsageLimitConfig *UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput `type:"structure" json:",omitempty"`
 }
@@ -268,7 +268,7 @@ func (s *AttachGatewayConsumerToModelGatewayInput) SetRateLimitConfig(v *RateLim
 }
 
 // SetTags sets the Tags field's value.
-func (s *AttachGatewayConsumerToModelGatewayInput) SetTags(v []*string) *AttachGatewayConsumerToModelGatewayInput {
+func (s *AttachGatewayConsumerToModelGatewayInput) SetTags(v []*TagForAttachGatewayConsumerToModelGatewayInput) *AttachGatewayConsumerToModelGatewayInput {
 	s.Tags = v
 	return s
 }
@@ -401,10 +401,76 @@ func (s *ConsumerSourceForAttachGatewayConsumerToModelGatewayInput) SetType(v st
 	return s
 }
 
-type PeriodForAttachGatewayConsumerToModelGatewayInput struct {
+type ConvertPeriodForAttachGatewayConsumerToModelGatewayInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	CustomPeriod *int64 `type:"int64" json:",omitempty"`
+
+	PeriodType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertPeriodForAttachGatewayConsumerToModelGatewayInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertPeriodForAttachGatewayConsumerToModelGatewayInput) GoString() string {
+	return s.String()
+}
+
+// SetCustomPeriod sets the CustomPeriod field's value.
+func (s *ConvertPeriodForAttachGatewayConsumerToModelGatewayInput) SetCustomPeriod(v int64) *ConvertPeriodForAttachGatewayConsumerToModelGatewayInput {
+	s.CustomPeriod = &v
+	return s
+}
+
+// SetPeriodType sets the PeriodType field's value.
+func (s *ConvertPeriodForAttachGatewayConsumerToModelGatewayInput) SetPeriodType(v string) *ConvertPeriodForAttachGatewayConsumerToModelGatewayInput {
+	s.PeriodType = &v
+	return s
+}
+
+type ConvertRuleForAttachGatewayConsumerToModelGatewayInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Period *ConvertPeriodForAttachGatewayConsumerToModelGatewayInput `type:"structure" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *int64 `type:"int64" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertRuleForAttachGatewayConsumerToModelGatewayInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertRuleForAttachGatewayConsumerToModelGatewayInput) GoString() string {
+	return s.String()
+}
+
+// SetPeriod sets the Period field's value.
+func (s *ConvertRuleForAttachGatewayConsumerToModelGatewayInput) SetPeriod(v *ConvertPeriodForAttachGatewayConsumerToModelGatewayInput) *ConvertRuleForAttachGatewayConsumerToModelGatewayInput {
+	s.Period = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *ConvertRuleForAttachGatewayConsumerToModelGatewayInput) SetType(v string) *ConvertRuleForAttachGatewayConsumerToModelGatewayInput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *ConvertRuleForAttachGatewayConsumerToModelGatewayInput) SetValue(v int64) *ConvertRuleForAttachGatewayConsumerToModelGatewayInput {
+	s.Value = &v
+	return s
+}
+
+type PeriodForAttachGatewayConsumerToModelGatewayInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
 
 	PeriodType *string `type:"string" json:",omitempty"`
 }
@@ -417,12 +483,6 @@ func (s PeriodForAttachGatewayConsumerToModelGatewayInput) String() string {
 // GoString returns the string representation
 func (s PeriodForAttachGatewayConsumerToModelGatewayInput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForAttachGatewayConsumerToModelGatewayInput) SetCustomPeriod(v int64) *PeriodForAttachGatewayConsumerToModelGatewayInput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -537,12 +597,42 @@ func (s *RuleForAttachGatewayConsumerToModelGatewayInput) SetValue(v int64) *Rul
 	return s
 }
 
+type TagForAttachGatewayConsumerToModelGatewayInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForAttachGatewayConsumerToModelGatewayInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForAttachGatewayConsumerToModelGatewayInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForAttachGatewayConsumerToModelGatewayInput) SetKey(v string) *TagForAttachGatewayConsumerToModelGatewayInput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForAttachGatewayConsumerToModelGatewayInput) SetValue(v string) *TagForAttachGatewayConsumerToModelGatewayInput {
+	s.Value = &v
+	return s
+}
+
 type UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
-	Rules []*RuleForAttachGatewayConsumerToModelGatewayInput `type:"list"`
+	Rules []*ConvertRuleForAttachGatewayConsumerToModelGatewayInput `type:"list"`
 }
 
 // String returns the string representation
@@ -562,7 +652,7 @@ func (s *UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput) SetEnable(
 }
 
 // SetRules sets the Rules field's value.
-func (s *UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput) SetRules(v []*RuleForAttachGatewayConsumerToModelGatewayInput) *UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput {
+func (s *UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput) SetRules(v []*ConvertRuleForAttachGatewayConsumerToModelGatewayInput) *UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput {
 	s.Rules = v
 	return s
 }

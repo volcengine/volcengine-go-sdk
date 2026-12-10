@@ -144,6 +144,8 @@ type ModifyRouteTableAttributesInput struct {
 
 	Description *string `min:"1" max:"255" type:"string"`
 
+	EnablePropagation *bool `type:"boolean"`
+
 	// RouteTableId is a required field
 	RouteTableId *string `type:"string" required:"true"`
 
@@ -188,6 +190,12 @@ func (s *ModifyRouteTableAttributesInput) Validate() error {
 // SetDescription sets the Description field's value.
 func (s *ModifyRouteTableAttributesInput) SetDescription(v string) *ModifyRouteTableAttributesInput {
 	s.Description = &v
+	return s
+}
+
+// SetEnablePropagation sets the EnablePropagation field's value.
+func (s *ModifyRouteTableAttributesInput) SetEnablePropagation(v bool) *ModifyRouteTableAttributesInput {
+	s.EnablePropagation = &v
 	return s
 }
 

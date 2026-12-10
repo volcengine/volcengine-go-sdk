@@ -358,6 +358,8 @@ type PermissionForDescribeSecurityGroupAttributesOutput struct {
 
 	PortEnd *int64 `type:"integer"`
 
+	PortRangeList *PortRangeListForDescribeSecurityGroupAttributesOutput `type:"structure"`
+
 	PortStart *int64 `type:"integer"`
 
 	PrefixListCidrs []*string `type:"list"`
@@ -421,6 +423,12 @@ func (s *PermissionForDescribeSecurityGroupAttributesOutput) SetPortEnd(v int64)
 	return s
 }
 
+// SetPortRangeList sets the PortRangeList field's value.
+func (s *PermissionForDescribeSecurityGroupAttributesOutput) SetPortRangeList(v *PortRangeListForDescribeSecurityGroupAttributesOutput) *PermissionForDescribeSecurityGroupAttributesOutput {
+	s.PortRangeList = v
+	return s
+}
+
 // SetPortStart sets the PortStart field's value.
 func (s *PermissionForDescribeSecurityGroupAttributesOutput) SetPortStart(v int64) *PermissionForDescribeSecurityGroupAttributesOutput {
 	s.PortStart = &v
@@ -466,6 +474,98 @@ func (s *PermissionForDescribeSecurityGroupAttributesOutput) SetSourceGroupId(v 
 // SetUpdateTime sets the UpdateTime field's value.
 func (s *PermissionForDescribeSecurityGroupAttributesOutput) SetUpdateTime(v string) *PermissionForDescribeSecurityGroupAttributesOutput {
 	s.UpdateTime = &v
+	return s
+}
+
+type PortRangeListEntryForDescribeSecurityGroupAttributesOutput struct {
+	_ struct{} `type:"structure"`
+
+	Description *string `type:"string"`
+
+	PortEnd *int64 `type:"integer"`
+
+	PortStart *int64 `type:"integer"`
+}
+
+// String returns the string representation
+func (s PortRangeListEntryForDescribeSecurityGroupAttributesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PortRangeListEntryForDescribeSecurityGroupAttributesOutput) GoString() string {
+	return s.String()
+}
+
+// SetDescription sets the Description field's value.
+func (s *PortRangeListEntryForDescribeSecurityGroupAttributesOutput) SetDescription(v string) *PortRangeListEntryForDescribeSecurityGroupAttributesOutput {
+	s.Description = &v
+	return s
+}
+
+// SetPortEnd sets the PortEnd field's value.
+func (s *PortRangeListEntryForDescribeSecurityGroupAttributesOutput) SetPortEnd(v int64) *PortRangeListEntryForDescribeSecurityGroupAttributesOutput {
+	s.PortEnd = &v
+	return s
+}
+
+// SetPortStart sets the PortStart field's value.
+func (s *PortRangeListEntryForDescribeSecurityGroupAttributesOutput) SetPortStart(v int64) *PortRangeListEntryForDescribeSecurityGroupAttributesOutput {
+	s.PortStart = &v
+	return s
+}
+
+type PortRangeListForDescribeSecurityGroupAttributesOutput struct {
+	_ struct{} `type:"structure"`
+
+	Description *string `type:"string"`
+
+	MaxEntries *int64 `type:"integer"`
+
+	PortRangeListEntries []*PortRangeListEntryForDescribeSecurityGroupAttributesOutput `type:"list"`
+
+	PortRangeListId *string `type:"string"`
+
+	PortRangeListName *string `type:"string"`
+}
+
+// String returns the string representation
+func (s PortRangeListForDescribeSecurityGroupAttributesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PortRangeListForDescribeSecurityGroupAttributesOutput) GoString() string {
+	return s.String()
+}
+
+// SetDescription sets the Description field's value.
+func (s *PortRangeListForDescribeSecurityGroupAttributesOutput) SetDescription(v string) *PortRangeListForDescribeSecurityGroupAttributesOutput {
+	s.Description = &v
+	return s
+}
+
+// SetMaxEntries sets the MaxEntries field's value.
+func (s *PortRangeListForDescribeSecurityGroupAttributesOutput) SetMaxEntries(v int64) *PortRangeListForDescribeSecurityGroupAttributesOutput {
+	s.MaxEntries = &v
+	return s
+}
+
+// SetPortRangeListEntries sets the PortRangeListEntries field's value.
+func (s *PortRangeListForDescribeSecurityGroupAttributesOutput) SetPortRangeListEntries(v []*PortRangeListEntryForDescribeSecurityGroupAttributesOutput) *PortRangeListForDescribeSecurityGroupAttributesOutput {
+	s.PortRangeListEntries = v
+	return s
+}
+
+// SetPortRangeListId sets the PortRangeListId field's value.
+func (s *PortRangeListForDescribeSecurityGroupAttributesOutput) SetPortRangeListId(v string) *PortRangeListForDescribeSecurityGroupAttributesOutput {
+	s.PortRangeListId = &v
+	return s
+}
+
+// SetPortRangeListName sets the PortRangeListName field's value.
+func (s *PortRangeListForDescribeSecurityGroupAttributesOutput) SetPortRangeListName(v string) *PortRangeListForDescribeSecurityGroupAttributesOutput {
+	s.PortRangeListName = &v
 	return s
 }
 

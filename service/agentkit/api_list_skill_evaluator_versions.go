@@ -22,13 +22,13 @@ const opListSkillEvaluatorVersionsCommon = "ListSkillEvaluatorVersions"
 // See ListSkillEvaluatorVersionsCommon for more information on using the ListSkillEvaluatorVersionsCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListSkillEvaluatorVersionsCommonRequest method.
-//    req, resp := client.ListSkillEvaluatorVersionsCommonRequest(params)
+//	// Example sending a request using the ListSkillEvaluatorVersionsCommonRequest method.
+//	req, resp := client.ListSkillEvaluatorVersionsCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListSkillEvaluatorVersionsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListSkillEvaluatorVersionsCommon,
@@ -89,13 +89,13 @@ const opListSkillEvaluatorVersions = "ListSkillEvaluatorVersions"
 // See ListSkillEvaluatorVersions for more information on using the ListSkillEvaluatorVersions
 // API call, and error handling.
 //
-//    // Example sending a request using the ListSkillEvaluatorVersionsRequest method.
-//    req, resp := client.ListSkillEvaluatorVersionsRequest(params)
+//	// Example sending a request using the ListSkillEvaluatorVersionsRequest method.
+//	req, resp := client.ListSkillEvaluatorVersionsRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListSkillEvaluatorVersionsRequest(input *ListSkillEvaluatorVersionsInput) (req *request.Request, output *ListSkillEvaluatorVersionsOutput) {
 	op := &request.Operation{
 		Name:       opListSkillEvaluatorVersions,

@@ -202,14 +202,14 @@ func (s CreateAgentInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
-func (s CreateAgentInput) MarshalJSON() ([]byte, error) {
-	type plain CreateAgentInput
-	return marshalInputLists(plain(s))
-}
-
 // GoString returns the string representation
 func (s CreateAgentInput) GoString() string {
 	return s.String()
+}
+
+func (s CreateAgentInput) MarshalJSON() ([]byte, error) {
+	type plain CreateAgentInput
+	return marshalInputLists(plain(s))
 }
 
 // Validate inspects the fields of the type to determine if they are valid.

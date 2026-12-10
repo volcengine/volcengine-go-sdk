@@ -22,13 +22,13 @@ const opArchiveAgentCommon = "ArchiveAgent"
 // See ArchiveAgentCommon for more information on using the ArchiveAgentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveAgentCommonRequest method.
-//    req, resp := client.ArchiveAgentCommonRequest(params)
+//	// Example sending a request using the ArchiveAgentCommonRequest method.
+//	req, resp := client.ArchiveAgentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveAgentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opArchiveAgentCommon,
@@ -89,13 +89,13 @@ const opArchiveAgent = "ArchiveAgent"
 // See ArchiveAgent for more information on using the ArchiveAgent
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveAgentRequest method.
-//    req, resp := client.ArchiveAgentRequest(params)
+//	// Example sending a request using the ArchiveAgentRequest method.
+//	req, resp := client.ArchiveAgentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveAgentRequest(input *ArchiveAgentInput) (req *request.Request, output *ArchiveAgentOutput) {
 	op := &request.Operation{
 		Name:       opArchiveAgent,

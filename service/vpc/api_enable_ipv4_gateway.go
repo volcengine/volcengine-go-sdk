@@ -188,6 +188,8 @@ type EnableIpv4GatewayOutput struct {
 
 	Metadata *response.ResponseMetadata
 
+	AsyncTaskId *string `type:"string"`
+
 	RequestId *string `type:"string"`
 }
 
@@ -199,6 +201,12 @@ func (s EnableIpv4GatewayOutput) String() string {
 // GoString returns the string representation
 func (s EnableIpv4GatewayOutput) GoString() string {
 	return s.String()
+}
+
+// SetAsyncTaskId sets the AsyncTaskId field's value.
+func (s *EnableIpv4GatewayOutput) SetAsyncTaskId(v string) *EnableIpv4GatewayOutput {
+	s.AsyncTaskId = &v
+	return s
 }
 
 // SetRequestId sets the RequestId field's value.

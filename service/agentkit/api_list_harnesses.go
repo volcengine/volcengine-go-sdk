@@ -22,13 +22,13 @@ const opListHarnessesCommon = "ListHarnesses"
 // See ListHarnessesCommon for more information on using the ListHarnessesCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListHarnessesCommonRequest method.
-//    req, resp := client.ListHarnessesCommonRequest(params)
+//	// Example sending a request using the ListHarnessesCommonRequest method.
+//	req, resp := client.ListHarnessesCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListHarnessesCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListHarnessesCommon,
@@ -89,13 +89,13 @@ const opListHarnesses = "ListHarnesses"
 // See ListHarnesses for more information on using the ListHarnesses
 // API call, and error handling.
 //
-//    // Example sending a request using the ListHarnessesRequest method.
-//    req, resp := client.ListHarnessesRequest(params)
+//	// Example sending a request using the ListHarnessesRequest method.
+//	req, resp := client.ListHarnessesRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListHarnessesRequest(input *ListHarnessesInput) (req *request.Request, output *ListHarnessesOutput) {
 	op := &request.Operation{
 		Name:       opListHarnesses,
