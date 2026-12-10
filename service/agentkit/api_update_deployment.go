@@ -22,13 +22,13 @@ const opUpdateDeploymentCommon = "UpdateDeployment"
 // See UpdateDeploymentCommon for more information on using the UpdateDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateDeploymentCommonRequest method.
-//    req, resp := client.UpdateDeploymentCommonRequest(params)
+//	// Example sending a request using the UpdateDeploymentCommonRequest method.
+//	req, resp := client.UpdateDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateDeploymentCommon,
@@ -89,13 +89,13 @@ const opUpdateDeployment = "UpdateDeployment"
 // See UpdateDeployment for more information on using the UpdateDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateDeploymentRequest method.
-//    req, resp := client.UpdateDeploymentRequest(params)
+//	// Example sending a request using the UpdateDeploymentRequest method.
+//	req, resp := client.UpdateDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateDeploymentRequest(input *UpdateDeploymentInput) (req *request.Request, output *UpdateDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opUpdateDeployment,

@@ -270,7 +270,7 @@ type CreateModelGatewayProviderInput struct {
 	// ProviderType is a required field
 	ProviderType *string `type:"string" json:",omitempty" required:"true"`
 
-	Tags []*string `type:"list"`
+	Tags []*TagForCreateModelGatewayProviderInput `type:"list"`
 }
 
 // String returns the string representation
@@ -372,7 +372,7 @@ func (s *CreateModelGatewayProviderInput) SetProviderType(v string) *CreateModel
 }
 
 // SetTags sets the Tags field's value.
-func (s *CreateModelGatewayProviderInput) SetTags(v []*string) *CreateModelGatewayProviderInput {
+func (s *CreateModelGatewayProviderInput) SetTags(v []*TagForCreateModelGatewayProviderInput) *CreateModelGatewayProviderInput {
 	s.Tags = v
 	return s
 }
@@ -704,6 +704,8 @@ type NetworkSpecForCreateModelGatewayProviderInput struct {
 
 	EgressConfig *EgressConfigForCreateModelGatewayProviderInput `type:"structure" json:",omitempty"`
 
+	ProxyConfig *ProxyConfigForCreateModelGatewayProviderInput `type:"structure" json:",omitempty"`
+
 	Type *string `type:"string" json:",omitempty"`
 }
 
@@ -720,6 +722,12 @@ func (s NetworkSpecForCreateModelGatewayProviderInput) GoString() string {
 // SetEgressConfig sets the EgressConfig field's value.
 func (s *NetworkSpecForCreateModelGatewayProviderInput) SetEgressConfig(v *EgressConfigForCreateModelGatewayProviderInput) *NetworkSpecForCreateModelGatewayProviderInput {
 	s.EgressConfig = v
+	return s
+}
+
+// SetProxyConfig sets the ProxyConfig field's value.
+func (s *NetworkSpecForCreateModelGatewayProviderInput) SetProxyConfig(v *ProxyConfigForCreateModelGatewayProviderInput) *NetworkSpecForCreateModelGatewayProviderInput {
+	s.ProxyConfig = v
 	return s
 }
 
@@ -940,8 +948,6 @@ func (s *PeakRuleForCreateModelGatewayProviderInput) SetWeekdays(v []*int32) *Pe
 type PeriodForCreateModelGatewayProviderInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CustomPeriod *int64 `type:"int64" json:",omitempty"`
-
 	PeriodType *string `type:"string" json:",omitempty"`
 }
 
@@ -953,12 +959,6 @@ func (s PeriodForCreateModelGatewayProviderInput) String() string {
 // GoString returns the string representation
 func (s PeriodForCreateModelGatewayProviderInput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForCreateModelGatewayProviderInput) SetCustomPeriod(v int64) *PeriodForCreateModelGatewayProviderInput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -1032,6 +1032,44 @@ func (s *ProviderSpecForCreateModelGatewayProviderInput) SetBaseUrl(v string) *P
 // SetNetworkSpec sets the NetworkSpec field's value.
 func (s *ProviderSpecForCreateModelGatewayProviderInput) SetNetworkSpec(v *NetworkSpecForCreateModelGatewayProviderInput) *ProviderSpecForCreateModelGatewayProviderInput {
 	s.NetworkSpec = v
+	return s
+}
+
+type ProxyConfigForCreateModelGatewayProviderInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Endpoint *string `type:"string" json:",omitempty"`
+
+	Password *string `type:"string" json:",omitempty"`
+
+	Username *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ProxyConfigForCreateModelGatewayProviderInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ProxyConfigForCreateModelGatewayProviderInput) GoString() string {
+	return s.String()
+}
+
+// SetEndpoint sets the Endpoint field's value.
+func (s *ProxyConfigForCreateModelGatewayProviderInput) SetEndpoint(v string) *ProxyConfigForCreateModelGatewayProviderInput {
+	s.Endpoint = &v
+	return s
+}
+
+// SetPassword sets the Password field's value.
+func (s *ProxyConfigForCreateModelGatewayProviderInput) SetPassword(v string) *ProxyConfigForCreateModelGatewayProviderInput {
+	s.Password = &v
+	return s
+}
+
+// SetUsername sets the Username field's value.
+func (s *ProxyConfigForCreateModelGatewayProviderInput) SetUsername(v string) *ProxyConfigForCreateModelGatewayProviderInput {
+	s.Username = &v
 	return s
 }
 
@@ -1137,6 +1175,36 @@ func (s *RuleForCreateModelGatewayProviderInput) SetType(v string) *RuleForCreat
 
 // SetValue sets the Value field's value.
 func (s *RuleForCreateModelGatewayProviderInput) SetValue(v int64) *RuleForCreateModelGatewayProviderInput {
+	s.Value = &v
+	return s
+}
+
+type TagForCreateModelGatewayProviderInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForCreateModelGatewayProviderInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForCreateModelGatewayProviderInput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForCreateModelGatewayProviderInput) SetKey(v string) *TagForCreateModelGatewayProviderInput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForCreateModelGatewayProviderInput) SetValue(v string) *TagForCreateModelGatewayProviderInput {
 	s.Value = &v
 	return s
 }

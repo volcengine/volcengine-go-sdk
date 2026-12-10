@@ -22,13 +22,13 @@ const opGetHarnessCommon = "GetHarness"
 // See GetHarnessCommon for more information on using the GetHarnessCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GetHarnessCommonRequest method.
-//    req, resp := client.GetHarnessCommonRequest(params)
+//	// Example sending a request using the GetHarnessCommonRequest method.
+//	req, resp := client.GetHarnessCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetHarnessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetHarnessCommon,
@@ -89,13 +89,13 @@ const opGetHarness = "GetHarness"
 // See GetHarness for more information on using the GetHarness
 // API call, and error handling.
 //
-//    // Example sending a request using the GetHarnessRequest method.
-//    req, resp := client.GetHarnessRequest(params)
+//	// Example sending a request using the GetHarnessRequest method.
+//	req, resp := client.GetHarnessRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetHarnessRequest(input *GetHarnessInput) (req *request.Request, output *GetHarnessOutput) {
 	op := &request.Operation{
 		Name:       opGetHarness,

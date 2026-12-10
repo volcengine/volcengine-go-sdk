@@ -22,13 +22,13 @@ const opUpdateMemoryStoreCommon = "UpdateMemoryStore"
 // See UpdateMemoryStoreCommon for more information on using the UpdateMemoryStoreCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateMemoryStoreCommonRequest method.
-//    req, resp := client.UpdateMemoryStoreCommonRequest(params)
+//	// Example sending a request using the UpdateMemoryStoreCommonRequest method.
+//	req, resp := client.UpdateMemoryStoreCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateMemoryStoreCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateMemoryStoreCommon,
@@ -89,13 +89,13 @@ const opUpdateMemoryStore = "UpdateMemoryStore"
 // See UpdateMemoryStore for more information on using the UpdateMemoryStore
 // API call, and error handling.
 //
-//    // Example sending a request using the UpdateMemoryStoreRequest method.
-//    req, resp := client.UpdateMemoryStoreRequest(params)
+//	// Example sending a request using the UpdateMemoryStoreRequest method.
+//	req, resp := client.UpdateMemoryStoreRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) UpdateMemoryStoreRequest(input *UpdateMemoryStoreInput) (req *request.Request, output *UpdateMemoryStoreOutput) {
 	op := &request.Operation{
 		Name:       opUpdateMemoryStore,

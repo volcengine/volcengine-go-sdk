@@ -141,6 +141,66 @@ func (c *AGENTKIT) CreateSessionWithContext(ctx volcengine.Context, input *Creat
 	return out, req.Send()
 }
 
+type AllowEgressAccessForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	Value *bool `type:"boolean"`
+}
+
+// String returns the string representation
+func (s AllowEgressAccessForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AllowEgressAccessForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetValue sets the Value field's value.
+func (s *AllowEgressAccessForCreateSessionInput) SetValue(v bool) *AllowEgressAccessForCreateSessionInput {
+	s.Value = &v
+	return s
+}
+
+type AllowPortForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	EndPort *int32 `type:"int32"`
+
+	Port *int32 `type:"int32"`
+
+	Protocol *string `type:"string"`
+}
+
+// String returns the string representation
+func (s AllowPortForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AllowPortForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetEndPort sets the EndPort field's value.
+func (s *AllowPortForCreateSessionInput) SetEndPort(v int32) *AllowPortForCreateSessionInput {
+	s.EndPort = &v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *AllowPortForCreateSessionInput) SetPort(v int32) *AllowPortForCreateSessionInput {
+	s.Port = &v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *AllowPortForCreateSessionInput) SetProtocol(v string) *AllowPortForCreateSessionInput {
+	s.Protocol = &v
+	return s
+}
+
 type CreateSessionInput struct {
 	_ struct{} `type:"structure"`
 
@@ -151,6 +211,8 @@ type CreateSessionInput struct {
 	ImageInfo *ImageInfoForCreateSessionInput `type:"structure"`
 
 	Metadata []*MetadataForCreateSessionInput `type:"list"`
+
+	NetworkRules *NetworkRulesForCreateSessionInput `type:"structure"`
 
 	// ToolId is a required field
 	ToolId *string `type:"string" required:"true"`
@@ -239,6 +301,12 @@ func (s *CreateSessionInput) SetMetadata(v []*MetadataForCreateSessionInput) *Cr
 	return s
 }
 
+// SetNetworkRules sets the NetworkRules field's value.
+func (s *CreateSessionInput) SetNetworkRules(v *NetworkRulesForCreateSessionInput) *CreateSessionInput {
+	s.NetworkRules = v
+	return s
+}
+
 // SetToolId sets the ToolId field's value.
 func (s *CreateSessionInput) SetToolId(v string) *CreateSessionInput {
 	s.ToolId = &v
@@ -317,6 +385,44 @@ func (s *CreateSessionOutput) SetUserSessionId(v string) *CreateSessionOutput {
 	return s
 }
 
+type DenyPortForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	EndPort *int32 `type:"int32"`
+
+	Port *int32 `type:"int32"`
+
+	Protocol *string `type:"string"`
+}
+
+// String returns the string representation
+func (s DenyPortForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DenyPortForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetEndPort sets the EndPort field's value.
+func (s *DenyPortForCreateSessionInput) SetEndPort(v int32) *DenyPortForCreateSessionInput {
+	s.EndPort = &v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *DenyPortForCreateSessionInput) SetPort(v int32) *DenyPortForCreateSessionInput {
+	s.Port = &v
+	return s
+}
+
+// SetProtocol sets the Protocol field's value.
+func (s *DenyPortForCreateSessionInput) SetProtocol(v string) *DenyPortForCreateSessionInput {
+	s.Protocol = &v
+	return s
+}
+
 type EfsMountConfigForCreateSessionInput struct {
 	_ struct{} `type:"structure"`
 
@@ -352,6 +458,142 @@ func (s *EfsMountConfigForCreateSessionInput) SetLocalMountPath(v string) *EfsMo
 // SetReadOnly sets the ReadOnly field's value.
 func (s *EfsMountConfigForCreateSessionInput) SetReadOnly(v bool) *EfsMountConfigForCreateSessionInput {
 	s.ReadOnly = &v
+	return s
+}
+
+type EgressDomainRulesForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	Allow []*string `type:"list"`
+
+	Deny []*string `type:"list"`
+
+	Policy *string `type:"string"`
+}
+
+// String returns the string representation
+func (s EgressDomainRulesForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressDomainRulesForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetAllow sets the Allow field's value.
+func (s *EgressDomainRulesForCreateSessionInput) SetAllow(v []*string) *EgressDomainRulesForCreateSessionInput {
+	s.Allow = v
+	return s
+}
+
+// SetDeny sets the Deny field's value.
+func (s *EgressDomainRulesForCreateSessionInput) SetDeny(v []*string) *EgressDomainRulesForCreateSessionInput {
+	s.Deny = v
+	return s
+}
+
+// SetPolicy sets the Policy field's value.
+func (s *EgressDomainRulesForCreateSessionInput) SetPolicy(v string) *EgressDomainRulesForCreateSessionInput {
+	s.Policy = &v
+	return s
+}
+
+type EgressIPRulesAllowForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	Cidrs []*string `type:"list"`
+
+	Ports []*AllowPortForCreateSessionInput `type:"list"`
+}
+
+// String returns the string representation
+func (s EgressIPRulesAllowForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressIPRulesAllowForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetCidrs sets the Cidrs field's value.
+func (s *EgressIPRulesAllowForCreateSessionInput) SetCidrs(v []*string) *EgressIPRulesAllowForCreateSessionInput {
+	s.Cidrs = v
+	return s
+}
+
+// SetPorts sets the Ports field's value.
+func (s *EgressIPRulesAllowForCreateSessionInput) SetPorts(v []*AllowPortForCreateSessionInput) *EgressIPRulesAllowForCreateSessionInput {
+	s.Ports = v
+	return s
+}
+
+type EgressIPRulesDenyForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	Cidrs []*string `type:"list"`
+
+	Ports []*DenyPortForCreateSessionInput `type:"list"`
+}
+
+// String returns the string representation
+func (s EgressIPRulesDenyForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressIPRulesDenyForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetCidrs sets the Cidrs field's value.
+func (s *EgressIPRulesDenyForCreateSessionInput) SetCidrs(v []*string) *EgressIPRulesDenyForCreateSessionInput {
+	s.Cidrs = v
+	return s
+}
+
+// SetPorts sets the Ports field's value.
+func (s *EgressIPRulesDenyForCreateSessionInput) SetPorts(v []*DenyPortForCreateSessionInput) *EgressIPRulesDenyForCreateSessionInput {
+	s.Ports = v
+	return s
+}
+
+type EgressIPRulesForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	Allow []*EgressIPRulesAllowForCreateSessionInput `type:"list"`
+
+	Deny []*EgressIPRulesDenyForCreateSessionInput `type:"list"`
+
+	Policy *string `type:"string"`
+}
+
+// String returns the string representation
+func (s EgressIPRulesForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressIPRulesForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetAllow sets the Allow field's value.
+func (s *EgressIPRulesForCreateSessionInput) SetAllow(v []*EgressIPRulesAllowForCreateSessionInput) *EgressIPRulesForCreateSessionInput {
+	s.Allow = v
+	return s
+}
+
+// SetDeny sets the Deny field's value.
+func (s *EgressIPRulesForCreateSessionInput) SetDeny(v []*EgressIPRulesDenyForCreateSessionInput) *EgressIPRulesForCreateSessionInput {
+	s.Deny = v
+	return s
+}
+
+// SetPolicy sets the Policy field's value.
+func (s *EgressIPRulesForCreateSessionInput) SetPolicy(v string) *EgressIPRulesForCreateSessionInput {
+	s.Policy = &v
 	return s
 }
 
@@ -402,6 +644,44 @@ func (s *EnvForCreateSessionInput) SetKey(v string) *EnvForCreateSessionInput {
 // SetValue sets the Value field's value.
 func (s *EnvForCreateSessionInput) SetValue(v string) *EnvForCreateSessionInput {
 	s.Value = &v
+	return s
+}
+
+type HttpProxyForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	Address *string `type:"string"`
+
+	Headers *string `type:"string"`
+
+	Mode *string `type:"string"`
+}
+
+// String returns the string representation
+func (s HttpProxyForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s HttpProxyForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetAddress sets the Address field's value.
+func (s *HttpProxyForCreateSessionInput) SetAddress(v string) *HttpProxyForCreateSessionInput {
+	s.Address = &v
+	return s
+}
+
+// SetHeaders sets the Headers field's value.
+func (s *HttpProxyForCreateSessionInput) SetHeaders(v string) *HttpProxyForCreateSessionInput {
+	s.Headers = &v
+	return s
+}
+
+// SetMode sets the Mode field's value.
+func (s *HttpProxyForCreateSessionInput) SetMode(v string) *HttpProxyForCreateSessionInput {
+	s.Mode = &v
 	return s
 }
 
@@ -514,6 +794,60 @@ func (s *MetadataForCreateSessionInput) SetType(v string) *MetadataForCreateSess
 // SetValue sets the Value field's value.
 func (s *MetadataForCreateSessionInput) SetValue(v string) *MetadataForCreateSessionInput {
 	s.Value = &v
+	return s
+}
+
+type NetworkRulesForCreateSessionInput struct {
+	_ struct{} `type:"structure"`
+
+	AllowEgressAccess *AllowEgressAccessForCreateSessionInput `type:"structure"`
+
+	EgressDomainRules *EgressDomainRulesForCreateSessionInput `type:"structure"`
+
+	EgressIPRules *EgressIPRulesForCreateSessionInput `type:"structure"`
+
+	HttpProxy *HttpProxyForCreateSessionInput `type:"structure"`
+
+	MaxEgressCps *int32 `type:"int32"`
+}
+
+// String returns the string representation
+func (s NetworkRulesForCreateSessionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkRulesForCreateSessionInput) GoString() string {
+	return s.String()
+}
+
+// SetAllowEgressAccess sets the AllowEgressAccess field's value.
+func (s *NetworkRulesForCreateSessionInput) SetAllowEgressAccess(v *AllowEgressAccessForCreateSessionInput) *NetworkRulesForCreateSessionInput {
+	s.AllowEgressAccess = v
+	return s
+}
+
+// SetEgressDomainRules sets the EgressDomainRules field's value.
+func (s *NetworkRulesForCreateSessionInput) SetEgressDomainRules(v *EgressDomainRulesForCreateSessionInput) *NetworkRulesForCreateSessionInput {
+	s.EgressDomainRules = v
+	return s
+}
+
+// SetEgressIPRules sets the EgressIPRules field's value.
+func (s *NetworkRulesForCreateSessionInput) SetEgressIPRules(v *EgressIPRulesForCreateSessionInput) *NetworkRulesForCreateSessionInput {
+	s.EgressIPRules = v
+	return s
+}
+
+// SetHttpProxy sets the HttpProxy field's value.
+func (s *NetworkRulesForCreateSessionInput) SetHttpProxy(v *HttpProxyForCreateSessionInput) *NetworkRulesForCreateSessionInput {
+	s.HttpProxy = v
+	return s
+}
+
+// SetMaxEgressCps sets the MaxEgressCps field's value.
+func (s *NetworkRulesForCreateSessionInput) SetMaxEgressCps(v int32) *NetworkRulesForCreateSessionInput {
+	s.MaxEgressCps = &v
 	return s
 }
 

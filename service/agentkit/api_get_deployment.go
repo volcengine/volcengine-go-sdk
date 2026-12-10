@@ -22,13 +22,13 @@ const opGetDeploymentCommon = "GetDeployment"
 // See GetDeploymentCommon for more information on using the GetDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GetDeploymentCommonRequest method.
-//    req, resp := client.GetDeploymentCommonRequest(params)
+//	// Example sending a request using the GetDeploymentCommonRequest method.
+//	req, resp := client.GetDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetDeploymentCommon,
@@ -89,13 +89,13 @@ const opGetDeployment = "GetDeployment"
 // See GetDeployment for more information on using the GetDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the GetDeploymentRequest method.
-//    req, resp := client.GetDeploymentRequest(params)
+//	// Example sending a request using the GetDeploymentRequest method.
+//	req, resp := client.GetDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetDeploymentRequest(input *GetDeploymentInput) (req *request.Request, output *GetDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opGetDeployment,

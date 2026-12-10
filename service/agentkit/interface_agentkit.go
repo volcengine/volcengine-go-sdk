@@ -134,6 +134,14 @@ type AGENTKITAPI interface {
 	CallbackSkillInsightOptRunWithContext(volcengine.Context, *CallbackSkillInsightOptRunInput, ...request.Option) (*CallbackSkillInsightOptRunOutput, error)
 	CallbackSkillInsightOptRunRequest(*CallbackSkillInsightOptRunInput) (*request.Request, *CallbackSkillInsightOptRunOutput)
 
+	CheckAuthzAccessCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CheckAuthzAccessCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CheckAuthzAccessCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CheckAuthzAccess(*CheckAuthzAccessInput) (*CheckAuthzAccessOutput, error)
+	CheckAuthzAccessWithContext(volcengine.Context, *CheckAuthzAccessInput, ...request.Option) (*CheckAuthzAccessOutput, error)
+	CheckAuthzAccessRequest(*CheckAuthzAccessInput) (*request.Request, *CheckAuthzAccessOutput)
+
 	ClaimSkillSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ClaimSkillSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ClaimSkillSandboxCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -205,6 +213,14 @@ type AGENTKITAPI interface {
 	CreateE2BAPIKey(*CreateE2BAPIKeyInput) (*CreateE2BAPIKeyOutput, error)
 	CreateE2BAPIKeyWithContext(volcengine.Context, *CreateE2BAPIKeyInput, ...request.Option) (*CreateE2BAPIKeyOutput, error)
 	CreateE2BAPIKeyRequest(*CreateE2BAPIKeyInput) (*request.Request, *CreateE2BAPIKeyOutput)
+
+	CreateEndpointCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateEndpointCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateEndpointCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateEndpoint(*CreateEndpointInput) (*CreateEndpointOutput, error)
+	CreateEndpointWithContext(volcengine.Context, *CreateEndpointInput, ...request.Option) (*CreateEndpointOutput, error)
+	CreateEndpointRequest(*CreateEndpointInput) (*request.Request, *CreateEndpointOutput)
 
 	CreateEnvironmentCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateEnvironmentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -333,6 +349,14 @@ type AGENTKITAPI interface {
 	CreateModelGatewayProvider(*CreateModelGatewayProviderInput) (*CreateModelGatewayProviderOutput, error)
 	CreateModelGatewayProviderWithContext(volcengine.Context, *CreateModelGatewayProviderInput, ...request.Option) (*CreateModelGatewayProviderOutput, error)
 	CreateModelGatewayProviderRequest(*CreateModelGatewayProviderInput) (*request.Request, *CreateModelGatewayProviderOutput)
+
+	CreateOrgServiceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateOrgServiceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateOrgServiceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateOrgService(*CreateOrgServiceInput) (*CreateOrgServiceOutput, error)
+	CreateOrgServiceWithContext(volcengine.Context, *CreateOrgServiceInput, ...request.Option) (*CreateOrgServiceOutput, error)
+	CreateOrgServiceRequest(*CreateOrgServiceInput) (*request.Request, *CreateOrgServiceOutput)
 
 	CreateOrganizationCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateOrganizationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -501,6 +525,14 @@ type AGENTKITAPI interface {
 	DeleteAgent(*DeleteAgentInput) (*DeleteAgentOutput, error)
 	DeleteAgentWithContext(volcengine.Context, *DeleteAgentInput, ...request.Option) (*DeleteAgentOutput, error)
 	DeleteAgentRequest(*DeleteAgentInput) (*request.Request, *DeleteAgentOutput)
+
+	DeleteAuthzPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteAuthzPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteAuthzPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteAuthzPermission(*DeleteAuthzPermissionInput) (*DeleteAuthzPermissionOutput, error)
+	DeleteAuthzPermissionWithContext(volcengine.Context, *DeleteAuthzPermissionInput, ...request.Option) (*DeleteAuthzPermissionOutput, error)
+	DeleteAuthzPermissionRequest(*DeleteAuthzPermissionInput) (*request.Request, *DeleteAuthzPermissionOutput)
 
 	DeleteDevboxInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteDevboxInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -838,6 +870,14 @@ type AGENTKITAPI interface {
 	GetAgentWithContext(volcengine.Context, *GetAgentInput, ...request.Option) (*GetAgentOutput, error)
 	GetAgentRequest(*GetAgentInput) (*request.Request, *GetAgentOutput)
 
+	GetAuthzPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetAuthzPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetAuthzPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetAuthzPermission(*GetAuthzPermissionInput) (*GetAuthzPermissionOutput, error)
+	GetAuthzPermissionWithContext(volcengine.Context, *GetAuthzPermissionInput, ...request.Option) (*GetAuthzPermissionOutput, error)
+	GetAuthzPermissionRequest(*GetAuthzPermissionInput) (*request.Request, *GetAuthzPermissionOutput)
+
 	GetDeploymentCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetDeploymentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetDeploymentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -1061,6 +1101,14 @@ type AGENTKITAPI interface {
 	GetModelGatewayProvider(*GetModelGatewayProviderInput) (*GetModelGatewayProviderOutput, error)
 	GetModelGatewayProviderWithContext(volcengine.Context, *GetModelGatewayProviderInput, ...request.Option) (*GetModelGatewayProviderOutput, error)
 	GetModelGatewayProviderRequest(*GetModelGatewayProviderInput) (*request.Request, *GetModelGatewayProviderOutput)
+
+	GetOrgServiceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetOrgServiceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetOrgServiceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetOrgService(*GetOrgServiceInput) (*GetOrgServiceOutput, error)
+	GetOrgServiceWithContext(volcengine.Context, *GetOrgServiceInput, ...request.Option) (*GetOrgServiceOutput, error)
+	GetOrgServiceRequest(*GetOrgServiceInput) (*request.Request, *GetOrgServiceOutput)
 
 	GetOrganizationCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetOrganizationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -1350,6 +1398,14 @@ type AGENTKITAPI interface {
 	GetWorkspaceMemberWithContext(volcengine.Context, *GetWorkspaceMemberInput, ...request.Option) (*GetWorkspaceMemberOutput, error)
 	GetWorkspaceMemberRequest(*GetWorkspaceMemberInput) (*request.Request, *GetWorkspaceMemberOutput)
 
+	GrantAuthzPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GrantAuthzPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GrantAuthzPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GrantAuthzPermission(*GrantAuthzPermissionInput) (*GrantAuthzPermissionOutput, error)
+	GrantAuthzPermissionWithContext(volcengine.Context, *GrantAuthzPermissionInput, ...request.Option) (*GrantAuthzPermissionOutput, error)
+	GrantAuthzPermissionRequest(*GrantAuthzPermissionInput) (*request.Request, *GrantAuthzPermissionOutput)
+
 	GrantSystemAdminCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GrantSystemAdminCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GrantSystemAdminCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -1413,6 +1469,14 @@ type AGENTKITAPI interface {
 	ListAuthConfigs(*ListAuthConfigsInput) (*ListAuthConfigsOutput, error)
 	ListAuthConfigsWithContext(volcengine.Context, *ListAuthConfigsInput, ...request.Option) (*ListAuthConfigsOutput, error)
 	ListAuthConfigsRequest(*ListAuthConfigsInput) (*request.Request, *ListAuthConfigsOutput)
+
+	ListAuthzPermissionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListAuthzPermissionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListAuthzPermissionsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListAuthzPermissions(*ListAuthzPermissionsInput) (*ListAuthzPermissionsOutput, error)
+	ListAuthzPermissionsWithContext(volcengine.Context, *ListAuthzPermissionsInput, ...request.Option) (*ListAuthzPermissionsOutput, error)
+	ListAuthzPermissionsRequest(*ListAuthzPermissionsInput) (*request.Request, *ListAuthzPermissionsOutput)
 
 	ListDeploymentRunsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListDeploymentRunsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -1541,6 +1605,14 @@ type AGENTKITAPI interface {
 	ListKnowledgeBases(*ListKnowledgeBasesInput) (*ListKnowledgeBasesOutput, error)
 	ListKnowledgeBasesWithContext(volcengine.Context, *ListKnowledgeBasesInput, ...request.Option) (*ListKnowledgeBasesOutput, error)
 	ListKnowledgeBasesRequest(*ListKnowledgeBasesInput) (*request.Request, *ListKnowledgeBasesOutput)
+
+	ListMCPServerToolsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListMCPServerToolsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListMCPServerToolsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListMCPServerTools(*ListMCPServerToolsInput) (*ListMCPServerToolsOutput, error)
+	ListMCPServerToolsWithContext(volcengine.Context, *ListMCPServerToolsInput, ...request.Option) (*ListMCPServerToolsOutput, error)
+	ListMCPServerToolsRequest(*ListMCPServerToolsInput) (*request.Request, *ListMCPServerToolsOutput)
 
 	ListMCPServicesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListMCPServicesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -1685,6 +1757,14 @@ type AGENTKITAPI interface {
 	ListRuntimeReleaseRecords(*ListRuntimeReleaseRecordsInput) (*ListRuntimeReleaseRecordsOutput, error)
 	ListRuntimeReleaseRecordsWithContext(volcengine.Context, *ListRuntimeReleaseRecordsInput, ...request.Option) (*ListRuntimeReleaseRecordsOutput, error)
 	ListRuntimeReleaseRecordsRequest(*ListRuntimeReleaseRecordsInput) (*request.Request, *ListRuntimeReleaseRecordsOutput)
+
+	ListRuntimeTemplatesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListRuntimeTemplatesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListRuntimeTemplatesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListRuntimeTemplates(*ListRuntimeTemplatesInput) (*ListRuntimeTemplatesOutput, error)
+	ListRuntimeTemplatesWithContext(volcengine.Context, *ListRuntimeTemplatesInput, ...request.Option) (*ListRuntimeTemplatesOutput, error)
+	ListRuntimeTemplatesRequest(*ListRuntimeTemplatesInput) (*request.Request, *ListRuntimeTemplatesOutput)
 
 	ListRuntimeVersionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListRuntimeVersionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -2181,6 +2261,14 @@ type AGENTKITAPI interface {
 	UpdateAuthConfig(*UpdateAuthConfigInput) (*UpdateAuthConfigOutput, error)
 	UpdateAuthConfigWithContext(volcengine.Context, *UpdateAuthConfigInput, ...request.Option) (*UpdateAuthConfigOutput, error)
 	UpdateAuthConfigRequest(*UpdateAuthConfigInput) (*request.Request, *UpdateAuthConfigOutput)
+
+	UpdateAuthzPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateAuthzPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateAuthzPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateAuthzPermission(*UpdateAuthzPermissionInput) (*UpdateAuthzPermissionOutput, error)
+	UpdateAuthzPermissionWithContext(volcengine.Context, *UpdateAuthzPermissionInput, ...request.Option) (*UpdateAuthzPermissionOutput, error)
+	UpdateAuthzPermissionRequest(*UpdateAuthzPermissionInput) (*request.Request, *UpdateAuthzPermissionOutput)
 
 	UpdateDeploymentCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateDeploymentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

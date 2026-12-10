@@ -22,13 +22,13 @@ const opPrepareMCPZipUploadCommon = "PrepareMCPZipUpload"
 // See PrepareMCPZipUploadCommon for more information on using the PrepareMCPZipUploadCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the PrepareMCPZipUploadCommonRequest method.
-//    req, resp := client.PrepareMCPZipUploadCommonRequest(params)
+//	// Example sending a request using the PrepareMCPZipUploadCommonRequest method.
+//	req, resp := client.PrepareMCPZipUploadCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) PrepareMCPZipUploadCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opPrepareMCPZipUploadCommon,
@@ -89,13 +89,13 @@ const opPrepareMCPZipUpload = "PrepareMCPZipUpload"
 // See PrepareMCPZipUpload for more information on using the PrepareMCPZipUpload
 // API call, and error handling.
 //
-//    // Example sending a request using the PrepareMCPZipUploadRequest method.
-//    req, resp := client.PrepareMCPZipUploadRequest(params)
+//	// Example sending a request using the PrepareMCPZipUploadRequest method.
+//	req, resp := client.PrepareMCPZipUploadRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) PrepareMCPZipUploadRequest(input *PrepareMCPZipUploadInput) (req *request.Request, output *PrepareMCPZipUploadOutput) {
 	op := &request.Operation{
 		Name:       opPrepareMCPZipUpload,

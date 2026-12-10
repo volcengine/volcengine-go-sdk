@@ -274,7 +274,7 @@ type ConsumerForGetModelGatewayConsumerConfigOutput struct {
 
 	RateLimitConfig *RateLimitConfigForGetModelGatewayConsumerConfigOutput `type:"structure" json:",omitempty"`
 
-	Tags []*string `type:"list"`
+	Tags []*TagForGetModelGatewayConsumerConfigOutput `type:"list"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
 
@@ -340,7 +340,7 @@ func (s *ConsumerForGetModelGatewayConsumerConfigOutput) SetRateLimitConfig(v *R
 }
 
 // SetTags sets the Tags field's value.
-func (s *ConsumerForGetModelGatewayConsumerConfigOutput) SetTags(v []*string) *ConsumerForGetModelGatewayConsumerConfigOutput {
+func (s *ConsumerForGetModelGatewayConsumerConfigOutput) SetTags(v []*TagForGetModelGatewayConsumerConfigOutput) *ConsumerForGetModelGatewayConsumerConfigOutput {
 	s.Tags = v
 	return s
 }
@@ -392,6 +392,74 @@ func (s *ConsumerSourceForGetModelGatewayConsumerConfigOutput) SetResourceName(v
 // SetType sets the Type field's value.
 func (s *ConsumerSourceForGetModelGatewayConsumerConfigOutput) SetType(v string) *ConsumerSourceForGetModelGatewayConsumerConfigOutput {
 	s.Type = &v
+	return s
+}
+
+type ConvertPeriodForGetModelGatewayConsumerConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CustomPeriod *int64 `type:"int64" json:",omitempty"`
+
+	PeriodType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertPeriodForGetModelGatewayConsumerConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertPeriodForGetModelGatewayConsumerConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetCustomPeriod sets the CustomPeriod field's value.
+func (s *ConvertPeriodForGetModelGatewayConsumerConfigOutput) SetCustomPeriod(v int64) *ConvertPeriodForGetModelGatewayConsumerConfigOutput {
+	s.CustomPeriod = &v
+	return s
+}
+
+// SetPeriodType sets the PeriodType field's value.
+func (s *ConvertPeriodForGetModelGatewayConsumerConfigOutput) SetPeriodType(v string) *ConvertPeriodForGetModelGatewayConsumerConfigOutput {
+	s.PeriodType = &v
+	return s
+}
+
+type ConvertRuleForGetModelGatewayConsumerConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Period *ConvertPeriodForGetModelGatewayConsumerConfigOutput `type:"structure" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+
+	Value *int64 `type:"int64" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertRuleForGetModelGatewayConsumerConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertRuleForGetModelGatewayConsumerConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetPeriod sets the Period field's value.
+func (s *ConvertRuleForGetModelGatewayConsumerConfigOutput) SetPeriod(v *ConvertPeriodForGetModelGatewayConsumerConfigOutput) *ConvertRuleForGetModelGatewayConsumerConfigOutput {
+	s.Period = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *ConvertRuleForGetModelGatewayConsumerConfigOutput) SetType(v string) *ConvertRuleForGetModelGatewayConsumerConfigOutput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *ConvertRuleForGetModelGatewayConsumerConfigOutput) SetValue(v int64) *ConvertRuleForGetModelGatewayConsumerConfigOutput {
+	s.Value = &v
 	return s
 }
 
@@ -458,8 +526,6 @@ func (s *GetModelGatewayConsumerConfigOutput) SetConsumer(v *ConsumerForGetModel
 type PeriodForGetModelGatewayConsumerConfigOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CustomPeriod *int64 `type:"int64" json:",omitempty"`
-
 	PeriodType *string `type:"string" json:",omitempty"`
 }
 
@@ -471,12 +537,6 @@ func (s PeriodForGetModelGatewayConsumerConfigOutput) String() string {
 // GoString returns the string representation
 func (s PeriodForGetModelGatewayConsumerConfigOutput) GoString() string {
 	return s.String()
-}
-
-// SetCustomPeriod sets the CustomPeriod field's value.
-func (s *PeriodForGetModelGatewayConsumerConfigOutput) SetCustomPeriod(v int64) *PeriodForGetModelGatewayConsumerConfigOutput {
-	s.CustomPeriod = &v
-	return s
 }
 
 // SetPeriodType sets the PeriodType field's value.
@@ -599,12 +659,42 @@ func (s *RuleForGetModelGatewayConsumerConfigOutput) SetValue(v int64) *RuleForG
 	return s
 }
 
+type TagForGetModelGatewayConsumerConfigOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForGetModelGatewayConsumerConfigOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForGetModelGatewayConsumerConfigOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForGetModelGatewayConsumerConfigOutput) SetKey(v string) *TagForGetModelGatewayConsumerConfigOutput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForGetModelGatewayConsumerConfigOutput) SetValue(v string) *TagForGetModelGatewayConsumerConfigOutput {
+	s.Value = &v
+	return s
+}
+
 type UsageLimitConfigForGetModelGatewayConsumerConfigOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
-	Rules []*RuleForGetModelGatewayConsumerConfigOutput `type:"list"`
+	Rules []*ConvertRuleForGetModelGatewayConsumerConfigOutput `type:"list"`
 }
 
 // String returns the string representation
@@ -624,7 +714,7 @@ func (s *UsageLimitConfigForGetModelGatewayConsumerConfigOutput) SetEnable(v boo
 }
 
 // SetRules sets the Rules field's value.
-func (s *UsageLimitConfigForGetModelGatewayConsumerConfigOutput) SetRules(v []*RuleForGetModelGatewayConsumerConfigOutput) *UsageLimitConfigForGetModelGatewayConsumerConfigOutput {
+func (s *UsageLimitConfigForGetModelGatewayConsumerConfigOutput) SetRules(v []*ConvertRuleForGetModelGatewayConsumerConfigOutput) *UsageLimitConfigForGetModelGatewayConsumerConfigOutput {
 	s.Rules = v
 	return s
 }

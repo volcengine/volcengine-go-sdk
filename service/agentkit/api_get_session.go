@@ -22,13 +22,13 @@ const opGetSessionCommon = "GetSession"
 // See GetSessionCommon for more information on using the GetSessionCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GetSessionCommonRequest method.
-//    req, resp := client.GetSessionCommonRequest(params)
+//	// Example sending a request using the GetSessionCommonRequest method.
+//	req, resp := client.GetSessionCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetSessionCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetSessionCommon,
@@ -89,13 +89,13 @@ const opGetSession = "GetSession"
 // See GetSession for more information on using the GetSession
 // API call, and error handling.
 //
-//    // Example sending a request using the GetSessionRequest method.
-//    req, resp := client.GetSessionRequest(params)
+//	// Example sending a request using the GetSessionRequest method.
+//	req, resp := client.GetSessionRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetSessionRequest(input *GetSessionInput) (req *request.Request, output *GetSessionOutput) {
 	op := &request.Operation{
 		Name:       opGetSession,

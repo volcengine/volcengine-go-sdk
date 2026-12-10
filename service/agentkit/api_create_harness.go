@@ -202,14 +202,14 @@ func (s CreateHarnessInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
-func (s CreateHarnessInput) MarshalJSON() ([]byte, error) {
-	type plain CreateHarnessInput
-	return marshalInputLists(plain(s))
-}
-
 // GoString returns the string representation
 func (s CreateHarnessInput) GoString() string {
 	return s.String()
+}
+
+func (s CreateHarnessInput) MarshalJSON() ([]byte, error) {
+	type plain CreateHarnessInput
+	return marshalInputLists(plain(s))
 }
 
 // Validate inspects the fields of the type to determine if they are valid.

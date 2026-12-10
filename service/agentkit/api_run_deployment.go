@@ -22,13 +22,13 @@ const opRunDeploymentCommon = "RunDeployment"
 // See RunDeploymentCommon for more information on using the RunDeploymentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the RunDeploymentCommonRequest method.
-//    req, resp := client.RunDeploymentCommonRequest(params)
+//	// Example sending a request using the RunDeploymentCommonRequest method.
+//	req, resp := client.RunDeploymentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) RunDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opRunDeploymentCommon,
@@ -89,13 +89,13 @@ const opRunDeployment = "RunDeployment"
 // See RunDeployment for more information on using the RunDeployment
 // API call, and error handling.
 //
-//    // Example sending a request using the RunDeploymentRequest method.
-//    req, resp := client.RunDeploymentRequest(params)
+//	// Example sending a request using the RunDeploymentRequest method.
+//	req, resp := client.RunDeploymentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) RunDeploymentRequest(input *RunDeploymentInput) (req *request.Request, output *RunDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opRunDeployment,

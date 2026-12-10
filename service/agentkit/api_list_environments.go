@@ -22,13 +22,13 @@ const opListEnvironmentsCommon = "ListEnvironments"
 // See ListEnvironmentsCommon for more information on using the ListEnvironmentsCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListEnvironmentsCommonRequest method.
-//    req, resp := client.ListEnvironmentsCommonRequest(params)
+//	// Example sending a request using the ListEnvironmentsCommonRequest method.
+//	req, resp := client.ListEnvironmentsCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListEnvironmentsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListEnvironmentsCommon,
@@ -89,13 +89,13 @@ const opListEnvironments = "ListEnvironments"
 // See ListEnvironments for more information on using the ListEnvironments
 // API call, and error handling.
 //
-//    // Example sending a request using the ListEnvironmentsRequest method.
-//    req, resp := client.ListEnvironmentsRequest(params)
+//	// Example sending a request using the ListEnvironmentsRequest method.
+//	req, resp := client.ListEnvironmentsRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListEnvironmentsRequest(input *ListEnvironmentsInput) (req *request.Request, output *ListEnvironmentsOutput) {
 	op := &request.Operation{
 		Name:       opListEnvironments,
@@ -146,7 +146,49 @@ func (c *AGENTKIT) ListEnvironmentsWithContext(ctx volcengine.Context, input *Li
 type AgentKitForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
+
+	AuthorizerConfiguration *AuthorizerConfigurationForListEnvironmentsOutput `type:"structure" json:",omitempty"`
+
+	Command *string `type:"string" json:",omitempty"`
+
+	DnsConfig *DnsConfigForListEnvironmentsOutput `type:"structure" json:",omitempty"`
+
+	EnableE2B *bool `type:"boolean" json:",omitempty"`
+
+	EnableEfs *bool `type:"boolean" json:",omitempty"`
+
+	EnableMcp *bool `type:"boolean" json:",omitempty"`
+
+	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
+
+	EnableSecurity *bool `type:"boolean" json:",omitempty"`
+
+	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
+
+	IdleInstance *int64 `type:"int64" json:",omitempty"`
+
+	LarkAppId *string `type:"string" json:",omitempty"`
+
+	MaxInstance *int64 `type:"int64" json:",omitempty"`
+
+	ModelAgentName *string `type:"string" json:",omitempty"`
+
 	Networking *NetworkingForListEnvironmentsOutput `type:"structure" json:",omitempty"`
+
+	Port *int64 `type:"int64" json:",omitempty"`
+
+	SkillSpaceId *string `type:"string" json:",omitempty"`
+
+	Tags []*TagForListEnvironmentsOutput `type:"list"`
+
+	TlsConfiguration *TlsConfigurationForListEnvironmentsOutput `type:"structure" json:",omitempty"`
+
+	Tool *ToolForListEnvironmentsOutput `type:"structure" json:",omitempty"`
+
+	ToolType *string `type:"string" json:",omitempty"`
+
+	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -159,9 +201,135 @@ func (s AgentKitForListEnvironmentsOutput) GoString() string {
 	return s.String()
 }
 
+// SetApmplusEnable sets the ApmplusEnable field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetApmplusEnable(v bool) *AgentKitForListEnvironmentsOutput {
+	s.ApmplusEnable = &v
+	return s
+}
+
+// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForListEnvironmentsOutput) *AgentKitForListEnvironmentsOutput {
+	s.AuthorizerConfiguration = v
+	return s
+}
+
+// SetCommand sets the Command field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetCommand(v string) *AgentKitForListEnvironmentsOutput {
+	s.Command = &v
+	return s
+}
+
+// SetDnsConfig sets the DnsConfig field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetDnsConfig(v *DnsConfigForListEnvironmentsOutput) *AgentKitForListEnvironmentsOutput {
+	s.DnsConfig = v
+	return s
+}
+
+// SetEnableE2B sets the EnableE2B field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetEnableE2B(v bool) *AgentKitForListEnvironmentsOutput {
+	s.EnableE2B = &v
+	return s
+}
+
+// SetEnableEfs sets the EnableEfs field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetEnableEfs(v bool) *AgentKitForListEnvironmentsOutput {
+	s.EnableEfs = &v
+	return s
+}
+
+// SetEnableMcp sets the EnableMcp field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetEnableMcp(v bool) *AgentKitForListEnvironmentsOutput {
+	s.EnableMcp = &v
+	return s
+}
+
+// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetEnableObjectSetIsolation(v bool) *AgentKitForListEnvironmentsOutput {
+	s.EnableObjectSetIsolation = &v
+	return s
+}
+
+// SetEnableSecurity sets the EnableSecurity field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetEnableSecurity(v bool) *AgentKitForListEnvironmentsOutput {
+	s.EnableSecurity = &v
+	return s
+}
+
+// SetEnableSnapshot sets the EnableSnapshot field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetEnableSnapshot(v bool) *AgentKitForListEnvironmentsOutput {
+	s.EnableSnapshot = &v
+	return s
+}
+
+// SetIdleInstance sets the IdleInstance field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetIdleInstance(v int64) *AgentKitForListEnvironmentsOutput {
+	s.IdleInstance = &v
+	return s
+}
+
+// SetLarkAppId sets the LarkAppId field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetLarkAppId(v string) *AgentKitForListEnvironmentsOutput {
+	s.LarkAppId = &v
+	return s
+}
+
+// SetMaxInstance sets the MaxInstance field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetMaxInstance(v int64) *AgentKitForListEnvironmentsOutput {
+	s.MaxInstance = &v
+	return s
+}
+
+// SetModelAgentName sets the ModelAgentName field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetModelAgentName(v string) *AgentKitForListEnvironmentsOutput {
+	s.ModelAgentName = &v
+	return s
+}
+
 // SetNetworking sets the Networking field's value.
 func (s *AgentKitForListEnvironmentsOutput) SetNetworking(v *NetworkingForListEnvironmentsOutput) *AgentKitForListEnvironmentsOutput {
 	s.Networking = v
+	return s
+}
+
+// SetPort sets the Port field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetPort(v int64) *AgentKitForListEnvironmentsOutput {
+	s.Port = &v
+	return s
+}
+
+// SetSkillSpaceId sets the SkillSpaceId field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetSkillSpaceId(v string) *AgentKitForListEnvironmentsOutput {
+	s.SkillSpaceId = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetTags(v []*TagForListEnvironmentsOutput) *AgentKitForListEnvironmentsOutput {
+	s.Tags = v
+	return s
+}
+
+// SetTlsConfiguration sets the TlsConfiguration field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetTlsConfiguration(v *TlsConfigurationForListEnvironmentsOutput) *AgentKitForListEnvironmentsOutput {
+	s.TlsConfiguration = v
+	return s
+}
+
+// SetTool sets the Tool field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetTool(v *ToolForListEnvironmentsOutput) *AgentKitForListEnvironmentsOutput {
+	s.Tool = v
+	return s
+}
+
+// SetToolType sets the ToolType field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetToolType(v string) *AgentKitForListEnvironmentsOutput {
+	s.ToolType = &v
+	return s
+}
+
+// SetUseCodingPlan sets the UseCodingPlan field's value.
+func (s *AgentKitForListEnvironmentsOutput) SetUseCodingPlan(v bool) *AgentKitForListEnvironmentsOutput {
+	s.UseCodingPlan = &v
 	return s
 }
 
@@ -223,8 +391,6 @@ type ConfigForListEnvironmentsOutput struct {
 	Resources *ResourcesForListEnvironmentsOutput `type:"structure" json:",omitempty"`
 
 	Storage *StorageForListEnvironmentsOutput `type:"structure" json:",omitempty"`
-
-	Tool *ToolForListEnvironmentsOutput `type:"structure" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 }
@@ -314,12 +480,6 @@ func (s *ConfigForListEnvironmentsOutput) SetResources(v *ResourcesForListEnviro
 // SetStorage sets the Storage field's value.
 func (s *ConfigForListEnvironmentsOutput) SetStorage(v *StorageForListEnvironmentsOutput) *ConfigForListEnvironmentsOutput {
 	s.Storage = v
-	return s
-}
-
-// SetTool sets the Tool field's value.
-func (s *ConfigForListEnvironmentsOutput) SetTool(v *ToolForListEnvironmentsOutput) *ConfigForListEnvironmentsOutput {
-	s.Tool = v
 	return s
 }
 
@@ -1155,8 +1315,6 @@ type ResourcesForListEnvironmentsOutput struct {
 
 	CpuMilli *int64 `type:"int64" json:",omitempty"`
 
-	DiskMB *int64 `type:"int64" json:",omitempty"`
-
 	DiskSize *string `type:"string" json:",omitempty"`
 
 	MemoryMb *int64 `type:"int64" json:",omitempty"`
@@ -1178,12 +1336,6 @@ func (s *ResourcesForListEnvironmentsOutput) SetCpuMilli(v int64) *ResourcesForL
 	return s
 }
 
-// SetDiskMB sets the DiskMB field's value.
-func (s *ResourcesForListEnvironmentsOutput) SetDiskMB(v int64) *ResourcesForListEnvironmentsOutput {
-	s.DiskMB = &v
-	return s
-}
-
 // SetDiskSize sets the DiskSize field's value.
 func (s *ResourcesForListEnvironmentsOutput) SetDiskSize(v string) *ResourcesForListEnvironmentsOutput {
 	s.DiskSize = &v
@@ -1200,6 +1352,8 @@ type StorageForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	EfsMountConfigs []*EfsMountConfigForListEnvironmentsOutput `type:"list"`
+
+	TosMountConfig *TosMountConfigForListEnvironmentsOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -1218,10 +1372,14 @@ func (s *StorageForListEnvironmentsOutput) SetEfsMountConfigs(v []*EfsMountConfi
 	return s
 }
 
+// SetTosMountConfig sets the TosMountConfig field's value.
+func (s *StorageForListEnvironmentsOutput) SetTosMountConfig(v *TosMountConfigForListEnvironmentsOutput) *StorageForListEnvironmentsOutput {
+	s.TosMountConfig = v
+	return s
+}
+
 type TagForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	Key *string `type:"string" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
 
@@ -1236,12 +1394,6 @@ func (s TagForListEnvironmentsOutput) String() string {
 // GoString returns the string representation
 func (s TagForListEnvironmentsOutput) GoString() string {
 	return s.String()
-}
-
-// SetKey sets the Key field's value.
-func (s *TagForListEnvironmentsOutput) SetKey(v string) *TagForListEnvironmentsOutput {
-	s.Key = &v
-	return s
 }
 
 // SetType sets the Type field's value.
@@ -1296,48 +1448,7 @@ func (s *TlsConfigurationForListEnvironmentsOutput) SetTlsTopicId(v string) *Tls
 
 type ToolForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	ApmplusEnable *bool `type:"boolean" json:",omitempty"`
-
-	AuthorizerConfiguration *AuthorizerConfigurationForListEnvironmentsOutput `type:"structure" json:",omitempty"`
-
-	Command *string `type:"string" json:",omitempty"`
-
-	DnsConfig *DnsConfigForListEnvironmentsOutput `type:"structure" json:",omitempty"`
-
-	EnableE2B *bool `type:"boolean" json:",omitempty"`
-
-	EnableEfs *bool `type:"boolean" json:",omitempty"`
-
-	EnableMcp *bool `type:"boolean" json:",omitempty"`
-
-	EnableObjectSetIsolation *bool `type:"boolean" json:",omitempty"`
-
-	EnableSecurity *bool `type:"boolean" json:",omitempty"`
-
-	EnableSnapshot *bool `type:"boolean" json:",omitempty"`
-
-	IdleInstance *int64 `type:"int64" json:",omitempty"`
-
-	LarkAppId *string `type:"string" json:",omitempty"`
-
-	MaxInstance *int64 `type:"int64" json:",omitempty"`
-
-	ModelAgentName *string `type:"string" json:",omitempty"`
-
-	Port *int64 `type:"int64" json:",omitempty"`
-
-	SkillSpaceId *string `type:"string" json:",omitempty"`
-
-	Tags []*TagForListEnvironmentsOutput `type:"list"`
-
-	TlsConfiguration *TlsConfigurationForListEnvironmentsOutput `type:"structure" json:",omitempty"`
-
-	ToolType *string `type:"string" json:",omitempty"`
-
-	TosMountConfig *TosMountConfigForListEnvironmentsOutput `type:"structure" json:",omitempty"`
-
-	UseCodingPlan *bool `type:"boolean" json:",omitempty"`
+	JSONValue
 }
 
 // String returns the string representation
@@ -1348,132 +1459,6 @@ func (s ToolForListEnvironmentsOutput) String() string {
 // GoString returns the string representation
 func (s ToolForListEnvironmentsOutput) GoString() string {
 	return s.String()
-}
-
-// SetApmplusEnable sets the ApmplusEnable field's value.
-func (s *ToolForListEnvironmentsOutput) SetApmplusEnable(v bool) *ToolForListEnvironmentsOutput {
-	s.ApmplusEnable = &v
-	return s
-}
-
-// SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
-func (s *ToolForListEnvironmentsOutput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForListEnvironmentsOutput) *ToolForListEnvironmentsOutput {
-	s.AuthorizerConfiguration = v
-	return s
-}
-
-// SetCommand sets the Command field's value.
-func (s *ToolForListEnvironmentsOutput) SetCommand(v string) *ToolForListEnvironmentsOutput {
-	s.Command = &v
-	return s
-}
-
-// SetDnsConfig sets the DnsConfig field's value.
-func (s *ToolForListEnvironmentsOutput) SetDnsConfig(v *DnsConfigForListEnvironmentsOutput) *ToolForListEnvironmentsOutput {
-	s.DnsConfig = v
-	return s
-}
-
-// SetEnableE2B sets the EnableE2B field's value.
-func (s *ToolForListEnvironmentsOutput) SetEnableE2B(v bool) *ToolForListEnvironmentsOutput {
-	s.EnableE2B = &v
-	return s
-}
-
-// SetEnableEfs sets the EnableEfs field's value.
-func (s *ToolForListEnvironmentsOutput) SetEnableEfs(v bool) *ToolForListEnvironmentsOutput {
-	s.EnableEfs = &v
-	return s
-}
-
-// SetEnableMcp sets the EnableMcp field's value.
-func (s *ToolForListEnvironmentsOutput) SetEnableMcp(v bool) *ToolForListEnvironmentsOutput {
-	s.EnableMcp = &v
-	return s
-}
-
-// SetEnableObjectSetIsolation sets the EnableObjectSetIsolation field's value.
-func (s *ToolForListEnvironmentsOutput) SetEnableObjectSetIsolation(v bool) *ToolForListEnvironmentsOutput {
-	s.EnableObjectSetIsolation = &v
-	return s
-}
-
-// SetEnableSecurity sets the EnableSecurity field's value.
-func (s *ToolForListEnvironmentsOutput) SetEnableSecurity(v bool) *ToolForListEnvironmentsOutput {
-	s.EnableSecurity = &v
-	return s
-}
-
-// SetEnableSnapshot sets the EnableSnapshot field's value.
-func (s *ToolForListEnvironmentsOutput) SetEnableSnapshot(v bool) *ToolForListEnvironmentsOutput {
-	s.EnableSnapshot = &v
-	return s
-}
-
-// SetIdleInstance sets the IdleInstance field's value.
-func (s *ToolForListEnvironmentsOutput) SetIdleInstance(v int64) *ToolForListEnvironmentsOutput {
-	s.IdleInstance = &v
-	return s
-}
-
-// SetLarkAppId sets the LarkAppId field's value.
-func (s *ToolForListEnvironmentsOutput) SetLarkAppId(v string) *ToolForListEnvironmentsOutput {
-	s.LarkAppId = &v
-	return s
-}
-
-// SetMaxInstance sets the MaxInstance field's value.
-func (s *ToolForListEnvironmentsOutput) SetMaxInstance(v int64) *ToolForListEnvironmentsOutput {
-	s.MaxInstance = &v
-	return s
-}
-
-// SetModelAgentName sets the ModelAgentName field's value.
-func (s *ToolForListEnvironmentsOutput) SetModelAgentName(v string) *ToolForListEnvironmentsOutput {
-	s.ModelAgentName = &v
-	return s
-}
-
-// SetPort sets the Port field's value.
-func (s *ToolForListEnvironmentsOutput) SetPort(v int64) *ToolForListEnvironmentsOutput {
-	s.Port = &v
-	return s
-}
-
-// SetSkillSpaceId sets the SkillSpaceId field's value.
-func (s *ToolForListEnvironmentsOutput) SetSkillSpaceId(v string) *ToolForListEnvironmentsOutput {
-	s.SkillSpaceId = &v
-	return s
-}
-
-// SetTags sets the Tags field's value.
-func (s *ToolForListEnvironmentsOutput) SetTags(v []*TagForListEnvironmentsOutput) *ToolForListEnvironmentsOutput {
-	s.Tags = v
-	return s
-}
-
-// SetTlsConfiguration sets the TlsConfiguration field's value.
-func (s *ToolForListEnvironmentsOutput) SetTlsConfiguration(v *TlsConfigurationForListEnvironmentsOutput) *ToolForListEnvironmentsOutput {
-	s.TlsConfiguration = v
-	return s
-}
-
-// SetToolType sets the ToolType field's value.
-func (s *ToolForListEnvironmentsOutput) SetToolType(v string) *ToolForListEnvironmentsOutput {
-	s.ToolType = &v
-	return s
-}
-
-// SetTosMountConfig sets the TosMountConfig field's value.
-func (s *ToolForListEnvironmentsOutput) SetTosMountConfig(v *TosMountConfigForListEnvironmentsOutput) *ToolForListEnvironmentsOutput {
-	s.TosMountConfig = v
-	return s
-}
-
-// SetUseCodingPlan sets the UseCodingPlan field's value.
-func (s *ToolForListEnvironmentsOutput) SetUseCodingPlan(v bool) *ToolForListEnvironmentsOutput {
-	s.UseCodingPlan = &v
-	return s
 }
 
 type TosMountConfigForListEnvironmentsOutput struct {

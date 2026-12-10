@@ -22,13 +22,13 @@ const opArchiveMemoryStoreCommon = "ArchiveMemoryStore"
 // See ArchiveMemoryStoreCommon for more information on using the ArchiveMemoryStoreCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveMemoryStoreCommonRequest method.
-//    req, resp := client.ArchiveMemoryStoreCommonRequest(params)
+//	// Example sending a request using the ArchiveMemoryStoreCommonRequest method.
+//	req, resp := client.ArchiveMemoryStoreCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveMemoryStoreCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opArchiveMemoryStoreCommon,
@@ -89,13 +89,13 @@ const opArchiveMemoryStore = "ArchiveMemoryStore"
 // See ArchiveMemoryStore for more information on using the ArchiveMemoryStore
 // API call, and error handling.
 //
-//    // Example sending a request using the ArchiveMemoryStoreRequest method.
-//    req, resp := client.ArchiveMemoryStoreRequest(params)
+//	// Example sending a request using the ArchiveMemoryStoreRequest method.
+//	req, resp := client.ArchiveMemoryStoreRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ArchiveMemoryStoreRequest(input *ArchiveMemoryStoreInput) (req *request.Request, output *ArchiveMemoryStoreOutput) {
 	op := &request.Operation{
 		Name:       opArchiveMemoryStore,

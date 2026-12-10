@@ -22,13 +22,13 @@ const opGetAgentCommon = "GetAgent"
 // See GetAgentCommon for more information on using the GetAgentCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GetAgentCommonRequest method.
-//    req, resp := client.GetAgentCommonRequest(params)
+//	// Example sending a request using the GetAgentCommonRequest method.
+//	req, resp := client.GetAgentCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetAgentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetAgentCommon,
@@ -89,13 +89,13 @@ const opGetAgent = "GetAgent"
 // See GetAgent for more information on using the GetAgent
 // API call, and error handling.
 //
-//    // Example sending a request using the GetAgentRequest method.
-//    req, resp := client.GetAgentRequest(params)
+//	// Example sending a request using the GetAgentRequest method.
+//	req, resp := client.GetAgentRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetAgentRequest(input *GetAgentInput) (req *request.Request, output *GetAgentOutput) {
 	op := &request.Operation{
 		Name:       opGetAgent,

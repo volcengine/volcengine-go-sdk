@@ -22,13 +22,13 @@ const opCreateOrganizationStudioCommon = "CreateOrganizationStudio"
 // See CreateOrganizationStudioCommon for more information on using the CreateOrganizationStudioCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateOrganizationStudioCommonRequest method.
-//    req, resp := client.CreateOrganizationStudioCommonRequest(params)
+//	// Example sending a request using the CreateOrganizationStudioCommonRequest method.
+//	req, resp := client.CreateOrganizationStudioCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateOrganizationStudioCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateOrganizationStudioCommon,
@@ -89,13 +89,13 @@ const opCreateOrganizationStudio = "CreateOrganizationStudio"
 // See CreateOrganizationStudio for more information on using the CreateOrganizationStudio
 // API call, and error handling.
 //
-//    // Example sending a request using the CreateOrganizationStudioRequest method.
-//    req, resp := client.CreateOrganizationStudioRequest(params)
+//	// Example sending a request using the CreateOrganizationStudioRequest method.
+//	req, resp := client.CreateOrganizationStudioRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) CreateOrganizationStudioRequest(input *CreateOrganizationStudioInput) (req *request.Request, output *CreateOrganizationStudioOutput) {
 	op := &request.Operation{
 		Name:       opCreateOrganizationStudio,

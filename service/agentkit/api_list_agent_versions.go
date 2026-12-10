@@ -22,13 +22,13 @@ const opListAgentVersionsCommon = "ListAgentVersions"
 // See ListAgentVersionsCommon for more information on using the ListAgentVersionsCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the ListAgentVersionsCommonRequest method.
-//    req, resp := client.ListAgentVersionsCommonRequest(params)
+//	// Example sending a request using the ListAgentVersionsCommonRequest method.
+//	req, resp := client.ListAgentVersionsCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListAgentVersionsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListAgentVersionsCommon,
@@ -89,13 +89,13 @@ const opListAgentVersions = "ListAgentVersions"
 // See ListAgentVersions for more information on using the ListAgentVersions
 // API call, and error handling.
 //
-//    // Example sending a request using the ListAgentVersionsRequest method.
-//    req, resp := client.ListAgentVersionsRequest(params)
+//	// Example sending a request using the ListAgentVersionsRequest method.
+//	req, resp := client.ListAgentVersionsRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) ListAgentVersionsRequest(input *ListAgentVersionsInput) (req *request.Request, output *ListAgentVersionsOutput) {
 	op := &request.Operation{
 		Name:       opListAgentVersions,

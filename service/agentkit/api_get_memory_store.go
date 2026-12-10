@@ -22,13 +22,13 @@ const opGetMemoryStoreCommon = "GetMemoryStore"
 // See GetMemoryStoreCommon for more information on using the GetMemoryStoreCommon
 // API call, and error handling.
 //
-//    // Example sending a request using the GetMemoryStoreCommonRequest method.
-//    req, resp := client.GetMemoryStoreCommonRequest(params)
+//	// Example sending a request using the GetMemoryStoreCommonRequest method.
+//	req, resp := client.GetMemoryStoreCommonRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetMemoryStoreCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetMemoryStoreCommon,
@@ -89,13 +89,13 @@ const opGetMemoryStore = "GetMemoryStore"
 // See GetMemoryStore for more information on using the GetMemoryStore
 // API call, and error handling.
 //
-//    // Example sending a request using the GetMemoryStoreRequest method.
-//    req, resp := client.GetMemoryStoreRequest(params)
+//	// Example sending a request using the GetMemoryStoreRequest method.
+//	req, resp := client.GetMemoryStoreRequest(params)
 //
-//    err := req.Send()
-//    if err == nil { // resp is now filled
-//        fmt.Println(resp)
-//    }
+//	err := req.Send()
+//	if err == nil { // resp is now filled
+//	    fmt.Println(resp)
+//	}
 func (c *AGENTKIT) GetMemoryStoreRequest(input *GetMemoryStoreInput) (req *request.Request, output *GetMemoryStoreOutput) {
 	op := &request.Operation{
 		Name:       opGetMemoryStore,
