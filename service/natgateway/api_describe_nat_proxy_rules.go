@@ -149,7 +149,7 @@ type DescribeNatProxyRulesInput struct {
 
 	PageSize *int64 `type:"integer"`
 
-	RuleIds []*string `type:"list"`
+	ProxyRuleIds []*string `type:"list"`
 }
 
 // String returns the string representation
@@ -193,9 +193,9 @@ func (s *DescribeNatProxyRulesInput) SetPageSize(v int64) *DescribeNatProxyRules
 	return s
 }
 
-// SetRuleIds sets the RuleIds field's value.
-func (s *DescribeNatProxyRulesInput) SetRuleIds(v []*string) *DescribeNatProxyRulesInput {
-	s.RuleIds = v
+// SetProxyRuleIds sets the ProxyRuleIds field's value.
+func (s *DescribeNatProxyRulesInput) SetProxyRuleIds(v []*string) *DescribeNatProxyRulesInput {
+	s.ProxyRuleIds = v
 	return s
 }
 
@@ -203,6 +203,8 @@ type DescribeNatProxyRulesOutput struct {
 	_ struct{} `type:"structure"`
 
 	Metadata *response.ResponseMetadata
+
+	NatProxyRules []*NatProxyRuleForDescribeNatProxyRulesOutput `type:"list"`
 
 	RequestId *string `type:"string"`
 }
@@ -217,8 +219,124 @@ func (s DescribeNatProxyRulesOutput) GoString() string {
 	return s.String()
 }
 
+// SetNatProxyRules sets the NatProxyRules field's value.
+func (s *DescribeNatProxyRulesOutput) SetNatProxyRules(v []*NatProxyRuleForDescribeNatProxyRulesOutput) *DescribeNatProxyRulesOutput {
+	s.NatProxyRules = v
+	return s
+}
+
 // SetRequestId sets the RequestId field's value.
 func (s *DescribeNatProxyRulesOutput) SetRequestId(v string) *DescribeNatProxyRulesOutput {
 	s.RequestId = &v
+	return s
+}
+
+type NatProxyRuleForDescribeNatProxyRulesOutput struct {
+	_ struct{} `type:"structure"`
+
+	Description *string `type:"string"`
+
+	DomainPatterns *string `type:"string"`
+
+	EgressType *string `type:"string"`
+
+	EipIds *string `type:"string"`
+
+	IsDefault *bool `type:"boolean"`
+
+	NatGatewayId *string `type:"string"`
+
+	Priority *int64 `type:"integer"`
+
+	ProxyRuleAction *string `type:"string"`
+
+	ProxyRuleId *string `type:"string"`
+
+	ProxyRuleName *string `type:"string"`
+
+	SourceCidrs *string `type:"string"`
+
+	Status *string `type:"string"`
+}
+
+// String returns the string representation
+func (s NatProxyRuleForDescribeNatProxyRulesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NatProxyRuleForDescribeNatProxyRulesOutput) GoString() string {
+	return s.String()
+}
+
+// SetDescription sets the Description field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetDescription(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.Description = &v
+	return s
+}
+
+// SetDomainPatterns sets the DomainPatterns field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetDomainPatterns(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.DomainPatterns = &v
+	return s
+}
+
+// SetEgressType sets the EgressType field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetEgressType(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.EgressType = &v
+	return s
+}
+
+// SetEipIds sets the EipIds field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetEipIds(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.EipIds = &v
+	return s
+}
+
+// SetIsDefault sets the IsDefault field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetIsDefault(v bool) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.IsDefault = &v
+	return s
+}
+
+// SetNatGatewayId sets the NatGatewayId field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetNatGatewayId(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.NatGatewayId = &v
+	return s
+}
+
+// SetPriority sets the Priority field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetPriority(v int64) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.Priority = &v
+	return s
+}
+
+// SetProxyRuleAction sets the ProxyRuleAction field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetProxyRuleAction(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.ProxyRuleAction = &v
+	return s
+}
+
+// SetProxyRuleId sets the ProxyRuleId field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetProxyRuleId(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.ProxyRuleId = &v
+	return s
+}
+
+// SetProxyRuleName sets the ProxyRuleName field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetProxyRuleName(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.ProxyRuleName = &v
+	return s
+}
+
+// SetSourceCidrs sets the SourceCidrs field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetSourceCidrs(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.SourceCidrs = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *NatProxyRuleForDescribeNatProxyRulesOutput) SetStatus(v string) *NatProxyRuleForDescribeNatProxyRulesOutput {
+	s.Status = &v
 	return s
 }
