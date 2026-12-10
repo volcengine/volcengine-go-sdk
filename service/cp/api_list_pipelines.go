@@ -269,6 +269,8 @@ type FilterForListPipelinesInput struct {
 	Ids []*string `type:"list" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
+
+	PipelineGroupId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -293,8 +295,18 @@ func (s *FilterForListPipelinesInput) SetName(v string) *FilterForListPipelinesI
 	return s
 }
 
+// SetPipelineGroupId sets the PipelineGroupId field's value.
+func (s *FilterForListPipelinesInput) SetPipelineGroupId(v string) *FilterForListPipelinesInput {
+	s.PipelineGroupId = &v
+	return s
+}
+
 type GitForListPipelinesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	BranchingModel *bool `type:"boolean" json:",omitempty"`
+
+	CloneDepth *int32 `type:"int32" json:",omitempty"`
 
 	DefaultBranch *string `type:"string" json:",omitempty"`
 }
@@ -307,6 +319,18 @@ func (s GitForListPipelinesOutput) String() string {
 // GoString returns the string representation
 func (s GitForListPipelinesOutput) GoString() string {
 	return s.String()
+}
+
+// SetBranchingModel sets the BranchingModel field's value.
+func (s *GitForListPipelinesOutput) SetBranchingModel(v bool) *GitForListPipelinesOutput {
+	s.BranchingModel = &v
+	return s
+}
+
+// SetCloneDepth sets the CloneDepth field's value.
+func (s *GitForListPipelinesOutput) SetCloneDepth(v int32) *GitForListPipelinesOutput {
+	s.CloneDepth = &v
+	return s
 }
 
 // SetDefaultBranch sets the DefaultBranch field's value.
