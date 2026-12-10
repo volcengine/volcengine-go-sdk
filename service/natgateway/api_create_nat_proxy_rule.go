@@ -144,8 +144,13 @@ type CreateNatProxyRuleInput struct {
 
 	Description *string `type:"string"`
 
-	// DomainPatterns is a required field
-	DomainPatterns []*string `type:"list" required:"true"`
+	DomainPatterns *string `type:"string"`
+
+	// EgressType is a required field
+	EgressType *string `type:"string" required:"true"`
+
+	// EipIds is a required field
+	EipIds *string `type:"string" required:"true"`
 
 	// NatGatewayId is a required field
 	NatGatewayId *string `type:"string" required:"true"`
@@ -153,12 +158,12 @@ type CreateNatProxyRuleInput struct {
 	// Priority is a required field
 	Priority *int64 `type:"integer" required:"true"`
 
-	// RuleAction is a required field
-	RuleAction *string `type:"string" required:"true"`
+	// ProxyRuleAction is a required field
+	ProxyRuleAction *string `type:"string" required:"true"`
 
-	RuleName *string `type:"string"`
+	ProxyRuleName *string `type:"string"`
 
-	SourceCidrs []*string `type:"list"`
+	SourceCidrs *string `type:"string"`
 }
 
 // String returns the string representation
@@ -174,8 +179,11 @@ func (s CreateNatProxyRuleInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *CreateNatProxyRuleInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "CreateNatProxyRuleInput"}
-	if s.DomainPatterns == nil {
-		invalidParams.Add(request.NewErrParamRequired("DomainPatterns"))
+	if s.EgressType == nil {
+		invalidParams.Add(request.NewErrParamRequired("EgressType"))
+	}
+	if s.EipIds == nil {
+		invalidParams.Add(request.NewErrParamRequired("EipIds"))
 	}
 	if s.NatGatewayId == nil {
 		invalidParams.Add(request.NewErrParamRequired("NatGatewayId"))
@@ -183,8 +191,8 @@ func (s *CreateNatProxyRuleInput) Validate() error {
 	if s.Priority == nil {
 		invalidParams.Add(request.NewErrParamRequired("Priority"))
 	}
-	if s.RuleAction == nil {
-		invalidParams.Add(request.NewErrParamRequired("RuleAction"))
+	if s.ProxyRuleAction == nil {
+		invalidParams.Add(request.NewErrParamRequired("ProxyRuleAction"))
 	}
 
 	if invalidParams.Len() > 0 {
@@ -200,8 +208,20 @@ func (s *CreateNatProxyRuleInput) SetDescription(v string) *CreateNatProxyRuleIn
 }
 
 // SetDomainPatterns sets the DomainPatterns field's value.
-func (s *CreateNatProxyRuleInput) SetDomainPatterns(v []*string) *CreateNatProxyRuleInput {
-	s.DomainPatterns = v
+func (s *CreateNatProxyRuleInput) SetDomainPatterns(v string) *CreateNatProxyRuleInput {
+	s.DomainPatterns = &v
+	return s
+}
+
+// SetEgressType sets the EgressType field's value.
+func (s *CreateNatProxyRuleInput) SetEgressType(v string) *CreateNatProxyRuleInput {
+	s.EgressType = &v
+	return s
+}
+
+// SetEipIds sets the EipIds field's value.
+func (s *CreateNatProxyRuleInput) SetEipIds(v string) *CreateNatProxyRuleInput {
+	s.EipIds = &v
 	return s
 }
 
@@ -217,21 +237,21 @@ func (s *CreateNatProxyRuleInput) SetPriority(v int64) *CreateNatProxyRuleInput 
 	return s
 }
 
-// SetRuleAction sets the RuleAction field's value.
-func (s *CreateNatProxyRuleInput) SetRuleAction(v string) *CreateNatProxyRuleInput {
-	s.RuleAction = &v
+// SetProxyRuleAction sets the ProxyRuleAction field's value.
+func (s *CreateNatProxyRuleInput) SetProxyRuleAction(v string) *CreateNatProxyRuleInput {
+	s.ProxyRuleAction = &v
 	return s
 }
 
-// SetRuleName sets the RuleName field's value.
-func (s *CreateNatProxyRuleInput) SetRuleName(v string) *CreateNatProxyRuleInput {
-	s.RuleName = &v
+// SetProxyRuleName sets the ProxyRuleName field's value.
+func (s *CreateNatProxyRuleInput) SetProxyRuleName(v string) *CreateNatProxyRuleInput {
+	s.ProxyRuleName = &v
 	return s
 }
 
 // SetSourceCidrs sets the SourceCidrs field's value.
-func (s *CreateNatProxyRuleInput) SetSourceCidrs(v []*string) *CreateNatProxyRuleInput {
-	s.SourceCidrs = v
+func (s *CreateNatProxyRuleInput) SetSourceCidrs(v string) *CreateNatProxyRuleInput {
+	s.SourceCidrs = &v
 	return s
 }
 
@@ -239,6 +259,8 @@ type CreateNatProxyRuleOutput struct {
 	_ struct{} `type:"structure"`
 
 	Metadata *response.ResponseMetadata
+
+	ProxyRuleId *string `type:"string"`
 
 	RequestId *string `type:"string"`
 }
@@ -251,6 +273,12 @@ func (s CreateNatProxyRuleOutput) String() string {
 // GoString returns the string representation
 func (s CreateNatProxyRuleOutput) GoString() string {
 	return s.String()
+}
+
+// SetProxyRuleId sets the ProxyRuleId field's value.
+func (s *CreateNatProxyRuleOutput) SetProxyRuleId(v string) *CreateNatProxyRuleOutput {
+	s.ProxyRuleId = &v
+	return s
 }
 
 // SetRequestId sets the RequestId field's value.
