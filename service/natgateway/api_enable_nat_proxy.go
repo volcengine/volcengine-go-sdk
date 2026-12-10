@@ -142,6 +142,14 @@ func (c *NATGATEWAY) EnableNatProxyWithContext(ctx volcengine.Context, input *En
 type EnableNatProxyInput struct {
 	_ struct{} `type:"structure"`
 
+	DefaultEgressEipIds *string `type:"string"`
+
+	DefaultProxyRuleAction *string `type:"string"`
+
+	DefaultProxyRuleEgressType *string `type:"string"`
+
+	DefaultProxyRuleEipIds *string `type:"string"`
+
 	// ListeningPorts is a required field
 	ListeningPorts []*int64 `type:"list" required:"true"`
 
@@ -175,6 +183,30 @@ func (s *EnableNatProxyInput) Validate() error {
 	return nil
 }
 
+// SetDefaultEgressEipIds sets the DefaultEgressEipIds field's value.
+func (s *EnableNatProxyInput) SetDefaultEgressEipIds(v string) *EnableNatProxyInput {
+	s.DefaultEgressEipIds = &v
+	return s
+}
+
+// SetDefaultProxyRuleAction sets the DefaultProxyRuleAction field's value.
+func (s *EnableNatProxyInput) SetDefaultProxyRuleAction(v string) *EnableNatProxyInput {
+	s.DefaultProxyRuleAction = &v
+	return s
+}
+
+// SetDefaultProxyRuleEgressType sets the DefaultProxyRuleEgressType field's value.
+func (s *EnableNatProxyInput) SetDefaultProxyRuleEgressType(v string) *EnableNatProxyInput {
+	s.DefaultProxyRuleEgressType = &v
+	return s
+}
+
+// SetDefaultProxyRuleEipIds sets the DefaultProxyRuleEipIds field's value.
+func (s *EnableNatProxyInput) SetDefaultProxyRuleEipIds(v string) *EnableNatProxyInput {
+	s.DefaultProxyRuleEipIds = &v
+	return s
+}
+
 // SetListeningPorts sets the ListeningPorts field's value.
 func (s *EnableNatProxyInput) SetListeningPorts(v []*int64) *EnableNatProxyInput {
 	s.ListeningPorts = v
@@ -192,6 +224,8 @@ type EnableNatProxyOutput struct {
 
 	Metadata *response.ResponseMetadata
 
+	ProxyRuleId *string `type:"string"`
+
 	RequestId *string `type:"string"`
 }
 
@@ -203,6 +237,12 @@ func (s EnableNatProxyOutput) String() string {
 // GoString returns the string representation
 func (s EnableNatProxyOutput) GoString() string {
 	return s.String()
+}
+
+// SetProxyRuleId sets the ProxyRuleId field's value.
+func (s *EnableNatProxyOutput) SetProxyRuleId(v string) *EnableNatProxyOutput {
+	s.ProxyRuleId = &v
+	return s
 }
 
 // SetRequestId sets the RequestId field's value.
