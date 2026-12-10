@@ -1,0 +1,19 @@
+{
+  "actions": [
+    "CommitUploadInfo",
+    "DescribeIpInfo",
+    "ListCDNTasks",
+    "UpdateSpaceUploadConfig",
+    "GetSpaceDetail",
+    "ListCdnAccessLog",
+    "ListCdnHitrateData",
+    "ListCdnPvData",
+    "ApplyUploadInfo",
+    "ListCdnStatusData",
+    "ListCdnTopAccessUrl",
+    "SetCallbackEvent"
+  ],
+  "description": "VOD: 新增 ApplyUploadInfo, CommitUploadInfo, ListCdnStatusData, ListCdnTopAccessUrl, SetCallbackEvent, DescribeIpInfo, GetSpaceDetail, ListCDNTasks, ListCdnAccessLog, ListCdnHitrateData, ListCdnPvData, UpdateSpaceUploadConfig",
+  "modules": "service/vod",
+  "type": "feature"
+}
