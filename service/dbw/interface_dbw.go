@@ -38,6 +38,14 @@ type DBWAPI interface {
 	AgreeUserProtocolWithContext(volcengine.Context, *AgreeUserProtocolInput, ...request.Option) (*AgreeUserProtocolOutput, error)
 	AgreeUserProtocolRequest(*AgreeUserProtocolInput) (*request.Request, *AgreeUserProtocolOutput)
 
+	AutoScaleCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	AutoScaleCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	AutoScaleCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	AutoScale(*AutoScaleInput) (*AutoScaleOutput, error)
+	AutoScaleWithContext(volcengine.Context, *AutoScaleInput, ...request.Option) (*AutoScaleOutput, error)
+	AutoScaleRequest(*AutoScaleInput) (*request.Request, *AutoScaleOutput)
+
 	CreateDdlSqlChangeTicketCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateDdlSqlChangeTicketCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateDdlSqlChangeTicketCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
