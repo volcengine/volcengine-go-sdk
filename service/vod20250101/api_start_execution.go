@@ -1024,7 +1024,7 @@ type ConvertBitrateControlForStartExecutionInput struct {
 
 	Bitrate *int32 `min:"10" max:"50000" type:"int32" json:",omitempty"`
 
-	Crf *float64 `max:"51" type:"float" json:",omitempty"`
+	Crf *float32 `max:"51" type:"float" json:",omitempty"`
 
 	Mode *string `type:"string" json:",omitempty" enum:"ConvertEnumOfModeForStartExecutionInput"`
 }
@@ -1065,7 +1065,7 @@ func (s *ConvertBitrateControlForStartExecutionInput) SetBitrate(v int32) *Conve
 }
 
 // SetCrf sets the Crf field's value.
-func (s *ConvertBitrateControlForStartExecutionInput) SetCrf(v float64) *ConvertBitrateControlForStartExecutionInput {
+func (s *ConvertBitrateControlForStartExecutionInput) SetCrf(v float32) *ConvertBitrateControlForStartExecutionInput {
 	s.Crf = &v
 	return s
 }
@@ -1313,7 +1313,7 @@ type ConvertConvertConvertBitrateControlForStartExecutionInput struct {
 
 	Bitrate *int32 `min:"10" max:"50000" type:"int32" json:",omitempty"`
 
-	Crf *float64 `max:"51" type:"float" json:",omitempty"`
+	Crf *float32 `max:"51" type:"float" json:",omitempty"`
 
 	Mode *string `type:"string" json:",omitempty" enum:"ConvertEnumOfModeForStartExecutionInput"`
 }
@@ -1354,7 +1354,7 @@ func (s *ConvertConvertConvertBitrateControlForStartExecutionInput) SetBitrate(v
 }
 
 // SetCrf sets the Crf field's value.
-func (s *ConvertConvertConvertBitrateControlForStartExecutionInput) SetCrf(v float64) *ConvertConvertConvertBitrateControlForStartExecutionInput {
+func (s *ConvertConvertConvertBitrateControlForStartExecutionInput) SetCrf(v float32) *ConvertConvertConvertBitrateControlForStartExecutionInput {
 	s.Crf = &v
 	return s
 }
@@ -1455,6 +1455,28 @@ func (s *ConvertConvertSegmentForStartExecutionInput) SetThreshold(v float64) *C
 	return s
 }
 
+type ConvertConvertVideoOptionForStartExecutionInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Format *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertConvertVideoOptionForStartExecutionInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertConvertVideoOptionForStartExecutionInput) GoString() string {
+	return s.String()
+}
+
+// SetFormat sets the Format field's value.
+func (s *ConvertConvertVideoOptionForStartExecutionInput) SetFormat(v string) *ConvertConvertVideoOptionForStartExecutionInput {
+	s.Format = &v
+	return s
+}
+
 type ConvertEnhanceForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -1533,7 +1555,7 @@ func (s *ConvertFormatForStartExecutionInput) SetMetadata(v *MetadataForStartExe
 type ConvertFpsControlForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Fps *float64 `min:"1" max:"240" type:"float" json:",omitempty"`
+	Fps *float32 `min:"1" max:"240" type:"float" json:",omitempty"`
 
 	Mode *string `type:"string" json:",omitempty" enum:"ConvertConvertEnumOfModeForStartExecutionInput"`
 }
@@ -1565,7 +1587,7 @@ func (s *ConvertFpsControlForStartExecutionInput) Validate() error {
 }
 
 // SetFps sets the Fps field's value.
-func (s *ConvertFpsControlForStartExecutionInput) SetFps(v float64) *ConvertFpsControlForStartExecutionInput {
+func (s *ConvertFpsControlForStartExecutionInput) SetFps(v float32) *ConvertFpsControlForStartExecutionInput {
 	s.Fps = &v
 	return s
 }
@@ -2090,7 +2112,21 @@ func (s *ConvertVideoForStartExecutionInput) SetScaleControl(v *ConvertScaleCont
 type ConvertVideoOptionForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Format *string `type:"string" json:",omitempty"`
+	AspectRatio *string `type:"string" json:",omitempty"`
+
+	Duration *int32 `type:"int32" json:",omitempty"`
+
+	FixedCamera *bool `type:"boolean" json:",omitempty"`
+
+	Fps *int32 `type:"int32" json:",omitempty"`
+
+	Model *string `type:"string" json:",omitempty"`
+
+	Resolution *string `type:"string" json:",omitempty"`
+
+	Seed *string `type:"string" json:",omitempty"`
+
+	Watermark *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -2103,22 +2139,64 @@ func (s ConvertVideoOptionForStartExecutionInput) GoString() string {
 	return s.String()
 }
 
-// SetFormat sets the Format field's value.
-func (s *ConvertVideoOptionForStartExecutionInput) SetFormat(v string) *ConvertVideoOptionForStartExecutionInput {
-	s.Format = &v
+// SetAspectRatio sets the AspectRatio field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetAspectRatio(v string) *ConvertVideoOptionForStartExecutionInput {
+	s.AspectRatio = &v
+	return s
+}
+
+// SetDuration sets the Duration field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetDuration(v int32) *ConvertVideoOptionForStartExecutionInput {
+	s.Duration = &v
+	return s
+}
+
+// SetFixedCamera sets the FixedCamera field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetFixedCamera(v bool) *ConvertVideoOptionForStartExecutionInput {
+	s.FixedCamera = &v
+	return s
+}
+
+// SetFps sets the Fps field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetFps(v int32) *ConvertVideoOptionForStartExecutionInput {
+	s.Fps = &v
+	return s
+}
+
+// SetModel sets the Model field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetModel(v string) *ConvertVideoOptionForStartExecutionInput {
+	s.Model = &v
+	return s
+}
+
+// SetResolution sets the Resolution field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetResolution(v string) *ConvertVideoOptionForStartExecutionInput {
+	s.Resolution = &v
+	return s
+}
+
+// SetSeed sets the Seed field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetSeed(v string) *ConvertVideoOptionForStartExecutionInput {
+	s.Seed = &v
+	return s
+}
+
+// SetWatermark sets the Watermark field's value.
+func (s *ConvertVideoOptionForStartExecutionInput) SetWatermark(v bool) *ConvertVideoOptionForStartExecutionInput {
+	s.Watermark = &v
 	return s
 }
 
 type ConvertVolumeForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	IntegratedLoudness *float64 `type:"float" json:",omitempty"`
+	IntegratedLoudness *float32 `type:"float" json:",omitempty"`
 
-	LoudnessRange *float64 `min:"1" max:"20" type:"float" json:",omitempty"`
+	LoudnessRange *float32 `min:"1" max:"20" type:"float" json:",omitempty"`
 
 	Method *string `type:"string" json:",omitempty" enum:"EnumOfMethodForStartExecutionInput"`
 
-	TruePeak *float64 `type:"float" json:",omitempty"`
+	TruePeak *float32 `type:"float" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -2157,13 +2235,13 @@ func (s *ConvertVolumeForStartExecutionInput) Validate() error {
 }
 
 // SetIntegratedLoudness sets the IntegratedLoudness field's value.
-func (s *ConvertVolumeForStartExecutionInput) SetIntegratedLoudness(v float64) *ConvertVolumeForStartExecutionInput {
+func (s *ConvertVolumeForStartExecutionInput) SetIntegratedLoudness(v float32) *ConvertVolumeForStartExecutionInput {
 	s.IntegratedLoudness = &v
 	return s
 }
 
 // SetLoudnessRange sets the LoudnessRange field's value.
-func (s *ConvertVolumeForStartExecutionInput) SetLoudnessRange(v float64) *ConvertVolumeForStartExecutionInput {
+func (s *ConvertVolumeForStartExecutionInput) SetLoudnessRange(v float32) *ConvertVolumeForStartExecutionInput {
 	s.LoudnessRange = &v
 	return s
 }
@@ -2175,7 +2253,7 @@ func (s *ConvertVolumeForStartExecutionInput) SetMethod(v string) *ConvertVolume
 }
 
 // SetTruePeak sets the TruePeak field's value.
-func (s *ConvertVolumeForStartExecutionInput) SetTruePeak(v float64) *ConvertVolumeForStartExecutionInput {
+func (s *ConvertVolumeForStartExecutionInput) SetTruePeak(v float32) *ConvertVolumeForStartExecutionInput {
 	s.TruePeak = &v
 	return s
 }
@@ -2443,6 +2521,8 @@ type EraseForStartExecutionInput struct {
 
 	NewVid *bool `type:"boolean" json:",omitempty"`
 
+	VideoOption *VideoOptionForStartExecutionInput `type:"structure" json:",omitempty"`
+
 	WithEraseInfo *bool `type:"boolean" json:",omitempty"`
 }
 
@@ -2483,6 +2563,12 @@ func (s *EraseForStartExecutionInput) SetMode(v string) *EraseForStartExecutionI
 // SetNewVid sets the NewVid field's value.
 func (s *EraseForStartExecutionInput) SetNewVid(v bool) *EraseForStartExecutionInput {
 	s.NewVid = &v
+	return s
+}
+
+// SetVideoOption sets the VideoOption field's value.
+func (s *EraseForStartExecutionInput) SetVideoOption(v *VideoOptionForStartExecutionInput) *EraseForStartExecutionInput {
+	s.VideoOption = v
 	return s
 }
 
@@ -2571,9 +2657,9 @@ type FontShadowForStartExecutionInput struct {
 
 	Color *string `type:"string" json:",omitempty"`
 
-	OffsetX *float64 `type:"float" json:",omitempty"`
+	OffsetX *float32 `type:"float" json:",omitempty"`
 
-	OffsetY *float64 `type:"float" json:",omitempty"`
+	OffsetY *float32 `type:"float" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -2593,13 +2679,13 @@ func (s *FontShadowForStartExecutionInput) SetColor(v string) *FontShadowForStar
 }
 
 // SetOffsetX sets the OffsetX field's value.
-func (s *FontShadowForStartExecutionInput) SetOffsetX(v float64) *FontShadowForStartExecutionInput {
+func (s *FontShadowForStartExecutionInput) SetOffsetX(v float32) *FontShadowForStartExecutionInput {
 	s.OffsetX = &v
 	return s
 }
 
 // SetOffsetY sets the OffsetY field's value.
-func (s *FontShadowForStartExecutionInput) SetOffsetY(v float64) *FontShadowForStartExecutionInput {
+func (s *FontShadowForStartExecutionInput) SetOffsetY(v float32) *FontShadowForStartExecutionInput {
 	s.OffsetY = &v
 	return s
 }
@@ -2607,7 +2693,7 @@ func (s *FontShadowForStartExecutionInput) SetOffsetY(v float64) *FontShadowForS
 type FpsControlForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Fps *float64 `min:"1" max:"240" type:"float" json:",omitempty"`
+	Fps *float32 `min:"1" max:"240" type:"float" json:",omitempty"`
 
 	Mode *string `type:"string" json:",omitempty" enum:"ConvertConvertEnumOfModeForStartExecutionInput"`
 }
@@ -2639,7 +2725,7 @@ func (s *FpsControlForStartExecutionInput) Validate() error {
 }
 
 // SetFps sets the Fps field's value.
-func (s *FpsControlForStartExecutionInput) SetFps(v float64) *FpsControlForStartExecutionInput {
+func (s *FpsControlForStartExecutionInput) SetFps(v float32) *FpsControlForStartExecutionInput {
 	s.Fps = &v
 	return s
 }
@@ -2900,19 +2986,19 @@ type LogosForStartExecutionInput struct {
 
 	AdaptMode *string `type:"string" json:",omitempty"`
 
-	EndTime *float64 `type:"float" json:",omitempty"`
+	EndTime *float32 `type:"float" json:",omitempty"`
 
 	FontColor *string `type:"string" json:",omitempty"`
 
 	FontShadow *FontShadowForStartExecutionInput `type:"structure" json:",omitempty"`
 
-	FontSize *float64 `type:"float" json:",omitempty"`
+	FontSize *float32 `type:"float" json:",omitempty"`
 
 	FontType *string `type:"string" json:",omitempty" enum:"EnumOfFontTypeForStartExecutionInput"`
 
 	Locate *string `type:"string" json:",omitempty" enum:"EnumOfLocateForStartExecutionInput"`
 
-	LoopTimes *float64 `type:"float" json:",omitempty"`
+	LoopTimes *float32 `type:"float" json:",omitempty"`
 
 	MaxLines *string `type:"string" json:",omitempty"`
 
@@ -2920,15 +3006,15 @@ type LogosForStartExecutionInput struct {
 
 	Mid *string `type:"string" json:",omitempty"`
 
-	PosX *float64 `max:"4320" type:"float" json:",omitempty"`
+	PosX *float32 `max:"4320" type:"float" json:",omitempty"`
 
-	PosY *float64 `max:"4320" type:"float" json:",omitempty"`
+	PosY *float32 `max:"4320" type:"float" json:",omitempty"`
 
-	SizeX *float64 `max:"4320" type:"float" json:",omitempty"`
+	SizeX *float32 `max:"4320" type:"float" json:",omitempty"`
 
-	SizeY *float64 `max:"4320" type:"float" json:",omitempty"`
+	SizeY *float32 `max:"4320" type:"float" json:",omitempty"`
 
-	StartTime *float64 `type:"float" json:",omitempty"`
+	StartTime *float32 `type:"float" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty" enum:"ConvertConvertConvertConvertEnumOfTypeForStartExecutionInput"`
 }
@@ -2972,7 +3058,7 @@ func (s *LogosForStartExecutionInput) SetAdaptMode(v string) *LogosForStartExecu
 }
 
 // SetEndTime sets the EndTime field's value.
-func (s *LogosForStartExecutionInput) SetEndTime(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetEndTime(v float32) *LogosForStartExecutionInput {
 	s.EndTime = &v
 	return s
 }
@@ -2990,7 +3076,7 @@ func (s *LogosForStartExecutionInput) SetFontShadow(v *FontShadowForStartExecuti
 }
 
 // SetFontSize sets the FontSize field's value.
-func (s *LogosForStartExecutionInput) SetFontSize(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetFontSize(v float32) *LogosForStartExecutionInput {
 	s.FontSize = &v
 	return s
 }
@@ -3008,7 +3094,7 @@ func (s *LogosForStartExecutionInput) SetLocate(v string) *LogosForStartExecutio
 }
 
 // SetLoopTimes sets the LoopTimes field's value.
-func (s *LogosForStartExecutionInput) SetLoopTimes(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetLoopTimes(v float32) *LogosForStartExecutionInput {
 	s.LoopTimes = &v
 	return s
 }
@@ -3032,31 +3118,31 @@ func (s *LogosForStartExecutionInput) SetMid(v string) *LogosForStartExecutionIn
 }
 
 // SetPosX sets the PosX field's value.
-func (s *LogosForStartExecutionInput) SetPosX(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetPosX(v float32) *LogosForStartExecutionInput {
 	s.PosX = &v
 	return s
 }
 
 // SetPosY sets the PosY field's value.
-func (s *LogosForStartExecutionInput) SetPosY(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetPosY(v float32) *LogosForStartExecutionInput {
 	s.PosY = &v
 	return s
 }
 
 // SetSizeX sets the SizeX field's value.
-func (s *LogosForStartExecutionInput) SetSizeX(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetSizeX(v float32) *LogosForStartExecutionInput {
 	s.SizeX = &v
 	return s
 }
 
 // SetSizeY sets the SizeY field's value.
-func (s *LogosForStartExecutionInput) SetSizeY(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetSizeY(v float32) *LogosForStartExecutionInput {
 	s.SizeY = &v
 	return s
 }
 
 // SetStartTime sets the StartTime field's value.
-func (s *LogosForStartExecutionInput) SetStartTime(v float64) *LogosForStartExecutionInput {
+func (s *LogosForStartExecutionInput) SetStartTime(v float32) *LogosForStartExecutionInput {
 	s.StartTime = &v
 	return s
 }
@@ -4109,7 +4195,9 @@ func (s *SubtitleFilterForStartExecutionInput) SetRectangleCenterOffsetRatio(v f
 type TargetForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Fps *float64 `type:"float" json:",omitempty"`
+	Bitrate *int32 `type:"int32" json:",omitempty"`
+
+	Fps *float32 `type:"float" json:",omitempty"`
 
 	Res *string `type:"string" json:",omitempty"`
 
@@ -4126,8 +4214,14 @@ func (s TargetForStartExecutionInput) GoString() string {
 	return s.String()
 }
 
+// SetBitrate sets the Bitrate field's value.
+func (s *TargetForStartExecutionInput) SetBitrate(v int32) *TargetForStartExecutionInput {
+	s.Bitrate = &v
+	return s
+}
+
 // SetFps sets the Fps field's value.
-func (s *TargetForStartExecutionInput) SetFps(v float64) *TargetForStartExecutionInput {
+func (s *TargetForStartExecutionInput) SetFps(v float32) *TargetForStartExecutionInput {
 	s.Fps = &v
 	return s
 }
@@ -4669,7 +4763,7 @@ type VideoGenerationForStartExecutionInput struct {
 
 	Prompt *string `type:"string" json:",omitempty"`
 
-	VideoOption *VideoOptionForStartExecutionInput `type:"structure" json:",omitempty"`
+	VideoOption *ConvertVideoOptionForStartExecutionInput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -4695,7 +4789,7 @@ func (s *VideoGenerationForStartExecutionInput) SetPrompt(v string) *VideoGenera
 }
 
 // SetVideoOption sets the VideoOption field's value.
-func (s *VideoGenerationForStartExecutionInput) SetVideoOption(v *VideoOptionForStartExecutionInput) *VideoGenerationForStartExecutionInput {
+func (s *VideoGenerationForStartExecutionInput) SetVideoOption(v *ConvertVideoOptionForStartExecutionInput) *VideoGenerationForStartExecutionInput {
 	s.VideoOption = v
 	return s
 }
@@ -4707,7 +4801,7 @@ type VideoMattingForStartExecutionInput struct {
 
 	NewVid *bool `type:"boolean" json:",omitempty"`
 
-	VideoOption *ConvertVideoOptionForStartExecutionInput `type:"structure" json:",omitempty"`
+	VideoOption *ConvertConvertVideoOptionForStartExecutionInput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -4733,7 +4827,7 @@ func (s *VideoMattingForStartExecutionInput) SetNewVid(v bool) *VideoMattingForS
 }
 
 // SetVideoOption sets the VideoOption field's value.
-func (s *VideoMattingForStartExecutionInput) SetVideoOption(v *ConvertVideoOptionForStartExecutionInput) *VideoMattingForStartExecutionInput {
+func (s *VideoMattingForStartExecutionInput) SetVideoOption(v *ConvertConvertVideoOptionForStartExecutionInput) *VideoMattingForStartExecutionInput {
 	s.VideoOption = v
 	return s
 }
@@ -4741,21 +4835,7 @@ func (s *VideoMattingForStartExecutionInput) SetVideoOption(v *ConvertVideoOptio
 type VideoOptionForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	AspectRatio *string `type:"string" json:",omitempty"`
-
-	Duration *int32 `type:"int32" json:",omitempty"`
-
-	FixedCamera *bool `type:"boolean" json:",omitempty"`
-
-	Fps *int32 `type:"int32" json:",omitempty"`
-
-	Model *string `type:"string" json:",omitempty"`
-
-	Resolution *string `type:"string" json:",omitempty"`
-
-	Seed *string `type:"string" json:",omitempty"`
-
-	Watermark *bool `type:"boolean" json:",omitempty"`
+	EncodeMode *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -4768,51 +4848,9 @@ func (s VideoOptionForStartExecutionInput) GoString() string {
 	return s.String()
 }
 
-// SetAspectRatio sets the AspectRatio field's value.
-func (s *VideoOptionForStartExecutionInput) SetAspectRatio(v string) *VideoOptionForStartExecutionInput {
-	s.AspectRatio = &v
-	return s
-}
-
-// SetDuration sets the Duration field's value.
-func (s *VideoOptionForStartExecutionInput) SetDuration(v int32) *VideoOptionForStartExecutionInput {
-	s.Duration = &v
-	return s
-}
-
-// SetFixedCamera sets the FixedCamera field's value.
-func (s *VideoOptionForStartExecutionInput) SetFixedCamera(v bool) *VideoOptionForStartExecutionInput {
-	s.FixedCamera = &v
-	return s
-}
-
-// SetFps sets the Fps field's value.
-func (s *VideoOptionForStartExecutionInput) SetFps(v int32) *VideoOptionForStartExecutionInput {
-	s.Fps = &v
-	return s
-}
-
-// SetModel sets the Model field's value.
-func (s *VideoOptionForStartExecutionInput) SetModel(v string) *VideoOptionForStartExecutionInput {
-	s.Model = &v
-	return s
-}
-
-// SetResolution sets the Resolution field's value.
-func (s *VideoOptionForStartExecutionInput) SetResolution(v string) *VideoOptionForStartExecutionInput {
-	s.Resolution = &v
-	return s
-}
-
-// SetSeed sets the Seed field's value.
-func (s *VideoOptionForStartExecutionInput) SetSeed(v string) *VideoOptionForStartExecutionInput {
-	s.Seed = &v
-	return s
-}
-
-// SetWatermark sets the Watermark field's value.
-func (s *VideoOptionForStartExecutionInput) SetWatermark(v bool) *VideoOptionForStartExecutionInput {
-	s.Watermark = &v
+// SetEncodeMode sets the EncodeMode field's value.
+func (s *VideoOptionForStartExecutionInput) SetEncodeMode(v string) *VideoOptionForStartExecutionInput {
+	s.EncodeMode = &v
 	return s
 }
 
@@ -4995,13 +5033,13 @@ func (s *VisionForStartExecutionInput) SetSnapshotParam(v *SnapshotParamForStart
 type VolumeForStartExecutionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	IntegratedLoudness *float64 `type:"float" json:",omitempty"`
+	IntegratedLoudness *float32 `type:"float" json:",omitempty"`
 
-	LoudnessRange *float64 `min:"1" max:"20" type:"float" json:",omitempty"`
+	LoudnessRange *float32 `min:"1" max:"20" type:"float" json:",omitempty"`
 
 	Method *string `type:"string" json:",omitempty" enum:"EnumOfMethodForStartExecutionInput"`
 
-	TruePeak *float64 `type:"float" json:",omitempty"`
+	TruePeak *float32 `type:"float" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -5040,13 +5078,13 @@ func (s *VolumeForStartExecutionInput) Validate() error {
 }
 
 // SetIntegratedLoudness sets the IntegratedLoudness field's value.
-func (s *VolumeForStartExecutionInput) SetIntegratedLoudness(v float64) *VolumeForStartExecutionInput {
+func (s *VolumeForStartExecutionInput) SetIntegratedLoudness(v float32) *VolumeForStartExecutionInput {
 	s.IntegratedLoudness = &v
 	return s
 }
 
 // SetLoudnessRange sets the LoudnessRange field's value.
-func (s *VolumeForStartExecutionInput) SetLoudnessRange(v float64) *VolumeForStartExecutionInput {
+func (s *VolumeForStartExecutionInput) SetLoudnessRange(v float32) *VolumeForStartExecutionInput {
 	s.LoudnessRange = &v
 	return s
 }
@@ -5058,7 +5096,7 @@ func (s *VolumeForStartExecutionInput) SetMethod(v string) *VolumeForStartExecut
 }
 
 // SetTruePeak sets the TruePeak field's value.
-func (s *VolumeForStartExecutionInput) SetTruePeak(v float64) *VolumeForStartExecutionInput {
+func (s *VolumeForStartExecutionInput) SetTruePeak(v float32) *VolumeForStartExecutionInput {
 	s.TruePeak = &v
 	return s
 }

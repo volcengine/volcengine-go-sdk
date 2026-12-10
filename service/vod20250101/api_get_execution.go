@@ -498,7 +498,7 @@ type AudioStreamMetaForGetExecutionOutput struct {
 
 	Codec *string `type:"string"`
 
-	Duration *float64 `type:"float"`
+	Duration *float32 `type:"float"`
 
 	Quality *string `type:"string"`
 
@@ -534,7 +534,7 @@ func (s *AudioStreamMetaForGetExecutionOutput) SetCodec(v string) *AudioStreamMe
 }
 
 // SetDuration sets the Duration field's value.
-func (s *AudioStreamMetaForGetExecutionOutput) SetDuration(v float64) *AudioStreamMetaForGetExecutionOutput {
+func (s *AudioStreamMetaForGetExecutionOutput) SetDuration(v float32) *AudioStreamMetaForGetExecutionOutput {
 	s.Duration = &v
 	return s
 }
@@ -1290,7 +1290,7 @@ type ConvertBitrateControlForGetExecutionOutput struct {
 
 	Bitrate *int32 `min:"10" max:"50000" type:"int32"`
 
-	Crf *float64 `max:"51" type:"float"`
+	Crf *float32 `max:"51" type:"float"`
 
 	Mode *string `type:"string" enum:"ConvertEnumOfModeForGetExecutionOutput"`
 }
@@ -1312,7 +1312,7 @@ func (s *ConvertBitrateControlForGetExecutionOutput) SetBitrate(v int32) *Conver
 }
 
 // SetCrf sets the Crf field's value.
-func (s *ConvertBitrateControlForGetExecutionOutput) SetCrf(v float64) *ConvertBitrateControlForGetExecutionOutput {
+func (s *ConvertBitrateControlForGetExecutionOutput) SetCrf(v float32) *ConvertBitrateControlForGetExecutionOutput {
 	s.Crf = &v
 	return s
 }
@@ -1330,7 +1330,7 @@ type ConvertByteHDForGetExecutionOutput struct {
 
 	CreateTime *string `type:"string"`
 
-	Duration *float64 `type:"float"`
+	Duration *float32 `type:"float"`
 
 	DynamicRange *string `type:"string"`
 
@@ -1382,7 +1382,7 @@ func (s *ConvertByteHDForGetExecutionOutput) SetCreateTime(v string) *ConvertByt
 }
 
 // SetDuration sets the Duration field's value.
-func (s *ConvertByteHDForGetExecutionOutput) SetDuration(v float64) *ConvertByteHDForGetExecutionOutput {
+func (s *ConvertByteHDForGetExecutionOutput) SetDuration(v float32) *ConvertByteHDForGetExecutionOutput {
 	s.Duration = &v
 	return s
 }
@@ -1698,7 +1698,7 @@ type ConvertConvertConvertBitrateControlForGetExecutionOutput struct {
 
 	Bitrate *int32 `min:"10" max:"50000" type:"int32"`
 
-	Crf *float64 `max:"51" type:"float"`
+	Crf *float32 `max:"51" type:"float"`
 
 	Mode *string `type:"string" enum:"ConvertEnumOfModeForGetExecutionOutput"`
 }
@@ -1720,7 +1720,7 @@ func (s *ConvertConvertConvertBitrateControlForGetExecutionOutput) SetBitrate(v 
 }
 
 // SetCrf sets the Crf field's value.
-func (s *ConvertConvertConvertBitrateControlForGetExecutionOutput) SetCrf(v float64) *ConvertConvertConvertBitrateControlForGetExecutionOutput {
+func (s *ConvertConvertConvertBitrateControlForGetExecutionOutput) SetCrf(v float32) *ConvertConvertConvertBitrateControlForGetExecutionOutput {
 	s.Crf = &v
 	return s
 }
@@ -2102,7 +2102,7 @@ type ConvertConvertConvertEnhanceForGetExecutionOutput struct {
 
 	CreateTime *string `type:"string"`
 
-	Duration *float64 `type:"float"`
+	Duration *float32 `type:"float"`
 
 	DynamicRange *string `type:"string"`
 
@@ -2154,7 +2154,7 @@ func (s *ConvertConvertConvertEnhanceForGetExecutionOutput) SetCreateTime(v stri
 }
 
 // SetDuration sets the Duration field's value.
-func (s *ConvertConvertConvertEnhanceForGetExecutionOutput) SetDuration(v float64) *ConvertConvertConvertEnhanceForGetExecutionOutput {
+func (s *ConvertConvertConvertEnhanceForGetExecutionOutput) SetDuration(v float32) *ConvertConvertConvertEnhanceForGetExecutionOutput {
 	s.Duration = &v
 	return s
 }
@@ -2633,6 +2633,28 @@ func (s *ConvertConvertVideoForGetExecutionOutput) SetVid(v string) *ConvertConv
 	return s
 }
 
+type ConvertConvertVideoOptionForGetExecutionOutput struct {
+	_ struct{} `type:"structure"`
+
+	Format *string `type:"string"`
+}
+
+// String returns the string representation
+func (s ConvertConvertVideoOptionForGetExecutionOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertConvertVideoOptionForGetExecutionOutput) GoString() string {
+	return s.String()
+}
+
+// SetFormat sets the Format field's value.
+func (s *ConvertConvertVideoOptionForGetExecutionOutput) SetFormat(v string) *ConvertConvertVideoOptionForGetExecutionOutput {
+	s.Format = &v
+	return s
+}
+
 type ConvertEditForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
@@ -2816,7 +2838,7 @@ func (s *ConvertFormatForGetExecutionOutput) SetMetadata(v *MetadataForGetExecut
 type ConvertFpsControlForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
-	Fps *float64 `min:"1" max:"240" type:"float"`
+	Fps *float32 `min:"1" max:"240" type:"float"`
 
 	Mode *string `type:"string" enum:"ConvertConvertEnumOfModeForGetExecutionOutput"`
 }
@@ -2832,7 +2854,7 @@ func (s ConvertFpsControlForGetExecutionOutput) GoString() string {
 }
 
 // SetFps sets the Fps field's value.
-func (s *ConvertFpsControlForGetExecutionOutput) SetFps(v float64) *ConvertFpsControlForGetExecutionOutput {
+func (s *ConvertFpsControlForGetExecutionOutput) SetFps(v float32) *ConvertFpsControlForGetExecutionOutput {
 	s.Fps = &v
 	return s
 }
@@ -3714,7 +3736,7 @@ type ConvertTranscodeAudioForGetExecutionOutput struct {
 
 	CreateTime *string `type:"string"`
 
-	Duration *float64 `type:"float"`
+	Duration *float32 `type:"float"`
 
 	DynamicRange *string `type:"string"`
 
@@ -3766,7 +3788,7 @@ func (s *ConvertTranscodeAudioForGetExecutionOutput) SetCreateTime(v string) *Co
 }
 
 // SetDuration sets the Duration field's value.
-func (s *ConvertTranscodeAudioForGetExecutionOutput) SetDuration(v float64) *ConvertTranscodeAudioForGetExecutionOutput {
+func (s *ConvertTranscodeAudioForGetExecutionOutput) SetDuration(v float32) *ConvertTranscodeAudioForGetExecutionOutput {
 	s.Duration = &v
 	return s
 }
@@ -3878,7 +3900,7 @@ type ConvertTranscodeVideoForGetExecutionOutput struct {
 
 	CreateTime *string `type:"string"`
 
-	Duration *float64 `type:"float"`
+	Duration *float32 `type:"float"`
 
 	DynamicRange *string `type:"string"`
 
@@ -3930,7 +3952,7 @@ func (s *ConvertTranscodeVideoForGetExecutionOutput) SetCreateTime(v string) *Co
 }
 
 // SetDuration sets the Duration field's value.
-func (s *ConvertTranscodeVideoForGetExecutionOutput) SetDuration(v float64) *ConvertTranscodeVideoForGetExecutionOutput {
+func (s *ConvertTranscodeVideoForGetExecutionOutput) SetDuration(v float32) *ConvertTranscodeVideoForGetExecutionOutput {
 	s.Duration = &v
 	return s
 }
@@ -4162,7 +4184,21 @@ func (s *ConvertVideoMattingForGetExecutionOutput) SetVideo(v *ConvertConvertVid
 type ConvertVideoOptionForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
-	Format *string `type:"string"`
+	AspectRatio *string `type:"string"`
+
+	Duration *int32 `type:"int32"`
+
+	FixedCamera *bool `type:"boolean"`
+
+	Fps *int32 `type:"int32"`
+
+	Model *string `type:"string"`
+
+	Resolution *string `type:"string"`
+
+	Seed *string `type:"string"`
+
+	Watermark *bool `type:"boolean"`
 }
 
 // String returns the string representation
@@ -4175,9 +4211,51 @@ func (s ConvertVideoOptionForGetExecutionOutput) GoString() string {
 	return s.String()
 }
 
-// SetFormat sets the Format field's value.
-func (s *ConvertVideoOptionForGetExecutionOutput) SetFormat(v string) *ConvertVideoOptionForGetExecutionOutput {
-	s.Format = &v
+// SetAspectRatio sets the AspectRatio field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetAspectRatio(v string) *ConvertVideoOptionForGetExecutionOutput {
+	s.AspectRatio = &v
+	return s
+}
+
+// SetDuration sets the Duration field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetDuration(v int32) *ConvertVideoOptionForGetExecutionOutput {
+	s.Duration = &v
+	return s
+}
+
+// SetFixedCamera sets the FixedCamera field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetFixedCamera(v bool) *ConvertVideoOptionForGetExecutionOutput {
+	s.FixedCamera = &v
+	return s
+}
+
+// SetFps sets the Fps field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetFps(v int32) *ConvertVideoOptionForGetExecutionOutput {
+	s.Fps = &v
+	return s
+}
+
+// SetModel sets the Model field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetModel(v string) *ConvertVideoOptionForGetExecutionOutput {
+	s.Model = &v
+	return s
+}
+
+// SetResolution sets the Resolution field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetResolution(v string) *ConvertVideoOptionForGetExecutionOutput {
+	s.Resolution = &v
+	return s
+}
+
+// SetSeed sets the Seed field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetSeed(v string) *ConvertVideoOptionForGetExecutionOutput {
+	s.Seed = &v
+	return s
+}
+
+// SetWatermark sets the Watermark field's value.
+func (s *ConvertVideoOptionForGetExecutionOutput) SetWatermark(v bool) *ConvertVideoOptionForGetExecutionOutput {
+	s.Watermark = &v
 	return s
 }
 
@@ -4306,13 +4384,13 @@ func (s *ConvertVisionForGetExecutionOutput) SetSnapshotsNumber(v int32) *Conver
 type ConvertVolumeForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
-	IntegratedLoudness *float64 `type:"float"`
+	IntegratedLoudness *float32 `type:"float"`
 
-	LoudnessRange *float64 `min:"1" max:"20" type:"float"`
+	LoudnessRange *float32 `min:"1" max:"20" type:"float"`
 
 	Method *string `type:"string" enum:"EnumOfMethodForGetExecutionOutput"`
 
-	TruePeak *float64 `type:"float"`
+	TruePeak *float32 `type:"float"`
 }
 
 // String returns the string representation
@@ -4326,13 +4404,13 @@ func (s ConvertVolumeForGetExecutionOutput) GoString() string {
 }
 
 // SetIntegratedLoudness sets the IntegratedLoudness field's value.
-func (s *ConvertVolumeForGetExecutionOutput) SetIntegratedLoudness(v float64) *ConvertVolumeForGetExecutionOutput {
+func (s *ConvertVolumeForGetExecutionOutput) SetIntegratedLoudness(v float32) *ConvertVolumeForGetExecutionOutput {
 	s.IntegratedLoudness = &v
 	return s
 }
 
 // SetLoudnessRange sets the LoudnessRange field's value.
-func (s *ConvertVolumeForGetExecutionOutput) SetLoudnessRange(v float64) *ConvertVolumeForGetExecutionOutput {
+func (s *ConvertVolumeForGetExecutionOutput) SetLoudnessRange(v float32) *ConvertVolumeForGetExecutionOutput {
 	s.LoudnessRange = &v
 	return s
 }
@@ -4344,7 +4422,7 @@ func (s *ConvertVolumeForGetExecutionOutput) SetMethod(v string) *ConvertVolumeF
 }
 
 // SetTruePeak sets the TruePeak field's value.
-func (s *ConvertVolumeForGetExecutionOutput) SetTruePeak(v float64) *ConvertVolumeForGetExecutionOutput {
+func (s *ConvertVolumeForGetExecutionOutput) SetTruePeak(v float32) *ConvertVolumeForGetExecutionOutput {
 	s.TruePeak = &v
 	return s
 }
@@ -4686,6 +4764,8 @@ type EraseForGetExecutionOutput struct {
 
 	NewVid *bool `type:"boolean"`
 
+	VideoOption *VideoOptionForGetExecutionOutput `type:"structure"`
+
 	WithEraseInfo *bool `type:"boolean"`
 }
 
@@ -4726,6 +4806,12 @@ func (s *EraseForGetExecutionOutput) SetMode(v string) *EraseForGetExecutionOutp
 // SetNewVid sets the NewVid field's value.
 func (s *EraseForGetExecutionOutput) SetNewVid(v bool) *EraseForGetExecutionOutput {
 	s.NewVid = &v
+	return s
+}
+
+// SetVideoOption sets the VideoOption field's value.
+func (s *EraseForGetExecutionOutput) SetVideoOption(v *VideoOptionForGetExecutionOutput) *EraseForGetExecutionOutput {
+	s.VideoOption = v
 	return s
 }
 
@@ -4852,9 +4938,9 @@ type FontShadowForGetExecutionOutput struct {
 
 	Color *string `type:"string"`
 
-	OffsetX *float64 `type:"float"`
+	OffsetX *float32 `type:"float"`
 
-	OffsetY *float64 `type:"float"`
+	OffsetY *float32 `type:"float"`
 }
 
 // String returns the string representation
@@ -4874,13 +4960,13 @@ func (s *FontShadowForGetExecutionOutput) SetColor(v string) *FontShadowForGetEx
 }
 
 // SetOffsetX sets the OffsetX field's value.
-func (s *FontShadowForGetExecutionOutput) SetOffsetX(v float64) *FontShadowForGetExecutionOutput {
+func (s *FontShadowForGetExecutionOutput) SetOffsetX(v float32) *FontShadowForGetExecutionOutput {
 	s.OffsetX = &v
 	return s
 }
 
 // SetOffsetY sets the OffsetY field's value.
-func (s *FontShadowForGetExecutionOutput) SetOffsetY(v float64) *FontShadowForGetExecutionOutput {
+func (s *FontShadowForGetExecutionOutput) SetOffsetY(v float32) *FontShadowForGetExecutionOutput {
 	s.OffsetY = &v
 	return s
 }
@@ -4888,7 +4974,7 @@ func (s *FontShadowForGetExecutionOutput) SetOffsetY(v float64) *FontShadowForGe
 type FpsControlForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
-	Fps *float64 `min:"1" max:"240" type:"float"`
+	Fps *float32 `min:"1" max:"240" type:"float"`
 
 	Mode *string `type:"string" enum:"ConvertConvertEnumOfModeForGetExecutionOutput"`
 }
@@ -4904,7 +4990,7 @@ func (s FpsControlForGetExecutionOutput) GoString() string {
 }
 
 // SetFps sets the Fps field's value.
-func (s *FpsControlForGetExecutionOutput) SetFps(v float64) *FpsControlForGetExecutionOutput {
+func (s *FpsControlForGetExecutionOutput) SetFps(v float32) *FpsControlForGetExecutionOutput {
 	s.Fps = &v
 	return s
 }
@@ -5350,19 +5436,19 @@ type LogosForGetExecutionOutput struct {
 
 	AdaptMode *string `type:"string"`
 
-	EndTime *float64 `type:"float"`
+	EndTime *float32 `type:"float"`
 
 	FontColor *string `type:"string"`
 
 	FontShadow *FontShadowForGetExecutionOutput `type:"structure"`
 
-	FontSize *float64 `type:"float"`
+	FontSize *float32 `type:"float"`
 
 	FontType *string `type:"string" enum:"EnumOfFontTypeForGetExecutionOutput"`
 
 	Locate *string `type:"string" enum:"EnumOfLocateForGetExecutionOutput"`
 
-	LoopTimes *float64 `type:"float"`
+	LoopTimes *float32 `type:"float"`
 
 	MaxLines *string `type:"string"`
 
@@ -5370,15 +5456,15 @@ type LogosForGetExecutionOutput struct {
 
 	Mid *string `type:"string"`
 
-	PosX *float64 `max:"4320" type:"float"`
+	PosX *float32 `max:"4320" type:"float"`
 
-	PosY *float64 `max:"4320" type:"float"`
+	PosY *float32 `max:"4320" type:"float"`
 
-	SizeX *float64 `max:"4320" type:"float"`
+	SizeX *float32 `max:"4320" type:"float"`
 
-	SizeY *float64 `max:"4320" type:"float"`
+	SizeY *float32 `max:"4320" type:"float"`
 
-	StartTime *float64 `type:"float"`
+	StartTime *float32 `type:"float"`
 
 	Type *string `type:"string" enum:"ConvertConvertConvertConvertEnumOfTypeForGetExecutionOutput"`
 }
@@ -5400,7 +5486,7 @@ func (s *LogosForGetExecutionOutput) SetAdaptMode(v string) *LogosForGetExecutio
 }
 
 // SetEndTime sets the EndTime field's value.
-func (s *LogosForGetExecutionOutput) SetEndTime(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetEndTime(v float32) *LogosForGetExecutionOutput {
 	s.EndTime = &v
 	return s
 }
@@ -5418,7 +5504,7 @@ func (s *LogosForGetExecutionOutput) SetFontShadow(v *FontShadowForGetExecutionO
 }
 
 // SetFontSize sets the FontSize field's value.
-func (s *LogosForGetExecutionOutput) SetFontSize(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetFontSize(v float32) *LogosForGetExecutionOutput {
 	s.FontSize = &v
 	return s
 }
@@ -5436,7 +5522,7 @@ func (s *LogosForGetExecutionOutput) SetLocate(v string) *LogosForGetExecutionOu
 }
 
 // SetLoopTimes sets the LoopTimes field's value.
-func (s *LogosForGetExecutionOutput) SetLoopTimes(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetLoopTimes(v float32) *LogosForGetExecutionOutput {
 	s.LoopTimes = &v
 	return s
 }
@@ -5460,31 +5546,31 @@ func (s *LogosForGetExecutionOutput) SetMid(v string) *LogosForGetExecutionOutpu
 }
 
 // SetPosX sets the PosX field's value.
-func (s *LogosForGetExecutionOutput) SetPosX(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetPosX(v float32) *LogosForGetExecutionOutput {
 	s.PosX = &v
 	return s
 }
 
 // SetPosY sets the PosY field's value.
-func (s *LogosForGetExecutionOutput) SetPosY(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetPosY(v float32) *LogosForGetExecutionOutput {
 	s.PosY = &v
 	return s
 }
 
 // SetSizeX sets the SizeX field's value.
-func (s *LogosForGetExecutionOutput) SetSizeX(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetSizeX(v float32) *LogosForGetExecutionOutput {
 	s.SizeX = &v
 	return s
 }
 
 // SetSizeY sets the SizeY field's value.
-func (s *LogosForGetExecutionOutput) SetSizeY(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetSizeY(v float32) *LogosForGetExecutionOutput {
 	s.SizeY = &v
 	return s
 }
 
 // SetStartTime sets the StartTime field's value.
-func (s *LogosForGetExecutionOutput) SetStartTime(v float64) *LogosForGetExecutionOutput {
+func (s *LogosForGetExecutionOutput) SetStartTime(v float32) *LogosForGetExecutionOutput {
 	s.StartTime = &v
 	return s
 }
@@ -6564,7 +6650,9 @@ func (s *SubtitleFilterForGetExecutionOutput) SetRectangleCenterOffsetRatio(v fl
 type TargetForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
-	Fps *float64 `type:"float"`
+	Bitrate *int32 `type:"int32"`
+
+	Fps *float32 `type:"float"`
 
 	Res *string `type:"string"`
 
@@ -6581,8 +6669,14 @@ func (s TargetForGetExecutionOutput) GoString() string {
 	return s.String()
 }
 
+// SetBitrate sets the Bitrate field's value.
+func (s *TargetForGetExecutionOutput) SetBitrate(v int32) *TargetForGetExecutionOutput {
+	s.Bitrate = &v
+	return s
+}
+
 // SetFps sets the Fps field's value.
-func (s *TargetForGetExecutionOutput) SetFps(v float64) *TargetForGetExecutionOutput {
+func (s *TargetForGetExecutionOutput) SetFps(v float32) *TargetForGetExecutionOutput {
 	s.Fps = &v
 	return s
 }
@@ -7126,7 +7220,7 @@ type VideoGenerationForGetExecutionOutput struct {
 
 	Prompt *string `type:"string"`
 
-	VideoOption *VideoOptionForGetExecutionOutput `type:"structure"`
+	VideoOption *ConvertVideoOptionForGetExecutionOutput `type:"structure"`
 }
 
 // String returns the string representation
@@ -7152,7 +7246,7 @@ func (s *VideoGenerationForGetExecutionOutput) SetPrompt(v string) *VideoGenerat
 }
 
 // SetVideoOption sets the VideoOption field's value.
-func (s *VideoGenerationForGetExecutionOutput) SetVideoOption(v *VideoOptionForGetExecutionOutput) *VideoGenerationForGetExecutionOutput {
+func (s *VideoGenerationForGetExecutionOutput) SetVideoOption(v *ConvertVideoOptionForGetExecutionOutput) *VideoGenerationForGetExecutionOutput {
 	s.VideoOption = v
 	return s
 }
@@ -7164,7 +7258,7 @@ type VideoMattingForGetExecutionOutput struct {
 
 	NewVid *bool `type:"boolean"`
 
-	VideoOption *ConvertVideoOptionForGetExecutionOutput `type:"structure"`
+	VideoOption *ConvertConvertVideoOptionForGetExecutionOutput `type:"structure"`
 }
 
 // String returns the string representation
@@ -7190,7 +7284,7 @@ func (s *VideoMattingForGetExecutionOutput) SetNewVid(v bool) *VideoMattingForGe
 }
 
 // SetVideoOption sets the VideoOption field's value.
-func (s *VideoMattingForGetExecutionOutput) SetVideoOption(v *ConvertVideoOptionForGetExecutionOutput) *VideoMattingForGetExecutionOutput {
+func (s *VideoMattingForGetExecutionOutput) SetVideoOption(v *ConvertConvertVideoOptionForGetExecutionOutput) *VideoMattingForGetExecutionOutput {
 	s.VideoOption = v
 	return s
 }
@@ -7198,21 +7292,7 @@ func (s *VideoMattingForGetExecutionOutput) SetVideoOption(v *ConvertVideoOption
 type VideoOptionForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
-	AspectRatio *string `type:"string"`
-
-	Duration *int32 `type:"int32"`
-
-	FixedCamera *bool `type:"boolean"`
-
-	Fps *int32 `type:"int32"`
-
-	Model *string `type:"string"`
-
-	Resolution *string `type:"string"`
-
-	Seed *string `type:"string"`
-
-	Watermark *bool `type:"boolean"`
+	EncodeMode *string `type:"string"`
 }
 
 // String returns the string representation
@@ -7225,51 +7305,9 @@ func (s VideoOptionForGetExecutionOutput) GoString() string {
 	return s.String()
 }
 
-// SetAspectRatio sets the AspectRatio field's value.
-func (s *VideoOptionForGetExecutionOutput) SetAspectRatio(v string) *VideoOptionForGetExecutionOutput {
-	s.AspectRatio = &v
-	return s
-}
-
-// SetDuration sets the Duration field's value.
-func (s *VideoOptionForGetExecutionOutput) SetDuration(v int32) *VideoOptionForGetExecutionOutput {
-	s.Duration = &v
-	return s
-}
-
-// SetFixedCamera sets the FixedCamera field's value.
-func (s *VideoOptionForGetExecutionOutput) SetFixedCamera(v bool) *VideoOptionForGetExecutionOutput {
-	s.FixedCamera = &v
-	return s
-}
-
-// SetFps sets the Fps field's value.
-func (s *VideoOptionForGetExecutionOutput) SetFps(v int32) *VideoOptionForGetExecutionOutput {
-	s.Fps = &v
-	return s
-}
-
-// SetModel sets the Model field's value.
-func (s *VideoOptionForGetExecutionOutput) SetModel(v string) *VideoOptionForGetExecutionOutput {
-	s.Model = &v
-	return s
-}
-
-// SetResolution sets the Resolution field's value.
-func (s *VideoOptionForGetExecutionOutput) SetResolution(v string) *VideoOptionForGetExecutionOutput {
-	s.Resolution = &v
-	return s
-}
-
-// SetSeed sets the Seed field's value.
-func (s *VideoOptionForGetExecutionOutput) SetSeed(v string) *VideoOptionForGetExecutionOutput {
-	s.Seed = &v
-	return s
-}
-
-// SetWatermark sets the Watermark field's value.
-func (s *VideoOptionForGetExecutionOutput) SetWatermark(v bool) *VideoOptionForGetExecutionOutput {
-	s.Watermark = &v
+// SetEncodeMode sets the EncodeMode field's value.
+func (s *VideoOptionForGetExecutionOutput) SetEncodeMode(v string) *VideoOptionForGetExecutionOutput {
+	s.EncodeMode = &v
 	return s
 }
 
@@ -7312,9 +7350,9 @@ type VideoStreamMetaForGetExecutionOutput struct {
 
 	Definition *string `type:"string"`
 
-	Duration *float64 `type:"float"`
+	Duration *float32 `type:"float"`
 
-	Fps *float64 `type:"float"`
+	Fps *float32 `type:"float"`
 
 	Height *int32 `type:"int32"`
 
@@ -7350,13 +7388,13 @@ func (s *VideoStreamMetaForGetExecutionOutput) SetDefinition(v string) *VideoStr
 }
 
 // SetDuration sets the Duration field's value.
-func (s *VideoStreamMetaForGetExecutionOutput) SetDuration(v float64) *VideoStreamMetaForGetExecutionOutput {
+func (s *VideoStreamMetaForGetExecutionOutput) SetDuration(v float32) *VideoStreamMetaForGetExecutionOutput {
 	s.Duration = &v
 	return s
 }
 
 // SetFps sets the Fps field's value.
-func (s *VideoStreamMetaForGetExecutionOutput) SetFps(v float64) *VideoStreamMetaForGetExecutionOutput {
+func (s *VideoStreamMetaForGetExecutionOutput) SetFps(v float32) *VideoStreamMetaForGetExecutionOutput {
 	s.Fps = &v
 	return s
 }
@@ -7560,13 +7598,13 @@ func (s *VoiceForGetExecutionOutput) SetVid(v string) *VoiceForGetExecutionOutpu
 type VolumeForGetExecutionOutput struct {
 	_ struct{} `type:"structure"`
 
-	IntegratedLoudness *float64 `type:"float"`
+	IntegratedLoudness *float32 `type:"float"`
 
-	LoudnessRange *float64 `min:"1" max:"20" type:"float"`
+	LoudnessRange *float32 `min:"1" max:"20" type:"float"`
 
 	Method *string `type:"string" enum:"EnumOfMethodForGetExecutionOutput"`
 
-	TruePeak *float64 `type:"float"`
+	TruePeak *float32 `type:"float"`
 }
 
 // String returns the string representation
@@ -7580,13 +7618,13 @@ func (s VolumeForGetExecutionOutput) GoString() string {
 }
 
 // SetIntegratedLoudness sets the IntegratedLoudness field's value.
-func (s *VolumeForGetExecutionOutput) SetIntegratedLoudness(v float64) *VolumeForGetExecutionOutput {
+func (s *VolumeForGetExecutionOutput) SetIntegratedLoudness(v float32) *VolumeForGetExecutionOutput {
 	s.IntegratedLoudness = &v
 	return s
 }
 
 // SetLoudnessRange sets the LoudnessRange field's value.
-func (s *VolumeForGetExecutionOutput) SetLoudnessRange(v float64) *VolumeForGetExecutionOutput {
+func (s *VolumeForGetExecutionOutput) SetLoudnessRange(v float32) *VolumeForGetExecutionOutput {
 	s.LoudnessRange = &v
 	return s
 }
@@ -7598,7 +7636,7 @@ func (s *VolumeForGetExecutionOutput) SetMethod(v string) *VolumeForGetExecution
 }
 
 // SetTruePeak sets the TruePeak field's value.
-func (s *VolumeForGetExecutionOutput) SetTruePeak(v float64) *VolumeForGetExecutionOutput {
+func (s *VolumeForGetExecutionOutput) SetTruePeak(v float32) *VolumeForGetExecutionOutput {
 	s.TruePeak = &v
 	return s
 }
