@@ -49,9 +49,20 @@
     "UploadMediaByUrl",
     "UpdateMediaInfo",
     "DeleteTranscodes",
-    "UpdateSubtitleInfo"
+    "UpdateSubtitleInfo",
+    "UpdateVideoClassification",
+    "CreateSpace",
+    "CreateVideoClassification",
+    "DeleteVideoClassification",
+    "ListSnapshots",
+    "UpdateSpace",
+    "ListVideoClassifications",
+    "CreateCDNRefreshTask",
+    "CreateCDNPreloadTask",
+    "ListSpace",
+    "DescribeVideoStreamOutData"
   ],
-  "description": "VOD: 新增 MGetMaterial, SubmitDirectEditTaskAsync, CreateEditMaterial, CreateProject, GetDirectEditProgress, GetURLsByStoreURIs, SubmitDirectEditTaskSync, UpdateProject, GetVCreativeTaskResult, GetVcreativeResources, GetVideoPlayInfo, SearchGlobalProject, SearchEditMaterial, AsyncVCreativeTask, DeleteTask, DescribeProject, GetEffectList, GetTaskList, SearchVideo, SubmitEditTaskAsync, CancelDirectEditTask, DeleteEditMaterial, DeleteProject, GetDirectEditResult\nVOD: 新增 DescribeVodMostPlayedStatisData, DescribeVodPlayedStatisData, GetSubtitleInfoList, GetWorkflowExecution, UpdateMediaPublishStatus, UpdateSubtitleStatus, DeleteMedia, DescribeVodDomainBandwidthData, UpdateMediaInfo, DeleteTranscodes, DescribeVodEnhanceImageData, DescribeVodSpaceDetectStatisData, DescribeVodSpaceEditStatisData, DescribeVodSpaceSubtitleStatisData, RetrieveTranscodeResult, DescribeVodDomainTrafficData, DescribeVodSnapshotData, DescribeVodSpaceTranscodeData, GetPlayInfo, GetRecommendedPoster, QueryUploadTaskInfo, StartWorkflow, UpdateSubtitleInfo, DescribeVodSpaceAIStatisData, DescribeVodSpaceStorageData, UploadMediaByUrl",
+  "description": "VOD: 新增 MGetMaterial, SubmitDirectEditTaskAsync, CreateEditMaterial, CreateProject, GetDirectEditProgress, GetURLsByStoreURIs, SubmitDirectEditTaskSync, UpdateProject, GetVCreativeTaskResult, GetVcreativeResources, GetVideoPlayInfo, SearchGlobalProject, SearchEditMaterial, AsyncVCreativeTask, DeleteTask, DescribeProject, GetEffectList, GetTaskList, SearchVideo, SubmitEditTaskAsync, CancelDirectEditTask, DeleteEditMaterial, DeleteProject, GetDirectEditResult\nVOD: 新增 DescribeVodMostPlayedStatisData, DescribeVodPlayedStatisData, GetSubtitleInfoList, GetWorkflowExecution, UpdateMediaPublishStatus, UpdateSubtitleStatus, DeleteMedia, DescribeVodDomainBandwidthData, UpdateMediaInfo, DeleteTranscodes, DescribeVodEnhanceImageData, DescribeVodSpaceDetectStatisData, DescribeVodSpaceEditStatisData, DescribeVodSpaceSubtitleStatisData, RetrieveTranscodeResult, DescribeVodDomainTrafficData, DescribeVodSnapshotData, DescribeVodSpaceTranscodeData, GetPlayInfo, GetRecommendedPoster, QueryUploadTaskInfo, StartWorkflow, UpdateSubtitleInfo, DescribeVodSpaceAIStatisData, DescribeVodSpaceStorageData, UploadMediaByUrl\nVOD: 新增 CreateCDNPreloadTask, ListSnapshots, ListSpace, UpdateSpace, DescribeVideoStreamOutData, ListVideoClassifications, UpdateVideoClassification, CreateCDNRefreshTask, CreateSpace, CreateVideoClassification, DeleteVideoClassification",
   "modules": "service/vod",
   "type": "feature"
 }
