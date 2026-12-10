@@ -1,0 +1,33 @@
+{
+  "actions": [
+    "DescribeVodSpaceEditStatisData",
+    "DescribeVodSpaceSubtitleStatisData",
+    "RetrieveTranscodeResult",
+    "DescribeVodSnapshotData",
+    "DescribeVodSpaceTranscodeData",
+    "UpdateMediaPublishStatus",
+    "DescribeVodDomainBandwidthData",
+    "DescribeVodEnhanceImageData",
+    "StartWorkflow",
+    "UpdateSubtitleStatus",
+    "DescribeVodDomainTrafficData",
+    "GetRecommendedPoster",
+    "DescribeVodMostPlayedStatisData",
+    "GetSubtitleInfoList",
+    "GetWorkflowExecution",
+    "GetPlayInfo",
+    "QueryUploadTaskInfo",
+    "DescribeVodSpaceAIStatisData",
+    "DescribeVodSpaceStorageData",
+    "DescribeVodPlayedStatisData",
+    "DeleteMedia",
+    "DescribeVodSpaceDetectStatisData",
+    "UploadMediaByUrl",
+    "UpdateMediaInfo",
+    "DeleteTranscodes",
+    "UpdateSubtitleInfo"
+  ],
+  "description": "VOD: 新增 DescribeVodMostPlayedStatisData, DescribeVodPlayedStatisData, GetSubtitleInfoList, GetWorkflowExecution, UpdateMediaPublishStatus, UpdateSubtitleStatus, DeleteMedia, DescribeVodDomainBandwidthData, UpdateMediaInfo, DeleteTranscodes, DescribeVodEnhanceImageData, DescribeVodSpaceDetectStatisData, DescribeVodSpaceEditStatisData, DescribeVodSpaceSubtitleStatisData, RetrieveTranscodeResult, DescribeVodDomainTrafficData, DescribeVodSnapshotData, DescribeVodSpaceTranscodeData, GetPlayInfo, GetRecommendedPoster, QueryUploadTaskInfo, StartWorkflow, UpdateSubtitleInfo, DescribeVodSpaceAIStatisData, DescribeVodSpaceStorageData, UploadMediaByUrl",
+  "modules": "service/vod",
+  "type": "feature"
+}
