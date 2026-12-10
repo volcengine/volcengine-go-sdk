@@ -155,6 +155,8 @@ type CreateVpcInput struct {
 
 	EnableIpv6 *bool `type:"boolean"`
 
+	Ipv4IpamPoolId *string `type:"string"`
+
 	Ipv6CidrBlock *string `type:"string"`
 
 	Ipv6Isp *string `type:"string"`
@@ -236,6 +238,12 @@ func (s *CreateVpcInput) SetDryRun(v bool) *CreateVpcInput {
 // SetEnableIpv6 sets the EnableIpv6 field's value.
 func (s *CreateVpcInput) SetEnableIpv6(v bool) *CreateVpcInput {
 	s.EnableIpv6 = &v
+	return s
+}
+
+// SetIpv4IpamPoolId sets the Ipv4IpamPoolId field's value.
+func (s *CreateVpcInput) SetIpv4IpamPoolId(v string) *CreateVpcInput {
+	s.Ipv4IpamPoolId = &v
 	return s
 }
 

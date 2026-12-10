@@ -238,11 +238,11 @@ type PermissionForModifySecurityGroupIngressBatchInput struct {
 
 	Policy *string `type:"string"`
 
-	// PortEnd is a required field
-	PortEnd *string `type:"string" required:"true"`
+	PortEnd *string `type:"string"`
 
-	// PortStart is a required field
-	PortStart *string `type:"string" required:"true"`
+	PortRangeListId *string `type:"string"`
+
+	PortStart *string `type:"string"`
 
 	PrefixListId *string `type:"string"`
 
@@ -274,12 +274,6 @@ func (s PermissionForModifySecurityGroupIngressBatchInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *PermissionForModifySecurityGroupIngressBatchInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "PermissionForModifySecurityGroupIngressBatchInput"}
-	if s.PortEnd == nil {
-		invalidParams.Add(request.NewErrParamRequired("PortEnd"))
-	}
-	if s.PortStart == nil {
-		invalidParams.Add(request.NewErrParamRequired("PortStart"))
-	}
 	if s.Protocol == nil {
 		invalidParams.Add(request.NewErrParamRequired("Protocol"))
 	}
@@ -320,6 +314,12 @@ func (s *PermissionForModifySecurityGroupIngressBatchInput) SetPolicy(v string) 
 // SetPortEnd sets the PortEnd field's value.
 func (s *PermissionForModifySecurityGroupIngressBatchInput) SetPortEnd(v string) *PermissionForModifySecurityGroupIngressBatchInput {
 	s.PortEnd = &v
+	return s
+}
+
+// SetPortRangeListId sets the PortRangeListId field's value.
+func (s *PermissionForModifySecurityGroupIngressBatchInput) SetPortRangeListId(v string) *PermissionForModifySecurityGroupIngressBatchInput {
+	s.PortRangeListId = &v
 	return s
 }
 
