@@ -189,6 +189,8 @@ type ItemForListNamespacesOutput struct {
 	Name *string `type:"string" json:",omitempty"`
 
 	Project *string `type:"string" json:",omitempty"`
+
+	RepositoryDefaultAccessLevel *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -216,6 +218,12 @@ func (s *ItemForListNamespacesOutput) SetName(v string) *ItemForListNamespacesOu
 // SetProject sets the Project field's value.
 func (s *ItemForListNamespacesOutput) SetProject(v string) *ItemForListNamespacesOutput {
 	s.Project = &v
+	return s
+}
+
+// SetRepositoryDefaultAccessLevel sets the RepositoryDefaultAccessLevel field's value.
+func (s *ItemForListNamespacesOutput) SetRepositoryDefaultAccessLevel(v string) *ItemForListNamespacesOutput {
+	s.RepositoryDefaultAccessLevel = &v
 	return s
 }
 
