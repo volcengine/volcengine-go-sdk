@@ -173,6 +173,128 @@ func (s *DnsConfigForGetWorkspaceOutput) SetNameservers(v []*string) *DnsConfigF
 	return s
 }
 
+type EffectiveSpecForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CredentialConfigEnabled *bool `type:"boolean" json:",omitempty"`
+
+	EgressRoutes []*EgressRouteForGetWorkspaceOutput `type:"list"`
+
+	PrivateAccess *PrivateAccessForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+
+	PublicAccess *PublicAccessForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EffectiveSpecForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EffectiveSpecForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetCredentialConfigEnabled sets the CredentialConfigEnabled field's value.
+func (s *EffectiveSpecForGetWorkspaceOutput) SetCredentialConfigEnabled(v bool) *EffectiveSpecForGetWorkspaceOutput {
+	s.CredentialConfigEnabled = &v
+	return s
+}
+
+// SetEgressRoutes sets the EgressRoutes field's value.
+func (s *EffectiveSpecForGetWorkspaceOutput) SetEgressRoutes(v []*EgressRouteForGetWorkspaceOutput) *EffectiveSpecForGetWorkspaceOutput {
+	s.EgressRoutes = v
+	return s
+}
+
+// SetPrivateAccess sets the PrivateAccess field's value.
+func (s *EffectiveSpecForGetWorkspaceOutput) SetPrivateAccess(v *PrivateAccessForGetWorkspaceOutput) *EffectiveSpecForGetWorkspaceOutput {
+	s.PrivateAccess = v
+	return s
+}
+
+// SetPublicAccess sets the PublicAccess field's value.
+func (s *EffectiveSpecForGetWorkspaceOutput) SetPublicAccess(v *PublicAccessForGetWorkspaceOutput) *EffectiveSpecForGetWorkspaceOutput {
+	s.PublicAccess = v
+	return s
+}
+
+type EgressForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Id *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EgressForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetId sets the Id field's value.
+func (s *EgressForGetWorkspaceOutput) SetId(v string) *EgressForGetWorkspaceOutput {
+	s.Id = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *EgressForGetWorkspaceOutput) SetStatus(v string) *EgressForGetWorkspaceOutput {
+	s.Status = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *EgressForGetWorkspaceOutput) SetType(v string) *EgressForGetWorkspaceOutput {
+	s.Type = &v
+	return s
+}
+
+type EgressRouteForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Cidr *string `type:"string" json:",omitempty"`
+
+	EgressType *string `type:"string" json:",omitempty"`
+
+	Priority *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EgressRouteForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressRouteForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetCidr sets the Cidr field's value.
+func (s *EgressRouteForGetWorkspaceOutput) SetCidr(v string) *EgressRouteForGetWorkspaceOutput {
+	s.Cidr = &v
+	return s
+}
+
+// SetEgressType sets the EgressType field's value.
+func (s *EgressRouteForGetWorkspaceOutput) SetEgressType(v string) *EgressRouteForGetWorkspaceOutput {
+	s.EgressType = &v
+	return s
+}
+
+// SetPriority sets the Priority field's value.
+func (s *EgressRouteForGetWorkspaceOutput) SetPriority(v int32) *EgressRouteForGetWorkspaceOutput {
+	s.Priority = &v
+	return s
+}
+
 type GetWorkspaceInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -263,6 +385,44 @@ func (s *HostAliasForGetWorkspaceOutput) SetIp(v string) *HostAliasForGetWorkspa
 	return s
 }
 
+type LastErrorForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Code *string `type:"string" json:",omitempty"`
+
+	Message *string `type:"string" json:",omitempty"`
+
+	Retryable *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s LastErrorForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s LastErrorForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetCode sets the Code field's value.
+func (s *LastErrorForGetWorkspaceOutput) SetCode(v string) *LastErrorForGetWorkspaceOutput {
+	s.Code = &v
+	return s
+}
+
+// SetMessage sets the Message field's value.
+func (s *LastErrorForGetWorkspaceOutput) SetMessage(v string) *LastErrorForGetWorkspaceOutput {
+	s.Message = &v
+	return s
+}
+
+// SetRetryable sets the Retryable field's value.
+func (s *LastErrorForGetWorkspaceOutput) SetRetryable(v bool) *LastErrorForGetWorkspaceOutput {
+	s.Retryable = &v
+	return s
+}
+
 type NetworkForGetWorkspaceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -317,6 +477,230 @@ func (s *NetworkForGetWorkspaceOutput) SetVpcId(v string) *NetworkForGetWorkspac
 	return s
 }
 
+type NetworkSpecForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CredentialConfigEnabled *bool `type:"boolean" json:",omitempty"`
+
+	EgressRoutes []*EgressRouteForGetWorkspaceOutput `type:"list"`
+
+	PrivateAccess *PrivateAccessForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+
+	PublicAccess *PublicAccessForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s NetworkSpecForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkSpecForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetCredentialConfigEnabled sets the CredentialConfigEnabled field's value.
+func (s *NetworkSpecForGetWorkspaceOutput) SetCredentialConfigEnabled(v bool) *NetworkSpecForGetWorkspaceOutput {
+	s.CredentialConfigEnabled = &v
+	return s
+}
+
+// SetEgressRoutes sets the EgressRoutes field's value.
+func (s *NetworkSpecForGetWorkspaceOutput) SetEgressRoutes(v []*EgressRouteForGetWorkspaceOutput) *NetworkSpecForGetWorkspaceOutput {
+	s.EgressRoutes = v
+	return s
+}
+
+// SetPrivateAccess sets the PrivateAccess field's value.
+func (s *NetworkSpecForGetWorkspaceOutput) SetPrivateAccess(v *PrivateAccessForGetWorkspaceOutput) *NetworkSpecForGetWorkspaceOutput {
+	s.PrivateAccess = v
+	return s
+}
+
+// SetPublicAccess sets the PublicAccess field's value.
+func (s *NetworkSpecForGetWorkspaceOutput) SetPublicAccess(v *PublicAccessForGetWorkspaceOutput) *NetworkSpecForGetWorkspaceOutput {
+	s.PublicAccess = v
+	return s
+}
+
+type NetworkStatusForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ConfigVersion *int64 `type:"int64" json:",omitempty"`
+
+	EffectiveSpec *EffectiveSpecForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+
+	EffectiveVersion *int64 `type:"int64" json:",omitempty"`
+
+	EgressServiceId *string `type:"string" json:",omitempty"`
+
+	Egresses []*EgressForGetWorkspaceOutput `type:"list"`
+
+	LastError *LastErrorForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+
+	ObservedAt *string `type:"string" json:",omitempty"`
+
+	OperationId *string `type:"string" json:",omitempty"`
+
+	OutboundStatus *string `type:"string" json:",omitempty"`
+
+	Routes []*RouteForGetWorkspaceOutput `type:"list"`
+
+	SpaceNetworkId *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s NetworkStatusForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkStatusForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetConfigVersion sets the ConfigVersion field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetConfigVersion(v int64) *NetworkStatusForGetWorkspaceOutput {
+	s.ConfigVersion = &v
+	return s
+}
+
+// SetEffectiveSpec sets the EffectiveSpec field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetEffectiveSpec(v *EffectiveSpecForGetWorkspaceOutput) *NetworkStatusForGetWorkspaceOutput {
+	s.EffectiveSpec = v
+	return s
+}
+
+// SetEffectiveVersion sets the EffectiveVersion field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetEffectiveVersion(v int64) *NetworkStatusForGetWorkspaceOutput {
+	s.EffectiveVersion = &v
+	return s
+}
+
+// SetEgressServiceId sets the EgressServiceId field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetEgressServiceId(v string) *NetworkStatusForGetWorkspaceOutput {
+	s.EgressServiceId = &v
+	return s
+}
+
+// SetEgresses sets the Egresses field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetEgresses(v []*EgressForGetWorkspaceOutput) *NetworkStatusForGetWorkspaceOutput {
+	s.Egresses = v
+	return s
+}
+
+// SetLastError sets the LastError field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetLastError(v *LastErrorForGetWorkspaceOutput) *NetworkStatusForGetWorkspaceOutput {
+	s.LastError = v
+	return s
+}
+
+// SetObservedAt sets the ObservedAt field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetObservedAt(v string) *NetworkStatusForGetWorkspaceOutput {
+	s.ObservedAt = &v
+	return s
+}
+
+// SetOperationId sets the OperationId field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetOperationId(v string) *NetworkStatusForGetWorkspaceOutput {
+	s.OperationId = &v
+	return s
+}
+
+// SetOutboundStatus sets the OutboundStatus field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetOutboundStatus(v string) *NetworkStatusForGetWorkspaceOutput {
+	s.OutboundStatus = &v
+	return s
+}
+
+// SetRoutes sets the Routes field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetRoutes(v []*RouteForGetWorkspaceOutput) *NetworkStatusForGetWorkspaceOutput {
+	s.Routes = v
+	return s
+}
+
+// SetSpaceNetworkId sets the SpaceNetworkId field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetSpaceNetworkId(v string) *NetworkStatusForGetWorkspaceOutput {
+	s.SpaceNetworkId = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *NetworkStatusForGetWorkspaceOutput) SetStatus(v string) *NetworkStatusForGetWorkspaceOutput {
+	s.Status = &v
+	return s
+}
+
+type PrivateAccessForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	SecurityGroupIds []*string `type:"list"`
+
+	Subnets []*SubnetForGetWorkspaceOutput `type:"list"`
+
+	VpcId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s PrivateAccessForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PrivateAccessForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *PrivateAccessForGetWorkspaceOutput) SetEnabled(v bool) *PrivateAccessForGetWorkspaceOutput {
+	s.Enabled = &v
+	return s
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *PrivateAccessForGetWorkspaceOutput) SetSecurityGroupIds(v []*string) *PrivateAccessForGetWorkspaceOutput {
+	s.SecurityGroupIds = v
+	return s
+}
+
+// SetSubnets sets the Subnets field's value.
+func (s *PrivateAccessForGetWorkspaceOutput) SetSubnets(v []*SubnetForGetWorkspaceOutput) *PrivateAccessForGetWorkspaceOutput {
+	s.Subnets = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *PrivateAccessForGetWorkspaceOutput) SetVpcId(v string) *PrivateAccessForGetWorkspaceOutput {
+	s.VpcId = &v
+	return s
+}
+
+type PublicAccessForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s PublicAccessForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PublicAccessForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *PublicAccessForGetWorkspaceOutput) SetEnabled(v bool) *PublicAccessForGetWorkspaceOutput {
+	s.Enabled = &v
+	return s
+}
+
 type QuotaForGetWorkspaceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -324,9 +708,9 @@ type QuotaForGetWorkspaceOutput struct {
 
 	MaxSnapshots *int64 `type:"int64" json:",omitempty"`
 
-	MaxStorageBytes *int64 `type:"int64" json:",omitempty"`
-
 	MaxTemplates *int64 `type:"int64" json:",omitempty"`
+
+	MaxWarmPools *int64 `type:"int64" json:",omitempty"`
 
 	ResourceQuotas *ResourceQuotasForGetWorkspaceOutput `type:"structure" json:",omitempty"`
 }
@@ -353,15 +737,15 @@ func (s *QuotaForGetWorkspaceOutput) SetMaxSnapshots(v int64) *QuotaForGetWorksp
 	return s
 }
 
-// SetMaxStorageBytes sets the MaxStorageBytes field's value.
-func (s *QuotaForGetWorkspaceOutput) SetMaxStorageBytes(v int64) *QuotaForGetWorkspaceOutput {
-	s.MaxStorageBytes = &v
-	return s
-}
-
 // SetMaxTemplates sets the MaxTemplates field's value.
 func (s *QuotaForGetWorkspaceOutput) SetMaxTemplates(v int64) *QuotaForGetWorkspaceOutput {
 	s.MaxTemplates = &v
+	return s
+}
+
+// SetMaxWarmPools sets the MaxWarmPools field's value.
+func (s *QuotaForGetWorkspaceOutput) SetMaxWarmPools(v int64) *QuotaForGetWorkspaceOutput {
+	s.MaxWarmPools = &v
 	return s
 }
 
@@ -383,6 +767,90 @@ func (s ResourceQuotasForGetWorkspaceOutput) String() string {
 // GoString returns the string representation
 func (s ResourceQuotasForGetWorkspaceOutput) GoString() string {
 	return s.String()
+}
+
+type RouteForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Cidr *string `type:"string" json:",omitempty"`
+
+	EffectivePriority *int32 `type:"int32" json:",omitempty"`
+
+	EgressType *string `type:"string" json:",omitempty"`
+
+	RequestedPriority *int32 `type:"int32" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s RouteForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s RouteForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetCidr sets the Cidr field's value.
+func (s *RouteForGetWorkspaceOutput) SetCidr(v string) *RouteForGetWorkspaceOutput {
+	s.Cidr = &v
+	return s
+}
+
+// SetEffectivePriority sets the EffectivePriority field's value.
+func (s *RouteForGetWorkspaceOutput) SetEffectivePriority(v int32) *RouteForGetWorkspaceOutput {
+	s.EffectivePriority = &v
+	return s
+}
+
+// SetEgressType sets the EgressType field's value.
+func (s *RouteForGetWorkspaceOutput) SetEgressType(v string) *RouteForGetWorkspaceOutput {
+	s.EgressType = &v
+	return s
+}
+
+// SetRequestedPriority sets the RequestedPriority field's value.
+func (s *RouteForGetWorkspaceOutput) SetRequestedPriority(v int32) *RouteForGetWorkspaceOutput {
+	s.RequestedPriority = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *RouteForGetWorkspaceOutput) SetStatus(v string) *RouteForGetWorkspaceOutput {
+	s.Status = &v
+	return s
+}
+
+type SubnetForGetWorkspaceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	SubnetId *string `type:"string" json:",omitempty"`
+
+	ZoneId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s SubnetForGetWorkspaceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s SubnetForGetWorkspaceOutput) GoString() string {
+	return s.String()
+}
+
+// SetSubnetId sets the SubnetId field's value.
+func (s *SubnetForGetWorkspaceOutput) SetSubnetId(v string) *SubnetForGetWorkspaceOutput {
+	s.SubnetId = &v
+	return s
+}
+
+// SetZoneId sets the ZoneId field's value.
+func (s *SubnetForGetWorkspaceOutput) SetZoneId(v string) *SubnetForGetWorkspaceOutput {
+	s.ZoneId = &v
+	return s
 }
 
 type TagForGetWorkspaceOutput struct {
@@ -432,17 +900,21 @@ type WorkspaceForGetWorkspaceOutput struct {
 
 	Network *NetworkForGetWorkspaceOutput `type:"structure" json:",omitempty"`
 
+	NetworkMode *string `type:"string" json:",omitempty"`
+
+	NetworkSpec *NetworkSpecForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+
+	NetworkStatus *NetworkStatusForGetWorkspaceOutput `type:"structure" json:",omitempty"`
+
 	ProjectName *string `type:"string" json:",omitempty"`
 
 	Quota *QuotaForGetWorkspaceOutput `type:"structure" json:",omitempty"`
 
+	Status *string `type:"string" json:",omitempty"`
+
 	Tags []*TagForGetWorkspaceOutput `type:"list"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
-
-	WorkspaceId *string `type:"string" json:",omitempty"`
-
-	WorkspaceName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -497,6 +969,24 @@ func (s *WorkspaceForGetWorkspaceOutput) SetNetwork(v *NetworkForGetWorkspaceOut
 	return s
 }
 
+// SetNetworkMode sets the NetworkMode field's value.
+func (s *WorkspaceForGetWorkspaceOutput) SetNetworkMode(v string) *WorkspaceForGetWorkspaceOutput {
+	s.NetworkMode = &v
+	return s
+}
+
+// SetNetworkSpec sets the NetworkSpec field's value.
+func (s *WorkspaceForGetWorkspaceOutput) SetNetworkSpec(v *NetworkSpecForGetWorkspaceOutput) *WorkspaceForGetWorkspaceOutput {
+	s.NetworkSpec = v
+	return s
+}
+
+// SetNetworkStatus sets the NetworkStatus field's value.
+func (s *WorkspaceForGetWorkspaceOutput) SetNetworkStatus(v *NetworkStatusForGetWorkspaceOutput) *WorkspaceForGetWorkspaceOutput {
+	s.NetworkStatus = v
+	return s
+}
+
 // SetProjectName sets the ProjectName field's value.
 func (s *WorkspaceForGetWorkspaceOutput) SetProjectName(v string) *WorkspaceForGetWorkspaceOutput {
 	s.ProjectName = &v
@@ -509,6 +999,12 @@ func (s *WorkspaceForGetWorkspaceOutput) SetQuota(v *QuotaForGetWorkspaceOutput)
 	return s
 }
 
+// SetStatus sets the Status field's value.
+func (s *WorkspaceForGetWorkspaceOutput) SetStatus(v string) *WorkspaceForGetWorkspaceOutput {
+	s.Status = &v
+	return s
+}
+
 // SetTags sets the Tags field's value.
 func (s *WorkspaceForGetWorkspaceOutput) SetTags(v []*TagForGetWorkspaceOutput) *WorkspaceForGetWorkspaceOutput {
 	s.Tags = v
@@ -518,17 +1014,5 @@ func (s *WorkspaceForGetWorkspaceOutput) SetTags(v []*TagForGetWorkspaceOutput) 
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *WorkspaceForGetWorkspaceOutput) SetUpdatedAt(v string) *WorkspaceForGetWorkspaceOutput {
 	s.UpdatedAt = &v
-	return s
-}
-
-// SetWorkspaceId sets the WorkspaceId field's value.
-func (s *WorkspaceForGetWorkspaceOutput) SetWorkspaceId(v string) *WorkspaceForGetWorkspaceOutput {
-	s.WorkspaceId = &v
-	return s
-}
-
-// SetWorkspaceName sets the WorkspaceName field's value.
-func (s *WorkspaceForGetWorkspaceOutput) SetWorkspaceName(v string) *WorkspaceForGetWorkspaceOutput {
-	s.WorkspaceName = &v
 	return s
 }

@@ -173,194 +173,132 @@ func (s *DnsConfigForListWorkspacesOutput) SetNameservers(v []*string) *DnsConfi
 	return s
 }
 
-type EandroidForListWorkspacesOutput struct {
+type EffectiveSpecForListWorkspacesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Family *string `type:"string" json:",omitempty"`
+	CredentialConfigEnabled *bool `type:"boolean" json:",omitempty"`
 
-	MaxCpuMilli *int64 `type:"int64" json:",omitempty"`
+	EgressRoutes []*EgressRouteForListWorkspacesOutput `type:"list"`
 
-	MaxInstances *int64 `type:"int64" json:",omitempty"`
+	PrivateAccess *PrivateAccessForListWorkspacesOutput `type:"structure" json:",omitempty"`
 
-	MaxMemoryMiB *int64 `type:"int64" json:",omitempty"`
-
-	MaxPausedInstances *int64 `type:"int64" json:",omitempty"`
-
-	RuntimeClass *RuntimeClassForListWorkspacesOutput `type:"structure" json:",omitempty"`
+	PublicAccess *PublicAccessForListWorkspacesOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s EandroidForListWorkspacesOutput) String() string {
+func (s EffectiveSpecForListWorkspacesOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s EandroidForListWorkspacesOutput) GoString() string {
+func (s EffectiveSpecForListWorkspacesOutput) GoString() string {
 	return s.String()
 }
 
-// SetFamily sets the Family field's value.
-func (s *EandroidForListWorkspacesOutput) SetFamily(v string) *EandroidForListWorkspacesOutput {
-	s.Family = &v
+// SetCredentialConfigEnabled sets the CredentialConfigEnabled field's value.
+func (s *EffectiveSpecForListWorkspacesOutput) SetCredentialConfigEnabled(v bool) *EffectiveSpecForListWorkspacesOutput {
+	s.CredentialConfigEnabled = &v
 	return s
 }
 
-// SetMaxCpuMilli sets the MaxCpuMilli field's value.
-func (s *EandroidForListWorkspacesOutput) SetMaxCpuMilli(v int64) *EandroidForListWorkspacesOutput {
-	s.MaxCpuMilli = &v
+// SetEgressRoutes sets the EgressRoutes field's value.
+func (s *EffectiveSpecForListWorkspacesOutput) SetEgressRoutes(v []*EgressRouteForListWorkspacesOutput) *EffectiveSpecForListWorkspacesOutput {
+	s.EgressRoutes = v
 	return s
 }
 
-// SetMaxInstances sets the MaxInstances field's value.
-func (s *EandroidForListWorkspacesOutput) SetMaxInstances(v int64) *EandroidForListWorkspacesOutput {
-	s.MaxInstances = &v
+// SetPrivateAccess sets the PrivateAccess field's value.
+func (s *EffectiveSpecForListWorkspacesOutput) SetPrivateAccess(v *PrivateAccessForListWorkspacesOutput) *EffectiveSpecForListWorkspacesOutput {
+	s.PrivateAccess = v
 	return s
 }
 
-// SetMaxMemoryMiB sets the MaxMemoryMiB field's value.
-func (s *EandroidForListWorkspacesOutput) SetMaxMemoryMiB(v int64) *EandroidForListWorkspacesOutput {
-	s.MaxMemoryMiB = &v
+// SetPublicAccess sets the PublicAccess field's value.
+func (s *EffectiveSpecForListWorkspacesOutput) SetPublicAccess(v *PublicAccessForListWorkspacesOutput) *EffectiveSpecForListWorkspacesOutput {
+	s.PublicAccess = v
 	return s
 }
 
-// SetMaxPausedInstances sets the MaxPausedInstances field's value.
-func (s *EandroidForListWorkspacesOutput) SetMaxPausedInstances(v int64) *EandroidForListWorkspacesOutput {
-	s.MaxPausedInstances = &v
-	return s
-}
-
-// SetRuntimeClass sets the RuntimeClass field's value.
-func (s *EandroidForListWorkspacesOutput) SetRuntimeClass(v *RuntimeClassForListWorkspacesOutput) *EandroidForListWorkspacesOutput {
-	s.RuntimeClass = v
-	return s
-}
-
-type ElinuxForListWorkspacesOutput struct {
+type EgressForListWorkspacesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Family *string `type:"string" json:",omitempty"`
+	Id *string `type:"string" json:",omitempty"`
 
-	MaxCpuMilli *int64 `type:"int64" json:",omitempty"`
+	Status *string `type:"string" json:",omitempty"`
 
-	MaxInstances *int64 `type:"int64" json:",omitempty"`
-
-	MaxMemoryMiB *int64 `type:"int64" json:",omitempty"`
-
-	MaxPausedInstances *int64 `type:"int64" json:",omitempty"`
-
-	RuntimeClass *RuntimeClassForListWorkspacesOutput `type:"structure" json:",omitempty"`
+	Type *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s ElinuxForListWorkspacesOutput) String() string {
+func (s EgressForListWorkspacesOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ElinuxForListWorkspacesOutput) GoString() string {
+func (s EgressForListWorkspacesOutput) GoString() string {
 	return s.String()
 }
 
-// SetFamily sets the Family field's value.
-func (s *ElinuxForListWorkspacesOutput) SetFamily(v string) *ElinuxForListWorkspacesOutput {
-	s.Family = &v
+// SetId sets the Id field's value.
+func (s *EgressForListWorkspacesOutput) SetId(v string) *EgressForListWorkspacesOutput {
+	s.Id = &v
 	return s
 }
 
-// SetMaxCpuMilli sets the MaxCpuMilli field's value.
-func (s *ElinuxForListWorkspacesOutput) SetMaxCpuMilli(v int64) *ElinuxForListWorkspacesOutput {
-	s.MaxCpuMilli = &v
+// SetStatus sets the Status field's value.
+func (s *EgressForListWorkspacesOutput) SetStatus(v string) *EgressForListWorkspacesOutput {
+	s.Status = &v
 	return s
 }
 
-// SetMaxInstances sets the MaxInstances field's value.
-func (s *ElinuxForListWorkspacesOutput) SetMaxInstances(v int64) *ElinuxForListWorkspacesOutput {
-	s.MaxInstances = &v
+// SetType sets the Type field's value.
+func (s *EgressForListWorkspacesOutput) SetType(v string) *EgressForListWorkspacesOutput {
+	s.Type = &v
 	return s
 }
 
-// SetMaxMemoryMiB sets the MaxMemoryMiB field's value.
-func (s *ElinuxForListWorkspacesOutput) SetMaxMemoryMiB(v int64) *ElinuxForListWorkspacesOutput {
-	s.MaxMemoryMiB = &v
-	return s
-}
-
-// SetMaxPausedInstances sets the MaxPausedInstances field's value.
-func (s *ElinuxForListWorkspacesOutput) SetMaxPausedInstances(v int64) *ElinuxForListWorkspacesOutput {
-	s.MaxPausedInstances = &v
-	return s
-}
-
-// SetRuntimeClass sets the RuntimeClass field's value.
-func (s *ElinuxForListWorkspacesOutput) SetRuntimeClass(v *RuntimeClassForListWorkspacesOutput) *ElinuxForListWorkspacesOutput {
-	s.RuntimeClass = v
-	return s
-}
-
-type EwindowsForListWorkspacesOutput struct {
+type EgressRouteForListWorkspacesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Family *string `type:"string" json:",omitempty"`
+	Cidr *string `type:"string" json:",omitempty"`
 
-	MaxCpuMilli *int64 `type:"int64" json:",omitempty"`
+	EgressType *string `type:"string" json:",omitempty"`
 
-	MaxInstances *int64 `type:"int64" json:",omitempty"`
-
-	MaxMemoryMiB *int64 `type:"int64" json:",omitempty"`
-
-	MaxPausedInstances *int64 `type:"int64" json:",omitempty"`
-
-	RuntimeClass *RuntimeClassForListWorkspacesOutput `type:"structure" json:",omitempty"`
+	Priority *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s EwindowsForListWorkspacesOutput) String() string {
+func (s EgressRouteForListWorkspacesOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s EwindowsForListWorkspacesOutput) GoString() string {
+func (s EgressRouteForListWorkspacesOutput) GoString() string {
 	return s.String()
 }
 
-// SetFamily sets the Family field's value.
-func (s *EwindowsForListWorkspacesOutput) SetFamily(v string) *EwindowsForListWorkspacesOutput {
-	s.Family = &v
+// SetCidr sets the Cidr field's value.
+func (s *EgressRouteForListWorkspacesOutput) SetCidr(v string) *EgressRouteForListWorkspacesOutput {
+	s.Cidr = &v
 	return s
 }
 
-// SetMaxCpuMilli sets the MaxCpuMilli field's value.
-func (s *EwindowsForListWorkspacesOutput) SetMaxCpuMilli(v int64) *EwindowsForListWorkspacesOutput {
-	s.MaxCpuMilli = &v
+// SetEgressType sets the EgressType field's value.
+func (s *EgressRouteForListWorkspacesOutput) SetEgressType(v string) *EgressRouteForListWorkspacesOutput {
+	s.EgressType = &v
 	return s
 }
 
-// SetMaxInstances sets the MaxInstances field's value.
-func (s *EwindowsForListWorkspacesOutput) SetMaxInstances(v int64) *EwindowsForListWorkspacesOutput {
-	s.MaxInstances = &v
-	return s
-}
-
-// SetMaxMemoryMiB sets the MaxMemoryMiB field's value.
-func (s *EwindowsForListWorkspacesOutput) SetMaxMemoryMiB(v int64) *EwindowsForListWorkspacesOutput {
-	s.MaxMemoryMiB = &v
-	return s
-}
-
-// SetMaxPausedInstances sets the MaxPausedInstances field's value.
-func (s *EwindowsForListWorkspacesOutput) SetMaxPausedInstances(v int64) *EwindowsForListWorkspacesOutput {
-	s.MaxPausedInstances = &v
-	return s
-}
-
-// SetRuntimeClass sets the RuntimeClass field's value.
-func (s *EwindowsForListWorkspacesOutput) SetRuntimeClass(v *RuntimeClassForListWorkspacesOutput) *EwindowsForListWorkspacesOutput {
-	s.RuntimeClass = v
+// SetPriority sets the Priority field's value.
+func (s *EgressRouteForListWorkspacesOutput) SetPriority(v int32) *EgressRouteForListWorkspacesOutput {
+	s.Priority = &v
 	return s
 }
 
 type FilterForListWorkspacesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	Id *string `type:"string" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 }
@@ -373,6 +311,12 @@ func (s FilterForListWorkspacesInput) String() string {
 // GoString returns the string representation
 func (s FilterForListWorkspacesInput) GoString() string {
 	return s.String()
+}
+
+// SetId sets the Id field's value.
+func (s *FilterForListWorkspacesInput) SetId(v string) *FilterForListWorkspacesInput {
+	s.Id = &v
+	return s
 }
 
 // SetName sets the Name field's value.
@@ -408,6 +352,44 @@ func (s *HostAliasForListWorkspacesOutput) SetHostnames(v []*string) *HostAliasF
 // SetIp sets the Ip field's value.
 func (s *HostAliasForListWorkspacesOutput) SetIp(v string) *HostAliasForListWorkspacesOutput {
 	s.Ip = &v
+	return s
+}
+
+type LastErrorForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Code *string `type:"string" json:",omitempty"`
+
+	Message *string `type:"string" json:",omitempty"`
+
+	Retryable *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s LastErrorForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s LastErrorForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetCode sets the Code field's value.
+func (s *LastErrorForListWorkspacesOutput) SetCode(v string) *LastErrorForListWorkspacesOutput {
+	s.Code = &v
+	return s
+}
+
+// SetMessage sets the Message field's value.
+func (s *LastErrorForListWorkspacesOutput) SetMessage(v string) *LastErrorForListWorkspacesOutput {
+	s.Message = &v
+	return s
+}
+
+// SetRetryable sets the Retryable field's value.
+func (s *LastErrorForListWorkspacesOutput) SetRetryable(v bool) *LastErrorForListWorkspacesOutput {
+	s.Retryable = &v
 	return s
 }
 
@@ -551,6 +533,230 @@ func (s *NetworkForListWorkspacesOutput) SetVpcId(v string) *NetworkForListWorks
 	return s
 }
 
+type NetworkSpecForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CredentialConfigEnabled *bool `type:"boolean" json:",omitempty"`
+
+	EgressRoutes []*EgressRouteForListWorkspacesOutput `type:"list"`
+
+	PrivateAccess *PrivateAccessForListWorkspacesOutput `type:"structure" json:",omitempty"`
+
+	PublicAccess *PublicAccessForListWorkspacesOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s NetworkSpecForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkSpecForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetCredentialConfigEnabled sets the CredentialConfigEnabled field's value.
+func (s *NetworkSpecForListWorkspacesOutput) SetCredentialConfigEnabled(v bool) *NetworkSpecForListWorkspacesOutput {
+	s.CredentialConfigEnabled = &v
+	return s
+}
+
+// SetEgressRoutes sets the EgressRoutes field's value.
+func (s *NetworkSpecForListWorkspacesOutput) SetEgressRoutes(v []*EgressRouteForListWorkspacesOutput) *NetworkSpecForListWorkspacesOutput {
+	s.EgressRoutes = v
+	return s
+}
+
+// SetPrivateAccess sets the PrivateAccess field's value.
+func (s *NetworkSpecForListWorkspacesOutput) SetPrivateAccess(v *PrivateAccessForListWorkspacesOutput) *NetworkSpecForListWorkspacesOutput {
+	s.PrivateAccess = v
+	return s
+}
+
+// SetPublicAccess sets the PublicAccess field's value.
+func (s *NetworkSpecForListWorkspacesOutput) SetPublicAccess(v *PublicAccessForListWorkspacesOutput) *NetworkSpecForListWorkspacesOutput {
+	s.PublicAccess = v
+	return s
+}
+
+type NetworkStatusForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ConfigVersion *int64 `type:"int64" json:",omitempty"`
+
+	EffectiveSpec *EffectiveSpecForListWorkspacesOutput `type:"structure" json:",omitempty"`
+
+	EffectiveVersion *int64 `type:"int64" json:",omitempty"`
+
+	EgressServiceId *string `type:"string" json:",omitempty"`
+
+	Egresses []*EgressForListWorkspacesOutput `type:"list"`
+
+	LastError *LastErrorForListWorkspacesOutput `type:"structure" json:",omitempty"`
+
+	ObservedAt *string `type:"string" json:",omitempty"`
+
+	OperationId *string `type:"string" json:",omitempty"`
+
+	OutboundStatus *string `type:"string" json:",omitempty"`
+
+	Routes []*RouteForListWorkspacesOutput `type:"list"`
+
+	SpaceNetworkId *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s NetworkStatusForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkStatusForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetConfigVersion sets the ConfigVersion field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetConfigVersion(v int64) *NetworkStatusForListWorkspacesOutput {
+	s.ConfigVersion = &v
+	return s
+}
+
+// SetEffectiveSpec sets the EffectiveSpec field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetEffectiveSpec(v *EffectiveSpecForListWorkspacesOutput) *NetworkStatusForListWorkspacesOutput {
+	s.EffectiveSpec = v
+	return s
+}
+
+// SetEffectiveVersion sets the EffectiveVersion field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetEffectiveVersion(v int64) *NetworkStatusForListWorkspacesOutput {
+	s.EffectiveVersion = &v
+	return s
+}
+
+// SetEgressServiceId sets the EgressServiceId field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetEgressServiceId(v string) *NetworkStatusForListWorkspacesOutput {
+	s.EgressServiceId = &v
+	return s
+}
+
+// SetEgresses sets the Egresses field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetEgresses(v []*EgressForListWorkspacesOutput) *NetworkStatusForListWorkspacesOutput {
+	s.Egresses = v
+	return s
+}
+
+// SetLastError sets the LastError field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetLastError(v *LastErrorForListWorkspacesOutput) *NetworkStatusForListWorkspacesOutput {
+	s.LastError = v
+	return s
+}
+
+// SetObservedAt sets the ObservedAt field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetObservedAt(v string) *NetworkStatusForListWorkspacesOutput {
+	s.ObservedAt = &v
+	return s
+}
+
+// SetOperationId sets the OperationId field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetOperationId(v string) *NetworkStatusForListWorkspacesOutput {
+	s.OperationId = &v
+	return s
+}
+
+// SetOutboundStatus sets the OutboundStatus field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetOutboundStatus(v string) *NetworkStatusForListWorkspacesOutput {
+	s.OutboundStatus = &v
+	return s
+}
+
+// SetRoutes sets the Routes field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetRoutes(v []*RouteForListWorkspacesOutput) *NetworkStatusForListWorkspacesOutput {
+	s.Routes = v
+	return s
+}
+
+// SetSpaceNetworkId sets the SpaceNetworkId field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetSpaceNetworkId(v string) *NetworkStatusForListWorkspacesOutput {
+	s.SpaceNetworkId = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *NetworkStatusForListWorkspacesOutput) SetStatus(v string) *NetworkStatusForListWorkspacesOutput {
+	s.Status = &v
+	return s
+}
+
+type PrivateAccessForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+
+	SecurityGroupIds []*string `type:"list"`
+
+	Subnets []*SubnetForListWorkspacesOutput `type:"list"`
+
+	VpcId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s PrivateAccessForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PrivateAccessForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *PrivateAccessForListWorkspacesOutput) SetEnabled(v bool) *PrivateAccessForListWorkspacesOutput {
+	s.Enabled = &v
+	return s
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *PrivateAccessForListWorkspacesOutput) SetSecurityGroupIds(v []*string) *PrivateAccessForListWorkspacesOutput {
+	s.SecurityGroupIds = v
+	return s
+}
+
+// SetSubnets sets the Subnets field's value.
+func (s *PrivateAccessForListWorkspacesOutput) SetSubnets(v []*SubnetForListWorkspacesOutput) *PrivateAccessForListWorkspacesOutput {
+	s.Subnets = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *PrivateAccessForListWorkspacesOutput) SetVpcId(v string) *PrivateAccessForListWorkspacesOutput {
+	s.VpcId = &v
+	return s
+}
+
+type PublicAccessForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Enabled *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s PublicAccessForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PublicAccessForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnabled sets the Enabled field's value.
+func (s *PublicAccessForListWorkspacesOutput) SetEnabled(v bool) *PublicAccessForListWorkspacesOutput {
+	s.Enabled = &v
+	return s
+}
+
 type QuotaForListWorkspacesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -558,9 +764,9 @@ type QuotaForListWorkspacesOutput struct {
 
 	MaxSnapshots *int64 `type:"int64" json:",omitempty"`
 
-	MaxStorageBytes *int64 `type:"int64" json:",omitempty"`
-
 	MaxTemplates *int64 `type:"int64" json:",omitempty"`
+
+	MaxWarmPools *int64 `type:"int64" json:",omitempty"`
 
 	ResourceQuotas *ResourceQuotasForListWorkspacesOutput `type:"structure" json:",omitempty"`
 }
@@ -587,15 +793,15 @@ func (s *QuotaForListWorkspacesOutput) SetMaxSnapshots(v int64) *QuotaForListWor
 	return s
 }
 
-// SetMaxStorageBytes sets the MaxStorageBytes field's value.
-func (s *QuotaForListWorkspacesOutput) SetMaxStorageBytes(v int64) *QuotaForListWorkspacesOutput {
-	s.MaxStorageBytes = &v
-	return s
-}
-
 // SetMaxTemplates sets the MaxTemplates field's value.
 func (s *QuotaForListWorkspacesOutput) SetMaxTemplates(v int64) *QuotaForListWorkspacesOutput {
 	s.MaxTemplates = &v
+	return s
+}
+
+// SetMaxWarmPools sets the MaxWarmPools field's value.
+func (s *QuotaForListWorkspacesOutput) SetMaxWarmPools(v int64) *QuotaForListWorkspacesOutput {
+	s.MaxWarmPools = &v
 	return s
 }
 
@@ -607,12 +813,6 @@ func (s *QuotaForListWorkspacesOutput) SetResourceQuotas(v *ResourceQuotasForLis
 
 type ResourceQuotasForListWorkspacesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	Eandroid *EandroidForListWorkspacesOutput `type:"structure" json:"e.android,omitempty"`
-
-	Elinux *ElinuxForListWorkspacesOutput `type:"structure" json:"e.linux,omitempty"`
-
-	Ewindows *EwindowsForListWorkspacesOutput `type:"structure" json:"e.windows,omitempty"`
 }
 
 // String returns the string representation
@@ -625,67 +825,87 @@ func (s ResourceQuotasForListWorkspacesOutput) GoString() string {
 	return s.String()
 }
 
-// SetEandroid sets the Eandroid field's value.
-func (s *ResourceQuotasForListWorkspacesOutput) SetEandroid(v *EandroidForListWorkspacesOutput) *ResourceQuotasForListWorkspacesOutput {
-	s.Eandroid = v
-	return s
-}
-
-// SetElinux sets the Elinux field's value.
-func (s *ResourceQuotasForListWorkspacesOutput) SetElinux(v *ElinuxForListWorkspacesOutput) *ResourceQuotasForListWorkspacesOutput {
-	s.Elinux = v
-	return s
-}
-
-// SetEwindows sets the Ewindows field's value.
-func (s *ResourceQuotasForListWorkspacesOutput) SetEwindows(v *EwindowsForListWorkspacesOutput) *ResourceQuotasForListWorkspacesOutput {
-	s.Ewindows = v
-	return s
-}
-
-type RuntimeClassForListWorkspacesOutput struct {
+type RouteForListWorkspacesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Accelerator *string `type:"string" json:",omitempty"`
+	Cidr *string `type:"string" json:",omitempty"`
 
-	Architecture *string `type:"string" json:",omitempty"`
+	EffectivePriority *int32 `type:"int32" json:",omitempty"`
 
-	IsolationType *string `type:"string" json:",omitempty"`
+	EgressType *string `type:"string" json:",omitempty"`
 
-	OperatingSystem *string `type:"string" json:",omitempty"`
+	RequestedPriority *int32 `type:"int32" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s RuntimeClassForListWorkspacesOutput) String() string {
+func (s RouteForListWorkspacesOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s RuntimeClassForListWorkspacesOutput) GoString() string {
+func (s RouteForListWorkspacesOutput) GoString() string {
 	return s.String()
 }
 
-// SetAccelerator sets the Accelerator field's value.
-func (s *RuntimeClassForListWorkspacesOutput) SetAccelerator(v string) *RuntimeClassForListWorkspacesOutput {
-	s.Accelerator = &v
+// SetCidr sets the Cidr field's value.
+func (s *RouteForListWorkspacesOutput) SetCidr(v string) *RouteForListWorkspacesOutput {
+	s.Cidr = &v
 	return s
 }
 
-// SetArchitecture sets the Architecture field's value.
-func (s *RuntimeClassForListWorkspacesOutput) SetArchitecture(v string) *RuntimeClassForListWorkspacesOutput {
-	s.Architecture = &v
+// SetEffectivePriority sets the EffectivePriority field's value.
+func (s *RouteForListWorkspacesOutput) SetEffectivePriority(v int32) *RouteForListWorkspacesOutput {
+	s.EffectivePriority = &v
 	return s
 }
 
-// SetIsolationType sets the IsolationType field's value.
-func (s *RuntimeClassForListWorkspacesOutput) SetIsolationType(v string) *RuntimeClassForListWorkspacesOutput {
-	s.IsolationType = &v
+// SetEgressType sets the EgressType field's value.
+func (s *RouteForListWorkspacesOutput) SetEgressType(v string) *RouteForListWorkspacesOutput {
+	s.EgressType = &v
 	return s
 }
 
-// SetOperatingSystem sets the OperatingSystem field's value.
-func (s *RuntimeClassForListWorkspacesOutput) SetOperatingSystem(v string) *RuntimeClassForListWorkspacesOutput {
-	s.OperatingSystem = &v
+// SetRequestedPriority sets the RequestedPriority field's value.
+func (s *RouteForListWorkspacesOutput) SetRequestedPriority(v int32) *RouteForListWorkspacesOutput {
+	s.RequestedPriority = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *RouteForListWorkspacesOutput) SetStatus(v string) *RouteForListWorkspacesOutput {
+	s.Status = &v
+	return s
+}
+
+type SubnetForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	SubnetId *string `type:"string" json:",omitempty"`
+
+	ZoneId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s SubnetForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s SubnetForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetSubnetId sets the SubnetId field's value.
+func (s *SubnetForListWorkspacesOutput) SetSubnetId(v string) *SubnetForListWorkspacesOutput {
+	s.SubnetId = &v
+	return s
+}
+
+// SetZoneId sets the ZoneId field's value.
+func (s *SubnetForListWorkspacesOutput) SetZoneId(v string) *SubnetForListWorkspacesOutput {
+	s.ZoneId = &v
 	return s
 }
 
@@ -766,9 +986,17 @@ type WorkspaceForListWorkspacesOutput struct {
 
 	Network *NetworkForListWorkspacesOutput `type:"structure" json:",omitempty"`
 
+	NetworkMode *string `type:"string" json:",omitempty"`
+
+	NetworkSpec *NetworkSpecForListWorkspacesOutput `type:"structure" json:",omitempty"`
+
+	NetworkStatus *NetworkStatusForListWorkspacesOutput `type:"structure" json:",omitempty"`
+
 	ProjectName *string `type:"string" json:",omitempty"`
 
 	Quota *QuotaForListWorkspacesOutput `type:"structure" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
 
 	Tags []*TagForListWorkspacesOutput `type:"list"`
 
@@ -827,6 +1055,24 @@ func (s *WorkspaceForListWorkspacesOutput) SetNetwork(v *NetworkForListWorkspace
 	return s
 }
 
+// SetNetworkMode sets the NetworkMode field's value.
+func (s *WorkspaceForListWorkspacesOutput) SetNetworkMode(v string) *WorkspaceForListWorkspacesOutput {
+	s.NetworkMode = &v
+	return s
+}
+
+// SetNetworkSpec sets the NetworkSpec field's value.
+func (s *WorkspaceForListWorkspacesOutput) SetNetworkSpec(v *NetworkSpecForListWorkspacesOutput) *WorkspaceForListWorkspacesOutput {
+	s.NetworkSpec = v
+	return s
+}
+
+// SetNetworkStatus sets the NetworkStatus field's value.
+func (s *WorkspaceForListWorkspacesOutput) SetNetworkStatus(v *NetworkStatusForListWorkspacesOutput) *WorkspaceForListWorkspacesOutput {
+	s.NetworkStatus = v
+	return s
+}
+
 // SetProjectName sets the ProjectName field's value.
 func (s *WorkspaceForListWorkspacesOutput) SetProjectName(v string) *WorkspaceForListWorkspacesOutput {
 	s.ProjectName = &v
@@ -836,6 +1082,12 @@ func (s *WorkspaceForListWorkspacesOutput) SetProjectName(v string) *WorkspaceFo
 // SetQuota sets the Quota field's value.
 func (s *WorkspaceForListWorkspacesOutput) SetQuota(v *QuotaForListWorkspacesOutput) *WorkspaceForListWorkspacesOutput {
 	s.Quota = v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *WorkspaceForListWorkspacesOutput) SetStatus(v string) *WorkspaceForListWorkspacesOutput {
+	s.Status = &v
 	return s
 }
 
