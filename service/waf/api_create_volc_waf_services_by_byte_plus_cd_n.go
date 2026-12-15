@@ -154,7 +154,7 @@ type CreateVolcWafServicesByBytePlusCDNInput struct {
 
 	TLSEnable *int32 `type:"int32" json:",omitempty"`
 
-	TLSFieldConfig *TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput `type:"structure" json:",omitempty"`
+	TLSFieldsConfig *TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput `type:"structure" json:",omitempty"`
 
 	WAFInstanceID *string `type:"string" json:",omitempty"`
 }
@@ -193,9 +193,9 @@ func (s *CreateVolcWafServicesByBytePlusCDNInput) SetTLSEnable(v int32) *CreateV
 	return s
 }
 
-// SetTLSFieldConfig sets the TLSFieldConfig field's value.
-func (s *CreateVolcWafServicesByBytePlusCDNInput) SetTLSFieldConfig(v *TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput) *CreateVolcWafServicesByBytePlusCDNInput {
-	s.TLSFieldConfig = v
+// SetTLSFieldsConfig sets the TLSFieldsConfig field's value.
+func (s *CreateVolcWafServicesByBytePlusCDNInput) SetTLSFieldsConfig(v *TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput) *CreateVolcWafServicesByBytePlusCDNInput {
+	s.TLSFieldsConfig = v
 	return s
 }
 
@@ -267,24 +267,24 @@ func (s *HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput) SetStatistical
 	return s
 }
 
-type TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput struct {
+type TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	HeadersConfig *HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput) String() string {
+func (s TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput) GoString() string {
+func (s TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput) GoString() string {
 	return s.String()
 }
 
 // SetHeadersConfig sets the HeadersConfig field's value.
-func (s *TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput) SetHeadersConfig(v *HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput) *TLSFieldConfigForCreateVolcWafServicesByBytePlusCDNInput {
+func (s *TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput) SetHeadersConfig(v *HeadersConfigForCreateVolcWafServicesByBytePlusCDNInput) *TLSFieldsConfigForCreateVolcWafServicesByBytePlusCDNInput {
 	s.HeadersConfig = v
 	return s
 }
