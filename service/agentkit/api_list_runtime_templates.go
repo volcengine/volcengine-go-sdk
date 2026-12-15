@@ -22,13 +22,13 @@ const opListRuntimeTemplatesCommon = "ListRuntimeTemplates"
 // See ListRuntimeTemplatesCommon for more information on using the ListRuntimeTemplatesCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ListRuntimeTemplatesCommonRequest method.
-//	req, resp := client.ListRuntimeTemplatesCommonRequest(params)
+//    // Example sending a request using the ListRuntimeTemplatesCommonRequest method.
+//    req, resp := client.ListRuntimeTemplatesCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListRuntimeTemplatesCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListRuntimeTemplatesCommon,
@@ -89,13 +89,13 @@ const opListRuntimeTemplates = "ListRuntimeTemplates"
 // See ListRuntimeTemplates for more information on using the ListRuntimeTemplates
 // API call, and error handling.
 //
-//	// Example sending a request using the ListRuntimeTemplatesRequest method.
-//	req, resp := client.ListRuntimeTemplatesRequest(params)
+//    // Example sending a request using the ListRuntimeTemplatesRequest method.
+//    req, resp := client.ListRuntimeTemplatesRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListRuntimeTemplatesRequest(input *ListRuntimeTemplatesInput) (req *request.Request, output *ListRuntimeTemplatesOutput) {
 	op := &request.Operation{
 		Name:       opListRuntimeTemplates,
@@ -145,6 +145,8 @@ func (c *AGENTKIT) ListRuntimeTemplatesWithContext(ctx volcengine.Context, input
 
 type DataForListRuntimeTemplatesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -410,6 +412,8 @@ func (s *ListRuntimeTemplatesOutput) SetResult(v *ResultForListRuntimeTemplatesO
 
 type MetaForListRuntimeTemplatesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -425,6 +429,8 @@ func (s MetaForListRuntimeTemplatesOutput) GoString() string {
 
 type MetadataForListRuntimeTemplatesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 

@@ -329,6 +329,12 @@ func (s *TagForCreateSkillInput) SetValue(v string) *TagForCreateSkillInput {
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateSkillInput) MarshalJSON() ([]byte, error) {
+	type plain CreateSkillInput
+	return marshalInputLists(plain(s))
+}
+
 type TagForCreateSkillOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 

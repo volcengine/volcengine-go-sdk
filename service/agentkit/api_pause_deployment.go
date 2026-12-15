@@ -22,13 +22,13 @@ const opPauseDeploymentCommon = "PauseDeployment"
 // See PauseDeploymentCommon for more information on using the PauseDeploymentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the PauseDeploymentCommonRequest method.
-//	req, resp := client.PauseDeploymentCommonRequest(params)
+//    // Example sending a request using the PauseDeploymentCommonRequest method.
+//    req, resp := client.PauseDeploymentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) PauseDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opPauseDeploymentCommon,
@@ -89,13 +89,13 @@ const opPauseDeployment = "PauseDeployment"
 // See PauseDeployment for more information on using the PauseDeployment
 // API call, and error handling.
 //
-//	// Example sending a request using the PauseDeploymentRequest method.
-//	req, resp := client.PauseDeploymentRequest(params)
+//    // Example sending a request using the PauseDeploymentRequest method.
+//    req, resp := client.PauseDeploymentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) PauseDeploymentRequest(input *PauseDeploymentInput) (req *request.Request, output *PauseDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opPauseDeployment,
@@ -145,6 +145,8 @@ func (c *AGENTKIT) PauseDeploymentWithContext(ctx volcengine.Context, input *Pau
 
 type InitialEventForPauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -245,7 +247,8 @@ type PauseDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForPauseDeploymentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForPauseDeploymentOutput `type:"map" json:"Metadata,omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForPauseDeploymentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -334,7 +337,7 @@ func (s *PauseDeploymentOutput) SetInitialEvents(v []*InitialEventForPauseDeploy
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *PauseDeploymentOutput) SetMetadata(v *MetadataForPauseDeploymentOutput) *PauseDeploymentOutput {
 	s.ServiceMetadata = v
 	return s
@@ -408,6 +411,8 @@ func (s *PauseDeploymentOutput) SetWorkspaceId(v string) *PauseDeploymentOutput 
 
 type PausedReasonForPauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -423,6 +428,8 @@ func (s PausedReasonForPauseDeploymentOutput) GoString() string {
 
 type ReasonForPauseDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 

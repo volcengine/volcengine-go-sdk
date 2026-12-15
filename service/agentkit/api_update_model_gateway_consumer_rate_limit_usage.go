@@ -173,6 +173,12 @@ func (s *AfterUsageForUpdateModelGatewayConsumerRateLimitUsageOutput) SetToken(v
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateModelGatewayConsumerRateLimitUsageInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateModelGatewayConsumerRateLimitUsageInput
+	return marshalInputLists(plain(s))
+}
+
 type BeforeUsageForUpdateModelGatewayConsumerRateLimitUsageOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 

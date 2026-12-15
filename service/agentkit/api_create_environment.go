@@ -22,13 +22,13 @@ const opCreateEnvironmentCommon = "CreateEnvironment"
 // See CreateEnvironmentCommon for more information on using the CreateEnvironmentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateEnvironmentCommonRequest method.
-//	req, resp := client.CreateEnvironmentCommonRequest(params)
+//    // Example sending a request using the CreateEnvironmentCommonRequest method.
+//    req, resp := client.CreateEnvironmentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateEnvironmentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateEnvironmentCommon,
@@ -89,13 +89,13 @@ const opCreateEnvironment = "CreateEnvironment"
 // See CreateEnvironment for more information on using the CreateEnvironment
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateEnvironmentRequest method.
-//	req, resp := client.CreateEnvironmentRequest(params)
+//    // Example sending a request using the CreateEnvironmentRequest method.
+//    req, resp := client.CreateEnvironmentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateEnvironmentRequest(input *CreateEnvironmentInput) (req *request.Request, output *CreateEnvironmentOutput) {
 	op := &request.Operation{
 		Name:       opCreateEnvironment,
@@ -942,7 +942,8 @@ type CreateEnvironmentOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	ServiceMetadata *MetadataForCreateEnvironmentOutput `type:"map" json:"Metadata,omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForCreateEnvironmentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -999,7 +1000,7 @@ func (s *CreateEnvironmentOutput) SetEnvironmentId(v string) *CreateEnvironmentO
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *CreateEnvironmentOutput) SetMetadata(v *MetadataForCreateEnvironmentOutput) *CreateEnvironmentOutput {
 	s.ServiceMetadata = v
 	return s
@@ -1259,6 +1260,8 @@ func (s *EfsMountConfigForCreateEnvironmentOutput) SetReadOnly(v bool) *EfsMount
 
 type EnvVarsForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -1274,6 +1277,8 @@ func (s EnvVarsForCreateEnvironmentInput) GoString() string {
 
 type EnvVarsForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -1289,6 +1294,8 @@ func (s EnvVarsForCreateEnvironmentOutput) GoString() string {
 
 type EnvironmentForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -1304,6 +1311,8 @@ func (s EnvironmentForCreateEnvironmentInput) GoString() string {
 
 type EnvironmentForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -1491,6 +1500,8 @@ func (s *LifecycleForCreateEnvironmentOutput) SetPreUp(v *PreUpForCreateEnvironm
 
 type MetadataForCreateEnvironmentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -2394,6 +2405,8 @@ func (s *TlsConfigurationForCreateEnvironmentOutput) SetTlsTopicId(v string) *Tl
 
 type ToolForCreateEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -2535,6 +2548,48 @@ func (s *VpcConfigurationForCreateEnvironmentInput) SetSubnetIds(v []*string) *V
 func (s *VpcConfigurationForCreateEnvironmentInput) SetVpcId(v string) *VpcConfigurationForCreateEnvironmentInput {
 	s.VpcId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s AgentKitForCreateEnvironmentInput) MarshalJSON() ([]byte, error) {
+	type plain AgentKitForCreateEnvironmentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CustomJwtAuthorizerForCreateEnvironmentInput) MarshalJSON() ([]byte, error) {
+	type plain CustomJwtAuthorizerForCreateEnvironmentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s DnsConfigForCreateEnvironmentInput) MarshalJSON() ([]byte, error) {
+	type plain DnsConfigForCreateEnvironmentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s PackagesForCreateEnvironmentInput) MarshalJSON() ([]byte, error) {
+	type plain PackagesForCreateEnvironmentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s StorageForCreateEnvironmentInput) MarshalJSON() ([]byte, error) {
+	type plain StorageForCreateEnvironmentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s TosMountConfigForCreateEnvironmentInput) MarshalJSON() ([]byte, error) {
+	type plain TosMountConfigForCreateEnvironmentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s VpcConfigurationForCreateEnvironmentInput) MarshalJSON() ([]byte, error) {
+	type plain VpcConfigurationForCreateEnvironmentInput
+	return marshalInputLists(plain(s))
 }
 
 type VpcConfigurationForCreateEnvironmentOutput struct {

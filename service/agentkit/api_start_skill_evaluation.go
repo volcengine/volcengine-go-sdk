@@ -562,3 +562,9 @@ func (s *StartSkillEvaluationOutput) SetStatus(v string) *StartSkillEvaluationOu
 	s.Status = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s StartSkillEvaluationInput) MarshalJSON() ([]byte, error) {
+	type plain StartSkillEvaluationInput
+	return marshalInputLists(plain(s))
+}

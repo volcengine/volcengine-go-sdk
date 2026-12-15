@@ -37,7 +37,7 @@ func marshalInputLists(input interface{}) ([]byte, error) {
 	value := reflect.ValueOf(input)
 	for i := 0; i < value.NumField(); i++ {
 		field := value.Type().Field(i)
-		if field.PkgPath != "" || value.Field(i).Kind() != reflect.Slice || !value.Field(i).IsNil() {
+		if field.PkgPath != "" || field.Tag.Get("required") == "true" || strings.Contains(field.Tag.Get("json"), ",omitempty") || value.Field(i).Kind() != reflect.Slice || !value.Field(i).IsNil() {
 			continue
 		}
 		name := strings.Split(field.Tag.Get("json"), ",")[0]

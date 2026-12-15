@@ -144,6 +144,8 @@ func (c *AGENTKIT) UpdateMCPServiceWithContext(ctx volcengine.Context, input *Up
 type AuthorizerForUpdateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
+	CustomJwtAuthorizer *CustomJwtAuthorizerForUpdateMCPServiceInput `type:"structure"`
+
 	IdentityAuthorizer *IdentityAuthorizerForUpdateMCPServiceInput `type:"structure"`
 
 	KeyAuth *KeyAuthForUpdateMCPServiceInput `type:"structure"`
@@ -162,6 +164,11 @@ func (s AuthorizerForUpdateMCPServiceInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *AuthorizerForUpdateMCPServiceInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "AuthorizerForUpdateMCPServiceInput"}
+	if s.CustomJwtAuthorizer != nil {
+		if err := s.CustomJwtAuthorizer.Validate(); err != nil {
+			invalidParams.AddNested("CustomJwtAuthorizer", err.(request.ErrInvalidParams))
+		}
+	}
 	if s.KeyAuth != nil {
 		if err := s.KeyAuth.Validate(); err != nil {
 			invalidParams.AddNested("KeyAuth", err.(request.ErrInvalidParams))
@@ -172,6 +179,12 @@ func (s *AuthorizerForUpdateMCPServiceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
+func (s *AuthorizerForUpdateMCPServiceInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForUpdateMCPServiceInput) *AuthorizerForUpdateMCPServiceInput {
+	s.CustomJwtAuthorizer = v
+	return s
 }
 
 // SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
@@ -266,8 +279,6 @@ func (s *BackendConfigurationForUpdateMCPServiceInput) SetVkeConfiguration(v *Vk
 type ConvertAuthorizerForUpdateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
-	CustomJwtAuthorizer *CustomJwtAuthorizerForUpdateMCPServiceInput `type:"structure"`
-
 	IdentityAuthorizer *IdentityAuthorizerForUpdateMCPServiceInput `type:"structure"`
 
 	KeyAuth *KeyAuthForUpdateMCPServiceInput `type:"structure"`
@@ -286,11 +297,6 @@ func (s ConvertAuthorizerForUpdateMCPServiceInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *ConvertAuthorizerForUpdateMCPServiceInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ConvertAuthorizerForUpdateMCPServiceInput"}
-	if s.CustomJwtAuthorizer != nil {
-		if err := s.CustomJwtAuthorizer.Validate(); err != nil {
-			invalidParams.AddNested("CustomJwtAuthorizer", err.(request.ErrInvalidParams))
-		}
-	}
 	if s.KeyAuth != nil {
 		if err := s.KeyAuth.Validate(); err != nil {
 			invalidParams.AddNested("KeyAuth", err.(request.ErrInvalidParams))
@@ -301,12 +307,6 @@ func (s *ConvertAuthorizerForUpdateMCPServiceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
-}
-
-// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
-func (s *ConvertAuthorizerForUpdateMCPServiceInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForUpdateMCPServiceInput) *ConvertAuthorizerForUpdateMCPServiceInput {
-	s.CustomJwtAuthorizer = v
-	return s
 }
 
 // SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
@@ -575,7 +575,11 @@ type IdentityAuthorizerForUpdateMCPServiceInput struct {
 
 	CredentialProviderName *string `type:"string"`
 
+	ProjectName *string `type:"string"`
+
 	ProviderType *string `type:"string"`
+
+	WorkspaceId *string `type:"string"`
 }
 
 // String returns the string representation
@@ -594,16 +598,28 @@ func (s *IdentityAuthorizerForUpdateMCPServiceInput) SetCredentialProviderName(v
 	return s
 }
 
+// SetProjectName sets the ProjectName field's value.
+func (s *IdentityAuthorizerForUpdateMCPServiceInput) SetProjectName(v string) *IdentityAuthorizerForUpdateMCPServiceInput {
+	s.ProjectName = &v
+	return s
+}
+
 // SetProviderType sets the ProviderType field's value.
 func (s *IdentityAuthorizerForUpdateMCPServiceInput) SetProviderType(v string) *IdentityAuthorizerForUpdateMCPServiceInput {
 	s.ProviderType = &v
 	return s
 }
 
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *IdentityAuthorizerForUpdateMCPServiceInput) SetWorkspaceId(v string) *IdentityAuthorizerForUpdateMCPServiceInput {
+	s.WorkspaceId = &v
+	return s
+}
+
 type InboundAuthorizerConfigurationForUpdateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
-	Authorizer *ConvertAuthorizerForUpdateMCPServiceInput `type:"structure"`
+	Authorizer *AuthorizerForUpdateMCPServiceInput `type:"structure"`
 
 	// AuthorizerType is a required field
 	AuthorizerType *string `type:"string" required:"true"`
@@ -638,13 +654,62 @@ func (s *InboundAuthorizerConfigurationForUpdateMCPServiceInput) Validate() erro
 }
 
 // SetAuthorizer sets the Authorizer field's value.
-func (s *InboundAuthorizerConfigurationForUpdateMCPServiceInput) SetAuthorizer(v *ConvertAuthorizerForUpdateMCPServiceInput) *InboundAuthorizerConfigurationForUpdateMCPServiceInput {
+func (s *InboundAuthorizerConfigurationForUpdateMCPServiceInput) SetAuthorizer(v *AuthorizerForUpdateMCPServiceInput) *InboundAuthorizerConfigurationForUpdateMCPServiceInput {
 	s.Authorizer = v
 	return s
 }
 
 // SetAuthorizerType sets the AuthorizerType field's value.
 func (s *InboundAuthorizerConfigurationForUpdateMCPServiceInput) SetAuthorizerType(v string) *InboundAuthorizerConfigurationForUpdateMCPServiceInput {
+	s.AuthorizerType = &v
+	return s
+}
+
+type InboundAuthorizerConfigurationListForUpdateMCPServiceInput struct {
+	_ struct{} `type:"structure"`
+
+	Authorizer *AuthorizerForUpdateMCPServiceInput `type:"structure"`
+
+	// AuthorizerType is a required field
+	AuthorizerType *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s InboundAuthorizerConfigurationListForUpdateMCPServiceInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InboundAuthorizerConfigurationListForUpdateMCPServiceInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *InboundAuthorizerConfigurationListForUpdateMCPServiceInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "InboundAuthorizerConfigurationListForUpdateMCPServiceInput"}
+	if s.AuthorizerType == nil {
+		invalidParams.Add(request.NewErrParamRequired("AuthorizerType"))
+	}
+	if s.Authorizer != nil {
+		if err := s.Authorizer.Validate(); err != nil {
+			invalidParams.AddNested("Authorizer", err.(request.ErrInvalidParams))
+		}
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetAuthorizer sets the Authorizer field's value.
+func (s *InboundAuthorizerConfigurationListForUpdateMCPServiceInput) SetAuthorizer(v *AuthorizerForUpdateMCPServiceInput) *InboundAuthorizerConfigurationListForUpdateMCPServiceInput {
+	s.Authorizer = v
+	return s
+}
+
+// SetAuthorizerType sets the AuthorizerType field's value.
+func (s *InboundAuthorizerConfigurationListForUpdateMCPServiceInput) SetAuthorizerType(v string) *InboundAuthorizerConfigurationListForUpdateMCPServiceInput {
 	s.AuthorizerType = &v
 	return s
 }
@@ -861,7 +926,7 @@ func (s *NetworkConfigurationForUpdateMCPServiceInput) SetVpcConfiguration(v *Vp
 type OutboundAuthorizerConfigurationForUpdateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
-	Authorizer *AuthorizerForUpdateMCPServiceInput `type:"structure"`
+	Authorizer *ConvertAuthorizerForUpdateMCPServiceInput `type:"structure"`
 
 	// AuthorizerType is a required field
 	AuthorizerType *string `type:"string" required:"true"`
@@ -896,7 +961,7 @@ func (s *OutboundAuthorizerConfigurationForUpdateMCPServiceInput) Validate() err
 }
 
 // SetAuthorizer sets the Authorizer field's value.
-func (s *OutboundAuthorizerConfigurationForUpdateMCPServiceInput) SetAuthorizer(v *AuthorizerForUpdateMCPServiceInput) *OutboundAuthorizerConfigurationForUpdateMCPServiceInput {
+func (s *OutboundAuthorizerConfigurationForUpdateMCPServiceInput) SetAuthorizer(v *ConvertAuthorizerForUpdateMCPServiceInput) *OutboundAuthorizerConfigurationForUpdateMCPServiceInput {
 	s.Authorizer = v
 	return s
 }
@@ -1064,7 +1129,11 @@ type UpdateMCPServiceInput struct {
 
 	BackendType *string `type:"string"`
 
+	Description *string `type:"string"`
+
 	InboundAuthorizerConfiguration *InboundAuthorizerConfigurationForUpdateMCPServiceInput `type:"structure"`
+
+	InboundAuthorizerConfigurationList []*InboundAuthorizerConfigurationListForUpdateMCPServiceInput `type:"list"`
 
 	InstanceConfiguration *InstanceConfigurationForUpdateMCPServiceInput `type:"structure"`
 
@@ -1107,6 +1176,16 @@ func (s *UpdateMCPServiceInput) Validate() error {
 			invalidParams.AddNested("InboundAuthorizerConfiguration", err.(request.ErrInvalidParams))
 		}
 	}
+	if s.InboundAuthorizerConfigurationList != nil {
+		for i, v := range s.InboundAuthorizerConfigurationList {
+			if v == nil {
+				continue
+			}
+			if err := v.Validate(); err != nil {
+				invalidParams.AddNested(fmt.Sprintf("%s[%v]", "InboundAuthorizerConfigurationList", i), err.(request.ErrInvalidParams))
+			}
+		}
+	}
 	if s.NetworkConfiguration != nil {
 		if err := s.NetworkConfiguration.Validate(); err != nil {
 			invalidParams.AddNested("NetworkConfiguration", err.(request.ErrInvalidParams))
@@ -1136,9 +1215,21 @@ func (s *UpdateMCPServiceInput) SetBackendType(v string) *UpdateMCPServiceInput 
 	return s
 }
 
+// SetDescription sets the Description field's value.
+func (s *UpdateMCPServiceInput) SetDescription(v string) *UpdateMCPServiceInput {
+	s.Description = &v
+	return s
+}
+
 // SetInboundAuthorizerConfiguration sets the InboundAuthorizerConfiguration field's value.
 func (s *UpdateMCPServiceInput) SetInboundAuthorizerConfiguration(v *InboundAuthorizerConfigurationForUpdateMCPServiceInput) *UpdateMCPServiceInput {
 	s.InboundAuthorizerConfiguration = v
+	return s
+}
+
+// SetInboundAuthorizerConfigurationList sets the InboundAuthorizerConfigurationList field's value.
+func (s *UpdateMCPServiceInput) SetInboundAuthorizerConfigurationList(v []*InboundAuthorizerConfigurationListForUpdateMCPServiceInput) *UpdateMCPServiceInput {
+	s.InboundAuthorizerConfigurationList = v
 	return s
 }
 

@@ -22,13 +22,13 @@ const opUpdateDeploymentCommon = "UpdateDeployment"
 // See UpdateDeploymentCommon for more information on using the UpdateDeploymentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateDeploymentCommonRequest method.
-//	req, resp := client.UpdateDeploymentCommonRequest(params)
+//    // Example sending a request using the UpdateDeploymentCommonRequest method.
+//    req, resp := client.UpdateDeploymentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateDeploymentCommon,
@@ -89,13 +89,13 @@ const opUpdateDeployment = "UpdateDeployment"
 // See UpdateDeployment for more information on using the UpdateDeployment
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateDeploymentRequest method.
-//	req, resp := client.UpdateDeploymentRequest(params)
+//    // Example sending a request using the UpdateDeploymentRequest method.
+//    req, resp := client.UpdateDeploymentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateDeploymentRequest(input *UpdateDeploymentInput) (req *request.Request, output *UpdateDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opUpdateDeployment,
@@ -145,6 +145,8 @@ func (c *AGENTKIT) UpdateDeploymentWithContext(ctx volcengine.Context, input *Up
 
 type InitialEventForUpdateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -160,6 +162,8 @@ func (s InitialEventForUpdateDeploymentInput) GoString() string {
 
 type InitialEventForUpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -175,6 +179,8 @@ func (s InitialEventForUpdateDeploymentOutput) GoString() string {
 
 type MetadataForUpdateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -202,6 +208,8 @@ func (s MetadataForUpdateDeploymentOutput) GoString() string {
 
 type PausedReasonForUpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -478,7 +486,8 @@ type UpdateDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForUpdateDeploymentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForUpdateDeploymentOutput `type:"map" json:"Metadata,omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForUpdateDeploymentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -567,7 +576,7 @@ func (s *UpdateDeploymentOutput) SetInitialEvents(v []*InitialEventForUpdateDepl
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *UpdateDeploymentOutput) SetMetadata(v *MetadataForUpdateDeploymentOutput) *UpdateDeploymentOutput {
 	s.ServiceMetadata = v
 	return s
@@ -637,4 +646,10 @@ func (s *UpdateDeploymentOutput) SetUpdatedAt(v string) *UpdateDeploymentOutput 
 func (s *UpdateDeploymentOutput) SetWorkspaceId(v string) *UpdateDeploymentOutput {
 	s.WorkspaceId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateDeploymentInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateDeploymentInput
+	return marshalInputLists(plain(s))
 }

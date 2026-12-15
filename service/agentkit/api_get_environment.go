@@ -22,13 +22,13 @@ const opGetEnvironmentCommon = "GetEnvironment"
 // See GetEnvironmentCommon for more information on using the GetEnvironmentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the GetEnvironmentCommonRequest method.
-//	req, resp := client.GetEnvironmentCommonRequest(params)
+//    // Example sending a request using the GetEnvironmentCommonRequest method.
+//    req, resp := client.GetEnvironmentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetEnvironmentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetEnvironmentCommon,
@@ -89,13 +89,13 @@ const opGetEnvironment = "GetEnvironment"
 // See GetEnvironment for more information on using the GetEnvironment
 // API call, and error handling.
 //
-//	// Example sending a request using the GetEnvironmentRequest method.
-//	req, resp := client.GetEnvironmentRequest(params)
+//    // Example sending a request using the GetEnvironmentRequest method.
+//    req, resp := client.GetEnvironmentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetEnvironmentRequest(input *GetEnvironmentInput) (req *request.Request, output *GetEnvironmentOutput) {
 	op := &request.Operation{
 		Name:       opGetEnvironment,
@@ -581,6 +581,8 @@ func (s *EfsMountConfigForGetEnvironmentOutput) SetReadOnly(v bool) *EfsMountCon
 
 type EnvVarsForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -596,6 +598,8 @@ func (s EnvVarsForGetEnvironmentOutput) GoString() string {
 
 type EnvironmentForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -660,7 +664,8 @@ type GetEnvironmentOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	ServiceMetadata *MetadataForGetEnvironmentOutput `type:"map" json:"Metadata,omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForGetEnvironmentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -717,7 +722,7 @@ func (s *GetEnvironmentOutput) SetEnvironmentId(v string) *GetEnvironmentOutput 
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *GetEnvironmentOutput) SetMetadata(v *MetadataForGetEnvironmentOutput) *GetEnvironmentOutput {
 	s.ServiceMetadata = v
 	return s
@@ -1299,6 +1304,8 @@ func (s *TlsConfigurationForGetEnvironmentOutput) SetTlsTopicId(v string) *TlsCo
 
 type ToolForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 

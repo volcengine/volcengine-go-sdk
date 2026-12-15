@@ -22,13 +22,13 @@ const opListHarnessVersionsCommon = "ListHarnessVersions"
 // See ListHarnessVersionsCommon for more information on using the ListHarnessVersionsCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ListHarnessVersionsCommonRequest method.
-//	req, resp := client.ListHarnessVersionsCommonRequest(params)
+//    // Example sending a request using the ListHarnessVersionsCommonRequest method.
+//    req, resp := client.ListHarnessVersionsCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListHarnessVersionsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListHarnessVersionsCommon,
@@ -89,13 +89,13 @@ const opListHarnessVersions = "ListHarnessVersions"
 // See ListHarnessVersions for more information on using the ListHarnessVersions
 // API call, and error handling.
 //
-//	// Example sending a request using the ListHarnessVersionsRequest method.
-//	req, resp := client.ListHarnessVersionsRequest(params)
+//    // Example sending a request using the ListHarnessVersionsRequest method.
+//    req, resp := client.ListHarnessVersionsRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListHarnessVersionsRequest(input *ListHarnessVersionsInput) (req *request.Request, output *ListHarnessVersionsOutput) {
 	op := &request.Operation{
 		Name:       opListHarnessVersions,
@@ -145,6 +145,8 @@ func (c *AGENTKIT) ListHarnessVersionsWithContext(ctx volcengine.Context, input 
 
 type AdditionalFieldsForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -181,7 +183,7 @@ type ItemForListHarnessVersionsOutput struct {
 
 	McpServers []*McpServerForListHarnessVersionsOutput `type:"list"`
 
-	Metadata *MetadataForListHarnessVersionsOutput `type:"map" json:",omitempty"`
+	Metadata *MetadataForListHarnessVersionsOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForListHarnessVersionsOutput `type:"structure" json:",omitempty"`
 
@@ -200,6 +202,8 @@ type ItemForListHarnessVersionsOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForListHarnessVersionsOutput `type:"list"`
 
@@ -340,6 +344,12 @@ func (s *ItemForListHarnessVersionsOutput) SetSystem(v string) *ItemForListHarne
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *ItemForListHarnessVersionsOutput) SetTargetIds(v []*string) *ItemForListHarnessVersionsOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *ItemForListHarnessVersionsOutput) SetTools(v []*ToolForListHarnessVersionsOutput) *ItemForListHarnessVersionsOutput {
 	s.Tools = v
@@ -366,6 +376,8 @@ func (s *ItemForListHarnessVersionsOutput) SetWorkspaceId(v string) *ItemForList
 
 type KnowledgeContextForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -465,6 +477,8 @@ func (s *ListHarnessVersionsOutput) SetNextToken(v string) *ListHarnessVersionsO
 
 type McpServerForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -492,6 +506,8 @@ func (s MetadataForListHarnessVersionsOutput) GoString() string {
 
 type ModelForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -507,6 +523,8 @@ func (s ModelForListHarnessVersionsOutput) GoString() string {
 
 type MultiAgentForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -522,6 +540,8 @@ func (s MultiAgentForListHarnessVersionsOutput) GoString() string {
 
 type PayloadForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -537,6 +557,8 @@ func (s PayloadForListHarnessVersionsOutput) GoString() string {
 
 type SkillForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -552,6 +574,8 @@ func (s SkillForListHarnessVersionsOutput) GoString() string {
 
 type ToolForListHarnessVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 

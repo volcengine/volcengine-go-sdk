@@ -22,13 +22,13 @@ const opGetHarnessCommon = "GetHarness"
 // See GetHarnessCommon for more information on using the GetHarnessCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the GetHarnessCommonRequest method.
-//	req, resp := client.GetHarnessCommonRequest(params)
+//    // Example sending a request using the GetHarnessCommonRequest method.
+//    req, resp := client.GetHarnessCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetHarnessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetHarnessCommon,
@@ -89,13 +89,13 @@ const opGetHarness = "GetHarness"
 // See GetHarness for more information on using the GetHarness
 // API call, and error handling.
 //
-//	// Example sending a request using the GetHarnessRequest method.
-//	req, resp := client.GetHarnessRequest(params)
+//    // Example sending a request using the GetHarnessRequest method.
+//    req, resp := client.GetHarnessRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetHarnessRequest(input *GetHarnessInput) (req *request.Request, output *GetHarnessOutput) {
 	op := &request.Operation{
 		Name:       opGetHarness,
@@ -145,6 +145,8 @@ func (c *AGENTKIT) GetHarnessWithContext(ctx volcengine.Context, input *GetHarne
 
 type AdditionalFieldsForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -227,7 +229,8 @@ type GetHarnessOutput struct {
 
 	McpServers []*McpServerForGetHarnessOutput `type:"list"`
 
-	ServiceMetadata *MetadataForGetHarnessOutput `type:"map" json:"Metadata,omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForGetHarnessOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Model *ModelForGetHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -246,6 +249,8 @@ type GetHarnessOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForGetHarnessOutput `type:"list"`
 
@@ -326,7 +331,7 @@ func (s *GetHarnessOutput) SetMcpServers(v []*McpServerForGetHarnessOutput) *Get
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *GetHarnessOutput) SetMetadata(v *MetadataForGetHarnessOutput) *GetHarnessOutput {
 	s.ServiceMetadata = v
 	return s
@@ -386,6 +391,12 @@ func (s *GetHarnessOutput) SetSystem(v string) *GetHarnessOutput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *GetHarnessOutput) SetTargetIds(v []*string) *GetHarnessOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *GetHarnessOutput) SetTools(v []*ToolForGetHarnessOutput) *GetHarnessOutput {
 	s.Tools = v
@@ -412,6 +423,8 @@ func (s *GetHarnessOutput) SetWorkspaceId(v string) *GetHarnessOutput {
 
 type KnowledgeContextForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -427,6 +440,8 @@ func (s KnowledgeContextForGetHarnessOutput) GoString() string {
 
 type McpServerForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -454,6 +469,8 @@ func (s MetadataForGetHarnessOutput) GoString() string {
 
 type ModelForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -469,6 +486,8 @@ func (s ModelForGetHarnessOutput) GoString() string {
 
 type MultiAgentForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -484,6 +503,8 @@ func (s MultiAgentForGetHarnessOutput) GoString() string {
 
 type PayloadForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -499,6 +520,8 @@ func (s PayloadForGetHarnessOutput) GoString() string {
 
 type SkillForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -514,6 +537,8 @@ func (s SkillForGetHarnessOutput) GoString() string {
 
 type ToolForGetHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
