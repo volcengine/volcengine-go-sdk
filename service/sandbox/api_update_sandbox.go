@@ -702,11 +702,11 @@ func (s *UpdateSandboxInput) SetMetadata(v *MetadataForUpdateSandboxInput) *Upda
 type UpdateSandboxOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	Id *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForUpdateSandboxOutput `type:"structure" json:",omitempty"`
+	ServiceMetadata *MetadataForUpdateSandboxOutput `type:"structure" json:"Metadata,omitempty"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
@@ -729,9 +729,9 @@ func (s *UpdateSandboxOutput) SetId(v string) *UpdateSandboxOutput {
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
-func (s *UpdateSandboxOutput) SetMetadata(v *MetadataForUpdateSandboxOutput) *UpdateSandboxOutput {
-	s.Metadata = v
+// SetServiceMetadata sets the ServiceMetadata field's value.
+func (s *UpdateSandboxOutput) SetServiceMetadata(v *MetadataForUpdateSandboxOutput) *UpdateSandboxOutput {
+	s.ServiceMetadata = v
 	return s
 }
 
