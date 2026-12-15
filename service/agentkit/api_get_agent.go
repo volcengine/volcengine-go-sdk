@@ -22,13 +22,13 @@ const opGetAgentCommon = "GetAgent"
 // See GetAgentCommon for more information on using the GetAgentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the GetAgentCommonRequest method.
-//	req, resp := client.GetAgentCommonRequest(params)
+//    // Example sending a request using the GetAgentCommonRequest method.
+//    req, resp := client.GetAgentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetAgentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetAgentCommon,
@@ -89,13 +89,13 @@ const opGetAgent = "GetAgent"
 // See GetAgent for more information on using the GetAgent
 // API call, and error handling.
 //
-//	// Example sending a request using the GetAgentRequest method.
-//	req, resp := client.GetAgentRequest(params)
+//    // Example sending a request using the GetAgentRequest method.
+//    req, resp := client.GetAgentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetAgentRequest(input *GetAgentInput) (req *request.Request, output *GetAgentOutput) {
 	op := &request.Operation{
 		Name:       opGetAgent,
@@ -145,7 +145,6 @@ func (c *AGENTKIT) GetAgentWithContext(ctx volcengine.Context, input *GetAgentIn
 
 type AdditionalFieldsForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -205,7 +204,7 @@ func (s *GetAgentInput) SetAgentVersion(v int64) *GetAgentInput {
 type GetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForGetAgentOutput `type:"structure" json:",omitempty"`
 
@@ -227,7 +226,7 @@ type GetAgentOutput struct {
 
 	McpServers []*McpServerForGetAgentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForGetAgentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForGetAgentOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForGetAgentOutput `type:"structure" json:",omitempty"`
 
@@ -246,6 +245,8 @@ type GetAgentOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForGetAgentOutput `type:"list"`
 
@@ -326,9 +327,9 @@ func (s *GetAgentOutput) SetMcpServers(v []*McpServerForGetAgentOutput) *GetAgen
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *GetAgentOutput) SetMetadata(v *MetadataForGetAgentOutput) *GetAgentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -386,6 +387,12 @@ func (s *GetAgentOutput) SetSystem(v string) *GetAgentOutput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *GetAgentOutput) SetTargetIds(v []*string) *GetAgentOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *GetAgentOutput) SetTools(v []*ToolForGetAgentOutput) *GetAgentOutput {
 	s.Tools = v
@@ -412,7 +419,6 @@ func (s *GetAgentOutput) SetWorkspaceId(v string) *GetAgentOutput {
 
 type KnowledgeContextForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -427,7 +433,6 @@ func (s KnowledgeContextForGetAgentOutput) GoString() string {
 
 type McpServerForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -440,7 +445,9 @@ func (s McpServerForGetAgentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForGetAgentOutput map[string]interface{}
+type MetadataForGetAgentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForGetAgentOutput) String() string {
@@ -454,7 +461,6 @@ func (s MetadataForGetAgentOutput) GoString() string {
 
 type ModelForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -469,7 +475,6 @@ func (s ModelForGetAgentOutput) GoString() string {
 
 type MultiAgentForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -484,7 +489,6 @@ func (s MultiAgentForGetAgentOutput) GoString() string {
 
 type PayloadForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -499,7 +503,6 @@ func (s PayloadForGetAgentOutput) GoString() string {
 
 type SkillForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -514,7 +517,6 @@ func (s SkillForGetAgentOutput) GoString() string {
 
 type ToolForGetAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

@@ -22,13 +22,13 @@ const opUpdateAgentCommon = "UpdateAgent"
 // See UpdateAgentCommon for more information on using the UpdateAgentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateAgentCommonRequest method.
-//	req, resp := client.UpdateAgentCommonRequest(params)
+//    // Example sending a request using the UpdateAgentCommonRequest method.
+//    req, resp := client.UpdateAgentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateAgentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateAgentCommon,
@@ -89,13 +89,13 @@ const opUpdateAgent = "UpdateAgent"
 // See UpdateAgent for more information on using the UpdateAgent
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateAgentRequest method.
-//	req, resp := client.UpdateAgentRequest(params)
+//    // Example sending a request using the UpdateAgentRequest method.
+//    req, resp := client.UpdateAgentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateAgentRequest(input *UpdateAgentInput) (req *request.Request, output *UpdateAgentOutput) {
 	op := &request.Operation{
 		Name:       opUpdateAgent,
@@ -145,7 +145,6 @@ func (c *AGENTKIT) UpdateAgentWithContext(ctx volcengine.Context, input *UpdateA
 
 type AdditionalFieldsForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -160,7 +159,6 @@ func (s AdditionalFieldsForUpdateAgentOutput) GoString() string {
 
 type KnowledgeContextForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -175,7 +173,6 @@ func (s KnowledgeContextForUpdateAgentInput) GoString() string {
 
 type KnowledgeContextForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -190,7 +187,6 @@ func (s KnowledgeContextForUpdateAgentOutput) GoString() string {
 
 type McpServerForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -205,7 +201,6 @@ func (s McpServerForUpdateAgentInput) GoString() string {
 
 type McpServerForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -220,7 +215,6 @@ func (s McpServerForUpdateAgentOutput) GoString() string {
 
 type MetadataForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -233,7 +227,9 @@ func (s MetadataForUpdateAgentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateAgentOutput map[string]interface{}
+type MetadataForUpdateAgentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForUpdateAgentOutput) String() string {
@@ -247,7 +243,6 @@ func (s MetadataForUpdateAgentOutput) GoString() string {
 
 type ModelForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -262,7 +257,6 @@ func (s ModelForUpdateAgentInput) GoString() string {
 
 type ModelForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -277,7 +271,6 @@ func (s ModelForUpdateAgentOutput) GoString() string {
 
 type MultiAgentForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -292,7 +285,6 @@ func (s MultiAgentForUpdateAgentInput) GoString() string {
 
 type MultiAgentForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -307,7 +299,6 @@ func (s MultiAgentForUpdateAgentOutput) GoString() string {
 
 type PayloadForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -322,7 +313,6 @@ func (s PayloadForUpdateAgentInput) GoString() string {
 
 type PayloadForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -337,7 +327,6 @@ func (s PayloadForUpdateAgentOutput) GoString() string {
 
 type SkillForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -352,7 +341,6 @@ func (s SkillForUpdateAgentInput) GoString() string {
 
 type SkillForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -367,7 +355,6 @@ func (s SkillForUpdateAgentOutput) GoString() string {
 
 type ToolForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -382,7 +369,6 @@ func (s ToolForUpdateAgentInput) GoString() string {
 
 type ToolForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -423,9 +409,13 @@ type UpdateAgentInput struct {
 
 	Payload *PayloadForUpdateAgentInput `type:"structure" json:",omitempty"`
 
+	RuntimeId *string `type:"string" json:",omitempty"`
+
 	Skills []*SkillForUpdateAgentInput `type:"list"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForUpdateAgentInput `type:"list"`
 }
@@ -438,11 +428,6 @@ func (s UpdateAgentInput) String() string {
 // GoString returns the string representation
 func (s UpdateAgentInput) GoString() string {
 	return s.String()
-}
-
-func (s UpdateAgentInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateAgentInput
-	return marshalInputLists(plain(s))
 }
 
 // Validate inspects the fields of the type to determine if they are valid.
@@ -530,6 +515,12 @@ func (s *UpdateAgentInput) SetPayload(v *PayloadForUpdateAgentInput) *UpdateAgen
 	return s
 }
 
+// SetRuntimeId sets the RuntimeId field's value.
+func (s *UpdateAgentInput) SetRuntimeId(v string) *UpdateAgentInput {
+	s.RuntimeId = &v
+	return s
+}
+
 // SetSkills sets the Skills field's value.
 func (s *UpdateAgentInput) SetSkills(v []*SkillForUpdateAgentInput) *UpdateAgentInput {
 	s.Skills = v
@@ -542,6 +533,12 @@ func (s *UpdateAgentInput) SetSystem(v string) *UpdateAgentInput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *UpdateAgentInput) SetTargetIds(v []*string) *UpdateAgentInput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *UpdateAgentInput) SetTools(v []*ToolForUpdateAgentInput) *UpdateAgentInput {
 	s.Tools = v
@@ -551,7 +548,7 @@ func (s *UpdateAgentInput) SetTools(v []*ToolForUpdateAgentInput) *UpdateAgentIn
 type UpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForUpdateAgentOutput `type:"structure" json:",omitempty"`
 
@@ -573,7 +570,7 @@ type UpdateAgentOutput struct {
 
 	McpServers []*McpServerForUpdateAgentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForUpdateAgentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForUpdateAgentOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForUpdateAgentOutput `type:"structure" json:",omitempty"`
 
@@ -592,6 +589,8 @@ type UpdateAgentOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForUpdateAgentOutput `type:"list"`
 
@@ -672,9 +671,9 @@ func (s *UpdateAgentOutput) SetMcpServers(v []*McpServerForUpdateAgentOutput) *U
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *UpdateAgentOutput) SetMetadata(v *MetadataForUpdateAgentOutput) *UpdateAgentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -729,6 +728,12 @@ func (s *UpdateAgentOutput) SetStatus(v string) *UpdateAgentOutput {
 // SetSystem sets the System field's value.
 func (s *UpdateAgentOutput) SetSystem(v string) *UpdateAgentOutput {
 	s.System = &v
+	return s
+}
+
+// SetTargetIds sets the TargetIds field's value.
+func (s *UpdateAgentOutput) SetTargetIds(v []*string) *UpdateAgentOutput {
+	s.TargetIds = v
 	return s
 }
 

@@ -22,13 +22,13 @@ const opUpdateHarnessCommon = "UpdateHarness"
 // See UpdateHarnessCommon for more information on using the UpdateHarnessCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateHarnessCommonRequest method.
-//	req, resp := client.UpdateHarnessCommonRequest(params)
+//    // Example sending a request using the UpdateHarnessCommonRequest method.
+//    req, resp := client.UpdateHarnessCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateHarnessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateHarnessCommon,
@@ -89,13 +89,13 @@ const opUpdateHarness = "UpdateHarness"
 // See UpdateHarness for more information on using the UpdateHarness
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateHarnessRequest method.
-//	req, resp := client.UpdateHarnessRequest(params)
+//    // Example sending a request using the UpdateHarnessRequest method.
+//    req, resp := client.UpdateHarnessRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateHarnessRequest(input *UpdateHarnessInput) (req *request.Request, output *UpdateHarnessOutput) {
 	op := &request.Operation{
 		Name:       opUpdateHarness,
@@ -145,7 +145,6 @@ func (c *AGENTKIT) UpdateHarnessWithContext(ctx volcengine.Context, input *Updat
 
 type AdditionalFieldsForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -160,7 +159,6 @@ func (s AdditionalFieldsForUpdateHarnessOutput) GoString() string {
 
 type KnowledgeContextForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -175,7 +173,6 @@ func (s KnowledgeContextForUpdateHarnessInput) GoString() string {
 
 type KnowledgeContextForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -190,7 +187,6 @@ func (s KnowledgeContextForUpdateHarnessOutput) GoString() string {
 
 type McpServerForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -205,7 +201,6 @@ func (s McpServerForUpdateHarnessInput) GoString() string {
 
 type McpServerForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -220,7 +215,6 @@ func (s McpServerForUpdateHarnessOutput) GoString() string {
 
 type MetadataForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -233,7 +227,9 @@ func (s MetadataForUpdateHarnessInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateHarnessOutput map[string]interface{}
+type MetadataForUpdateHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForUpdateHarnessOutput) String() string {
@@ -247,7 +243,6 @@ func (s MetadataForUpdateHarnessOutput) GoString() string {
 
 type ModelForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -262,7 +257,6 @@ func (s ModelForUpdateHarnessInput) GoString() string {
 
 type ModelForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -277,7 +271,6 @@ func (s ModelForUpdateHarnessOutput) GoString() string {
 
 type MultiAgentForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -292,7 +285,6 @@ func (s MultiAgentForUpdateHarnessInput) GoString() string {
 
 type MultiAgentForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -307,7 +299,6 @@ func (s MultiAgentForUpdateHarnessOutput) GoString() string {
 
 type PayloadForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -322,7 +313,6 @@ func (s PayloadForUpdateHarnessInput) GoString() string {
 
 type PayloadForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -337,7 +327,6 @@ func (s PayloadForUpdateHarnessOutput) GoString() string {
 
 type SkillForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -352,7 +341,6 @@ func (s SkillForUpdateHarnessInput) GoString() string {
 
 type SkillForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -367,7 +355,6 @@ func (s SkillForUpdateHarnessOutput) GoString() string {
 
 type ToolForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -382,7 +369,6 @@ func (s ToolForUpdateHarnessInput) GoString() string {
 
 type ToolForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -427,6 +413,8 @@ type UpdateHarnessInput struct {
 
 	System *string `type:"string" json:",omitempty"`
 
+	TargetIds []*string `type:"list"`
+
 	Tools []*ToolForUpdateHarnessInput `type:"list"`
 }
 
@@ -438,11 +426,6 @@ func (s UpdateHarnessInput) String() string {
 // GoString returns the string representation
 func (s UpdateHarnessInput) GoString() string {
 	return s.String()
-}
-
-func (s UpdateHarnessInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateHarnessInput
-	return marshalInputLists(plain(s))
 }
 
 // Validate inspects the fields of the type to determine if they are valid.
@@ -542,6 +525,12 @@ func (s *UpdateHarnessInput) SetSystem(v string) *UpdateHarnessInput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *UpdateHarnessInput) SetTargetIds(v []*string) *UpdateHarnessInput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *UpdateHarnessInput) SetTools(v []*ToolForUpdateHarnessInput) *UpdateHarnessInput {
 	s.Tools = v
@@ -551,7 +540,7 @@ func (s *UpdateHarnessInput) SetTools(v []*ToolForUpdateHarnessInput) *UpdateHar
 type UpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForUpdateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -573,7 +562,7 @@ type UpdateHarnessOutput struct {
 
 	McpServers []*McpServerForUpdateHarnessOutput `type:"list"`
 
-	ServiceMetadata *MetadataForUpdateHarnessOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForUpdateHarnessOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForUpdateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -592,6 +581,8 @@ type UpdateHarnessOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForUpdateHarnessOutput `type:"list"`
 
@@ -672,9 +663,9 @@ func (s *UpdateHarnessOutput) SetMcpServers(v []*McpServerForUpdateHarnessOutput
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *UpdateHarnessOutput) SetMetadata(v *MetadataForUpdateHarnessOutput) *UpdateHarnessOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -729,6 +720,12 @@ func (s *UpdateHarnessOutput) SetStatus(v string) *UpdateHarnessOutput {
 // SetSystem sets the System field's value.
 func (s *UpdateHarnessOutput) SetSystem(v string) *UpdateHarnessOutput {
 	s.System = &v
+	return s
+}
+
+// SetTargetIds sets the TargetIds field's value.
+func (s *UpdateHarnessOutput) SetTargetIds(v []*string) *UpdateHarnessOutput {
+	s.TargetIds = v
 	return s
 }
 

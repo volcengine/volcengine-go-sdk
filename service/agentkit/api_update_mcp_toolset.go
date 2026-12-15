@@ -190,6 +190,55 @@ func (s *AuthorizerConfigurationForUpdateMCPToolsetInput) SetAuthorizerType(v st
 	return s
 }
 
+type AuthorizerConfigurationListForUpdateMCPToolsetInput struct {
+	_ struct{} `type:"structure"`
+
+	Authorizer *AuthorizerForUpdateMCPToolsetInput `type:"structure"`
+
+	// AuthorizerType is a required field
+	AuthorizerType *string `type:"string" required:"true"`
+}
+
+// String returns the string representation
+func (s AuthorizerConfigurationListForUpdateMCPToolsetInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AuthorizerConfigurationListForUpdateMCPToolsetInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *AuthorizerConfigurationListForUpdateMCPToolsetInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "AuthorizerConfigurationListForUpdateMCPToolsetInput"}
+	if s.AuthorizerType == nil {
+		invalidParams.Add(request.NewErrParamRequired("AuthorizerType"))
+	}
+	if s.Authorizer != nil {
+		if err := s.Authorizer.Validate(); err != nil {
+			invalidParams.AddNested("Authorizer", err.(request.ErrInvalidParams))
+		}
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetAuthorizer sets the Authorizer field's value.
+func (s *AuthorizerConfigurationListForUpdateMCPToolsetInput) SetAuthorizer(v *AuthorizerForUpdateMCPToolsetInput) *AuthorizerConfigurationListForUpdateMCPToolsetInput {
+	s.Authorizer = v
+	return s
+}
+
+// SetAuthorizerType sets the AuthorizerType field's value.
+func (s *AuthorizerConfigurationListForUpdateMCPToolsetInput) SetAuthorizerType(v string) *AuthorizerConfigurationListForUpdateMCPToolsetInput {
+	s.AuthorizerType = &v
+	return s
+}
+
 type AuthorizerForUpdateMCPToolsetInput struct {
 	_ struct{} `type:"structure"`
 
@@ -297,7 +346,11 @@ type IdentityAuthorizerForUpdateMCPToolsetInput struct {
 
 	CredentialProviderName *string `type:"string"`
 
+	ProjectName *string `type:"string"`
+
 	ProviderType *string `type:"string"`
+
+	WorkspaceId *string `type:"string"`
 }
 
 // String returns the string representation
@@ -316,9 +369,21 @@ func (s *IdentityAuthorizerForUpdateMCPToolsetInput) SetCredentialProviderName(v
 	return s
 }
 
+// SetProjectName sets the ProjectName field's value.
+func (s *IdentityAuthorizerForUpdateMCPToolsetInput) SetProjectName(v string) *IdentityAuthorizerForUpdateMCPToolsetInput {
+	s.ProjectName = &v
+	return s
+}
+
 // SetProviderType sets the ProviderType field's value.
 func (s *IdentityAuthorizerForUpdateMCPToolsetInput) SetProviderType(v string) *IdentityAuthorizerForUpdateMCPToolsetInput {
 	s.ProviderType = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *IdentityAuthorizerForUpdateMCPToolsetInput) SetWorkspaceId(v string) *IdentityAuthorizerForUpdateMCPToolsetInput {
+	s.WorkspaceId = &v
 	return s
 }
 
@@ -600,6 +665,8 @@ type UpdateMCPToolsetInput struct {
 
 	AuthorizerConfiguration *AuthorizerConfigurationForUpdateMCPToolsetInput `type:"structure"`
 
+	AuthorizerConfigurationList []*AuthorizerConfigurationListForUpdateMCPToolsetInput `type:"list"`
+
 	ClientToken *string `type:"string"`
 
 	MCPServiceIds []*string `type:"list"`
@@ -640,6 +707,16 @@ func (s *UpdateMCPToolsetInput) Validate() error {
 			invalidParams.AddNested("AuthorizerConfiguration", err.(request.ErrInvalidParams))
 		}
 	}
+	if s.AuthorizerConfigurationList != nil {
+		for i, v := range s.AuthorizerConfigurationList {
+			if v == nil {
+				continue
+			}
+			if err := v.Validate(); err != nil {
+				invalidParams.AddNested(fmt.Sprintf("%s[%v]", "AuthorizerConfigurationList", i), err.(request.ErrInvalidParams))
+			}
+		}
+	}
 	if s.MCPServices != nil {
 		for i, v := range s.MCPServices {
 			if v == nil {
@@ -665,6 +742,12 @@ func (s *UpdateMCPToolsetInput) Validate() error {
 // SetAuthorizerConfiguration sets the AuthorizerConfiguration field's value.
 func (s *UpdateMCPToolsetInput) SetAuthorizerConfiguration(v *AuthorizerConfigurationForUpdateMCPToolsetInput) *UpdateMCPToolsetInput {
 	s.AuthorizerConfiguration = v
+	return s
+}
+
+// SetAuthorizerConfigurationList sets the AuthorizerConfigurationList field's value.
+func (s *UpdateMCPToolsetInput) SetAuthorizerConfigurationList(v []*AuthorizerConfigurationListForUpdateMCPToolsetInput) *UpdateMCPToolsetInput {
+	s.AuthorizerConfigurationList = v
 	return s
 }
 

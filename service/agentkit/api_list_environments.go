@@ -22,13 +22,13 @@ const opListEnvironmentsCommon = "ListEnvironments"
 // See ListEnvironmentsCommon for more information on using the ListEnvironmentsCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ListEnvironmentsCommonRequest method.
-//	req, resp := client.ListEnvironmentsCommonRequest(params)
+//    // Example sending a request using the ListEnvironmentsCommonRequest method.
+//    req, resp := client.ListEnvironmentsCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListEnvironmentsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListEnvironmentsCommon,
@@ -89,13 +89,13 @@ const opListEnvironments = "ListEnvironments"
 // See ListEnvironments for more information on using the ListEnvironments
 // API call, and error handling.
 //
-//	// Example sending a request using the ListEnvironmentsRequest method.
-//	req, resp := client.ListEnvironmentsRequest(params)
+//    // Example sending a request using the ListEnvironmentsRequest method.
+//    req, resp := client.ListEnvironmentsRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListEnvironmentsRequest(input *ListEnvironmentsInput) (req *request.Request, output *ListEnvironmentsOutput) {
 	op := &request.Operation{
 		Name:       opListEnvironments,
@@ -581,7 +581,6 @@ func (s *EfsMountConfigForListEnvironmentsOutput) SetReadOnly(v bool) *EfsMountC
 
 type EnvVarsForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -596,7 +595,6 @@ func (s EnvVarsForListEnvironmentsOutput) GoString() string {
 
 type EnvironmentForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -674,7 +672,7 @@ type ItemForListEnvironmentsOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForListEnvironmentsOutput `type:"map" json:",omitempty"`
+	Metadata *MetadataForListEnvironmentsOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -842,7 +840,7 @@ func (s *LifecycleForListEnvironmentsOutput) SetPreUp(v *PreUpForListEnvironment
 type ListEnvironmentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Filters []*FilterForListEnvironmentsInput `type:"list" json:",omitempty"`
+	Filters []*FilterForListEnvironmentsInput `type:"list"`
 
 	IncludeArchived *bool `type:"boolean" json:",omitempty"`
 
@@ -858,7 +856,7 @@ type ListEnvironmentsInput struct {
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
-	Type []*string `type:"list" json:",omitempty"`
+	Type []*string `type:"list"`
 }
 
 // String returns the string representation
@@ -983,7 +981,6 @@ func (s *ListEnvironmentsOutput) SetTotalCount(v int64) *ListEnvironmentsOutput 
 
 type MetadataForListEnvironmentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -996,7 +993,9 @@ func (s MetadataForListEnvironmentsInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForListEnvironmentsOutput map[string]interface{}
+type MetadataForListEnvironmentsOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForListEnvironmentsOutput) String() string {
@@ -1448,7 +1447,6 @@ func (s *TlsConfigurationForListEnvironmentsOutput) SetTlsTopicId(v string) *Tls
 
 type ToolForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

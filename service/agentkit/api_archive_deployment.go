@@ -22,13 +22,13 @@ const opArchiveDeploymentCommon = "ArchiveDeployment"
 // See ArchiveDeploymentCommon for more information on using the ArchiveDeploymentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ArchiveDeploymentCommonRequest method.
-//	req, resp := client.ArchiveDeploymentCommonRequest(params)
+//    // Example sending a request using the ArchiveDeploymentCommonRequest method.
+//    req, resp := client.ArchiveDeploymentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ArchiveDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opArchiveDeploymentCommon,
@@ -89,13 +89,13 @@ const opArchiveDeployment = "ArchiveDeployment"
 // See ArchiveDeployment for more information on using the ArchiveDeployment
 // API call, and error handling.
 //
-//	// Example sending a request using the ArchiveDeploymentRequest method.
-//	req, resp := client.ArchiveDeploymentRequest(params)
+//    // Example sending a request using the ArchiveDeploymentRequest method.
+//    req, resp := client.ArchiveDeploymentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ArchiveDeploymentRequest(input *ArchiveDeploymentInput) (req *request.Request, output *ArchiveDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opArchiveDeployment,
@@ -190,7 +190,7 @@ func (s *ArchiveDeploymentInput) SetDeploymentId(v string) *ArchiveDeploymentInp
 type ArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -210,7 +210,7 @@ type ArchiveDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForArchiveDeploymentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForArchiveDeploymentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForArchiveDeploymentOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -299,9 +299,9 @@ func (s *ArchiveDeploymentOutput) SetInitialEvents(v []*InitialEventForArchiveDe
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *ArchiveDeploymentOutput) SetMetadata(v *MetadataForArchiveDeploymentOutput) *ArchiveDeploymentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -373,7 +373,6 @@ func (s *ArchiveDeploymentOutput) SetWorkspaceId(v string) *ArchiveDeploymentOut
 
 type InitialEventForArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -386,7 +385,9 @@ func (s InitialEventForArchiveDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForArchiveDeploymentOutput map[string]interface{}
+type MetadataForArchiveDeploymentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForArchiveDeploymentOutput) String() string {
@@ -400,7 +401,6 @@ func (s MetadataForArchiveDeploymentOutput) GoString() string {
 
 type PausedReasonForArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

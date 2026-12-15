@@ -22,13 +22,13 @@ const opArchiveHarnessCommon = "ArchiveHarness"
 // See ArchiveHarnessCommon for more information on using the ArchiveHarnessCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ArchiveHarnessCommonRequest method.
-//	req, resp := client.ArchiveHarnessCommonRequest(params)
+//    // Example sending a request using the ArchiveHarnessCommonRequest method.
+//    req, resp := client.ArchiveHarnessCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ArchiveHarnessCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opArchiveHarnessCommon,
@@ -89,13 +89,13 @@ const opArchiveHarness = "ArchiveHarness"
 // See ArchiveHarness for more information on using the ArchiveHarness
 // API call, and error handling.
 //
-//	// Example sending a request using the ArchiveHarnessRequest method.
-//	req, resp := client.ArchiveHarnessRequest(params)
+//    // Example sending a request using the ArchiveHarnessRequest method.
+//    req, resp := client.ArchiveHarnessRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ArchiveHarnessRequest(input *ArchiveHarnessInput) (req *request.Request, output *ArchiveHarnessOutput) {
 	op := &request.Operation{
 		Name:       opArchiveHarness,
@@ -145,7 +145,6 @@ func (c *AGENTKIT) ArchiveHarnessWithContext(ctx volcengine.Context, input *Arch
 
 type AdditionalFieldsForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -205,7 +204,7 @@ func (s *ArchiveHarnessInput) SetHarnessId(v string) *ArchiveHarnessInput {
 type ArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -227,7 +226,7 @@ type ArchiveHarnessOutput struct {
 
 	McpServers []*McpServerForArchiveHarnessOutput `type:"list"`
 
-	ServiceMetadata *MetadataForArchiveHarnessOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -246,6 +245,8 @@ type ArchiveHarnessOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForArchiveHarnessOutput `type:"list"`
 
@@ -326,9 +327,9 @@ func (s *ArchiveHarnessOutput) SetMcpServers(v []*McpServerForArchiveHarnessOutp
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *ArchiveHarnessOutput) SetMetadata(v *MetadataForArchiveHarnessOutput) *ArchiveHarnessOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -386,6 +387,12 @@ func (s *ArchiveHarnessOutput) SetSystem(v string) *ArchiveHarnessOutput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *ArchiveHarnessOutput) SetTargetIds(v []*string) *ArchiveHarnessOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *ArchiveHarnessOutput) SetTools(v []*ToolForArchiveHarnessOutput) *ArchiveHarnessOutput {
 	s.Tools = v
@@ -412,7 +419,6 @@ func (s *ArchiveHarnessOutput) SetWorkspaceId(v string) *ArchiveHarnessOutput {
 
 type KnowledgeContextForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -427,7 +433,6 @@ func (s KnowledgeContextForArchiveHarnessOutput) GoString() string {
 
 type McpServerForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -440,7 +445,9 @@ func (s McpServerForArchiveHarnessOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForArchiveHarnessOutput map[string]interface{}
+type MetadataForArchiveHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForArchiveHarnessOutput) String() string {
@@ -454,7 +461,6 @@ func (s MetadataForArchiveHarnessOutput) GoString() string {
 
 type ModelForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -469,7 +475,6 @@ func (s ModelForArchiveHarnessOutput) GoString() string {
 
 type MultiAgentForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -484,7 +489,6 @@ func (s MultiAgentForArchiveHarnessOutput) GoString() string {
 
 type PayloadForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -499,7 +503,6 @@ func (s PayloadForArchiveHarnessOutput) GoString() string {
 
 type SkillForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -514,7 +517,6 @@ func (s SkillForArchiveHarnessOutput) GoString() string {
 
 type ToolForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

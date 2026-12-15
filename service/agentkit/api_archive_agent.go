@@ -22,13 +22,13 @@ const opArchiveAgentCommon = "ArchiveAgent"
 // See ArchiveAgentCommon for more information on using the ArchiveAgentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ArchiveAgentCommonRequest method.
-//	req, resp := client.ArchiveAgentCommonRequest(params)
+//    // Example sending a request using the ArchiveAgentCommonRequest method.
+//    req, resp := client.ArchiveAgentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ArchiveAgentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opArchiveAgentCommon,
@@ -89,13 +89,13 @@ const opArchiveAgent = "ArchiveAgent"
 // See ArchiveAgent for more information on using the ArchiveAgent
 // API call, and error handling.
 //
-//	// Example sending a request using the ArchiveAgentRequest method.
-//	req, resp := client.ArchiveAgentRequest(params)
+//    // Example sending a request using the ArchiveAgentRequest method.
+//    req, resp := client.ArchiveAgentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ArchiveAgentRequest(input *ArchiveAgentInput) (req *request.Request, output *ArchiveAgentOutput) {
 	op := &request.Operation{
 		Name:       opArchiveAgent,
@@ -145,7 +145,6 @@ func (c *AGENTKIT) ArchiveAgentWithContext(ctx volcengine.Context, input *Archiv
 
 type AdditionalFieldsForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -205,7 +204,7 @@ func (s *ArchiveAgentInput) SetClientToken(v string) *ArchiveAgentInput {
 type ArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForArchiveAgentOutput `type:"structure" json:",omitempty"`
 
@@ -227,7 +226,7 @@ type ArchiveAgentOutput struct {
 
 	McpServers []*McpServerForArchiveAgentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForArchiveAgentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForArchiveAgentOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForArchiveAgentOutput `type:"structure" json:",omitempty"`
 
@@ -246,6 +245,8 @@ type ArchiveAgentOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForArchiveAgentOutput `type:"list"`
 
@@ -326,9 +327,9 @@ func (s *ArchiveAgentOutput) SetMcpServers(v []*McpServerForArchiveAgentOutput) 
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *ArchiveAgentOutput) SetMetadata(v *MetadataForArchiveAgentOutput) *ArchiveAgentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -386,6 +387,12 @@ func (s *ArchiveAgentOutput) SetSystem(v string) *ArchiveAgentOutput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *ArchiveAgentOutput) SetTargetIds(v []*string) *ArchiveAgentOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *ArchiveAgentOutput) SetTools(v []*ToolForArchiveAgentOutput) *ArchiveAgentOutput {
 	s.Tools = v
@@ -412,7 +419,6 @@ func (s *ArchiveAgentOutput) SetWorkspaceId(v string) *ArchiveAgentOutput {
 
 type KnowledgeContextForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -427,7 +433,6 @@ func (s KnowledgeContextForArchiveAgentOutput) GoString() string {
 
 type McpServerForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -440,7 +445,9 @@ func (s McpServerForArchiveAgentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForArchiveAgentOutput map[string]interface{}
+type MetadataForArchiveAgentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForArchiveAgentOutput) String() string {
@@ -454,7 +461,6 @@ func (s MetadataForArchiveAgentOutput) GoString() string {
 
 type ModelForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -469,7 +475,6 @@ func (s ModelForArchiveAgentOutput) GoString() string {
 
 type MultiAgentForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -484,7 +489,6 @@ func (s MultiAgentForArchiveAgentOutput) GoString() string {
 
 type PayloadForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -499,7 +503,6 @@ func (s PayloadForArchiveAgentOutput) GoString() string {
 
 type SkillForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -514,7 +517,6 @@ func (s SkillForArchiveAgentOutput) GoString() string {
 
 type ToolForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

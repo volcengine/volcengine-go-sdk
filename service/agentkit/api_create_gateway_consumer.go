@@ -151,6 +151,8 @@ type CreateGatewayConsumerInput struct {
 	// ConsumerName is a required field
 	ConsumerName *string `type:"string" json:",omitempty" required:"true"`
 
+	CreateDefaultApiKey *bool `type:"boolean" json:",omitempty"`
+
 	Enable *bool `type:"boolean" json:",omitempty"`
 
 	Tags []*TagForCreateGatewayConsumerInput `type:"list"`
@@ -191,6 +193,12 @@ func (s *CreateGatewayConsumerInput) SetConsumerName(v string) *CreateGatewayCon
 	return s
 }
 
+// SetCreateDefaultApiKey sets the CreateDefaultApiKey field's value.
+func (s *CreateGatewayConsumerInput) SetCreateDefaultApiKey(v bool) *CreateGatewayConsumerInput {
+	s.CreateDefaultApiKey = &v
+	return s
+}
+
 // SetEnable sets the Enable field's value.
 func (s *CreateGatewayConsumerInput) SetEnable(v bool) *CreateGatewayConsumerInput {
 	s.Enable = &v
@@ -208,6 +216,8 @@ type CreateGatewayConsumerOutput struct {
 
 	Metadata *response.ResponseMetadata
 
+	ConsumerApiKeyId *string `type:"string" json:",omitempty"`
+
 	ConsumerId *string `type:"string" json:",omitempty"`
 }
 
@@ -219,6 +229,12 @@ func (s CreateGatewayConsumerOutput) String() string {
 // GoString returns the string representation
 func (s CreateGatewayConsumerOutput) GoString() string {
 	return s.String()
+}
+
+// SetConsumerApiKeyId sets the ConsumerApiKeyId field's value.
+func (s *CreateGatewayConsumerOutput) SetConsumerApiKeyId(v string) *CreateGatewayConsumerOutput {
+	s.ConsumerApiKeyId = &v
+	return s
 }
 
 // SetConsumerId sets the ConsumerId field's value.

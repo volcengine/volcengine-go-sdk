@@ -22,13 +22,13 @@ const opCreateAgentCommon = "CreateAgent"
 // See CreateAgentCommon for more information on using the CreateAgentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateAgentCommonRequest method.
-//	req, resp := client.CreateAgentCommonRequest(params)
+//    // Example sending a request using the CreateAgentCommonRequest method.
+//    req, resp := client.CreateAgentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateAgentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateAgentCommon,
@@ -89,13 +89,13 @@ const opCreateAgent = "CreateAgent"
 // See CreateAgent for more information on using the CreateAgent
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateAgentRequest method.
-//	req, resp := client.CreateAgentRequest(params)
+//    // Example sending a request using the CreateAgentRequest method.
+//    req, resp := client.CreateAgentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateAgentRequest(input *CreateAgentInput) (req *request.Request, output *CreateAgentOutput) {
 	op := &request.Operation{
 		Name:       opCreateAgent,
@@ -145,7 +145,6 @@ func (c *AGENTKIT) CreateAgentWithContext(ctx volcengine.Context, input *CreateA
 
 type AdditionalFieldsForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -192,6 +191,8 @@ type CreateAgentInput struct {
 
 	System *string `type:"string" json:",omitempty"`
 
+	TargetIds []*string `type:"list"`
+
 	Tools []*ToolForCreateAgentInput `type:"list"`
 
 	Type *string `type:"string" json:",omitempty"`
@@ -205,11 +206,6 @@ func (s CreateAgentInput) String() string {
 // GoString returns the string representation
 func (s CreateAgentInput) GoString() string {
 	return s.String()
-}
-
-func (s CreateAgentInput) MarshalJSON() ([]byte, error) {
-	type plain CreateAgentInput
-	return marshalInputLists(plain(s))
 }
 
 // Validate inspects the fields of the type to determine if they are valid.
@@ -315,6 +311,12 @@ func (s *CreateAgentInput) SetSystem(v string) *CreateAgentInput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *CreateAgentInput) SetTargetIds(v []*string) *CreateAgentInput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *CreateAgentInput) SetTools(v []*ToolForCreateAgentInput) *CreateAgentInput {
 	s.Tools = v
@@ -330,7 +332,7 @@ func (s *CreateAgentInput) SetType(v string) *CreateAgentInput {
 type CreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForCreateAgentOutput `type:"structure" json:",omitempty"`
 
@@ -352,7 +354,7 @@ type CreateAgentOutput struct {
 
 	McpServers []*McpServerForCreateAgentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForCreateAgentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForCreateAgentOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForCreateAgentOutput `type:"structure" json:",omitempty"`
 
@@ -371,6 +373,8 @@ type CreateAgentOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForCreateAgentOutput `type:"list"`
 
@@ -451,9 +455,9 @@ func (s *CreateAgentOutput) SetMcpServers(v []*McpServerForCreateAgentOutput) *C
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *CreateAgentOutput) SetMetadata(v *MetadataForCreateAgentOutput) *CreateAgentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -511,6 +515,12 @@ func (s *CreateAgentOutput) SetSystem(v string) *CreateAgentOutput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *CreateAgentOutput) SetTargetIds(v []*string) *CreateAgentOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *CreateAgentOutput) SetTools(v []*ToolForCreateAgentOutput) *CreateAgentOutput {
 	s.Tools = v
@@ -537,7 +547,6 @@ func (s *CreateAgentOutput) SetWorkspaceId(v string) *CreateAgentOutput {
 
 type KnowledgeContextForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -552,7 +561,6 @@ func (s KnowledgeContextForCreateAgentInput) GoString() string {
 
 type KnowledgeContextForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -567,7 +575,6 @@ func (s KnowledgeContextForCreateAgentOutput) GoString() string {
 
 type McpServerForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -582,7 +589,6 @@ func (s McpServerForCreateAgentInput) GoString() string {
 
 type McpServerForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -597,7 +603,6 @@ func (s McpServerForCreateAgentOutput) GoString() string {
 
 type MetadataForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -610,7 +615,9 @@ func (s MetadataForCreateAgentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForCreateAgentOutput map[string]interface{}
+type MetadataForCreateAgentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForCreateAgentOutput) String() string {
@@ -624,7 +631,6 @@ func (s MetadataForCreateAgentOutput) GoString() string {
 
 type ModelForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -639,7 +645,6 @@ func (s ModelForCreateAgentInput) GoString() string {
 
 type ModelForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -654,7 +659,6 @@ func (s ModelForCreateAgentOutput) GoString() string {
 
 type MultiAgentForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -669,7 +673,6 @@ func (s MultiAgentForCreateAgentInput) GoString() string {
 
 type MultiAgentForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -684,7 +687,6 @@ func (s MultiAgentForCreateAgentOutput) GoString() string {
 
 type PayloadForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -699,7 +701,6 @@ func (s PayloadForCreateAgentInput) GoString() string {
 
 type PayloadForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -714,7 +715,6 @@ func (s PayloadForCreateAgentOutput) GoString() string {
 
 type SkillForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -729,7 +729,6 @@ func (s SkillForCreateAgentInput) GoString() string {
 
 type SkillForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -744,7 +743,6 @@ func (s SkillForCreateAgentOutput) GoString() string {
 
 type ToolForCreateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -759,7 +757,6 @@ func (s ToolForCreateAgentInput) GoString() string {
 
 type ToolForCreateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation

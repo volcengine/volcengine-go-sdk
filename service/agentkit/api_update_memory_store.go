@@ -22,13 +22,13 @@ const opUpdateMemoryStoreCommon = "UpdateMemoryStore"
 // See UpdateMemoryStoreCommon for more information on using the UpdateMemoryStoreCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateMemoryStoreCommonRequest method.
-//	req, resp := client.UpdateMemoryStoreCommonRequest(params)
+//    // Example sending a request using the UpdateMemoryStoreCommonRequest method.
+//    req, resp := client.UpdateMemoryStoreCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateMemoryStoreCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateMemoryStoreCommon,
@@ -89,13 +89,13 @@ const opUpdateMemoryStore = "UpdateMemoryStore"
 // See UpdateMemoryStore for more information on using the UpdateMemoryStore
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateMemoryStoreRequest method.
-//	req, resp := client.UpdateMemoryStoreRequest(params)
+//    // Example sending a request using the UpdateMemoryStoreRequest method.
+//    req, resp := client.UpdateMemoryStoreRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateMemoryStoreRequest(input *UpdateMemoryStoreInput) (req *request.Request, output *UpdateMemoryStoreOutput) {
 	op := &request.Operation{
 		Name:       opUpdateMemoryStore,
@@ -183,7 +183,6 @@ func (s *CredentialRefForUpdateMemoryStoreOutput) SetType(v string) *CredentialR
 
 type MetadataForUpdateMemoryStoreInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -196,7 +195,9 @@ func (s MetadataForUpdateMemoryStoreInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateMemoryStoreOutput map[string]interface{}
+type MetadataForUpdateMemoryStoreOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForUpdateMemoryStoreOutput) String() string {
@@ -363,7 +364,7 @@ func (s *UpdateMemoryStoreInput) SetName(v string) *UpdateMemoryStoreInput {
 type UpdateMemoryStoreOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -373,7 +374,7 @@ type UpdateMemoryStoreOutput struct {
 
 	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	ServiceMetadata *MetadataForUpdateMemoryStoreOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForUpdateMemoryStoreOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -420,9 +421,9 @@ func (s *UpdateMemoryStoreOutput) SetMemoryStoreId(v string) *UpdateMemoryStoreO
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *UpdateMemoryStoreOutput) SetMetadata(v *MetadataForUpdateMemoryStoreOutput) *UpdateMemoryStoreOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 

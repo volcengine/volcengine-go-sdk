@@ -22,13 +22,13 @@ const opGetDeploymentCommon = "GetDeployment"
 // See GetDeploymentCommon for more information on using the GetDeploymentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the GetDeploymentCommonRequest method.
-//	req, resp := client.GetDeploymentCommonRequest(params)
+//    // Example sending a request using the GetDeploymentCommonRequest method.
+//    req, resp := client.GetDeploymentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opGetDeploymentCommon,
@@ -89,13 +89,13 @@ const opGetDeployment = "GetDeployment"
 // See GetDeployment for more information on using the GetDeployment
 // API call, and error handling.
 //
-//	// Example sending a request using the GetDeploymentRequest method.
-//	req, resp := client.GetDeploymentRequest(params)
+//    // Example sending a request using the GetDeploymentRequest method.
+//    req, resp := client.GetDeploymentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) GetDeploymentRequest(input *GetDeploymentInput) (req *request.Request, output *GetDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opGetDeployment,
@@ -182,7 +182,7 @@ func (s *GetDeploymentInput) SetDeploymentId(v string) *GetDeploymentInput {
 type GetDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -202,7 +202,7 @@ type GetDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForGetDeploymentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForGetDeploymentOutput `type:"map" json:"Metadata,omitempty"`
+	Metadata *MetadataForGetDeploymentOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -291,9 +291,9 @@ func (s *GetDeploymentOutput) SetInitialEvents(v []*InitialEventForGetDeployment
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets the Metadata field's value.
 func (s *GetDeploymentOutput) SetMetadata(v *MetadataForGetDeploymentOutput) *GetDeploymentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -365,7 +365,6 @@ func (s *GetDeploymentOutput) SetWorkspaceId(v string) *GetDeploymentOutput {
 
 type InitialEventForGetDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
@@ -378,7 +377,9 @@ func (s InitialEventForGetDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForGetDeploymentOutput map[string]interface{}
+type MetadataForGetDeploymentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForGetDeploymentOutput) String() string {
@@ -392,7 +393,6 @@ func (s MetadataForGetDeploymentOutput) GoString() string {
 
 type PausedReasonForGetDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-	JSONValue
 }
 
 // String returns the string representation
