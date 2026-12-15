@@ -280,7 +280,11 @@ type IdentityAuthorizerForListMCPServicesOutput struct {
 
 	CredentialProviderName *string `type:"string"`
 
+	ProjectName *string `type:"string"`
+
 	ProviderType *string `type:"string"`
+
+	WorkspaceId *string `type:"string"`
 }
 
 // String returns the string representation
@@ -299,9 +303,21 @@ func (s *IdentityAuthorizerForListMCPServicesOutput) SetCredentialProviderName(v
 	return s
 }
 
+// SetProjectName sets the ProjectName field's value.
+func (s *IdentityAuthorizerForListMCPServicesOutput) SetProjectName(v string) *IdentityAuthorizerForListMCPServicesOutput {
+	s.ProjectName = &v
+	return s
+}
+
 // SetProviderType sets the ProviderType field's value.
 func (s *IdentityAuthorizerForListMCPServicesOutput) SetProviderType(v string) *IdentityAuthorizerForListMCPServicesOutput {
 	s.ProviderType = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *IdentityAuthorizerForListMCPServicesOutput) SetWorkspaceId(v string) *IdentityAuthorizerForListMCPServicesOutput {
+	s.WorkspaceId = &v
 	return s
 }
 
@@ -331,6 +347,36 @@ func (s *InboundAuthorizerConfigurationForListMCPServicesOutput) SetAuthorizer(v
 
 // SetAuthorizerType sets the AuthorizerType field's value.
 func (s *InboundAuthorizerConfigurationForListMCPServicesOutput) SetAuthorizerType(v string) *InboundAuthorizerConfigurationForListMCPServicesOutput {
+	s.AuthorizerType = &v
+	return s
+}
+
+type InboundAuthorizerConfigurationListForListMCPServicesOutput struct {
+	_ struct{} `type:"structure"`
+
+	Authorizer *AuthorizerForListMCPServicesOutput `type:"structure"`
+
+	AuthorizerType *string `type:"string"`
+}
+
+// String returns the string representation
+func (s InboundAuthorizerConfigurationListForListMCPServicesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InboundAuthorizerConfigurationListForListMCPServicesOutput) GoString() string {
+	return s.String()
+}
+
+// SetAuthorizer sets the Authorizer field's value.
+func (s *InboundAuthorizerConfigurationListForListMCPServicesOutput) SetAuthorizer(v *AuthorizerForListMCPServicesOutput) *InboundAuthorizerConfigurationListForListMCPServicesOutput {
+	s.Authorizer = v
+	return s
+}
+
+// SetAuthorizerType sets the AuthorizerType field's value.
+func (s *InboundAuthorizerConfigurationListForListMCPServicesOutput) SetAuthorizerType(v string) *InboundAuthorizerConfigurationListForListMCPServicesOutput {
 	s.AuthorizerType = &v
 	return s
 }
@@ -385,6 +431,8 @@ type ListMCPServicesInput struct {
 	NextToken *string `type:"string"`
 
 	ProjectName *string `type:"string"`
+
+	SourceType *string `type:"string"`
 
 	TagFilters []*TagFilterForListMCPServicesInput `type:"list"`
 
@@ -444,6 +492,12 @@ func (s *ListMCPServicesInput) SetProjectName(v string) *ListMCPServicesInput {
 	return s
 }
 
+// SetSourceType sets the SourceType field's value.
+func (s *ListMCPServicesInput) SetSourceType(v string) *ListMCPServicesInput {
+	s.SourceType = &v
+	return s
+}
+
 // SetTagFilters sets the TagFilters field's value.
 func (s *ListMCPServicesInput) SetTagFilters(v []*TagFilterForListMCPServicesInput) *ListMCPServicesInput {
 	s.TagFilters = v
@@ -497,6 +551,8 @@ type MCPServiceForListMCPServicesOutput struct {
 
 	CreatedAt *string `type:"string"`
 
+	Description *string `type:"string"`
+
 	GatewayInstanceId *string `type:"string"`
 
 	GatewayMode *string `type:"string"`
@@ -504,6 +560,8 @@ type MCPServiceForListMCPServicesOutput struct {
 	GatewayType *string `type:"string"`
 
 	InboundAuthorizerConfiguration *InboundAuthorizerConfigurationForListMCPServicesOutput `type:"structure"`
+
+	InboundAuthorizerConfigurationList []*InboundAuthorizerConfigurationListForListMCPServicesOutput `type:"list"`
 
 	IsAllTools *bool `type:"boolean"`
 
@@ -520,6 +578,10 @@ type MCPServiceForListMCPServicesOutput struct {
 	ProtocolConfiguration *ProtocolConfigurationForListMCPServicesOutput `type:"structure"`
 
 	ProtocolType *string `type:"string"`
+
+	SourceId *string `type:"string"`
+
+	SourceType *string `type:"string"`
 
 	Status *string `type:"string"`
 
@@ -558,6 +620,12 @@ func (s *MCPServiceForListMCPServicesOutput) SetCreatedAt(v string) *MCPServiceF
 	return s
 }
 
+// SetDescription sets the Description field's value.
+func (s *MCPServiceForListMCPServicesOutput) SetDescription(v string) *MCPServiceForListMCPServicesOutput {
+	s.Description = &v
+	return s
+}
+
 // SetGatewayInstanceId sets the GatewayInstanceId field's value.
 func (s *MCPServiceForListMCPServicesOutput) SetGatewayInstanceId(v string) *MCPServiceForListMCPServicesOutput {
 	s.GatewayInstanceId = &v
@@ -579,6 +647,12 @@ func (s *MCPServiceForListMCPServicesOutput) SetGatewayType(v string) *MCPServic
 // SetInboundAuthorizerConfiguration sets the InboundAuthorizerConfiguration field's value.
 func (s *MCPServiceForListMCPServicesOutput) SetInboundAuthorizerConfiguration(v *InboundAuthorizerConfigurationForListMCPServicesOutput) *MCPServiceForListMCPServicesOutput {
 	s.InboundAuthorizerConfiguration = v
+	return s
+}
+
+// SetInboundAuthorizerConfigurationList sets the InboundAuthorizerConfigurationList field's value.
+func (s *MCPServiceForListMCPServicesOutput) SetInboundAuthorizerConfigurationList(v []*InboundAuthorizerConfigurationListForListMCPServicesOutput) *MCPServiceForListMCPServicesOutput {
+	s.InboundAuthorizerConfigurationList = v
 	return s
 }
 
@@ -627,6 +701,18 @@ func (s *MCPServiceForListMCPServicesOutput) SetProtocolConfiguration(v *Protoco
 // SetProtocolType sets the ProtocolType field's value.
 func (s *MCPServiceForListMCPServicesOutput) SetProtocolType(v string) *MCPServiceForListMCPServicesOutput {
 	s.ProtocolType = &v
+	return s
+}
+
+// SetSourceId sets the SourceId field's value.
+func (s *MCPServiceForListMCPServicesOutput) SetSourceId(v string) *MCPServiceForListMCPServicesOutput {
+	s.SourceId = &v
+	return s
+}
+
+// SetSourceType sets the SourceType field's value.
+func (s *MCPServiceForListMCPServicesOutput) SetSourceType(v string) *MCPServiceForListMCPServicesOutput {
+	s.SourceType = &v
 	return s
 }
 

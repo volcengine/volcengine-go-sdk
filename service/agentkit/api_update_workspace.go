@@ -220,7 +220,7 @@ type WorkspaceForUpdateWorkspaceOutput struct {
 
 	CreateTime *string `type:"string" json:",omitempty"`
 
-	InvokeLimit *int64 `type:"int64" json:",omitempty"`
+	InvokeLimit *string `type:"string" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -256,7 +256,7 @@ func (s *WorkspaceForUpdateWorkspaceOutput) SetCreateTime(v string) *WorkspaceFo
 }
 
 // SetInvokeLimit sets the InvokeLimit field's value.
-func (s *WorkspaceForUpdateWorkspaceOutput) SetInvokeLimit(v int64) *WorkspaceForUpdateWorkspaceOutput {
+func (s *WorkspaceForUpdateWorkspaceOutput) SetInvokeLimit(v string) *WorkspaceForUpdateWorkspaceOutput {
 	s.InvokeLimit = &v
 	return s
 }

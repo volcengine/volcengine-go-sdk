@@ -19,7 +19,7 @@ import (
 //    // volcengine sdk func uses an SDK service client to make a request to
 //    // SANDBOX.
 //    func myFunc(svc SANDBOXAPI) bool {
-//        // Make svc.CreateWorkspace request
+//        // Make svc.CancelSandboxOperation request
 //    }
 //
 //    func main() {
@@ -30,6 +30,54 @@ import (
 //    }
 //
 type SANDBOXAPI interface {
+	CancelSandboxOperationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CancelSandboxOperationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CancelSandboxOperationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CancelSandboxOperation(*CancelSandboxOperationInput) (*CancelSandboxOperationOutput, error)
+	CancelSandboxOperationWithContext(volcengine.Context, *CancelSandboxOperationInput, ...request.Option) (*CancelSandboxOperationOutput, error)
+	CancelSandboxOperationRequest(*CancelSandboxOperationInput) (*request.Request, *CancelSandboxOperationOutput)
+
+	CreateE2BAPIKeyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateE2BAPIKeyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateE2BAPIKeyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateE2BAPIKey(*CreateE2BAPIKeyInput) (*CreateE2BAPIKeyOutput, error)
+	CreateE2BAPIKeyWithContext(volcengine.Context, *CreateE2BAPIKeyInput, ...request.Option) (*CreateE2BAPIKeyOutput, error)
+	CreateE2BAPIKeyRequest(*CreateE2BAPIKeyInput) (*request.Request, *CreateE2BAPIKeyOutput)
+
+	CreateImagesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateImagesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateImagesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateImages(*CreateImagesInput) (*CreateImagesOutput, error)
+	CreateImagesWithContext(volcengine.Context, *CreateImagesInput, ...request.Option) (*CreateImagesOutput, error)
+	CreateImagesRequest(*CreateImagesInput) (*request.Request, *CreateImagesOutput)
+
+	CreateSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateSandboxCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateSandbox(*CreateSandboxInput) (*CreateSandboxOutput, error)
+	CreateSandboxWithContext(volcengine.Context, *CreateSandboxInput, ...request.Option) (*CreateSandboxOutput, error)
+	CreateSandboxRequest(*CreateSandboxInput) (*request.Request, *CreateSandboxOutput)
+
+	CreateSnapshotCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateSnapshotCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateSnapshotCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateSnapshot(*CreateSnapshotInput) (*CreateSnapshotOutput, error)
+	CreateSnapshotWithContext(volcengine.Context, *CreateSnapshotInput, ...request.Option) (*CreateSnapshotOutput, error)
+	CreateSnapshotRequest(*CreateSnapshotInput) (*request.Request, *CreateSnapshotOutput)
+
+	CreateTemplateCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateTemplateCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateTemplateCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateTemplate(*CreateTemplateInput) (*CreateTemplateOutput, error)
+	CreateTemplateWithContext(volcengine.Context, *CreateTemplateInput, ...request.Option) (*CreateTemplateOutput, error)
+	CreateTemplateRequest(*CreateTemplateInput) (*request.Request, *CreateTemplateOutput)
+
 	CreateWorkspaceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateWorkspaceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateWorkspaceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -37,6 +85,46 @@ type SANDBOXAPI interface {
 	CreateWorkspace(*CreateWorkspaceInput) (*CreateWorkspaceOutput, error)
 	CreateWorkspaceWithContext(volcengine.Context, *CreateWorkspaceInput, ...request.Option) (*CreateWorkspaceOutput, error)
 	CreateWorkspaceRequest(*CreateWorkspaceInput) (*request.Request, *CreateWorkspaceOutput)
+
+	DeleteE2BAPIKeyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteE2BAPIKeyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteE2BAPIKeyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteE2BAPIKey(*DeleteE2BAPIKeyInput) (*DeleteE2BAPIKeyOutput, error)
+	DeleteE2BAPIKeyWithContext(volcengine.Context, *DeleteE2BAPIKeyInput, ...request.Option) (*DeleteE2BAPIKeyOutput, error)
+	DeleteE2BAPIKeyRequest(*DeleteE2BAPIKeyInput) (*request.Request, *DeleteE2BAPIKeyOutput)
+
+	DeleteImageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteImageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteImageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteImage(*DeleteImageInput) (*DeleteImageOutput, error)
+	DeleteImageWithContext(volcengine.Context, *DeleteImageInput, ...request.Option) (*DeleteImageOutput, error)
+	DeleteImageRequest(*DeleteImageInput) (*request.Request, *DeleteImageOutput)
+
+	DeleteSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteSandboxCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteSandbox(*DeleteSandboxInput) (*DeleteSandboxOutput, error)
+	DeleteSandboxWithContext(volcengine.Context, *DeleteSandboxInput, ...request.Option) (*DeleteSandboxOutput, error)
+	DeleteSandboxRequest(*DeleteSandboxInput) (*request.Request, *DeleteSandboxOutput)
+
+	DeleteSnapshotCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteSnapshotCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteSnapshotCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteSnapshot(*DeleteSnapshotInput) (*DeleteSnapshotOutput, error)
+	DeleteSnapshotWithContext(volcengine.Context, *DeleteSnapshotInput, ...request.Option) (*DeleteSnapshotOutput, error)
+	DeleteSnapshotRequest(*DeleteSnapshotInput) (*request.Request, *DeleteSnapshotOutput)
+
+	DeleteTemplateCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteTemplateCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteTemplateCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteTemplate(*DeleteTemplateInput) (*DeleteTemplateOutput, error)
+	DeleteTemplateWithContext(volcengine.Context, *DeleteTemplateInput, ...request.Option) (*DeleteTemplateOutput, error)
+	DeleteTemplateRequest(*DeleteTemplateInput) (*request.Request, *DeleteTemplateOutput)
 
 	DeleteWorkspaceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteWorkspaceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -46,6 +134,54 @@ type SANDBOXAPI interface {
 	DeleteWorkspaceWithContext(volcengine.Context, *DeleteWorkspaceInput, ...request.Option) (*DeleteWorkspaceOutput, error)
 	DeleteWorkspaceRequest(*DeleteWorkspaceInput) (*request.Request, *DeleteWorkspaceOutput)
 
+	GetImageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetImageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetImageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetImage(*GetImageInput) (*GetImageOutput, error)
+	GetImageWithContext(volcengine.Context, *GetImageInput, ...request.Option) (*GetImageOutput, error)
+	GetImageRequest(*GetImageInput) (*request.Request, *GetImageOutput)
+
+	GetSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetSandboxCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetSandbox(*GetSandboxInput) (*GetSandboxOutput, error)
+	GetSandboxWithContext(volcengine.Context, *GetSandboxInput, ...request.Option) (*GetSandboxOutput, error)
+	GetSandboxRequest(*GetSandboxInput) (*request.Request, *GetSandboxOutput)
+
+	GetSandboxLogsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetSandboxLogsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetSandboxLogsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetSandboxLogs(*GetSandboxLogsInput) (*GetSandboxLogsOutput, error)
+	GetSandboxLogsWithContext(volcengine.Context, *GetSandboxLogsInput, ...request.Option) (*GetSandboxLogsOutput, error)
+	GetSandboxLogsRequest(*GetSandboxLogsInput) (*request.Request, *GetSandboxLogsOutput)
+
+	GetSandboxOperationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetSandboxOperationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetSandboxOperationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetSandboxOperation(*GetSandboxOperationInput) (*GetSandboxOperationOutput, error)
+	GetSandboxOperationWithContext(volcengine.Context, *GetSandboxOperationInput, ...request.Option) (*GetSandboxOperationOutput, error)
+	GetSandboxOperationRequest(*GetSandboxOperationInput) (*request.Request, *GetSandboxOperationOutput)
+
+	GetSnapshotCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetSnapshotCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetSnapshotCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetSnapshot(*GetSnapshotInput) (*GetSnapshotOutput, error)
+	GetSnapshotWithContext(volcengine.Context, *GetSnapshotInput, ...request.Option) (*GetSnapshotOutput, error)
+	GetSnapshotRequest(*GetSnapshotInput) (*request.Request, *GetSnapshotOutput)
+
+	GetTemplateCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTemplateCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTemplateCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTemplate(*GetTemplateInput) (*GetTemplateOutput, error)
+	GetTemplateWithContext(volcengine.Context, *GetTemplateInput, ...request.Option) (*GetTemplateOutput, error)
+	GetTemplateRequest(*GetTemplateInput) (*request.Request, *GetTemplateOutput)
+
 	GetWorkspaceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetWorkspaceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetWorkspaceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -54,6 +190,70 @@ type SANDBOXAPI interface {
 	GetWorkspaceWithContext(volcengine.Context, *GetWorkspaceInput, ...request.Option) (*GetWorkspaceOutput, error)
 	GetWorkspaceRequest(*GetWorkspaceInput) (*request.Request, *GetWorkspaceOutput)
 
+	ListE2BAPIKeysCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListE2BAPIKeysCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListE2BAPIKeysCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListE2BAPIKeys(*ListE2BAPIKeysInput) (*ListE2BAPIKeysOutput, error)
+	ListE2BAPIKeysWithContext(volcengine.Context, *ListE2BAPIKeysInput, ...request.Option) (*ListE2BAPIKeysOutput, error)
+	ListE2BAPIKeysRequest(*ListE2BAPIKeysInput) (*request.Request, *ListE2BAPIKeysOutput)
+
+	ListImagesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListImagesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListImagesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListImages(*ListImagesInput) (*ListImagesOutput, error)
+	ListImagesWithContext(volcengine.Context, *ListImagesInput, ...request.Option) (*ListImagesOutput, error)
+	ListImagesRequest(*ListImagesInput) (*request.Request, *ListImagesOutput)
+
+	ListSandboxOperationsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListSandboxOperationsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListSandboxOperationsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListSandboxOperations(*ListSandboxOperationsInput) (*ListSandboxOperationsOutput, error)
+	ListSandboxOperationsWithContext(volcengine.Context, *ListSandboxOperationsInput, ...request.Option) (*ListSandboxOperationsOutput, error)
+	ListSandboxOperationsRequest(*ListSandboxOperationsInput) (*request.Request, *ListSandboxOperationsOutput)
+
+	ListSandboxesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListSandboxesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListSandboxesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListSandboxes(*ListSandboxesInput) (*ListSandboxesOutput, error)
+	ListSandboxesWithContext(volcengine.Context, *ListSandboxesInput, ...request.Option) (*ListSandboxesOutput, error)
+	ListSandboxesRequest(*ListSandboxesInput) (*request.Request, *ListSandboxesOutput)
+
+	ListSnapshotsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListSnapshotsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListSnapshotsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListSnapshots(*ListSnapshotsInput) (*ListSnapshotsOutput, error)
+	ListSnapshotsWithContext(volcengine.Context, *ListSnapshotsInput, ...request.Option) (*ListSnapshotsOutput, error)
+	ListSnapshotsRequest(*ListSnapshotsInput) (*request.Request, *ListSnapshotsOutput)
+
+	ListTemplateRevisionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListTemplateRevisionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListTemplateRevisionsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListTemplateRevisions(*ListTemplateRevisionsInput) (*ListTemplateRevisionsOutput, error)
+	ListTemplateRevisionsWithContext(volcengine.Context, *ListTemplateRevisionsInput, ...request.Option) (*ListTemplateRevisionsOutput, error)
+	ListTemplateRevisionsRequest(*ListTemplateRevisionsInput) (*request.Request, *ListTemplateRevisionsOutput)
+
+	ListTemplatesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListTemplatesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListTemplatesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListTemplates(*ListTemplatesInput) (*ListTemplatesOutput, error)
+	ListTemplatesWithContext(volcengine.Context, *ListTemplatesInput, ...request.Option) (*ListTemplatesOutput, error)
+	ListTemplatesRequest(*ListTemplatesInput) (*request.Request, *ListTemplatesOutput)
+
+	ListVmImagesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListVmImagesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListVmImagesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListVmImages(*ListVmImagesInput) (*ListVmImagesOutput, error)
+	ListVmImagesWithContext(volcengine.Context, *ListVmImagesInput, ...request.Option) (*ListVmImagesOutput, error)
+	ListVmImagesRequest(*ListVmImagesInput) (*request.Request, *ListVmImagesOutput)
+
 	ListWorkspacesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListWorkspacesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListWorkspacesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -61,6 +261,54 @@ type SANDBOXAPI interface {
 	ListWorkspaces(*ListWorkspacesInput) (*ListWorkspacesOutput, error)
 	ListWorkspacesWithContext(volcengine.Context, *ListWorkspacesInput, ...request.Option) (*ListWorkspacesOutput, error)
 	ListWorkspacesRequest(*ListWorkspacesInput) (*request.Request, *ListWorkspacesOutput)
+
+	PauseSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	PauseSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	PauseSandboxCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	PauseSandbox(*PauseSandboxInput) (*PauseSandboxOutput, error)
+	PauseSandboxWithContext(volcengine.Context, *PauseSandboxInput, ...request.Option) (*PauseSandboxOutput, error)
+	PauseSandboxRequest(*PauseSandboxInput) (*request.Request, *PauseSandboxOutput)
+
+	ResumeSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ResumeSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ResumeSandboxCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ResumeSandbox(*ResumeSandboxInput) (*ResumeSandboxOutput, error)
+	ResumeSandboxWithContext(volcengine.Context, *ResumeSandboxInput, ...request.Option) (*ResumeSandboxOutput, error)
+	ResumeSandboxRequest(*ResumeSandboxInput) (*request.Request, *ResumeSandboxOutput)
+
+	SetSandboxTimeoutCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	SetSandboxTimeoutCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	SetSandboxTimeoutCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	SetSandboxTimeout(*SetSandboxTimeoutInput) (*SetSandboxTimeoutOutput, error)
+	SetSandboxTimeoutWithContext(volcengine.Context, *SetSandboxTimeoutInput, ...request.Option) (*SetSandboxTimeoutOutput, error)
+	SetSandboxTimeoutRequest(*SetSandboxTimeoutInput) (*request.Request, *SetSandboxTimeoutOutput)
+
+	UpdateE2BAPIKeyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateE2BAPIKeyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateE2BAPIKeyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateE2BAPIKey(*UpdateE2BAPIKeyInput) (*UpdateE2BAPIKeyOutput, error)
+	UpdateE2BAPIKeyWithContext(volcengine.Context, *UpdateE2BAPIKeyInput, ...request.Option) (*UpdateE2BAPIKeyOutput, error)
+	UpdateE2BAPIKeyRequest(*UpdateE2BAPIKeyInput) (*request.Request, *UpdateE2BAPIKeyOutput)
+
+	UpdateSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateSandboxCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateSandbox(*UpdateSandboxInput) (*UpdateSandboxOutput, error)
+	UpdateSandboxWithContext(volcengine.Context, *UpdateSandboxInput, ...request.Option) (*UpdateSandboxOutput, error)
+	UpdateSandboxRequest(*UpdateSandboxInput) (*request.Request, *UpdateSandboxOutput)
+
+	UpdateTemplateCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateTemplateCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateTemplateCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateTemplate(*UpdateTemplateInput) (*UpdateTemplateOutput, error)
+	UpdateTemplateWithContext(volcengine.Context, *UpdateTemplateInput, ...request.Option) (*UpdateTemplateOutput, error)
+	UpdateTemplateRequest(*UpdateTemplateInput) (*request.Request, *UpdateTemplateOutput)
 
 	UpdateWorkspaceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateWorkspaceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

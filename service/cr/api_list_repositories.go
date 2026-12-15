@@ -192,7 +192,7 @@ type ItemForListRepositoriesOutput struct {
 
 	Name *string `type:"string" json:",omitempty"`
 
-	Namespace *string `min:"2" max:"90" type:"string" json:",omitempty"`
+	Namespace *string `type:"string" json:",omitempty"`
 
 	UpdateTime *string `type:"string" json:",omitempty"`
 }

@@ -149,6 +149,8 @@ type DeleteAgentInput struct {
 	// AgentID is a required field
 	AgentID *string `type:"string" json:",omitempty" required:"true"`
 
+	AgentVersion *int64 `type:"int64" json:",omitempty"`
+
 	ClientToken *string `type:"string" json:",omitempty"`
 }
 
@@ -178,6 +180,12 @@ func (s *DeleteAgentInput) Validate() error {
 // SetAgentID sets the AgentID field's value.
 func (s *DeleteAgentInput) SetAgentID(v string) *DeleteAgentInput {
 	s.AgentID = &v
+	return s
+}
+
+// SetAgentVersion sets the AgentVersion field's value.
+func (s *DeleteAgentInput) SetAgentVersion(v int64) *DeleteAgentInput {
+	s.AgentVersion = &v
 	return s
 }
 

@@ -22,13 +22,13 @@ const opCreateDeploymentCommon = "CreateDeployment"
 // See CreateDeploymentCommon for more information on using the CreateDeploymentCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateDeploymentCommonRequest method.
-//	req, resp := client.CreateDeploymentCommonRequest(params)
+//    // Example sending a request using the CreateDeploymentCommonRequest method.
+//    req, resp := client.CreateDeploymentCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateDeploymentCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateDeploymentCommon,
@@ -89,13 +89,13 @@ const opCreateDeployment = "CreateDeployment"
 // See CreateDeployment for more information on using the CreateDeployment
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateDeploymentRequest method.
-//	req, resp := client.CreateDeploymentRequest(params)
+//    // Example sending a request using the CreateDeploymentRequest method.
+//    req, resp := client.CreateDeploymentRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateDeploymentRequest(input *CreateDeploymentInput) (req *request.Request, output *CreateDeploymentOutput) {
 	op := &request.Operation{
 		Name:       opCreateDeployment,
@@ -314,7 +314,8 @@ type CreateDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForCreateDeploymentOutput `type:"list"`
 
-	ServiceMetadata *MetadataForCreateDeploymentOutput `type:"map" json:"Metadata,omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForCreateDeploymentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -403,7 +404,7 @@ func (s *CreateDeploymentOutput) SetInitialEvents(v []*InitialEventForCreateDepl
 	return s
 }
 
-// SetMetadata sets the business ServiceMetadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *CreateDeploymentOutput) SetMetadata(v *MetadataForCreateDeploymentOutput) *CreateDeploymentOutput {
 	s.ServiceMetadata = v
 	return s
@@ -477,6 +478,8 @@ func (s *CreateDeploymentOutput) SetWorkspaceId(v string) *CreateDeploymentOutpu
 
 type InitialEventForCreateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -492,6 +495,8 @@ func (s InitialEventForCreateDeploymentInput) GoString() string {
 
 type InitialEventForCreateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -507,6 +512,8 @@ func (s InitialEventForCreateDeploymentOutput) GoString() string {
 
 type MetadataForCreateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -534,6 +541,8 @@ func (s MetadataForCreateDeploymentOutput) GoString() string {
 
 type PausedReasonForCreateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -637,4 +646,10 @@ func (s *ScheduleForCreateDeploymentOutput) SetType(v string) *ScheduleForCreate
 func (s *ScheduleForCreateDeploymentOutput) SetUpcomingRunsAt(v []*string) *ScheduleForCreateDeploymentOutput {
 	s.UpcomingRunsAt = v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateDeploymentInput) MarshalJSON() ([]byte, error) {
+	type plain CreateDeploymentInput
+	return marshalInputLists(plain(s))
 }

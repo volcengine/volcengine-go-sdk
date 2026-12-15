@@ -187,6 +187,36 @@ func (s *FallbackModelGatewayModelForUpdateModelGatewayModelInput) SetModelGatew
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s MetadataForUpdateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
+	type plain MetadataForUpdateModelGatewayModelInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ModelConfigForUpdateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
+	type plain ModelConfigForUpdateModelGatewayModelInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s RuleForUpdateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
+	type plain RuleForUpdateModelGatewayModelInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s SessionAffinityConfigForUpdateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
+	type plain SessionAffinityConfigForUpdateModelGatewayModelInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateModelGatewayModelInput
+	return marshalInputLists(plain(s))
+}
+
 type MetadataForUpdateModelGatewayModelInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 

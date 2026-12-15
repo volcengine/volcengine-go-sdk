@@ -320,3 +320,9 @@ func (s *ListVibeSessionsOutput) SetTotalCount(v int64) *ListVibeSessionsOutput 
 	s.TotalCount = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListVibeSessionsInput) MarshalJSON() ([]byte, error) {
+	type plain ListVibeSessionsInput
+	return marshalInputLists(plain(s))
+}

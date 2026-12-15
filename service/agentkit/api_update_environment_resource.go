@@ -22,13 +22,13 @@ const opUpdateEnvironmentResourceCommon = "UpdateEnvironmentResource"
 // See UpdateEnvironmentResourceCommon for more information on using the UpdateEnvironmentResourceCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateEnvironmentResourceCommonRequest method.
-//	req, resp := client.UpdateEnvironmentResourceCommonRequest(params)
+//    // Example sending a request using the UpdateEnvironmentResourceCommonRequest method.
+//    req, resp := client.UpdateEnvironmentResourceCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateEnvironmentResourceCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateEnvironmentResourceCommon,
@@ -89,13 +89,13 @@ const opUpdateEnvironmentResource = "UpdateEnvironmentResource"
 // See UpdateEnvironmentResource for more information on using the UpdateEnvironmentResource
 // API call, and error handling.
 //
-//	// Example sending a request using the UpdateEnvironmentResourceRequest method.
-//	req, resp := client.UpdateEnvironmentResourceRequest(params)
+//    // Example sending a request using the UpdateEnvironmentResourceRequest method.
+//    req, resp := client.UpdateEnvironmentResourceRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) UpdateEnvironmentResourceRequest(input *UpdateEnvironmentResourceInput) (req *request.Request, output *UpdateEnvironmentResourceOutput) {
 	op := &request.Operation{
 		Name:       opUpdateEnvironmentResource,
@@ -687,6 +687,8 @@ func (s *EfsMountConfigForUpdateEnvironmentResourceOutput) SetReadOnly(v bool) *
 
 type EnvVarsForUpdateEnvironmentResourceInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -702,6 +704,8 @@ func (s EnvVarsForUpdateEnvironmentResourceInput) GoString() string {
 
 type EnvVarsForUpdateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -717,6 +721,8 @@ func (s EnvVarsForUpdateEnvironmentResourceOutput) GoString() string {
 
 type EnvironmentForUpdateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -1802,6 +1808,18 @@ func (s *VpcConfigurationForUpdateEnvironmentResourceInput) SetSubnetIds(v []*st
 func (s *VpcConfigurationForUpdateEnvironmentResourceInput) SetVpcId(v string) *VpcConfigurationForUpdateEnvironmentResourceInput {
 	s.VpcId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateEnvironmentResourceInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateEnvironmentResourceInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s VpcConfigurationForUpdateEnvironmentResourceInput) MarshalJSON() ([]byte, error) {
+	type plain VpcConfigurationForUpdateEnvironmentResourceInput
+	return marshalInputLists(plain(s))
 }
 
 type VpcConfigurationForUpdateEnvironmentResourceOutput struct {

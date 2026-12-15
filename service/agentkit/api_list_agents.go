@@ -22,13 +22,13 @@ const opListAgentsCommon = "ListAgents"
 // See ListAgentsCommon for more information on using the ListAgentsCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ListAgentsCommonRequest method.
-//	req, resp := client.ListAgentsCommonRequest(params)
+//    // Example sending a request using the ListAgentsCommonRequest method.
+//    req, resp := client.ListAgentsCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListAgentsCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListAgentsCommon,
@@ -89,13 +89,13 @@ const opListAgents = "ListAgents"
 // See ListAgents for more information on using the ListAgents
 // API call, and error handling.
 //
-//	// Example sending a request using the ListAgentsRequest method.
-//	req, resp := client.ListAgentsRequest(params)
+//    // Example sending a request using the ListAgentsRequest method.
+//    req, resp := client.ListAgentsRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListAgentsRequest(input *ListAgentsInput) (req *request.Request, output *ListAgentsOutput) {
 	op := &request.Operation{
 		Name:       opListAgents,
@@ -145,6 +145,8 @@ func (c *AGENTKIT) ListAgentsWithContext(ctx volcengine.Context, input *ListAgen
 
 type AdditionalFieldsForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -211,7 +213,7 @@ type ItemForListAgentsOutput struct {
 
 	McpServers []*McpServerForListAgentsOutput `type:"list"`
 
-	Metadata *MetadataForListAgentsOutput `type:"map" json:",omitempty"`
+	Metadata *MetadataForListAgentsOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForListAgentsOutput `type:"structure" json:",omitempty"`
 
@@ -230,6 +232,8 @@ type ItemForListAgentsOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForListAgentsOutput `type:"list"`
 
@@ -370,6 +374,12 @@ func (s *ItemForListAgentsOutput) SetSystem(v string) *ItemForListAgentsOutput {
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *ItemForListAgentsOutput) SetTargetIds(v []*string) *ItemForListAgentsOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *ItemForListAgentsOutput) SetTools(v []*ToolForListAgentsOutput) *ItemForListAgentsOutput {
 	s.Tools = v
@@ -396,6 +406,8 @@ func (s *ItemForListAgentsOutput) SetWorkspaceId(v string) *ItemForListAgentsOut
 
 type KnowledgeContextForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -412,7 +424,7 @@ func (s KnowledgeContextForListAgentsOutput) GoString() string {
 type ListAgentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Filters []*FilterForListAgentsInput `type:"list" json:",omitempty"`
+	Filters []*FilterForListAgentsInput `type:"list"`
 
 	IncludeArchived *bool `type:"boolean" json:",omitempty"`
 
@@ -561,6 +573,8 @@ func (s *ListAgentsOutput) SetTotalCount(v int64) *ListAgentsOutput {
 
 type McpServerForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -576,6 +590,8 @@ func (s McpServerForListAgentsOutput) GoString() string {
 
 type MetadataForListAgentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -603,6 +619,8 @@ func (s MetadataForListAgentsOutput) GoString() string {
 
 type ModelForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -618,6 +636,8 @@ func (s ModelForListAgentsOutput) GoString() string {
 
 type MultiAgentForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -633,6 +653,8 @@ func (s MultiAgentForListAgentsOutput) GoString() string {
 
 type PayloadForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -648,6 +670,8 @@ func (s PayloadForListAgentsOutput) GoString() string {
 
 type SkillForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -663,6 +687,8 @@ func (s SkillForListAgentsOutput) GoString() string {
 
 type ToolForListAgentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -674,4 +700,16 @@ func (s ToolForListAgentsOutput) String() string {
 // GoString returns the string representation
 func (s ToolForListAgentsOutput) GoString() string {
 	return s.String()
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s FilterForListAgentsInput) MarshalJSON() ([]byte, error) {
+	type plain FilterForListAgentsInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListAgentsInput) MarshalJSON() ([]byte, error) {
+	type plain ListAgentsInput
+	return marshalInputLists(plain(s))
 }

@@ -22,13 +22,13 @@ const opCreateSkillEvaluatorCommon = "CreateSkillEvaluator"
 // See CreateSkillEvaluatorCommon for more information on using the CreateSkillEvaluatorCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateSkillEvaluatorCommonRequest method.
-//	req, resp := client.CreateSkillEvaluatorCommonRequest(params)
+//    // Example sending a request using the CreateSkillEvaluatorCommonRequest method.
+//    req, resp := client.CreateSkillEvaluatorCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateSkillEvaluatorCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateSkillEvaluatorCommon,
@@ -89,13 +89,13 @@ const opCreateSkillEvaluator = "CreateSkillEvaluator"
 // See CreateSkillEvaluator for more information on using the CreateSkillEvaluator
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateSkillEvaluatorRequest method.
-//	req, resp := client.CreateSkillEvaluatorRequest(params)
+//    // Example sending a request using the CreateSkillEvaluatorRequest method.
+//    req, resp := client.CreateSkillEvaluatorRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateSkillEvaluatorRequest(input *CreateSkillEvaluatorInput) (req *request.Request, output *CreateSkillEvaluatorOutput) {
 	op := &request.Operation{
 		Name:       opCreateSkillEvaluator,
@@ -307,6 +307,8 @@ func (s *CreateSkillEvaluatorOutput) SetVersion(v int32) *CreateSkillEvaluatorOu
 
 type EnvForCreateSkillEvaluatorInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -378,4 +380,16 @@ func (s *ResourceForCreateSkillEvaluatorInput) SetName(v string) *ResourceForCre
 func (s *ResourceForCreateSkillEvaluatorInput) SetUri(v string) *ResourceForCreateSkillEvaluatorInput {
 	s.Uri = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateSkillEvaluatorInput) MarshalJSON() ([]byte, error) {
+	type plain CreateSkillEvaluatorInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s MetricSpecForCreateSkillEvaluatorInput) MarshalJSON() ([]byte, error) {
+	type plain MetricSpecForCreateSkillEvaluatorInput
+	return marshalInputLists(plain(s))
 }

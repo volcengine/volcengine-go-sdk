@@ -146,6 +146,8 @@ func (c *SANDBOX) DeleteWorkspaceWithContext(ctx volcengine.Context, input *Dele
 type DeleteWorkspaceInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ClientToken *string `type:"string" json:",omitempty"`
+
 	// Id is a required field
 	Id *string `type:"string" json:",omitempty" required:"true"`
 }
@@ -173,6 +175,12 @@ func (s *DeleteWorkspaceInput) Validate() error {
 	return nil
 }
 
+// SetClientToken sets the ClientToken field's value.
+func (s *DeleteWorkspaceInput) SetClientToken(v string) *DeleteWorkspaceInput {
+	s.ClientToken = &v
+	return s
+}
+
 // SetId sets the Id field's value.
 func (s *DeleteWorkspaceInput) SetId(v string) *DeleteWorkspaceInput {
 	s.Id = &v
@@ -183,6 +191,10 @@ type DeleteWorkspaceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
+
+	OperationId *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -193,4 +205,16 @@ func (s DeleteWorkspaceOutput) String() string {
 // GoString returns the string representation
 func (s DeleteWorkspaceOutput) GoString() string {
 	return s.String()
+}
+
+// SetOperationId sets the OperationId field's value.
+func (s *DeleteWorkspaceOutput) SetOperationId(v string) *DeleteWorkspaceOutput {
+	s.OperationId = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *DeleteWorkspaceOutput) SetStatus(v string) *DeleteWorkspaceOutput {
+	s.Status = &v
+	return s
 }

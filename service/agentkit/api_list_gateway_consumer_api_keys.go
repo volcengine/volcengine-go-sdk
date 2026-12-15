@@ -226,8 +226,9 @@ type ListGatewayConsumerApiKeysInput struct {
 
 	ConsumerApiKeyName *string `type:"string" json:",omitempty"`
 
-	// ConsumerId is a required field
-	ConsumerId *string `type:"string" json:",omitempty" required:"true"`
+	ConsumerId *string `type:"string" json:",omitempty"`
+
+	ConsumerIds []*string `type:"list"`
 }
 
 // String returns the string representation
@@ -240,19 +241,6 @@ func (s ListGatewayConsumerApiKeysInput) GoString() string {
 	return s.String()
 }
 
-// Validate inspects the fields of the type to determine if they are valid.
-func (s *ListGatewayConsumerApiKeysInput) Validate() error {
-	invalidParams := request.ErrInvalidParams{Context: "ListGatewayConsumerApiKeysInput"}
-	if s.ConsumerId == nil {
-		invalidParams.Add(request.NewErrParamRequired("ConsumerId"))
-	}
-
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	}
-	return nil
-}
-
 // SetConsumerApiKeyName sets the ConsumerApiKeyName field's value.
 func (s *ListGatewayConsumerApiKeysInput) SetConsumerApiKeyName(v string) *ListGatewayConsumerApiKeysInput {
 	s.ConsumerApiKeyName = &v
@@ -262,6 +250,12 @@ func (s *ListGatewayConsumerApiKeysInput) SetConsumerApiKeyName(v string) *ListG
 // SetConsumerId sets the ConsumerId field's value.
 func (s *ListGatewayConsumerApiKeysInput) SetConsumerId(v string) *ListGatewayConsumerApiKeysInput {
 	s.ConsumerId = &v
+	return s
+}
+
+// SetConsumerIds sets the ConsumerIds field's value.
+func (s *ListGatewayConsumerApiKeysInput) SetConsumerIds(v []*string) *ListGatewayConsumerApiKeysInput {
+	s.ConsumerIds = v
 	return s
 }
 
@@ -295,4 +289,10 @@ func (s *ListGatewayConsumerApiKeysOutput) SetConsumerApiKeys(v []*ConsumerApiKe
 func (s *ListGatewayConsumerApiKeysOutput) SetTotal(v int32) *ListGatewayConsumerApiKeysOutput {
 	s.Total = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListGatewayConsumerApiKeysInput) MarshalJSON() ([]byte, error) {
+	type plain ListGatewayConsumerApiKeysInput
+	return marshalInputLists(plain(s))
 }

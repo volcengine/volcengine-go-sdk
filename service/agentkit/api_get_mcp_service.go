@@ -629,7 +629,11 @@ type IdentityAuthorizerForGetMCPServiceOutput struct {
 
 	CredentialProviderName *string `type:"string" json:",omitempty"`
 
+	ProjectName *string `type:"string" json:",omitempty"`
+
 	ProviderType *string `type:"string" json:",omitempty"`
+
+	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -648,9 +652,21 @@ func (s *IdentityAuthorizerForGetMCPServiceOutput) SetCredentialProviderName(v s
 	return s
 }
 
+// SetProjectName sets the ProjectName field's value.
+func (s *IdentityAuthorizerForGetMCPServiceOutput) SetProjectName(v string) *IdentityAuthorizerForGetMCPServiceOutput {
+	s.ProjectName = &v
+	return s
+}
+
 // SetProviderType sets the ProviderType field's value.
 func (s *IdentityAuthorizerForGetMCPServiceOutput) SetProviderType(v string) *IdentityAuthorizerForGetMCPServiceOutput {
 	s.ProviderType = &v
+	return s
+}
+
+// SetWorkspaceId sets the WorkspaceId field's value.
+func (s *IdentityAuthorizerForGetMCPServiceOutput) SetWorkspaceId(v string) *IdentityAuthorizerForGetMCPServiceOutput {
+	s.WorkspaceId = &v
 	return s
 }
 
@@ -680,6 +696,36 @@ func (s *InboundAuthorizerConfigurationForGetMCPServiceOutput) SetAuthorizer(v *
 
 // SetAuthorizerType sets the AuthorizerType field's value.
 func (s *InboundAuthorizerConfigurationForGetMCPServiceOutput) SetAuthorizerType(v string) *InboundAuthorizerConfigurationForGetMCPServiceOutput {
+	s.AuthorizerType = &v
+	return s
+}
+
+type InboundAuthorizerConfigurationListForGetMCPServiceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Authorizer *AuthorizerForGetMCPServiceOutput `type:"structure" json:",omitempty"`
+
+	AuthorizerType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s InboundAuthorizerConfigurationListForGetMCPServiceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InboundAuthorizerConfigurationListForGetMCPServiceOutput) GoString() string {
+	return s.String()
+}
+
+// SetAuthorizer sets the Authorizer field's value.
+func (s *InboundAuthorizerConfigurationListForGetMCPServiceOutput) SetAuthorizer(v *AuthorizerForGetMCPServiceOutput) *InboundAuthorizerConfigurationListForGetMCPServiceOutput {
+	s.Authorizer = v
+	return s
+}
+
+// SetAuthorizerType sets the AuthorizerType field's value.
+func (s *InboundAuthorizerConfigurationListForGetMCPServiceOutput) SetAuthorizerType(v string) *InboundAuthorizerConfigurationListForGetMCPServiceOutput {
 	s.AuthorizerType = &v
 	return s
 }
@@ -775,6 +821,8 @@ type MCPServiceForGetMCPServiceOutput struct {
 
 	DeploymentFailure *DeploymentFailureForGetMCPServiceOutput `type:"structure" json:",omitempty"`
 
+	Description *string `type:"string" json:",omitempty"`
+
 	EgressServiceEnabled *bool `type:"boolean" json:",omitempty"`
 
 	FailedLogFileUrl *string `type:"string" json:",omitempty"`
@@ -787,7 +835,11 @@ type MCPServiceForGetMCPServiceOutput struct {
 
 	GatewayType *string `type:"string" json:",omitempty"`
 
+	GovernanceTags []*string `type:"list"`
+
 	InboundAuthorizerConfiguration *InboundAuthorizerConfigurationForGetMCPServiceOutput `type:"structure" json:",omitempty"`
+
+	InboundAuthorizerConfigurationList []*InboundAuthorizerConfigurationListForGetMCPServiceOutput `type:"list"`
 
 	MCPServiceId *string `type:"string" json:",omitempty"`
 
@@ -806,6 +858,10 @@ type MCPServiceForGetMCPServiceOutput struct {
 	ProtocolType *string `type:"string" json:",omitempty"`
 
 	RoleName *string `type:"string" json:",omitempty"`
+
+	SourceId *string `type:"string" json:",omitempty"`
+
+	SourceType *string `type:"string" json:",omitempty"`
 
 	Status *string `type:"string" json:",omitempty"`
 
@@ -862,6 +918,12 @@ func (s *MCPServiceForGetMCPServiceOutput) SetDeploymentFailure(v *DeploymentFai
 	return s
 }
 
+// SetDescription sets the Description field's value.
+func (s *MCPServiceForGetMCPServiceOutput) SetDescription(v string) *MCPServiceForGetMCPServiceOutput {
+	s.Description = &v
+	return s
+}
+
 // SetEgressServiceEnabled sets the EgressServiceEnabled field's value.
 func (s *MCPServiceForGetMCPServiceOutput) SetEgressServiceEnabled(v bool) *MCPServiceForGetMCPServiceOutput {
 	s.EgressServiceEnabled = &v
@@ -898,9 +960,21 @@ func (s *MCPServiceForGetMCPServiceOutput) SetGatewayType(v string) *MCPServiceF
 	return s
 }
 
+// SetGovernanceTags sets the GovernanceTags field's value.
+func (s *MCPServiceForGetMCPServiceOutput) SetGovernanceTags(v []*string) *MCPServiceForGetMCPServiceOutput {
+	s.GovernanceTags = v
+	return s
+}
+
 // SetInboundAuthorizerConfiguration sets the InboundAuthorizerConfiguration field's value.
 func (s *MCPServiceForGetMCPServiceOutput) SetInboundAuthorizerConfiguration(v *InboundAuthorizerConfigurationForGetMCPServiceOutput) *MCPServiceForGetMCPServiceOutput {
 	s.InboundAuthorizerConfiguration = v
+	return s
+}
+
+// SetInboundAuthorizerConfigurationList sets the InboundAuthorizerConfigurationList field's value.
+func (s *MCPServiceForGetMCPServiceOutput) SetInboundAuthorizerConfigurationList(v []*InboundAuthorizerConfigurationListForGetMCPServiceOutput) *MCPServiceForGetMCPServiceOutput {
+	s.InboundAuthorizerConfigurationList = v
 	return s
 }
 
@@ -955,6 +1029,18 @@ func (s *MCPServiceForGetMCPServiceOutput) SetProtocolType(v string) *MCPService
 // SetRoleName sets the RoleName field's value.
 func (s *MCPServiceForGetMCPServiceOutput) SetRoleName(v string) *MCPServiceForGetMCPServiceOutput {
 	s.RoleName = &v
+	return s
+}
+
+// SetSourceId sets the SourceId field's value.
+func (s *MCPServiceForGetMCPServiceOutput) SetSourceId(v string) *MCPServiceForGetMCPServiceOutput {
+	s.SourceId = &v
+	return s
+}
+
+// SetSourceType sets the SourceType field's value.
+func (s *MCPServiceForGetMCPServiceOutput) SetSourceType(v string) *MCPServiceForGetMCPServiceOutput {
+	s.SourceType = &v
 	return s
 }
 

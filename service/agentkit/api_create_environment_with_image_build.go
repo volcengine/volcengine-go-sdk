@@ -22,13 +22,13 @@ const opCreateEnvironmentWithImageBuildCommon = "CreateEnvironmentWithImageBuild
 // See CreateEnvironmentWithImageBuildCommon for more information on using the CreateEnvironmentWithImageBuildCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateEnvironmentWithImageBuildCommonRequest method.
-//	req, resp := client.CreateEnvironmentWithImageBuildCommonRequest(params)
+//    // Example sending a request using the CreateEnvironmentWithImageBuildCommonRequest method.
+//    req, resp := client.CreateEnvironmentWithImageBuildCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateEnvironmentWithImageBuildCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateEnvironmentWithImageBuildCommon,
@@ -89,13 +89,13 @@ const opCreateEnvironmentWithImageBuild = "CreateEnvironmentWithImageBuild"
 // See CreateEnvironmentWithImageBuild for more information on using the CreateEnvironmentWithImageBuild
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateEnvironmentWithImageBuildRequest method.
-//	req, resp := client.CreateEnvironmentWithImageBuildRequest(params)
+//    // Example sending a request using the CreateEnvironmentWithImageBuildRequest method.
+//    req, resp := client.CreateEnvironmentWithImageBuildRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateEnvironmentWithImageBuildRequest(input *CreateEnvironmentWithImageBuildInput) (req *request.Request, output *CreateEnvironmentWithImageBuildOutput) {
 	op := &request.Operation{
 		Name:       opCreateEnvironmentWithImageBuild,
@@ -735,6 +735,8 @@ func (s *EfsMountConfigForCreateEnvironmentWithImageBuildInput) SetReadOnly(v bo
 
 type EnvVarsForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -750,6 +752,8 @@ func (s EnvVarsForCreateEnvironmentWithImageBuildInput) GoString() string {
 
 type EnvironmentForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -855,6 +859,8 @@ func (s *LifecycleForCreateEnvironmentWithImageBuildInput) SetPreUp(v *PreUpForC
 
 type MetadataForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -1396,4 +1402,46 @@ func (s *VpcConfigurationForCreateEnvironmentWithImageBuildInput) SetSubnetIds(v
 func (s *VpcConfigurationForCreateEnvironmentWithImageBuildInput) SetVpcId(v string) *VpcConfigurationForCreateEnvironmentWithImageBuildInput {
 	s.VpcId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s AgentKitForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
+	type plain AgentKitForCreateEnvironmentWithImageBuildInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CustomJwtAuthorizerForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
+	type plain CustomJwtAuthorizerForCreateEnvironmentWithImageBuildInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s DnsConfigForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
+	type plain DnsConfigForCreateEnvironmentWithImageBuildInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s PackagesForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
+	type plain PackagesForCreateEnvironmentWithImageBuildInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s StorageForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
+	type plain StorageForCreateEnvironmentWithImageBuildInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s TosMountConfigForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
+	type plain TosMountConfigForCreateEnvironmentWithImageBuildInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s VpcConfigurationForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
+	type plain VpcConfigurationForCreateEnvironmentWithImageBuildInput
+	return marshalInputLists(plain(s))
 }

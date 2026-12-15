@@ -294,7 +294,7 @@ type WorkspaceForListWorkspacesOutput struct {
 
 	DeveloperCnt *int32 `type:"int32" json:",omitempty"`
 
-	InvokeLimit *int32 `type:"int32" json:",omitempty"`
+	InvokeLimit *string `type:"string" json:",omitempty"`
 
 	MemberCnt *int32 `type:"int32" json:",omitempty"`
 
@@ -350,7 +350,7 @@ func (s *WorkspaceForListWorkspacesOutput) SetDeveloperCnt(v int32) *WorkspaceFo
 }
 
 // SetInvokeLimit sets the InvokeLimit field's value.
-func (s *WorkspaceForListWorkspacesOutput) SetInvokeLimit(v int32) *WorkspaceForListWorkspacesOutput {
+func (s *WorkspaceForListWorkspacesOutput) SetInvokeLimit(v string) *WorkspaceForListWorkspacesOutput {
 	s.InvokeLimit = &v
 	return s
 }

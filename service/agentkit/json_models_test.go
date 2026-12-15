@@ -81,8 +81,8 @@ func canonical(t *testing.T, data []byte) []byte {
 
 func TestAllOpaqueModelsRoundTrip(t *testing.T) {
 	methods, models := modelRequests()
-	if len(models) != 200 || len(methods) != 41 {
-		t.Fatalf("coverage changed: %d models, %d APIs; expected 200/41", len(models), len(methods))
+	if len(models) != 211 || len(methods) != 50 {
+		t.Fatalf("coverage changed: %d models, %d APIs; expected 211/50", len(models), len(methods))
 	}
 	names := make([]reflect.Type, 0, len(models))
 	for typ := range models {
@@ -249,9 +249,13 @@ func TestAllAffectedTypedRequestsAndResponses(t *testing.T) {
 			}
 			if req.HTTPRequest.Method == "POST" {
 				want, _ := json.Marshal(input.Interface())
-				if actual := <-sent; !bytes.Equal(canonical(t, actual), canonical(t, want)) {
+				actual := <-sent
+				if !bytes.Equal(canonical(t, actual), canonical(t, want)) {
 					t.Fatalf("sent body lost fields: %s", actual)
 				}
+				logJSONEvidence(t, req, actual, reply, called[1].Interface())
+			} else {
+				logJSONEvidence(t, req, nil, reply, called[1].Interface())
 			}
 			verifyModels(t, called[1])
 			metadata := called[1].Elem().FieldByName("Metadata")
@@ -439,7 +443,10 @@ func TestAllBusinessAndPlatformMetadata(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
+			sent := make(chan []byte, 1)
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				body, _ := ioutil.ReadAll(r.Body)
+				sent <- body
 				w.Header().Set("Content-Type", "application/json")
 				w.Write(reply)
 			}))
@@ -449,6 +456,12 @@ func TestAllBusinessAndPlatformMetadata(t *testing.T) {
 			if err := req.Send(); err != nil {
 				t.Fatal(err)
 			}
+			body := <-sent
+			wantBody, _ := json.Marshal(input.Interface())
+			if !bytes.Equal(canonical(t, body), canonical(t, wantBody)) {
+				t.Fatalf("metadata API request body changed: %s", body)
+			}
+			logJSONEvidence(t, req, body, reply, called[1].Interface())
 			verifyBusinessMetadata(t, called[1])
 			output := called[1].Elem()
 			platform := output.FieldByName("Metadata").Interface().(*response.ResponseMetadata)
@@ -564,7 +577,8 @@ func TestCreateSessionNetworkRulesPreserved(t *testing.T) {
 		"EgressIPRules.Deny.1.Ports.1.Port":  "1",
 		"EgressIPRules.Policy":               "fixture",
 		"HttpProxy.Address":                  "fixture",
-		"HttpProxy.Headers":                  "fixture",
+		"HttpProxy.Headers.1.Key":            "fixture",
+		"HttpProxy.Headers.1.Value":          "fixture",
 		"HttpProxy.Mode":                     "fixture",
 		"MaxEgressCps":                       "1",
 	}
@@ -572,6 +586,229 @@ func TestCreateSessionNetworkRulesPreserved(t *testing.T) {
 	for name, value := range want {
 		if actual := query.Get("NetworkRules." + name); actual != value {
 			t.Fatalf("NetworkRules.%s changed: %q, want %q", name, actual, value)
+		}
+	}
+	t.Logf("CreateSession GET query: %s", req.HTTPRequest.URL.RawQuery)
+}
+
+// Evidence contains only fixture data and the local HTTP exchange, never credentials.
+func logJSONEvidence(t *testing.T, req *request.Request, body, reply []byte, output interface{}) {
+	t.Helper()
+	decoded, err := json.Marshal(output)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(body) == 0 {
+		body = []byte("null")
+	}
+	record, err := json.Marshal(map[string]interface{}{
+		"test": t.Name(), "api": req.Operation.Name, "method": req.HTTPRequest.Method,
+		"query": req.HTTPRequest.URL.RawQuery, "request_body": json.RawMessage(body),
+		"raw_response": json.RawMessage(reply), "decoded_output": json.RawMessage(decoded),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("EVIDENCE %s", record)
+}
+
+func isOptionalArray(field reflect.StructField) bool {
+	return field.PkgPath == "" && field.Type.Kind() == reflect.Slice &&
+		field.Tag.Get("required") != "true" && !strings.Contains(field.Tag.Get("json"), ",omitempty")
+}
+
+func collectArrayModels(typ reflect.Type, models map[reflect.Type]bool) bool {
+	if typ.Kind() == reflect.Ptr || typ.Kind() == reflect.Slice {
+		return collectArrayModels(typ.Elem(), models)
+	}
+	if typ.Kind() != reflect.Struct || typ.Implements(modelInterface) {
+		return false
+	}
+	found, local := false, false
+	for i := 0; i < typ.NumField(); i++ {
+		field := typ.Field(i)
+		if field.PkgPath != "" {
+			continue
+		}
+		local = local || isOptionalArray(field)
+		found = collectArrayModels(field.Type, models) || found
+	}
+	if local {
+		models[typ] = true
+	}
+	return found || local
+}
+
+func arrayRequests() ([]reflect.Method, map[reflect.Type]bool) {
+	client := testClient("")
+	clientType := reflect.TypeOf(client)
+	models := map[reflect.Type]bool{}
+	methods := []reflect.Method{}
+	for i := 0; i < clientType.NumMethod(); i++ {
+		method := clientType.Method(i)
+		if !strings.HasSuffix(method.Name, "Request") || strings.HasSuffix(method.Name, "CommonRequest") ||
+			method.Type.NumIn() != 2 || method.Type.NumOut() != 2 ||
+			method.Type.In(1).Kind() != reflect.Ptr || method.Type.In(1).Elem().Kind() != reflect.Struct {
+			continue
+		}
+		input := reflect.New(method.Type.In(1).Elem())
+		req := method.Func.Call([]reflect.Value{reflect.ValueOf(client), input})[0].Interface().(*request.Request)
+		if req.HTTPRequest.Method == "POST" && collectArrayModels(input.Type(), models) {
+			methods = append(methods, method)
+		}
+	}
+	return methods, models
+}
+
+// Every affected nested model is exercised separately so that omitting its
+// containing array cannot conceal a broken nested MarshalJSON implementation.
+func TestAllOptionalArrayModels(t *testing.T) {
+	methods, models := arrayRequests()
+	if len(methods) != 81 || len(models) != 178 {
+		t.Fatalf("array coverage changed: %d APIs, %d models; expected 81/178", len(methods), len(models))
+	}
+	names := make([]reflect.Type, 0, len(models))
+	for typ := range models {
+		names = append(names, typ)
+	}
+	sort.Slice(names, func(i, j int) bool { return names[i].Name() < names[j].Name() })
+	fields := 0
+	for _, typ := range names {
+		t.Run(typ.Name(), func(t *testing.T) {
+			for i := 0; i < typ.NumField(); i++ {
+				field := typ.Field(i)
+				if !isOptionalArray(field) {
+					continue
+				}
+				fields++
+				name := strings.Split(field.Tag.Get("json"), ",")[0]
+				if name == "" {
+					name = field.Name
+				}
+				for _, mode := range []string{"nil", "empty", "populated"} {
+					target := reflect.New(typ)
+					value := target.Elem().Field(i)
+					if mode == "empty" {
+						value.Set(reflect.MakeSlice(field.Type, 0, 0))
+					} else if mode == "populated" {
+						fixture, _ := json.Marshal([]interface{}{fixtureFor(field.Type.Elem())})
+						if err := json.Unmarshal(fixture, value.Addr().Interface()); err != nil {
+							t.Fatal(err)
+						}
+					}
+					data, err := json.Marshal(target.Interface())
+					if err != nil {
+						t.Fatal(err)
+					}
+					var actual map[string]json.RawMessage
+					if err := json.Unmarshal(data, &actual); err != nil {
+						t.Fatal(err)
+					}
+					if mode == "nil" {
+						if _, ok := actual[name]; ok {
+							t.Fatalf("unset %s retained: %s", name, data)
+						}
+					} else {
+						want, _ := json.Marshal(value.Interface())
+						if !bytes.Equal(actual[name], want) {
+							t.Fatalf("%s %s lost: %s, want %s", mode, name, actual[name], want)
+						}
+					}
+				}
+			}
+			// Required arrays retain the generated JSON contract even when nil.
+			zero, _ := json.Marshal(reflect.New(typ).Interface())
+			var raw map[string]json.RawMessage
+			json.Unmarshal(zero, &raw)
+			for i := 0; i < typ.NumField(); i++ {
+				field := typ.Field(i)
+				if field.PkgPath == "" && field.Type.Kind() == reflect.Slice && field.Tag.Get("required") == "true" &&
+					!strings.Contains(field.Tag.Get("json"), ",omitempty") && string(raw[field.Name]) != "null" {
+					t.Fatalf("required nil array changed: %s, %s", field.Name, zero)
+				}
+			}
+		})
+	}
+	if fields != 272 {
+		t.Fatalf("covered %d optional array fields; expected 272", fields)
+	}
+	t.Logf("Covered all %d optional arrays in %d models and %d POST APIs (nil/empty/populated)", fields, len(models), len(methods))
+}
+
+func setOptionalArrays(value reflect.Value, mode string) {
+	if value.Kind() == reflect.Ptr {
+		if !value.IsNil() {
+			setOptionalArrays(value.Elem(), mode)
+		}
+		return
+	}
+	if value.Type().Implements(modelInterface) {
+		return
+	}
+	if value.Kind() == reflect.Struct {
+		for i := 0; i < value.NumField(); i++ {
+			field := value.Type().Field(i)
+			if field.PkgPath != "" {
+				continue
+			}
+			if isOptionalArray(field) && mode == "nil" {
+				value.Field(i).Set(reflect.Zero(field.Type))
+			} else if isOptionalArray(field) && mode == "empty" {
+				value.Field(i).Set(reflect.MakeSlice(field.Type, 0, 0))
+			} else {
+				setOptionalArrays(value.Field(i), mode)
+			}
+		}
+	} else if value.Kind() == reflect.Slice {
+		for i := 0; i < value.Len(); i++ {
+			setOptionalArrays(value.Index(i), mode)
+		}
+	}
+}
+
+func TestAllOptionalArrayHTTPRequests(t *testing.T) {
+	methods, _ := arrayRequests()
+	for _, method := range methods {
+		for _, mode := range []string{"nil", "empty", "populated"} {
+			t.Run(strings.TrimSuffix(method.Name, "Request")+"/"+mode, func(t *testing.T) {
+				input := reflect.New(method.Type.In(1).Elem())
+				fixture, _ := json.Marshal(fixtureFor(input.Type()))
+				if err := json.Unmarshal(fixture, input.Interface()); err != nil {
+					t.Fatal(err)
+				}
+				setOptionalArrays(input, mode)
+				want, err := json.Marshal(input.Interface())
+				if err != nil {
+					t.Fatal(err)
+				}
+				reply, _ := json.Marshal(map[string]interface{}{
+					"ResponseMetadata": map[string]interface{}{"RequestId": "array-request", "Action": strings.TrimSuffix(method.Name, "Request")},
+					"Result":           fixtureFor(method.Type.Out(1)),
+				})
+				sent := make(chan []byte, 1)
+				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					body, _ := ioutil.ReadAll(r.Body)
+					sent <- body
+					w.Header().Set("Content-Type", "application/json")
+					w.Write(reply)
+				}))
+				defer server.Close()
+				called := method.Func.Call([]reflect.Value{reflect.ValueOf(testClient(server.URL)), input})
+				req := called[0].Interface().(*request.Request)
+				if err := req.Send(); err != nil {
+					t.Fatal(err)
+				}
+				actual := <-sent
+				if !bytes.Equal(canonical(t, actual), canonical(t, want)) {
+					t.Fatalf("%s request body changed: %s, want %s", mode, actual, want)
+				}
+				if req.HTTPRequest.URL.Query().Get("Action") != strings.TrimSuffix(method.Name, "Request") ||
+					req.HTTPRequest.URL.Query().Get("Version") != "2025-10-30" {
+					t.Fatal(req.HTTPRequest.URL.RawQuery)
+				}
+				verifyModels(t, called[1])
+				logJSONEvidence(t, req, actual, reply, called[1].Interface())
+			})
 		}
 	}
 }

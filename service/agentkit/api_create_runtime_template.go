@@ -22,13 +22,13 @@ const opCreateRuntimeTemplateCommon = "CreateRuntimeTemplate"
 // See CreateRuntimeTemplateCommon for more information on using the CreateRuntimeTemplateCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateRuntimeTemplateCommonRequest method.
-//	req, resp := client.CreateRuntimeTemplateCommonRequest(params)
+//    // Example sending a request using the CreateRuntimeTemplateCommonRequest method.
+//    req, resp := client.CreateRuntimeTemplateCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateRuntimeTemplateCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opCreateRuntimeTemplateCommon,
@@ -89,13 +89,13 @@ const opCreateRuntimeTemplate = "CreateRuntimeTemplate"
 // See CreateRuntimeTemplate for more information on using the CreateRuntimeTemplate
 // API call, and error handling.
 //
-//	// Example sending a request using the CreateRuntimeTemplateRequest method.
-//	req, resp := client.CreateRuntimeTemplateRequest(params)
+//    // Example sending a request using the CreateRuntimeTemplateRequest method.
+//    req, resp := client.CreateRuntimeTemplateRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) CreateRuntimeTemplateRequest(input *CreateRuntimeTemplateInput) (req *request.Request, output *CreateRuntimeTemplateOutput) {
 	op := &request.Operation{
 		Name:       opCreateRuntimeTemplate,
@@ -485,6 +485,8 @@ func (s *CustomJwtAuthorizerForCreateRuntimeTemplateInput) SetDiscoveryUrl(v str
 
 type EnvsForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -530,6 +532,8 @@ func (s *KeyAuthForCreateRuntimeTemplateInput) SetApiKeyName(v string) *KeyAuthF
 
 type MetaForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -761,4 +765,22 @@ func (s *VpcConfigurationForCreateRuntimeTemplateInput) SetSubnetIds(v []*string
 func (s *VpcConfigurationForCreateRuntimeTemplateInput) SetVpcId(v string) *VpcConfigurationForCreateRuntimeTemplateInput {
 	s.VpcId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateRuntimeTemplateInput) MarshalJSON() ([]byte, error) {
+	type plain CreateRuntimeTemplateInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CustomJwtAuthorizerForCreateRuntimeTemplateInput) MarshalJSON() ([]byte, error) {
+	type plain CustomJwtAuthorizerForCreateRuntimeTemplateInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s VpcConfigurationForCreateRuntimeTemplateInput) MarshalJSON() ([]byte, error) {
+	type plain VpcConfigurationForCreateRuntimeTemplateInput
+	return marshalInputLists(plain(s))
 }

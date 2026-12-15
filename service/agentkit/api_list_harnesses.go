@@ -22,13 +22,13 @@ const opListHarnessesCommon = "ListHarnesses"
 // See ListHarnessesCommon for more information on using the ListHarnessesCommon
 // API call, and error handling.
 //
-//	// Example sending a request using the ListHarnessesCommonRequest method.
-//	req, resp := client.ListHarnessesCommonRequest(params)
+//    // Example sending a request using the ListHarnessesCommonRequest method.
+//    req, resp := client.ListHarnessesCommonRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListHarnessesCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opListHarnessesCommon,
@@ -89,13 +89,13 @@ const opListHarnesses = "ListHarnesses"
 // See ListHarnesses for more information on using the ListHarnesses
 // API call, and error handling.
 //
-//	// Example sending a request using the ListHarnessesRequest method.
-//	req, resp := client.ListHarnessesRequest(params)
+//    // Example sending a request using the ListHarnessesRequest method.
+//    req, resp := client.ListHarnessesRequest(params)
 //
-//	err := req.Send()
-//	if err == nil { // resp is now filled
-//	    fmt.Println(resp)
-//	}
+//    err := req.Send()
+//    if err == nil { // resp is now filled
+//        fmt.Println(resp)
+//    }
 func (c *AGENTKIT) ListHarnessesRequest(input *ListHarnessesInput) (req *request.Request, output *ListHarnessesOutput) {
 	op := &request.Operation{
 		Name:       opListHarnesses,
@@ -145,6 +145,8 @@ func (c *AGENTKIT) ListHarnessesWithContext(ctx volcengine.Context, input *ListH
 
 type AdditionalFieldsForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -211,7 +213,7 @@ type ItemForListHarnessesOutput struct {
 
 	McpServers []*McpServerForListHarnessesOutput `type:"list"`
 
-	Metadata *MetadataForListHarnessesOutput `type:"map" json:",omitempty"`
+	Metadata *MetadataForListHarnessesOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForListHarnessesOutput `type:"structure" json:",omitempty"`
 
@@ -230,6 +232,8 @@ type ItemForListHarnessesOutput struct {
 	Status *string `type:"string" json:",omitempty"`
 
 	System *string `type:"string" json:",omitempty"`
+
+	TargetIds []*string `type:"list"`
 
 	Tools []*ToolForListHarnessesOutput `type:"list"`
 
@@ -370,6 +374,12 @@ func (s *ItemForListHarnessesOutput) SetSystem(v string) *ItemForListHarnessesOu
 	return s
 }
 
+// SetTargetIds sets the TargetIds field's value.
+func (s *ItemForListHarnessesOutput) SetTargetIds(v []*string) *ItemForListHarnessesOutput {
+	s.TargetIds = v
+	return s
+}
+
 // SetTools sets the Tools field's value.
 func (s *ItemForListHarnessesOutput) SetTools(v []*ToolForListHarnessesOutput) *ItemForListHarnessesOutput {
 	s.Tools = v
@@ -396,6 +406,8 @@ func (s *ItemForListHarnessesOutput) SetWorkspaceId(v string) *ItemForListHarnes
 
 type KnowledgeContextForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -412,7 +424,7 @@ func (s KnowledgeContextForListHarnessesOutput) GoString() string {
 type ListHarnessesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Filters []*FilterForListHarnessesInput `type:"list" json:",omitempty"`
+	Filters []*FilterForListHarnessesInput `type:"list"`
 
 	IncludeArchived *bool `type:"boolean" json:",omitempty"`
 
@@ -561,6 +573,8 @@ func (s *ListHarnessesOutput) SetTotalCount(v int64) *ListHarnessesOutput {
 
 type McpServerForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -576,6 +590,8 @@ func (s McpServerForListHarnessesOutput) GoString() string {
 
 type MetadataForListHarnessesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -603,6 +619,8 @@ func (s MetadataForListHarnessesOutput) GoString() string {
 
 type ModelForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -618,6 +636,8 @@ func (s ModelForListHarnessesOutput) GoString() string {
 
 type MultiAgentForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -633,6 +653,8 @@ func (s MultiAgentForListHarnessesOutput) GoString() string {
 
 type PayloadForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -648,6 +670,8 @@ func (s PayloadForListHarnessesOutput) GoString() string {
 
 type SkillForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -663,6 +687,8 @@ func (s SkillForListHarnessesOutput) GoString() string {
 
 type ToolForListHarnessesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
 	JSONValue
 }
 
@@ -674,4 +700,16 @@ func (s ToolForListHarnessesOutput) String() string {
 // GoString returns the string representation
 func (s ToolForListHarnessesOutput) GoString() string {
 	return s.String()
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s FilterForListHarnessesInput) MarshalJSON() ([]byte, error) {
+	type plain FilterForListHarnessesInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListHarnessesInput) MarshalJSON() ([]byte, error) {
+	type plain ListHarnessesInput
+	return marshalInputLists(plain(s))
 }

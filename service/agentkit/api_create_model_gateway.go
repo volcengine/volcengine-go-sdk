@@ -1285,6 +1285,60 @@ func (s *RateLimitConfigForCreateModelGatewayInput) SetRules(v []*RuleForCreateM
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain CreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CredentialsForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain CredentialsForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CustomRouteConfigForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain CustomRouteConfigForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s MetadataForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain MetadataForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s PeakOffPeakCreditForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain PeakOffPeakCreditForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s PeakRuleForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain PeakRuleForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ProviderForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain ProviderForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s RateLimitConfigForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain RateLimitConfigForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UsageLimitConfigForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain UsageLimitConfigForCreateModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
 type RetryPolicyForCreateModelGatewayInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
