@@ -214,6 +214,7 @@ var defaultEndpoint = map[string]*ServiceEndpointInfo{
 	"agentkit":                    {Service: "agentkit", IsGlobal: false},
 	"sandbox":                     {Service: "sandbox", IsGlobal: false},
 	"live":                        {Service: "live", IsGlobal: true},
+	"audio_drama":                 {Service: "audio_drama", IsGlobal: false},
 }
 
 func standardizeDomainServiceCode(serviceCode string) string {
