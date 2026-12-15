@@ -183,6 +183,9 @@ func (s *CredentialRefForUpdateMemoryStoreOutput) SetType(v string) *CredentialR
 
 type MetadataForUpdateMemoryStoreInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -195,9 +198,7 @@ func (s MetadataForUpdateMemoryStoreInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateMemoryStoreOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForUpdateMemoryStoreOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForUpdateMemoryStoreOutput) String() string {
@@ -364,7 +365,7 @@ func (s *UpdateMemoryStoreInput) SetName(v string) *UpdateMemoryStoreInput {
 type UpdateMemoryStoreOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -374,7 +375,8 @@ type UpdateMemoryStoreOutput struct {
 
 	MemoryStoreId *string `type:"string" json:",omitempty"`
 
-	Metadata *MetadataForUpdateMemoryStoreOutput `type:"structure" json:",omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForUpdateMemoryStoreOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -421,9 +423,9 @@ func (s *UpdateMemoryStoreOutput) SetMemoryStoreId(v string) *UpdateMemoryStoreO
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *UpdateMemoryStoreOutput) SetMetadata(v *MetadataForUpdateMemoryStoreOutput) *UpdateMemoryStoreOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 

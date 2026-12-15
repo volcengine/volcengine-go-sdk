@@ -413,6 +413,30 @@ func (s *RateLimitConfigForUpdateModelGatewayConsumerConfigInput) SetRules(v []*
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s AuthzConfigForUpdateModelGatewayConsumerConfigInput) MarshalJSON() ([]byte, error) {
+	type plain AuthzConfigForUpdateModelGatewayConsumerConfigInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ProviderAuthzConfigForUpdateModelGatewayConsumerConfigInput) MarshalJSON() ([]byte, error) {
+	type plain ProviderAuthzConfigForUpdateModelGatewayConsumerConfigInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s RateLimitConfigForUpdateModelGatewayConsumerConfigInput) MarshalJSON() ([]byte, error) {
+	type plain RateLimitConfigForUpdateModelGatewayConsumerConfigInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UsageLimitConfigForUpdateModelGatewayConsumerConfigInput) MarshalJSON() ([]byte, error) {
+	type plain UsageLimitConfigForUpdateModelGatewayConsumerConfigInput
+	return marshalInputLists(plain(s))
+}
+
 type RuleForUpdateModelGatewayConsumerConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 

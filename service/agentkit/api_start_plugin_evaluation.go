@@ -524,3 +524,21 @@ func (s *StartPluginEvaluationOutput) SetStatus(v string) *StartPluginEvaluation
 	s.Status = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ControlForStartPluginEvaluationInput) MarshalJSON() ([]byte, error) {
+	type plain ControlForStartPluginEvaluationInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ExperimentForStartPluginEvaluationInput) MarshalJSON() ([]byte, error) {
+	type plain ExperimentForStartPluginEvaluationInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s StartPluginEvaluationInput) MarshalJSON() ([]byte, error) {
+	type plain StartPluginEvaluationInput
+	return marshalInputLists(plain(s))
+}

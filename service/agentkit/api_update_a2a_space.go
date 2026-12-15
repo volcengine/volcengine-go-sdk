@@ -248,3 +248,9 @@ func (s UpdateA2aSpaceOutput) String() string {
 func (s UpdateA2aSpaceOutput) GoString() string {
 	return s.String()
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateA2aSpaceInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateA2aSpaceInput
+	return marshalInputLists(plain(s))
+}

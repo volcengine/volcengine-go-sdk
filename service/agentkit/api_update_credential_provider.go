@@ -523,6 +523,9 @@ func (s *CredentialProviderForUpdateCredentialProviderOutput) SetWorkspaceId(v s
 
 type CustomParametersForUpdateCredentialProviderInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -537,6 +540,9 @@ func (s CustomParametersForUpdateCredentialProviderInput) GoString() string {
 
 type CustomParametersForUpdateCredentialProviderOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -911,4 +917,22 @@ func (s UpdateCredentialProviderOutput) GoString() string {
 func (s *UpdateCredentialProviderOutput) SetCredentialProvider(v *CredentialProviderForUpdateCredentialProviderOutput) *UpdateCredentialProviderOutput {
 	s.CredentialProvider = v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ApiKeyConfigForUpdateCredentialProviderInput) MarshalJSON() ([]byte, error) {
+	type plain ApiKeyConfigForUpdateCredentialProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s AuthorizationServerMetadataForUpdateCredentialProviderInput) MarshalJSON() ([]byte, error) {
+	type plain AuthorizationServerMetadataForUpdateCredentialProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s Oauth2ConfigForUpdateCredentialProviderInput) MarshalJSON() ([]byte, error) {
+	type plain Oauth2ConfigForUpdateCredentialProviderInput
+	return marshalInputLists(plain(s))
 }

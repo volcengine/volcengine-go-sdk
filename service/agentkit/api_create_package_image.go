@@ -306,3 +306,9 @@ func (s *PackagesForCreatePackageImageInput) SetType(v string) *PackagesForCreat
 	s.Type = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s PackagesForCreatePackageImageInput) MarshalJSON() ([]byte, error) {
+	type plain PackagesForCreatePackageImageInput
+	return marshalInputLists(plain(s))
+}

@@ -307,6 +307,9 @@ func (s *CreateSkillEvaluatorOutput) SetVersion(v int32) *CreateSkillEvaluatorOu
 
 type EnvForCreateSkillEvaluatorInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -377,4 +380,16 @@ func (s *ResourceForCreateSkillEvaluatorInput) SetName(v string) *ResourceForCre
 func (s *ResourceForCreateSkillEvaluatorInput) SetUri(v string) *ResourceForCreateSkillEvaluatorInput {
 	s.Uri = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateSkillEvaluatorInput) MarshalJSON() ([]byte, error) {
+	type plain CreateSkillEvaluatorInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s MetricSpecForCreateSkillEvaluatorInput) MarshalJSON() ([]byte, error) {
+	type plain MetricSpecForCreateSkillEvaluatorInput
+	return marshalInputLists(plain(s))
 }
