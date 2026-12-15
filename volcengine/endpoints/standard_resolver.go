@@ -209,6 +209,7 @@ var ServiceInfos = map[string]ServiceInfo{
 	"mse":                         {Service: "mse", IsGlobal: false},
 	"agentkit":                    {Service: "agentkit", IsGlobal: false},
 	"sandbox":                     {Service: "sandbox", IsGlobal: false},
+	"audio_drama":                 {Service: "audio_drama", IsGlobal: false},
 }
 
 type RegionInfo struct{}
