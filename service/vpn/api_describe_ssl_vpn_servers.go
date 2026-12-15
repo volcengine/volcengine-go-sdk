@@ -142,9 +142,9 @@ func (c *VPN) DescribeSslVpnServersWithContext(ctx volcengine.Context, input *De
 type DescribeSslVpnServersInput struct {
 	_ struct{} `type:"structure"`
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	ProjectName *string `type:"string"`
 
@@ -168,13 +168,13 @@ func (s DescribeSslVpnServersInput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeSslVpnServersInput) SetPageNumber(v int64) *DescribeSslVpnServersInput {
+func (s *DescribeSslVpnServersInput) SetPageNumber(v int32) *DescribeSslVpnServersInput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeSslVpnServersInput) SetPageSize(v int64) *DescribeSslVpnServersInput {
+func (s *DescribeSslVpnServersInput) SetPageSize(v int32) *DescribeSslVpnServersInput {
 	s.PageSize = &v
 	return s
 }
@@ -214,15 +214,15 @@ type DescribeSslVpnServersOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	RequestId *string `type:"string"`
 
 	SslVpnServers []*SslVpnServerForDescribeSslVpnServersOutput `type:"list"`
 
-	TotalCount *int64 `type:"integer"`
+	TotalCount *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -236,13 +236,13 @@ func (s DescribeSslVpnServersOutput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeSslVpnServersOutput) SetPageNumber(v int64) *DescribeSslVpnServersOutput {
+func (s *DescribeSslVpnServersOutput) SetPageNumber(v int32) *DescribeSslVpnServersOutput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeSslVpnServersOutput) SetPageSize(v int64) *DescribeSslVpnServersOutput {
+func (s *DescribeSslVpnServersOutput) SetPageSize(v int32) *DescribeSslVpnServersOutput {
 	s.PageSize = &v
 	return s
 }
@@ -260,7 +260,7 @@ func (s *DescribeSslVpnServersOutput) SetSslVpnServers(v []*SslVpnServerForDescr
 }
 
 // SetTotalCount sets the TotalCount field's value.
-func (s *DescribeSslVpnServersOutput) SetTotalCount(v int64) *DescribeSslVpnServersOutput {
+func (s *DescribeSslVpnServersOutput) SetTotalCount(v int32) *DescribeSslVpnServersOutput {
 	s.TotalCount = &v
 	return s
 }
@@ -282,11 +282,17 @@ type SslVpnServerForDescribeSslVpnServersOutput struct {
 
 	Description *string `type:"string"`
 
+	DnsDomain *string `type:"string"`
+
+	DnsServerIpAddresses []*string `type:"list"`
+
 	IsBlocked *bool `type:"boolean"`
 
 	LocalSubnets []*string `type:"list"`
 
-	Port *int64 `type:"integer"`
+	LogEnabled *bool `type:"boolean"`
+
+	Port *int32 `type:"int32"`
 
 	ProjectName *string `type:"string"`
 
@@ -295,6 +301,8 @@ type SslVpnServerForDescribeSslVpnServersOutput struct {
 	SslVpnServerId *string `type:"string"`
 
 	SslVpnServerName *string `type:"string"`
+
+	SsoAuthEnabled *bool `type:"boolean"`
 
 	Status *string `type:"string"`
 
@@ -357,6 +365,18 @@ func (s *SslVpnServerForDescribeSslVpnServersOutput) SetDescription(v string) *S
 	return s
 }
 
+// SetDnsDomain sets the DnsDomain field's value.
+func (s *SslVpnServerForDescribeSslVpnServersOutput) SetDnsDomain(v string) *SslVpnServerForDescribeSslVpnServersOutput {
+	s.DnsDomain = &v
+	return s
+}
+
+// SetDnsServerIpAddresses sets the DnsServerIpAddresses field's value.
+func (s *SslVpnServerForDescribeSslVpnServersOutput) SetDnsServerIpAddresses(v []*string) *SslVpnServerForDescribeSslVpnServersOutput {
+	s.DnsServerIpAddresses = v
+	return s
+}
+
 // SetIsBlocked sets the IsBlocked field's value.
 func (s *SslVpnServerForDescribeSslVpnServersOutput) SetIsBlocked(v bool) *SslVpnServerForDescribeSslVpnServersOutput {
 	s.IsBlocked = &v
@@ -369,8 +389,14 @@ func (s *SslVpnServerForDescribeSslVpnServersOutput) SetLocalSubnets(v []*string
 	return s
 }
 
+// SetLogEnabled sets the LogEnabled field's value.
+func (s *SslVpnServerForDescribeSslVpnServersOutput) SetLogEnabled(v bool) *SslVpnServerForDescribeSslVpnServersOutput {
+	s.LogEnabled = &v
+	return s
+}
+
 // SetPort sets the Port field's value.
-func (s *SslVpnServerForDescribeSslVpnServersOutput) SetPort(v int64) *SslVpnServerForDescribeSslVpnServersOutput {
+func (s *SslVpnServerForDescribeSslVpnServersOutput) SetPort(v int32) *SslVpnServerForDescribeSslVpnServersOutput {
 	s.Port = &v
 	return s
 }
@@ -396,6 +422,12 @@ func (s *SslVpnServerForDescribeSslVpnServersOutput) SetSslVpnServerId(v string)
 // SetSslVpnServerName sets the SslVpnServerName field's value.
 func (s *SslVpnServerForDescribeSslVpnServersOutput) SetSslVpnServerName(v string) *SslVpnServerForDescribeSslVpnServersOutput {
 	s.SslVpnServerName = &v
+	return s
+}
+
+// SetSsoAuthEnabled sets the SsoAuthEnabled field's value.
+func (s *SslVpnServerForDescribeSslVpnServersOutput) SetSsoAuthEnabled(v bool) *SslVpnServerForDescribeSslVpnServersOutput {
+	s.SsoAuthEnabled = &v
 	return s
 }
 

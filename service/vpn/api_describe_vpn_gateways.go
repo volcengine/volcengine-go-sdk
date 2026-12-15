@@ -152,9 +152,9 @@ type DescribeVpnGatewaysInput struct {
 
 	IpsecEnabled *bool `type:"boolean"`
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	ProjectName *string `type:"string"`
 
@@ -214,13 +214,13 @@ func (s *DescribeVpnGatewaysInput) SetIpsecEnabled(v bool) *DescribeVpnGatewaysI
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeVpnGatewaysInput) SetPageNumber(v int64) *DescribeVpnGatewaysInput {
+func (s *DescribeVpnGatewaysInput) SetPageNumber(v int32) *DescribeVpnGatewaysInput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeVpnGatewaysInput) SetPageSize(v int64) *DescribeVpnGatewaysInput {
+func (s *DescribeVpnGatewaysInput) SetPageSize(v int32) *DescribeVpnGatewaysInput {
 	s.PageSize = &v
 	return s
 }
@@ -278,13 +278,13 @@ type DescribeVpnGatewaysOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	RequestId *string `type:"string"`
 
-	TotalCount *int64 `type:"integer"`
+	TotalCount *int32 `type:"int32"`
 
 	VpnGateways []*VpnGatewayForDescribeVpnGatewaysOutput `type:"list"`
 }
@@ -300,13 +300,13 @@ func (s DescribeVpnGatewaysOutput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeVpnGatewaysOutput) SetPageNumber(v int64) *DescribeVpnGatewaysOutput {
+func (s *DescribeVpnGatewaysOutput) SetPageNumber(v int32) *DescribeVpnGatewaysOutput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeVpnGatewaysOutput) SetPageSize(v int64) *DescribeVpnGatewaysOutput {
+func (s *DescribeVpnGatewaysOutput) SetPageSize(v int32) *DescribeVpnGatewaysOutput {
 	s.PageSize = &v
 	return s
 }
@@ -318,7 +318,7 @@ func (s *DescribeVpnGatewaysOutput) SetRequestId(v string) *DescribeVpnGatewaysO
 }
 
 // SetTotalCount sets the TotalCount field's value.
-func (s *DescribeVpnGatewaysOutput) SetTotalCount(v int64) *DescribeVpnGatewaysOutput {
+func (s *DescribeVpnGatewaysOutput) SetTotalCount(v int32) *DescribeVpnGatewaysOutput {
 	s.TotalCount = &v
 	return s
 }
@@ -394,15 +394,17 @@ type VpnGatewayForDescribeVpnGatewaysOutput struct {
 
 	AccountId *string `type:"string"`
 
-	Asn *int64 `type:"integer"`
+	Asn *int64 `type:"int64"`
 
-	Bandwidth *int64 `type:"integer"`
+	Bandwidth *int32 `type:"int32"`
 
-	BillingType *int64 `type:"integer"`
+	BillingType *int32 `type:"int32"`
 
 	BusinessStatus *string `type:"string"`
 
-	ConnectionCount *int64 `type:"integer"`
+	CdtEnabled *bool `type:"boolean"`
+
+	ConnectionCount *int32 `type:"int32"`
 
 	CreationTime *string `type:"string"`
 
@@ -430,7 +432,7 @@ type VpnGatewayForDescribeVpnGatewaysOutput struct {
 
 	ProjectName *string `type:"string"`
 
-	RouteCount *int64 `type:"integer"`
+	RouteCount *int32 `type:"int32"`
 
 	SecondaryIpAddress *string `type:"string"`
 
@@ -438,7 +440,7 @@ type VpnGatewayForDescribeVpnGatewaysOutput struct {
 
 	SslEnabled *bool `type:"boolean"`
 
-	SslMaxConnections *int64 `type:"integer"`
+	SslMaxConnections *int32 `type:"int32"`
 
 	Status *string `type:"string"`
 
@@ -478,13 +480,13 @@ func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetAsn(v int64) *VpnGatewayForD
 }
 
 // SetBandwidth sets the Bandwidth field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetBandwidth(v int64) *VpnGatewayForDescribeVpnGatewaysOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetBandwidth(v int32) *VpnGatewayForDescribeVpnGatewaysOutput {
 	s.Bandwidth = &v
 	return s
 }
 
 // SetBillingType sets the BillingType field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetBillingType(v int64) *VpnGatewayForDescribeVpnGatewaysOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetBillingType(v int32) *VpnGatewayForDescribeVpnGatewaysOutput {
 	s.BillingType = &v
 	return s
 }
@@ -495,8 +497,14 @@ func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetBusinessStatus(v string) *Vp
 	return s
 }
 
+// SetCdtEnabled sets the CdtEnabled field's value.
+func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetCdtEnabled(v bool) *VpnGatewayForDescribeVpnGatewaysOutput {
+	s.CdtEnabled = &v
+	return s
+}
+
 // SetConnectionCount sets the ConnectionCount field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetConnectionCount(v int64) *VpnGatewayForDescribeVpnGatewaysOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetConnectionCount(v int32) *VpnGatewayForDescribeVpnGatewaysOutput {
 	s.ConnectionCount = &v
 	return s
 }
@@ -580,7 +588,7 @@ func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetProjectName(v string) *VpnGa
 }
 
 // SetRouteCount sets the RouteCount field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetRouteCount(v int64) *VpnGatewayForDescribeVpnGatewaysOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetRouteCount(v int32) *VpnGatewayForDescribeVpnGatewaysOutput {
 	s.RouteCount = &v
 	return s
 }
@@ -604,7 +612,7 @@ func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetSslEnabled(v bool) *VpnGatew
 }
 
 // SetSslMaxConnections sets the SslMaxConnections field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetSslMaxConnections(v int64) *VpnGatewayForDescribeVpnGatewaysOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysOutput) SetSslMaxConnections(v int32) *VpnGatewayForDescribeVpnGatewaysOutput {
 	s.SslMaxConnections = &v
 	return s
 }

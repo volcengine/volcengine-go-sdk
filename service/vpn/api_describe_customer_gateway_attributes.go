@@ -182,9 +182,9 @@ type DescribeCustomerGatewayAttributesOutput struct {
 
 	AccountId *string `type:"string"`
 
-	Asn *int64 `type:"integer"`
+	Asn *int32 `type:"int32"`
 
-	ConnectionCount *int64 `type:"integer"`
+	ConnectionCount *int32 `type:"int32"`
 
 	CreationTime *string `type:"string"`
 
@@ -226,13 +226,13 @@ func (s *DescribeCustomerGatewayAttributesOutput) SetAccountId(v string) *Descri
 }
 
 // SetAsn sets the Asn field's value.
-func (s *DescribeCustomerGatewayAttributesOutput) SetAsn(v int64) *DescribeCustomerGatewayAttributesOutput {
+func (s *DescribeCustomerGatewayAttributesOutput) SetAsn(v int32) *DescribeCustomerGatewayAttributesOutput {
 	s.Asn = &v
 	return s
 }
 
 // SetConnectionCount sets the ConnectionCount field's value.
-func (s *DescribeCustomerGatewayAttributesOutput) SetConnectionCount(v int64) *DescribeCustomerGatewayAttributesOutput {
+func (s *DescribeCustomerGatewayAttributesOutput) SetConnectionCount(v int32) *DescribeCustomerGatewayAttributesOutput {
 	s.ConnectionCount = &v
 	return s
 }

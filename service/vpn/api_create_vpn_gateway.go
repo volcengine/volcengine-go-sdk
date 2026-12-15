@@ -144,12 +144,12 @@ func (c *VPN) CreateVpnGatewayWithContext(ctx volcengine.Context, input *CreateV
 type CreateVpnGatewayInput struct {
 	_ struct{} `type:"structure"`
 
-	Asn *int64 `type:"integer"`
+	Asn *int64 `type:"int64"`
 
 	// Bandwidth is a required field
-	Bandwidth *int64 `type:"integer" required:"true"`
+	Bandwidth *int32 `type:"int32" required:"true"`
 
-	BillingType *int64 `type:"integer"`
+	BillingType *int32 `type:"int32"`
 
 	ClientToken *string `type:"string"`
 
@@ -163,7 +163,7 @@ type CreateVpnGatewayInput struct {
 
 	IpsecEnabled *bool `type:"boolean"`
 
-	Period *int64 `type:"integer"`
+	Period *int32 `type:"int32"`
 
 	PeriodUnit *string `type:"string" enum:"PeriodUnitForCreateVpnGatewayInput"`
 
@@ -173,7 +173,7 @@ type CreateVpnGatewayInput struct {
 
 	SslEnabled *bool `type:"boolean"`
 
-	SslMaxConnections *int64 `type:"integer"`
+	SslMaxConnections *int32 `type:"int32"`
 
 	// SubnetId is a required field
 	SubnetId *string `type:"string" required:"true"`
@@ -232,13 +232,13 @@ func (s *CreateVpnGatewayInput) SetAsn(v int64) *CreateVpnGatewayInput {
 }
 
 // SetBandwidth sets the Bandwidth field's value.
-func (s *CreateVpnGatewayInput) SetBandwidth(v int64) *CreateVpnGatewayInput {
+func (s *CreateVpnGatewayInput) SetBandwidth(v int32) *CreateVpnGatewayInput {
 	s.Bandwidth = &v
 	return s
 }
 
 // SetBillingType sets the BillingType field's value.
-func (s *CreateVpnGatewayInput) SetBillingType(v int64) *CreateVpnGatewayInput {
+func (s *CreateVpnGatewayInput) SetBillingType(v int32) *CreateVpnGatewayInput {
 	s.BillingType = &v
 	return s
 }
@@ -280,7 +280,7 @@ func (s *CreateVpnGatewayInput) SetIpsecEnabled(v bool) *CreateVpnGatewayInput {
 }
 
 // SetPeriod sets the Period field's value.
-func (s *CreateVpnGatewayInput) SetPeriod(v int64) *CreateVpnGatewayInput {
+func (s *CreateVpnGatewayInput) SetPeriod(v int32) *CreateVpnGatewayInput {
 	s.Period = &v
 	return s
 }
@@ -310,7 +310,7 @@ func (s *CreateVpnGatewayInput) SetSslEnabled(v bool) *CreateVpnGatewayInput {
 }
 
 // SetSslMaxConnections sets the SslMaxConnections field's value.
-func (s *CreateVpnGatewayInput) SetSslMaxConnections(v int64) *CreateVpnGatewayInput {
+func (s *CreateVpnGatewayInput) SetSslMaxConnections(v int32) *CreateVpnGatewayInput {
 	s.SslMaxConnections = &v
 	return s
 }

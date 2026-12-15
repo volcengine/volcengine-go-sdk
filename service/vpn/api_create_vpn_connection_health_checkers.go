@@ -238,9 +238,9 @@ func (s *CreateVpnConnectionHealthCheckersOutput) SetRequestId(v string) *Create
 type HealthCheckConfigForCreateVpnConnectionHealthCheckersInput struct {
 	_ struct{} `type:"structure"`
 
-	CheckInterval *int64 `type:"integer"`
+	CheckInterval *int32 `type:"int32"`
 
-	DownTime *int64 `type:"integer"`
+	DownTime *int32 `type:"int32"`
 
 	// LocalIp is a required field
 	LocalIp *string `type:"string" required:"true"`
@@ -248,9 +248,9 @@ type HealthCheckConfigForCreateVpnConnectionHealthCheckersInput struct {
 	// RemoteIp is a required field
 	RemoteIp *string `type:"string" required:"true"`
 
-	Timeout *int64 `type:"integer"`
+	Timeout *int32 `type:"int32"`
 
-	UpTime *int64 `type:"integer"`
+	UpTime *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -280,13 +280,13 @@ func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) Validate() 
 }
 
 // SetCheckInterval sets the CheckInterval field's value.
-func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetCheckInterval(v int64) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
+func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetCheckInterval(v int32) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
 	s.CheckInterval = &v
 	return s
 }
 
 // SetDownTime sets the DownTime field's value.
-func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetDownTime(v int64) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
+func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetDownTime(v int32) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
 	s.DownTime = &v
 	return s
 }
@@ -304,13 +304,13 @@ func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetRemoteIp
 }
 
 // SetTimeout sets the Timeout field's value.
-func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetTimeout(v int64) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
+func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetTimeout(v int32) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
 	s.Timeout = &v
 	return s
 }
 
 // SetUpTime sets the UpTime field's value.
-func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetUpTime(v int64) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
+func (s *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput) SetUpTime(v int32) *HealthCheckConfigForCreateVpnConnectionHealthCheckersInput {
 	s.UpTime = &v
 	return s
 }

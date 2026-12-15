@@ -144,15 +144,15 @@ type BgpInfoForDescribeVpnConnectionAttributesOutput struct {
 
 	EnableBgp *bool `type:"boolean"`
 
-	LocalAsn *int64 `type:"integer"`
+	LocalAsn *int64 `type:"int64"`
 
 	LocalBgpIp *string `type:"string"`
 
-	PeerAsn *int64 `type:"integer"`
+	PeerAsn *int64 `type:"int64"`
 
 	PeerBgpIp *string `type:"string"`
 
-	SessionStatus *string `type:"string" enum:"SessionStatusForDescribeVpnConnectionAttributesOutput"`
+	SessionStatus *string `type:"string"`
 
 	TunnelCidr *string `type:"string"`
 }
@@ -260,6 +260,8 @@ type DescribeVpnConnectionAttributesOutput struct {
 
 	BusinessStatus *string `type:"string"`
 
+	CdtEnabled *bool `type:"boolean"`
+
 	ConnectStatus *string `type:"string"`
 
 	CreationTime *string `type:"string"`
@@ -271,6 +273,8 @@ type DescribeVpnConnectionAttributesOutput struct {
 	Description *string `type:"string"`
 
 	DpdAction *string `type:"string"`
+
+	DpdMode *string `type:"string"`
 
 	DualTunnelEnabled *bool `type:"boolean"`
 
@@ -363,6 +367,12 @@ func (s *DescribeVpnConnectionAttributesOutput) SetBusinessStatus(v string) *Des
 	return s
 }
 
+// SetCdtEnabled sets the CdtEnabled field's value.
+func (s *DescribeVpnConnectionAttributesOutput) SetCdtEnabled(v bool) *DescribeVpnConnectionAttributesOutput {
+	s.CdtEnabled = &v
+	return s
+}
+
 // SetConnectStatus sets the ConnectStatus field's value.
 func (s *DescribeVpnConnectionAttributesOutput) SetConnectStatus(v string) *DescribeVpnConnectionAttributesOutput {
 	s.ConnectStatus = &v
@@ -396,6 +406,12 @@ func (s *DescribeVpnConnectionAttributesOutput) SetDescription(v string) *Descri
 // SetDpdAction sets the DpdAction field's value.
 func (s *DescribeVpnConnectionAttributesOutput) SetDpdAction(v string) *DescribeVpnConnectionAttributesOutput {
 	s.DpdAction = &v
+	return s
+}
+
+// SetDpdMode sets the DpdMode field's value.
+func (s *DescribeVpnConnectionAttributesOutput) SetDpdMode(v string) *DescribeVpnConnectionAttributesOutput {
+	s.DpdMode = &v
 	return s
 }
 
@@ -552,21 +568,21 @@ func (s *DescribeVpnConnectionAttributesOutput) SetZoneId(v string) *DescribeVpn
 type HealthCheckerForDescribeVpnConnectionAttributesOutput struct {
 	_ struct{} `type:"structure"`
 
-	CheckInterval *int64 `type:"integer"`
+	CheckInterval *int32 `type:"int32"`
 
 	CheckResult *string `type:"string"`
 
 	CheckerId *string `type:"string"`
 
-	DownTime *int64 `type:"integer"`
+	DownTime *int32 `type:"int32"`
 
 	LocalIp *string `type:"string"`
 
 	RemoteIp *string `type:"string"`
 
-	Timeout *int64 `type:"integer"`
+	Timeout *int32 `type:"int32"`
 
-	UpTime *int64 `type:"integer"`
+	UpTime *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -580,7 +596,7 @@ func (s HealthCheckerForDescribeVpnConnectionAttributesOutput) GoString() string
 }
 
 // SetCheckInterval sets the CheckInterval field's value.
-func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetCheckInterval(v int64) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
+func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetCheckInterval(v int32) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
 	s.CheckInterval = &v
 	return s
 }
@@ -598,7 +614,7 @@ func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetCheckerId(v s
 }
 
 // SetDownTime sets the DownTime field's value.
-func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetDownTime(v int64) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
+func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetDownTime(v int32) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
 	s.DownTime = &v
 	return s
 }
@@ -616,13 +632,13 @@ func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetRemoteIp(v st
 }
 
 // SetTimeout sets the Timeout field's value.
-func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetTimeout(v int64) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
+func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetTimeout(v int32) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
 	s.Timeout = &v
 	return s
 }
 
 // SetUpTime sets the UpTime field's value.
-func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetUpTime(v int64) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
+func (s *HealthCheckerForDescribeVpnConnectionAttributesOutput) SetUpTime(v int32) *HealthCheckerForDescribeVpnConnectionAttributesOutput {
 	s.UpTime = &v
 	return s
 }
@@ -636,7 +652,7 @@ type IkeConfigForDescribeVpnConnectionAttributesOutput struct {
 
 	EncAlg *string `type:"string"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 
 	LocalId *string `type:"string"`
 
@@ -678,7 +694,7 @@ func (s *IkeConfigForDescribeVpnConnectionAttributesOutput) SetEncAlg(v string) 
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IkeConfigForDescribeVpnConnectionAttributesOutput) SetLifetime(v int64) *IkeConfigForDescribeVpnConnectionAttributesOutput {
+func (s *IkeConfigForDescribeVpnConnectionAttributesOutput) SetLifetime(v int32) *IkeConfigForDescribeVpnConnectionAttributesOutput {
 	s.Lifetime = &v
 	return s
 }
@@ -722,7 +738,7 @@ type IpsecConfigForDescribeVpnConnectionAttributesOutput struct {
 
 	EncAlg *string `type:"string"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -754,7 +770,7 @@ func (s *IpsecConfigForDescribeVpnConnectionAttributesOutput) SetEncAlg(v string
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IpsecConfigForDescribeVpnConnectionAttributesOutput) SetLifetime(v int64) *IpsecConfigForDescribeVpnConnectionAttributesOutput {
+func (s *IpsecConfigForDescribeVpnConnectionAttributesOutput) SetLifetime(v int32) *IpsecConfigForDescribeVpnConnectionAttributesOutput {
 	s.Lifetime = &v
 	return s
 }
@@ -792,17 +808,15 @@ func (s *TagForDescribeVpnConnectionAttributesOutput) SetValue(v string) *TagFor
 type TunnelBgpInfoForDescribeVpnConnectionAttributesOutput struct {
 	_ struct{} `type:"structure"`
 
-	EnableBgp *bool `type:"boolean"`
-
-	LocalAsn *int64 `type:"integer"`
+	LocalAsn *int64 `type:"int64"`
 
 	LocalBgpIp *string `type:"string"`
 
-	PeerAsn *int64 `type:"integer"`
+	PeerAsn *int64 `type:"int64"`
 
 	PeerBgpIp *string `type:"string"`
 
-	SessionStatus *string `type:"string" enum:"SessionStatusForDescribeVpnConnectionAttributesOutput"`
+	SessionStatus *string `type:"string"`
 
 	TunnelCidr *string `type:"string"`
 }
@@ -815,12 +829,6 @@ func (s TunnelBgpInfoForDescribeVpnConnectionAttributesOutput) String() string {
 // GoString returns the string representation
 func (s TunnelBgpInfoForDescribeVpnConnectionAttributesOutput) GoString() string {
 	return s.String()
-}
-
-// SetEnableBgp sets the EnableBgp field's value.
-func (s *TunnelBgpInfoForDescribeVpnConnectionAttributesOutput) SetEnableBgp(v bool) *TunnelBgpInfoForDescribeVpnConnectionAttributesOutput {
-	s.EnableBgp = &v
-	return s
 }
 
 // SetLocalAsn sets the LocalAsn field's value.
@@ -868,6 +876,8 @@ type TunnelOptionForDescribeVpnConnectionAttributesOutput struct {
 
 	DpdAction *string `type:"string"`
 
+	DpdMode *string `type:"string"`
+
 	IkeConfig *IkeConfigForDescribeVpnConnectionAttributesOutput `type:"structure"`
 
 	IpsecConfig *IpsecConfigForDescribeVpnConnectionAttributesOutput `type:"structure"`
@@ -909,6 +919,12 @@ func (s *TunnelOptionForDescribeVpnConnectionAttributesOutput) SetDpdAction(v st
 	return s
 }
 
+// SetDpdMode sets the DpdMode field's value.
+func (s *TunnelOptionForDescribeVpnConnectionAttributesOutput) SetDpdMode(v string) *TunnelOptionForDescribeVpnConnectionAttributesOutput {
+	s.DpdMode = &v
+	return s
+}
+
 // SetIkeConfig sets the IkeConfig field's value.
 func (s *TunnelOptionForDescribeVpnConnectionAttributesOutput) SetIkeConfig(v *IkeConfigForDescribeVpnConnectionAttributesOutput) *TunnelOptionForDescribeVpnConnectionAttributesOutput {
 	s.IkeConfig = v
@@ -944,11 +960,3 @@ func (s *TunnelOptionForDescribeVpnConnectionAttributesOutput) SetTunnelId(v str
 	s.TunnelId = &v
 	return s
 }
-
-const (
-	// SessionStatusForDescribeVpnConnectionAttributesOutputUp is a SessionStatusForDescribeVpnConnectionAttributesOutput enum value
-	SessionStatusForDescribeVpnConnectionAttributesOutputUp = "Up"
-
-	// SessionStatusForDescribeVpnConnectionAttributesOutputDown is a SessionStatusForDescribeVpnConnectionAttributesOutput enum value
-	SessionStatusForDescribeVpnConnectionAttributesOutputDown = " Down"
-)

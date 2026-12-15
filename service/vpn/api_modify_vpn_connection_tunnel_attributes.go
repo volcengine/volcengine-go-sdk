@@ -142,8 +142,6 @@ func (c *VPN) ModifyVpnConnectionTunnelAttributesWithContext(ctx volcengine.Cont
 type BGPConfigForModifyVpnConnectionTunnelAttributesInput struct {
 	_ struct{} `type:"structure"`
 
-	LocalBgpIP *string `type:"string"`
-
 	LocalBgpIp *string `type:"string"`
 
 	TunnelCidr *string `type:"string"`
@@ -157,12 +155,6 @@ func (s BGPConfigForModifyVpnConnectionTunnelAttributesInput) String() string {
 // GoString returns the string representation
 func (s BGPConfigForModifyVpnConnectionTunnelAttributesInput) GoString() string {
 	return s.String()
-}
-
-// SetLocalBgpIP sets the LocalBgpIP field's value.
-func (s *BGPConfigForModifyVpnConnectionTunnelAttributesInput) SetLocalBgpIP(v string) *BGPConfigForModifyVpnConnectionTunnelAttributesInput {
-	s.LocalBgpIP = &v
-	return s
 }
 
 // SetLocalBgpIp sets the LocalBgpIp field's value.
@@ -186,7 +178,7 @@ type IkeConfigForModifyVpnConnectionTunnelAttributesInput struct {
 
 	EncAlg *string `type:"string" enum:"EncAlgForModifyVpnConnectionTunnelAttributesInput"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 
 	LocalId *string `type:"string"`
 
@@ -228,7 +220,7 @@ func (s *IkeConfigForModifyVpnConnectionTunnelAttributesInput) SetEncAlg(v strin
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IkeConfigForModifyVpnConnectionTunnelAttributesInput) SetLifetime(v int64) *IkeConfigForModifyVpnConnectionTunnelAttributesInput {
+func (s *IkeConfigForModifyVpnConnectionTunnelAttributesInput) SetLifetime(v int32) *IkeConfigForModifyVpnConnectionTunnelAttributesInput {
 	s.Lifetime = &v
 	return s
 }
@@ -272,7 +264,7 @@ type IpsecConfigForModifyVpnConnectionTunnelAttributesInput struct {
 
 	EncAlg *string `type:"string" enum:"EncAlgForModifyVpnConnectionTunnelAttributesInput"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -304,7 +296,7 @@ func (s *IpsecConfigForModifyVpnConnectionTunnelAttributesInput) SetEncAlg(v str
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IpsecConfigForModifyVpnConnectionTunnelAttributesInput) SetLifetime(v int64) *IpsecConfigForModifyVpnConnectionTunnelAttributesInput {
+func (s *IpsecConfigForModifyVpnConnectionTunnelAttributesInput) SetLifetime(v int32) *IpsecConfigForModifyVpnConnectionTunnelAttributesInput {
 	s.Lifetime = &v
 	return s
 }
@@ -317,6 +309,8 @@ type ModifyVpnConnectionTunnelAttributesInput struct {
 	CustomerGatewayId *string `type:"string"`
 
 	DpdAction *string `type:"string" enum:"DpdActionForModifyVpnConnectionTunnelAttributesInput"`
+
+	DpdMode *string `type:"string"`
 
 	IkeConfig *IkeConfigForModifyVpnConnectionTunnelAttributesInput `type:"structure"`
 
@@ -372,6 +366,12 @@ func (s *ModifyVpnConnectionTunnelAttributesInput) SetCustomerGatewayId(v string
 // SetDpdAction sets the DpdAction field's value.
 func (s *ModifyVpnConnectionTunnelAttributesInput) SetDpdAction(v string) *ModifyVpnConnectionTunnelAttributesInput {
 	s.DpdAction = &v
+	return s
+}
+
+// SetDpdMode sets the DpdMode field's value.
+func (s *ModifyVpnConnectionTunnelAttributesInput) SetDpdMode(v string) *ModifyVpnConnectionTunnelAttributesInput {
+	s.DpdMode = &v
 	return s
 }
 

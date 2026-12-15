@@ -142,9 +142,9 @@ func (c *VPN) ModifyVpnGatewayAttributesWithContext(ctx volcengine.Context, inpu
 type ModifyVpnGatewayAttributesInput struct {
 	_ struct{} `type:"structure"`
 
-	Asn *int64 `type:"integer"`
+	Asn *int64 `type:"int64"`
 
-	Bandwidth *int64 `type:"integer"`
+	Bandwidth *int32 `type:"int32"`
 
 	Description *string `type:"string"`
 
@@ -152,7 +152,7 @@ type ModifyVpnGatewayAttributesInput struct {
 
 	SslEnabled *bool `type:"boolean"`
 
-	SslMaxConnections *int64 `type:"integer"`
+	SslMaxConnections *int32 `type:"int32"`
 
 	// VpnGatewayId is a required field
 	VpnGatewayId *string `type:"string" required:"true"`
@@ -190,7 +190,7 @@ func (s *ModifyVpnGatewayAttributesInput) SetAsn(v int64) *ModifyVpnGatewayAttri
 }
 
 // SetBandwidth sets the Bandwidth field's value.
-func (s *ModifyVpnGatewayAttributesInput) SetBandwidth(v int64) *ModifyVpnGatewayAttributesInput {
+func (s *ModifyVpnGatewayAttributesInput) SetBandwidth(v int32) *ModifyVpnGatewayAttributesInput {
 	s.Bandwidth = &v
 	return s
 }
@@ -214,7 +214,7 @@ func (s *ModifyVpnGatewayAttributesInput) SetSslEnabled(v bool) *ModifyVpnGatewa
 }
 
 // SetSslMaxConnections sets the SslMaxConnections field's value.
-func (s *ModifyVpnGatewayAttributesInput) SetSslMaxConnections(v int64) *ModifyVpnGatewayAttributesInput {
+func (s *ModifyVpnGatewayAttributesInput) SetSslMaxConnections(v int32) *ModifyVpnGatewayAttributesInput {
 	s.SslMaxConnections = &v
 	return s
 }

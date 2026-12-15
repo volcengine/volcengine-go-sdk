@@ -142,9 +142,9 @@ func (c *VPN) DescribeVpnGatewaysBillingWithContext(ctx volcengine.Context, inpu
 type DescribeVpnGatewaysBillingInput struct {
 	_ struct{} `type:"structure"`
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	ProjectName *string `type:"string"`
 
@@ -162,13 +162,13 @@ func (s DescribeVpnGatewaysBillingInput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeVpnGatewaysBillingInput) SetPageNumber(v int64) *DescribeVpnGatewaysBillingInput {
+func (s *DescribeVpnGatewaysBillingInput) SetPageNumber(v int32) *DescribeVpnGatewaysBillingInput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeVpnGatewaysBillingInput) SetPageSize(v int64) *DescribeVpnGatewaysBillingInput {
+func (s *DescribeVpnGatewaysBillingInput) SetPageSize(v int32) *DescribeVpnGatewaysBillingInput {
 	s.PageSize = &v
 	return s
 }
@@ -190,13 +190,13 @@ type DescribeVpnGatewaysBillingOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	RequestId *string `type:"string"`
 
-	TotalCount *int64 `type:"integer"`
+	TotalCount *int32 `type:"int32"`
 
 	VpnGateways []*VpnGatewayForDescribeVpnGatewaysBillingOutput `type:"list"`
 }
@@ -212,13 +212,13 @@ func (s DescribeVpnGatewaysBillingOutput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeVpnGatewaysBillingOutput) SetPageNumber(v int64) *DescribeVpnGatewaysBillingOutput {
+func (s *DescribeVpnGatewaysBillingOutput) SetPageNumber(v int32) *DescribeVpnGatewaysBillingOutput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeVpnGatewaysBillingOutput) SetPageSize(v int64) *DescribeVpnGatewaysBillingOutput {
+func (s *DescribeVpnGatewaysBillingOutput) SetPageSize(v int32) *DescribeVpnGatewaysBillingOutput {
 	s.PageSize = &v
 	return s
 }
@@ -230,7 +230,7 @@ func (s *DescribeVpnGatewaysBillingOutput) SetRequestId(v string) *DescribeVpnGa
 }
 
 // SetTotalCount sets the TotalCount field's value.
-func (s *DescribeVpnGatewaysBillingOutput) SetTotalCount(v int64) *DescribeVpnGatewaysBillingOutput {
+func (s *DescribeVpnGatewaysBillingOutput) SetTotalCount(v int32) *DescribeVpnGatewaysBillingOutput {
 	s.TotalCount = &v
 	return s
 }
@@ -244,9 +244,9 @@ func (s *DescribeVpnGatewaysBillingOutput) SetVpnGateways(v []*VpnGatewayForDesc
 type VpnGatewayForDescribeVpnGatewaysBillingOutput struct {
 	_ struct{} `type:"structure"`
 
-	BillingStatus *int64 `type:"integer"`
+	BillingStatus *int32 `type:"int32"`
 
-	BillingType *int64 `type:"integer"`
+	BillingType *int32 `type:"int32"`
 
 	ExpiredTime *string `type:"string"`
 
@@ -256,9 +256,9 @@ type VpnGatewayForDescribeVpnGatewaysBillingOutput struct {
 
 	ReclaimTime *string `type:"string"`
 
-	RemainRenewTimes *int64 `type:"integer"`
+	RemainRenewTimes *int32 `type:"int32"`
 
-	RenewType *int64 `type:"integer"`
+	RenewType *int32 `type:"int32"`
 
 	VpnGatewayId *string `type:"string"`
 }
@@ -274,13 +274,13 @@ func (s VpnGatewayForDescribeVpnGatewaysBillingOutput) GoString() string {
 }
 
 // SetBillingStatus sets the BillingStatus field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetBillingStatus(v int64) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetBillingStatus(v int32) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
 	s.BillingStatus = &v
 	return s
 }
 
 // SetBillingType sets the BillingType field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetBillingType(v int64) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetBillingType(v int32) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
 	s.BillingType = &v
 	return s
 }
@@ -310,13 +310,13 @@ func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetReclaimTime(v string)
 }
 
 // SetRemainRenewTimes sets the RemainRenewTimes field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetRemainRenewTimes(v int64) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetRemainRenewTimes(v int32) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
 	s.RemainRenewTimes = &v
 	return s
 }
 
 // SetRenewType sets the RenewType field's value.
-func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetRenewType(v int64) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
+func (s *VpnGatewayForDescribeVpnGatewaysBillingOutput) SetRenewType(v int32) *VpnGatewayForDescribeVpnGatewaysBillingOutput {
 	s.RenewType = &v
 	return s
 }
