@@ -148,8 +148,7 @@ type ModifyNatProxyRuleAttributesInput struct {
 
 	EgressType *string `type:"string"`
 
-	// EipIds is a required field
-	EipIds *string `type:"string" required:"true"`
+	EipIds *string `type:"string"`
 
 	Priority *int64 `type:"integer"`
 
@@ -176,9 +175,6 @@ func (s ModifyNatProxyRuleAttributesInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *ModifyNatProxyRuleAttributesInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ModifyNatProxyRuleAttributesInput"}
-	if s.EipIds == nil {
-		invalidParams.Add(request.NewErrParamRequired("EipIds"))
-	}
 	if s.ProxyRuleId == nil {
 		invalidParams.Add(request.NewErrParamRequired("ProxyRuleId"))
 	}
