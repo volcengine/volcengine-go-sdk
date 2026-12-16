@@ -156,6 +156,8 @@ type DescribeImagesInput struct {
 
 	IsSupportCloudInit *bool `type:"boolean"`
 
+	LifecycleStatus []*string `type:"list"`
+
 	MaxResults *int32 `type:"int32"`
 
 	NextToken *string `type:"string"`
@@ -216,6 +218,12 @@ func (s *DescribeImagesInput) SetIsLTS(v bool) *DescribeImagesInput {
 // SetIsSupportCloudInit sets the IsSupportCloudInit field's value.
 func (s *DescribeImagesInput) SetIsSupportCloudInit(v bool) *DescribeImagesInput {
 	s.IsSupportCloudInit = &v
+	return s
+}
+
+// SetLifecycleStatus sets the LifecycleStatus field's value.
+func (s *DescribeImagesInput) SetLifecycleStatus(v []*string) *DescribeImagesInput {
+	s.LifecycleStatus = v
 	return s
 }
 

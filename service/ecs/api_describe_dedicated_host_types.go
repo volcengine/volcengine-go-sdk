@@ -150,7 +150,7 @@ type DedicatedHostTypeForDescribeDedicatedHostTypesOutput struct {
 
 	LocalVolumes []*LocalVolumeForDescribeDedicatedHostTypesOutput `type:"list"`
 
-	MaxCpuOvercommitRatio *float64 `type:"float"`
+	MaxCpuOvercommitRatio *float64 `type:"double"`
 
 	ProcessorModel *string `type:"string"`
 

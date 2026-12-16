@@ -144,6 +144,8 @@ type DescribeUserDataInput struct {
 
 	// InstanceId is a required field
 	InstanceId *string `type:"string" required:"true"`
+
+	ScheduledInstanceId *string `type:"string"`
 }
 
 // String returns the string representation
@@ -175,12 +177,20 @@ func (s *DescribeUserDataInput) SetInstanceId(v string) *DescribeUserDataInput {
 	return s
 }
 
+// SetScheduledInstanceId sets the ScheduledInstanceId field's value.
+func (s *DescribeUserDataInput) SetScheduledInstanceId(v string) *DescribeUserDataInput {
+	s.ScheduledInstanceId = &v
+	return s
+}
+
 type DescribeUserDataOutput struct {
 	_ struct{} `type:"structure"`
 
 	Metadata *response.ResponseMetadata
 
 	InstanceId *string `type:"string"`
+
+	ScheduledInstanceId *string `type:"string"`
 
 	UserData *string `type:"string"`
 }
@@ -198,6 +208,12 @@ func (s DescribeUserDataOutput) GoString() string {
 // SetInstanceId sets the InstanceId field's value.
 func (s *DescribeUserDataOutput) SetInstanceId(v string) *DescribeUserDataOutput {
 	s.InstanceId = &v
+	return s
+}
+
+// SetScheduledInstanceId sets the ScheduledInstanceId field's value.
+func (s *DescribeUserDataOutput) SetScheduledInstanceId(v string) *DescribeUserDataOutput {
+	s.ScheduledInstanceId = &v
 	return s
 }
 
