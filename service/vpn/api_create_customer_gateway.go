@@ -142,7 +142,7 @@ func (c *VPN) CreateCustomerGatewayWithContext(ctx volcengine.Context, input *Cr
 type CreateCustomerGatewayInput struct {
 	_ struct{} `type:"structure"`
 
-	Asn *int64 `type:"integer"`
+	Asn *int64 `type:"int64"`
 
 	ClientToken *string `type:"string"`
 

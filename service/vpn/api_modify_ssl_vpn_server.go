@@ -154,16 +154,26 @@ type ModifySslVpnServerInput struct {
 
 	Description *string `type:"string"`
 
+	DnsDomain *string `type:"string"`
+
+	DnsServerIpAddresses []*string `type:"list"`
+
 	LocalSubnets []*string `type:"list"`
 
-	Port *int64 `type:"integer"`
+	LogEnabled *bool `type:"boolean"`
+
+	Port *int32 `type:"int32"`
 
 	Protocol *string `type:"string" enum:"ProtocolForModifySslVpnServerInput"`
+
+	SamlData *string `type:"string"`
 
 	// SslVpnServerId is a required field
 	SslVpnServerId *string `type:"string" required:"true"`
 
 	SslVpnServerName *string `type:"string"`
+
+	SsoAuthEnabled *bool `type:"boolean"`
 }
 
 // String returns the string representation
@@ -225,14 +235,32 @@ func (s *ModifySslVpnServerInput) SetDescription(v string) *ModifySslVpnServerIn
 	return s
 }
 
+// SetDnsDomain sets the DnsDomain field's value.
+func (s *ModifySslVpnServerInput) SetDnsDomain(v string) *ModifySslVpnServerInput {
+	s.DnsDomain = &v
+	return s
+}
+
+// SetDnsServerIpAddresses sets the DnsServerIpAddresses field's value.
+func (s *ModifySslVpnServerInput) SetDnsServerIpAddresses(v []*string) *ModifySslVpnServerInput {
+	s.DnsServerIpAddresses = v
+	return s
+}
+
 // SetLocalSubnets sets the LocalSubnets field's value.
 func (s *ModifySslVpnServerInput) SetLocalSubnets(v []*string) *ModifySslVpnServerInput {
 	s.LocalSubnets = v
 	return s
 }
 
+// SetLogEnabled sets the LogEnabled field's value.
+func (s *ModifySslVpnServerInput) SetLogEnabled(v bool) *ModifySslVpnServerInput {
+	s.LogEnabled = &v
+	return s
+}
+
 // SetPort sets the Port field's value.
-func (s *ModifySslVpnServerInput) SetPort(v int64) *ModifySslVpnServerInput {
+func (s *ModifySslVpnServerInput) SetPort(v int32) *ModifySslVpnServerInput {
 	s.Port = &v
 	return s
 }
@@ -240,6 +268,12 @@ func (s *ModifySslVpnServerInput) SetPort(v int64) *ModifySslVpnServerInput {
 // SetProtocol sets the Protocol field's value.
 func (s *ModifySslVpnServerInput) SetProtocol(v string) *ModifySslVpnServerInput {
 	s.Protocol = &v
+	return s
+}
+
+// SetSamlData sets the SamlData field's value.
+func (s *ModifySslVpnServerInput) SetSamlData(v string) *ModifySslVpnServerInput {
+	s.SamlData = &v
 	return s
 }
 
@@ -252,6 +286,12 @@ func (s *ModifySslVpnServerInput) SetSslVpnServerId(v string) *ModifySslVpnServe
 // SetSslVpnServerName sets the SslVpnServerName field's value.
 func (s *ModifySslVpnServerInput) SetSslVpnServerName(v string) *ModifySslVpnServerInput {
 	s.SslVpnServerName = &v
+	return s
+}
+
+// SetSsoAuthEnabled sets the SsoAuthEnabled field's value.
+func (s *ModifySslVpnServerInput) SetSsoAuthEnabled(v bool) *ModifySslVpnServerInput {
+	s.SsoAuthEnabled = &v
 	return s
 }
 

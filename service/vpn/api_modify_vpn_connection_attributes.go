@@ -139,45 +139,7 @@ func (c *VPN) ModifyVpnConnectionAttributesWithContext(ctx volcengine.Context, i
 	return out, req.Send()
 }
 
-type BGPConfigForModifyVpnConnectionAttributesInput struct {
-	_ struct{} `type:"structure"`
-
-	LocalBgpIP *string `type:"string"`
-
-	LocalBgpIp *string `type:"string"`
-
-	TunnelCidr *string `type:"string"`
-}
-
-// String returns the string representation
-func (s BGPConfigForModifyVpnConnectionAttributesInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s BGPConfigForModifyVpnConnectionAttributesInput) GoString() string {
-	return s.String()
-}
-
-// SetLocalBgpIP sets the LocalBgpIP field's value.
-func (s *BGPConfigForModifyVpnConnectionAttributesInput) SetLocalBgpIP(v string) *BGPConfigForModifyVpnConnectionAttributesInput {
-	s.LocalBgpIP = &v
-	return s
-}
-
-// SetLocalBgpIp sets the LocalBgpIp field's value.
-func (s *BGPConfigForModifyVpnConnectionAttributesInput) SetLocalBgpIp(v string) *BGPConfigForModifyVpnConnectionAttributesInput {
-	s.LocalBgpIp = &v
-	return s
-}
-
-// SetTunnelCidr sets the TunnelCidr field's value.
-func (s *BGPConfigForModifyVpnConnectionAttributesInput) SetTunnelCidr(v string) *BGPConfigForModifyVpnConnectionAttributesInput {
-	s.TunnelCidr = &v
-	return s
-}
-
-type ConvertBgpConfigForModifyVpnConnectionAttributesInput struct {
+type BgpConfigForModifyVpnConnectionAttributesInput struct {
 	_ struct{} `type:"structure"`
 
 	EnableBgp *bool `type:"boolean"`
@@ -188,29 +150,59 @@ type ConvertBgpConfigForModifyVpnConnectionAttributesInput struct {
 }
 
 // String returns the string representation
-func (s ConvertBgpConfigForModifyVpnConnectionAttributesInput) String() string {
+func (s BgpConfigForModifyVpnConnectionAttributesInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ConvertBgpConfigForModifyVpnConnectionAttributesInput) GoString() string {
+func (s BgpConfigForModifyVpnConnectionAttributesInput) GoString() string {
 	return s.String()
 }
 
 // SetEnableBgp sets the EnableBgp field's value.
-func (s *ConvertBgpConfigForModifyVpnConnectionAttributesInput) SetEnableBgp(v bool) *ConvertBgpConfigForModifyVpnConnectionAttributesInput {
+func (s *BgpConfigForModifyVpnConnectionAttributesInput) SetEnableBgp(v bool) *BgpConfigForModifyVpnConnectionAttributesInput {
 	s.EnableBgp = &v
 	return s
 }
 
 // SetLocalBgpIp sets the LocalBgpIp field's value.
-func (s *ConvertBgpConfigForModifyVpnConnectionAttributesInput) SetLocalBgpIp(v string) *ConvertBgpConfigForModifyVpnConnectionAttributesInput {
+func (s *BgpConfigForModifyVpnConnectionAttributesInput) SetLocalBgpIp(v string) *BgpConfigForModifyVpnConnectionAttributesInput {
 	s.LocalBgpIp = &v
 	return s
 }
 
 // SetTunnelCidr sets the TunnelCidr field's value.
-func (s *ConvertBgpConfigForModifyVpnConnectionAttributesInput) SetTunnelCidr(v string) *ConvertBgpConfigForModifyVpnConnectionAttributesInput {
+func (s *BgpConfigForModifyVpnConnectionAttributesInput) SetTunnelCidr(v string) *BgpConfigForModifyVpnConnectionAttributesInput {
+	s.TunnelCidr = &v
+	return s
+}
+
+type ConvertBGPConfigForModifyVpnConnectionAttributesInput struct {
+	_ struct{} `type:"structure"`
+
+	LocalBgpIp *string `type:"string"`
+
+	TunnelCidr *string `type:"string"`
+}
+
+// String returns the string representation
+func (s ConvertBGPConfigForModifyVpnConnectionAttributesInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertBGPConfigForModifyVpnConnectionAttributesInput) GoString() string {
+	return s.String()
+}
+
+// SetLocalBgpIp sets the LocalBgpIp field's value.
+func (s *ConvertBGPConfigForModifyVpnConnectionAttributesInput) SetLocalBgpIp(v string) *ConvertBGPConfigForModifyVpnConnectionAttributesInput {
+	s.LocalBgpIp = &v
+	return s
+}
+
+// SetTunnelCidr sets the TunnelCidr field's value.
+func (s *ConvertBGPConfigForModifyVpnConnectionAttributesInput) SetTunnelCidr(v string) *ConvertBGPConfigForModifyVpnConnectionAttributesInput {
 	s.TunnelCidr = &v
 	return s
 }
@@ -224,7 +216,7 @@ type IkeConfigForModifyVpnConnectionAttributesInput struct {
 
 	EncAlg *string `type:"string" enum:"EncAlgForModifyVpnConnectionAttributesInput"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 
 	LocalId *string `type:"string"`
 
@@ -266,7 +258,7 @@ func (s *IkeConfigForModifyVpnConnectionAttributesInput) SetEncAlg(v string) *Ik
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IkeConfigForModifyVpnConnectionAttributesInput) SetLifetime(v int64) *IkeConfigForModifyVpnConnectionAttributesInput {
+func (s *IkeConfigForModifyVpnConnectionAttributesInput) SetLifetime(v int32) *IkeConfigForModifyVpnConnectionAttributesInput {
 	s.Lifetime = &v
 	return s
 }
@@ -310,7 +302,7 @@ type IpsecConfigForModifyVpnConnectionAttributesInput struct {
 
 	EncAlg *string `type:"string" enum:"EncAlgForModifyVpnConnectionAttributesInput"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -342,7 +334,7 @@ func (s *IpsecConfigForModifyVpnConnectionAttributesInput) SetEncAlg(v string) *
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IpsecConfigForModifyVpnConnectionAttributesInput) SetLifetime(v int64) *IpsecConfigForModifyVpnConnectionAttributesInput {
+func (s *IpsecConfigForModifyVpnConnectionAttributesInput) SetLifetime(v int32) *IpsecConfigForModifyVpnConnectionAttributesInput {
 	s.Lifetime = &v
 	return s
 }
@@ -350,13 +342,15 @@ func (s *IpsecConfigForModifyVpnConnectionAttributesInput) SetLifetime(v int64) 
 type ModifyVpnConnectionAttributesInput struct {
 	_ struct{} `type:"structure"`
 
-	BgpConfig *ConvertBgpConfigForModifyVpnConnectionAttributesInput `type:"structure"`
+	BgpConfig *BgpConfigForModifyVpnConnectionAttributesInput `type:"structure"`
 
 	CustomerGatewayId *string `type:"string"`
 
 	Description *string `type:"string"`
 
 	DpdAction *string `type:"string" enum:"DpdActionForModifyVpnConnectionAttributesInput"`
+
+	DpdMode *string `type:"string"`
 
 	EnableTunnelsBgp *bool `type:"boolean"`
 
@@ -408,7 +402,7 @@ func (s *ModifyVpnConnectionAttributesInput) Validate() error {
 }
 
 // SetBgpConfig sets the BgpConfig field's value.
-func (s *ModifyVpnConnectionAttributesInput) SetBgpConfig(v *ConvertBgpConfigForModifyVpnConnectionAttributesInput) *ModifyVpnConnectionAttributesInput {
+func (s *ModifyVpnConnectionAttributesInput) SetBgpConfig(v *BgpConfigForModifyVpnConnectionAttributesInput) *ModifyVpnConnectionAttributesInput {
 	s.BgpConfig = v
 	return s
 }
@@ -428,6 +422,12 @@ func (s *ModifyVpnConnectionAttributesInput) SetDescription(v string) *ModifyVpn
 // SetDpdAction sets the DpdAction field's value.
 func (s *ModifyVpnConnectionAttributesInput) SetDpdAction(v string) *ModifyVpnConnectionAttributesInput {
 	s.DpdAction = &v
+	return s
+}
+
+// SetDpdMode sets the DpdMode field's value.
+func (s *ModifyVpnConnectionAttributesInput) SetDpdMode(v string) *ModifyVpnConnectionAttributesInput {
+	s.DpdMode = &v
 	return s
 }
 
@@ -538,11 +538,13 @@ func (s *ModifyVpnConnectionAttributesOutput) SetRequestId(v string) *ModifyVpnC
 type TunnelOptionForModifyVpnConnectionAttributesInput struct {
 	_ struct{} `type:"structure"`
 
-	BGPConfig *BGPConfigForModifyVpnConnectionAttributesInput `type:"structure"`
+	BGPConfig *ConvertBGPConfigForModifyVpnConnectionAttributesInput `type:"structure"`
 
 	CustomerGatewayId *string `type:"string"`
 
 	DpdAction *string `type:"string" enum:"DpdActionForModifyVpnConnectionAttributesInput"`
+
+	DpdMode *string `type:"string"`
 
 	IkeConfig *IkeConfigForModifyVpnConnectionAttributesInput `type:"structure"`
 
@@ -564,7 +566,7 @@ func (s TunnelOptionForModifyVpnConnectionAttributesInput) GoString() string {
 }
 
 // SetBGPConfig sets the BGPConfig field's value.
-func (s *TunnelOptionForModifyVpnConnectionAttributesInput) SetBGPConfig(v *BGPConfigForModifyVpnConnectionAttributesInput) *TunnelOptionForModifyVpnConnectionAttributesInput {
+func (s *TunnelOptionForModifyVpnConnectionAttributesInput) SetBGPConfig(v *ConvertBGPConfigForModifyVpnConnectionAttributesInput) *TunnelOptionForModifyVpnConnectionAttributesInput {
 	s.BGPConfig = v
 	return s
 }
@@ -578,6 +580,12 @@ func (s *TunnelOptionForModifyVpnConnectionAttributesInput) SetCustomerGatewayId
 // SetDpdAction sets the DpdAction field's value.
 func (s *TunnelOptionForModifyVpnConnectionAttributesInput) SetDpdAction(v string) *TunnelOptionForModifyVpnConnectionAttributesInput {
 	s.DpdAction = &v
+	return s
+}
+
+// SetDpdMode sets the DpdMode field's value.
+func (s *TunnelOptionForModifyVpnConnectionAttributesInput) SetDpdMode(v string) *TunnelOptionForModifyVpnConnectionAttributesInput {
+	s.DpdMode = &v
 	return s
 }
 

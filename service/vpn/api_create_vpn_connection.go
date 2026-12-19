@@ -180,8 +180,6 @@ func (s *BgpConfigForCreateVpnConnectionInput) SetTunnelCidr(v string) *BgpConfi
 type ConvertBGPConfigForCreateVpnConnectionInput struct {
 	_ struct{} `type:"structure"`
 
-	LocalBgpIP *string `type:"string"`
-
 	LocalBgpIp *string `type:"string"`
 
 	TunnelCidr *string `type:"string"`
@@ -195,12 +193,6 @@ func (s ConvertBGPConfigForCreateVpnConnectionInput) String() string {
 // GoString returns the string representation
 func (s ConvertBGPConfigForCreateVpnConnectionInput) GoString() string {
 	return s.String()
-}
-
-// SetLocalBgpIP sets the LocalBgpIP field's value.
-func (s *ConvertBGPConfigForCreateVpnConnectionInput) SetLocalBgpIP(v string) *ConvertBGPConfigForCreateVpnConnectionInput {
-	s.LocalBgpIP = &v
-	return s
 }
 
 // SetLocalBgpIp sets the LocalBgpIp field's value.
@@ -229,6 +221,8 @@ type CreateVpnConnectionInput struct {
 	Description *string `type:"string"`
 
 	DpdAction *string `type:"string" enum:"DpdActionForCreateVpnConnectionInput"`
+
+	DpdMode *string `type:"string"`
 
 	EnableTunnelsBgp *bool `type:"boolean"`
 
@@ -320,6 +314,12 @@ func (s *CreateVpnConnectionInput) SetDescription(v string) *CreateVpnConnection
 // SetDpdAction sets the DpdAction field's value.
 func (s *CreateVpnConnectionInput) SetDpdAction(v string) *CreateVpnConnectionInput {
 	s.DpdAction = &v
+	return s
+}
+
+// SetDpdMode sets the DpdMode field's value.
+func (s *CreateVpnConnectionInput) SetDpdMode(v string) *CreateVpnConnectionInput {
+	s.DpdMode = &v
 	return s
 }
 
@@ -456,7 +456,7 @@ type IkeConfigForCreateVpnConnectionInput struct {
 
 	EncAlg *string `type:"string" enum:"EncAlgForCreateVpnConnectionInput"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 
 	LocalId *string `type:"string"`
 
@@ -498,7 +498,7 @@ func (s *IkeConfigForCreateVpnConnectionInput) SetEncAlg(v string) *IkeConfigFor
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IkeConfigForCreateVpnConnectionInput) SetLifetime(v int64) *IkeConfigForCreateVpnConnectionInput {
+func (s *IkeConfigForCreateVpnConnectionInput) SetLifetime(v int32) *IkeConfigForCreateVpnConnectionInput {
 	s.Lifetime = &v
 	return s
 }
@@ -542,7 +542,7 @@ type IpsecConfigForCreateVpnConnectionInput struct {
 
 	EncAlg *string `type:"string" enum:"EncAlgForCreateVpnConnectionInput"`
 
-	Lifetime *int64 `type:"integer"`
+	Lifetime *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -574,7 +574,7 @@ func (s *IpsecConfigForCreateVpnConnectionInput) SetEncAlg(v string) *IpsecConfi
 }
 
 // SetLifetime sets the Lifetime field's value.
-func (s *IpsecConfigForCreateVpnConnectionInput) SetLifetime(v int64) *IpsecConfigForCreateVpnConnectionInput {
+func (s *IpsecConfigForCreateVpnConnectionInput) SetLifetime(v int32) *IpsecConfigForCreateVpnConnectionInput {
 	s.Lifetime = &v
 	return s
 }
@@ -618,6 +618,8 @@ type TunnelOptionForCreateVpnConnectionInput struct {
 
 	DpdAction *string `type:"string" enum:"DpdActionForCreateVpnConnectionInput"`
 
+	DpdMode *string `type:"string"`
+
 	IkeConfig *IkeConfigForCreateVpnConnectionInput `type:"structure"`
 
 	IpsecConfig *IpsecConfigForCreateVpnConnectionInput `type:"structure"`
@@ -652,6 +654,12 @@ func (s *TunnelOptionForCreateVpnConnectionInput) SetCustomerGatewayId(v string)
 // SetDpdAction sets the DpdAction field's value.
 func (s *TunnelOptionForCreateVpnConnectionInput) SetDpdAction(v string) *TunnelOptionForCreateVpnConnectionInput {
 	s.DpdAction = &v
+	return s
+}
+
+// SetDpdMode sets the DpdMode field's value.
+func (s *TunnelOptionForCreateVpnConnectionInput) SetDpdMode(v string) *TunnelOptionForCreateVpnConnectionInput {
+	s.DpdMode = &v
 	return s
 }
 

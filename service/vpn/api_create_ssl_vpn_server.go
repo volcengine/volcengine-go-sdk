@@ -157,16 +157,26 @@ type CreateSslVpnServerInput struct {
 
 	Description *string `type:"string"`
 
+	DnsDomain *string `type:"string"`
+
+	DnsServerIpAddresses []*string `type:"list"`
+
 	// LocalSubnets is a required field
 	LocalSubnets []*string `type:"list" required:"true"`
 
-	Port *int64 `type:"integer"`
+	LogEnabled *bool `type:"boolean"`
+
+	Port *int32 `type:"int32"`
 
 	ProjectName *string `type:"string"`
 
 	Protocol *string `type:"string" enum:"ProtocolForCreateSslVpnServerInput"`
 
+	SamlData *string `type:"string"`
+
 	SslVpnServerName *string `type:"string"`
+
+	SsoAuthEnabled *bool `type:"boolean"`
 
 	Tags []*TagForCreateSslVpnServerInput `type:"list"`
 
@@ -245,14 +255,32 @@ func (s *CreateSslVpnServerInput) SetDescription(v string) *CreateSslVpnServerIn
 	return s
 }
 
+// SetDnsDomain sets the DnsDomain field's value.
+func (s *CreateSslVpnServerInput) SetDnsDomain(v string) *CreateSslVpnServerInput {
+	s.DnsDomain = &v
+	return s
+}
+
+// SetDnsServerIpAddresses sets the DnsServerIpAddresses field's value.
+func (s *CreateSslVpnServerInput) SetDnsServerIpAddresses(v []*string) *CreateSslVpnServerInput {
+	s.DnsServerIpAddresses = v
+	return s
+}
+
 // SetLocalSubnets sets the LocalSubnets field's value.
 func (s *CreateSslVpnServerInput) SetLocalSubnets(v []*string) *CreateSslVpnServerInput {
 	s.LocalSubnets = v
 	return s
 }
 
+// SetLogEnabled sets the LogEnabled field's value.
+func (s *CreateSslVpnServerInput) SetLogEnabled(v bool) *CreateSslVpnServerInput {
+	s.LogEnabled = &v
+	return s
+}
+
 // SetPort sets the Port field's value.
-func (s *CreateSslVpnServerInput) SetPort(v int64) *CreateSslVpnServerInput {
+func (s *CreateSslVpnServerInput) SetPort(v int32) *CreateSslVpnServerInput {
 	s.Port = &v
 	return s
 }
@@ -269,9 +297,21 @@ func (s *CreateSslVpnServerInput) SetProtocol(v string) *CreateSslVpnServerInput
 	return s
 }
 
+// SetSamlData sets the SamlData field's value.
+func (s *CreateSslVpnServerInput) SetSamlData(v string) *CreateSslVpnServerInput {
+	s.SamlData = &v
+	return s
+}
+
 // SetSslVpnServerName sets the SslVpnServerName field's value.
 func (s *CreateSslVpnServerInput) SetSslVpnServerName(v string) *CreateSslVpnServerInput {
 	s.SslVpnServerName = &v
+	return s
+}
+
+// SetSsoAuthEnabled sets the SsoAuthEnabled field's value.
+func (s *CreateSslVpnServerInput) SetSsoAuthEnabled(v bool) *CreateSslVpnServerInput {
+	s.SsoAuthEnabled = &v
 	return s
 }
 

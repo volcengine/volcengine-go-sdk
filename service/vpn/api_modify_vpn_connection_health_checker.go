@@ -142,22 +142,22 @@ func (c *VPN) ModifyVpnConnectionHealthCheckerWithContext(ctx volcengine.Context
 type ModifyVpnConnectionHealthCheckerInput struct {
 	_ struct{} `type:"structure"`
 
-	CheckInterval *int64 `type:"integer"`
+	CheckInterval *int32 `type:"int32"`
 
 	// CheckerId is a required field
 	CheckerId *string `type:"string" required:"true"`
 
 	ClientToken *string `type:"string"`
 
-	DownTime *int64 `type:"integer"`
+	DownTime *int32 `type:"int32"`
 
 	LocalIp *string `type:"string"`
 
 	RemoteIp *string `type:"string"`
 
-	Timeout *int64 `type:"integer"`
+	Timeout *int32 `type:"int32"`
 
-	UpTime *int64 `type:"integer"`
+	UpTime *int32 `type:"int32"`
 
 	VpnConnectionId *string `type:"string"`
 }
@@ -186,7 +186,7 @@ func (s *ModifyVpnConnectionHealthCheckerInput) Validate() error {
 }
 
 // SetCheckInterval sets the CheckInterval field's value.
-func (s *ModifyVpnConnectionHealthCheckerInput) SetCheckInterval(v int64) *ModifyVpnConnectionHealthCheckerInput {
+func (s *ModifyVpnConnectionHealthCheckerInput) SetCheckInterval(v int32) *ModifyVpnConnectionHealthCheckerInput {
 	s.CheckInterval = &v
 	return s
 }
@@ -204,7 +204,7 @@ func (s *ModifyVpnConnectionHealthCheckerInput) SetClientToken(v string) *Modify
 }
 
 // SetDownTime sets the DownTime field's value.
-func (s *ModifyVpnConnectionHealthCheckerInput) SetDownTime(v int64) *ModifyVpnConnectionHealthCheckerInput {
+func (s *ModifyVpnConnectionHealthCheckerInput) SetDownTime(v int32) *ModifyVpnConnectionHealthCheckerInput {
 	s.DownTime = &v
 	return s
 }
@@ -222,13 +222,13 @@ func (s *ModifyVpnConnectionHealthCheckerInput) SetRemoteIp(v string) *ModifyVpn
 }
 
 // SetTimeout sets the Timeout field's value.
-func (s *ModifyVpnConnectionHealthCheckerInput) SetTimeout(v int64) *ModifyVpnConnectionHealthCheckerInput {
+func (s *ModifyVpnConnectionHealthCheckerInput) SetTimeout(v int32) *ModifyVpnConnectionHealthCheckerInput {
 	s.Timeout = &v
 	return s
 }
 
 // SetUpTime sets the UpTime field's value.
-func (s *ModifyVpnConnectionHealthCheckerInput) SetUpTime(v int64) *ModifyVpnConnectionHealthCheckerInput {
+func (s *ModifyVpnConnectionHealthCheckerInput) SetUpTime(v int32) *ModifyVpnConnectionHealthCheckerInput {
 	s.UpTime = &v
 	return s
 }

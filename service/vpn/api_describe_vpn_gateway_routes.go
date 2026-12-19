@@ -176,9 +176,9 @@ type DescribeVpnGatewayRoutesInput struct {
 
 	NextHopId *string `type:"string"`
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	RouteType *string `type:"string" enum:"RouteTypeForDescribeVpnGatewayRoutesInput"`
 
@@ -212,13 +212,13 @@ func (s *DescribeVpnGatewayRoutesInput) SetNextHopId(v string) *DescribeVpnGatew
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeVpnGatewayRoutesInput) SetPageNumber(v int64) *DescribeVpnGatewayRoutesInput {
+func (s *DescribeVpnGatewayRoutesInput) SetPageNumber(v int32) *DescribeVpnGatewayRoutesInput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeVpnGatewayRoutesInput) SetPageSize(v int64) *DescribeVpnGatewayRoutesInput {
+func (s *DescribeVpnGatewayRoutesInput) SetPageSize(v int32) *DescribeVpnGatewayRoutesInput {
 	s.PageSize = &v
 	return s
 }
@@ -252,13 +252,13 @@ type DescribeVpnGatewayRoutesOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	RequestId *string `type:"string"`
 
-	TotalCount *int64 `type:"integer"`
+	TotalCount *int32 `type:"int32"`
 
 	VpnGatewayRoutes []*VpnGatewayRouteForDescribeVpnGatewayRoutesOutput `type:"list"`
 }
@@ -274,13 +274,13 @@ func (s DescribeVpnGatewayRoutesOutput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeVpnGatewayRoutesOutput) SetPageNumber(v int64) *DescribeVpnGatewayRoutesOutput {
+func (s *DescribeVpnGatewayRoutesOutput) SetPageNumber(v int32) *DescribeVpnGatewayRoutesOutput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeVpnGatewayRoutesOutput) SetPageSize(v int64) *DescribeVpnGatewayRoutesOutput {
+func (s *DescribeVpnGatewayRoutesOutput) SetPageSize(v int32) *DescribeVpnGatewayRoutesOutput {
 	s.PageSize = &v
 	return s
 }
@@ -292,7 +292,7 @@ func (s *DescribeVpnGatewayRoutesOutput) SetRequestId(v string) *DescribeVpnGate
 }
 
 // SetTotalCount sets the TotalCount field's value.
-func (s *DescribeVpnGatewayRoutesOutput) SetTotalCount(v int64) *DescribeVpnGatewayRoutesOutput {
+func (s *DescribeVpnGatewayRoutesOutput) SetTotalCount(v int32) *DescribeVpnGatewayRoutesOutput {
 	s.TotalCount = &v
 	return s
 }

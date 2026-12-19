@@ -142,7 +142,7 @@ func (c *VPN) RenewVpnGatewayWithContext(ctx volcengine.Context, input *RenewVpn
 type RenewVpnGatewayInput struct {
 	_ struct{} `type:"structure"`
 
-	Period *int64 `type:"integer"`
+	Period *int32 `type:"int32"`
 
 	PeriodUnit *string `type:"string" enum:"PeriodUnitForRenewVpnGatewayInput"`
 
@@ -174,7 +174,7 @@ func (s *RenewVpnGatewayInput) Validate() error {
 }
 
 // SetPeriod sets the Period field's value.
-func (s *RenewVpnGatewayInput) SetPeriod(v int64) *RenewVpnGatewayInput {
+func (s *RenewVpnGatewayInput) SetPeriod(v int32) *RenewVpnGatewayInput {
 	s.Period = &v
 	return s
 }
