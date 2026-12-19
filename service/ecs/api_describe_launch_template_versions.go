@@ -338,7 +338,7 @@ type LaunchTemplateVersionDataForDescribeLaunchTemplateVersionsOutput struct {
 
 	SecurityEnhancementStrategy *string `type:"string"`
 
-	SpotPriceLimit *float64 `type:"float"`
+	SpotPriceLimit *float64 `type:"double"`
 
 	SpotStrategy *string `type:"string"`
 

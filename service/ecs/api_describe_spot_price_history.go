@@ -252,7 +252,7 @@ type SpotPriceForDescribeSpotPriceHistoryOutput struct {
 
 	InstanceTypeId *string `type:"string"`
 
-	SpotPrice *float64 `type:"float"`
+	SpotPrice *float64 `type:"double"`
 
 	Timestamp *string `type:"string"`
 

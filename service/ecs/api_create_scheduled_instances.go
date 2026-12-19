@@ -150,7 +150,7 @@ type CreateScheduledInstancesInput struct {
 
 	Count *int32 `type:"int32"`
 
-	CpuMaxFrequency *float64 `type:"float"`
+	CpuMaxFrequency *float64 `type:"double"`
 
 	DeletionProtection *bool `type:"boolean"`
 
