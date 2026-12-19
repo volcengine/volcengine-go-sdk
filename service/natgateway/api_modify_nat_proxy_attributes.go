@@ -191,6 +191,8 @@ type ModifyNatProxyAttributesOutput struct {
 	_ struct{} `type:"structure"`
 
 	Metadata *response.ResponseMetadata
+
+	RequestId *string `type:"string"`
 }
 
 // String returns the string representation
@@ -201,4 +203,10 @@ func (s ModifyNatProxyAttributesOutput) String() string {
 // GoString returns the string representation
 func (s ModifyNatProxyAttributesOutput) GoString() string {
 	return s.String()
+}
+
+// SetRequestId sets the RequestId field's value.
+func (s *ModifyNatProxyAttributesOutput) SetRequestId(v string) *ModifyNatProxyAttributesOutput {
+	s.RequestId = &v
+	return s
 }
