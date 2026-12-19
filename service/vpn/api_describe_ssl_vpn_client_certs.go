@@ -142,9 +142,9 @@ func (c *VPN) DescribeSslVpnClientCertsWithContext(ctx volcengine.Context, input
 type DescribeSslVpnClientCertsInput struct {
 	_ struct{} `type:"structure"`
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	SslVpnClientCertIds []*string `type:"list"`
 
@@ -166,13 +166,13 @@ func (s DescribeSslVpnClientCertsInput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeSslVpnClientCertsInput) SetPageNumber(v int64) *DescribeSslVpnClientCertsInput {
+func (s *DescribeSslVpnClientCertsInput) SetPageNumber(v int32) *DescribeSslVpnClientCertsInput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeSslVpnClientCertsInput) SetPageSize(v int64) *DescribeSslVpnClientCertsInput {
+func (s *DescribeSslVpnClientCertsInput) SetPageSize(v int32) *DescribeSslVpnClientCertsInput {
 	s.PageSize = &v
 	return s
 }
@@ -206,15 +206,15 @@ type DescribeSslVpnClientCertsOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	RequestId *string `type:"string"`
 
 	SslVpnClientCerts []*SslVpnClientCertForDescribeSslVpnClientCertsOutput `type:"list"`
 
-	TotalCount *int64 `type:"integer"`
+	TotalCount *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -228,13 +228,13 @@ func (s DescribeSslVpnClientCertsOutput) GoString() string {
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeSslVpnClientCertsOutput) SetPageNumber(v int64) *DescribeSslVpnClientCertsOutput {
+func (s *DescribeSslVpnClientCertsOutput) SetPageNumber(v int32) *DescribeSslVpnClientCertsOutput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeSslVpnClientCertsOutput) SetPageSize(v int64) *DescribeSslVpnClientCertsOutput {
+func (s *DescribeSslVpnClientCertsOutput) SetPageSize(v int32) *DescribeSslVpnClientCertsOutput {
 	s.PageSize = &v
 	return s
 }
@@ -252,7 +252,7 @@ func (s *DescribeSslVpnClientCertsOutput) SetSslVpnClientCerts(v []*SslVpnClient
 }
 
 // SetTotalCount sets the TotalCount field's value.
-func (s *DescribeSslVpnClientCertsOutput) SetTotalCount(v int64) *DescribeSslVpnClientCertsOutput {
+func (s *DescribeSslVpnClientCertsOutput) SetTotalCount(v int32) *DescribeSslVpnClientCertsOutput {
 	s.TotalCount = &v
 	return s
 }

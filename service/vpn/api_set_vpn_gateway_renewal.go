@@ -142,12 +142,12 @@ func (c *VPN) SetVpnGatewayRenewalWithContext(ctx volcengine.Context, input *Set
 type SetVpnGatewayRenewalInput struct {
 	_ struct{} `type:"structure"`
 
-	RemainRenewTimes *int64 `type:"integer"`
+	RemainRenewTimes *int32 `type:"int32"`
 
-	RenewPeriod *int64 `type:"integer"`
+	RenewPeriod *int32 `type:"int32"`
 
 	// RenewType is a required field
-	RenewType *int64 `type:"integer" required:"true"`
+	RenewType *int32 `type:"int32" required:"true"`
 
 	// VpnGatewayId is a required field
 	VpnGatewayId *string `type:"string" required:"true"`
@@ -180,19 +180,19 @@ func (s *SetVpnGatewayRenewalInput) Validate() error {
 }
 
 // SetRemainRenewTimes sets the RemainRenewTimes field's value.
-func (s *SetVpnGatewayRenewalInput) SetRemainRenewTimes(v int64) *SetVpnGatewayRenewalInput {
+func (s *SetVpnGatewayRenewalInput) SetRemainRenewTimes(v int32) *SetVpnGatewayRenewalInput {
 	s.RemainRenewTimes = &v
 	return s
 }
 
 // SetRenewPeriod sets the RenewPeriod field's value.
-func (s *SetVpnGatewayRenewalInput) SetRenewPeriod(v int64) *SetVpnGatewayRenewalInput {
+func (s *SetVpnGatewayRenewalInput) SetRenewPeriod(v int32) *SetVpnGatewayRenewalInput {
 	s.RenewPeriod = &v
 	return s
 }
 
 // SetRenewType sets the RenewType field's value.
-func (s *SetVpnGatewayRenewalInput) SetRenewType(v int64) *SetVpnGatewayRenewalInput {
+func (s *SetVpnGatewayRenewalInput) SetRenewType(v int32) *SetVpnGatewayRenewalInput {
 	s.RenewType = &v
 	return s
 }

@@ -144,9 +144,9 @@ type CustomerGatewayForDescribeCustomerGatewaysOutput struct {
 
 	AccountId *string `type:"string"`
 
-	Asn *int64 `type:"integer"`
+	Asn *int64 `type:"int64"`
 
-	ConnectionCount *int64 `type:"integer"`
+	ConnectionCount *int32 `type:"int32"`
 
 	CreationTime *string `type:"string"`
 
@@ -192,7 +192,7 @@ func (s *CustomerGatewayForDescribeCustomerGatewaysOutput) SetAsn(v int64) *Cust
 }
 
 // SetConnectionCount sets the ConnectionCount field's value.
-func (s *CustomerGatewayForDescribeCustomerGatewaysOutput) SetConnectionCount(v int64) *CustomerGatewayForDescribeCustomerGatewaysOutput {
+func (s *CustomerGatewayForDescribeCustomerGatewaysOutput) SetConnectionCount(v int32) *CustomerGatewayForDescribeCustomerGatewaysOutput {
 	s.ConnectionCount = &v
 	return s
 }
@@ -268,9 +268,9 @@ type DescribeCustomerGatewaysInput struct {
 
 	IpVersion *string `type:"string"`
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	ProjectName *string `type:"string"`
 
@@ -314,13 +314,13 @@ func (s *DescribeCustomerGatewaysInput) SetIpVersion(v string) *DescribeCustomer
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeCustomerGatewaysInput) SetPageNumber(v int64) *DescribeCustomerGatewaysInput {
+func (s *DescribeCustomerGatewaysInput) SetPageNumber(v int32) *DescribeCustomerGatewaysInput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeCustomerGatewaysInput) SetPageSize(v int64) *DescribeCustomerGatewaysInput {
+func (s *DescribeCustomerGatewaysInput) SetPageSize(v int32) *DescribeCustomerGatewaysInput {
 	s.PageSize = &v
 	return s
 }
@@ -350,13 +350,13 @@ type DescribeCustomerGatewaysOutput struct {
 
 	CustomerGateways []*CustomerGatewayForDescribeCustomerGatewaysOutput `type:"list"`
 
-	PageNumber *int64 `type:"integer"`
+	PageNumber *int32 `type:"int32"`
 
-	PageSize *int64 `type:"integer"`
+	PageSize *int32 `type:"int32"`
 
 	RequestId *string `type:"string"`
 
-	TotalCount *int64 `type:"integer"`
+	TotalCount *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -376,13 +376,13 @@ func (s *DescribeCustomerGatewaysOutput) SetCustomerGateways(v []*CustomerGatewa
 }
 
 // SetPageNumber sets the PageNumber field's value.
-func (s *DescribeCustomerGatewaysOutput) SetPageNumber(v int64) *DescribeCustomerGatewaysOutput {
+func (s *DescribeCustomerGatewaysOutput) SetPageNumber(v int32) *DescribeCustomerGatewaysOutput {
 	s.PageNumber = &v
 	return s
 }
 
 // SetPageSize sets the PageSize field's value.
-func (s *DescribeCustomerGatewaysOutput) SetPageSize(v int64) *DescribeCustomerGatewaysOutput {
+func (s *DescribeCustomerGatewaysOutput) SetPageSize(v int32) *DescribeCustomerGatewaysOutput {
 	s.PageSize = &v
 	return s
 }
@@ -394,7 +394,7 @@ func (s *DescribeCustomerGatewaysOutput) SetRequestId(v string) *DescribeCustome
 }
 
 // SetTotalCount sets the TotalCount field's value.
-func (s *DescribeCustomerGatewaysOutput) SetTotalCount(v int64) *DescribeCustomerGatewaysOutput {
+func (s *DescribeCustomerGatewaysOutput) SetTotalCount(v int32) *DescribeCustomerGatewaysOutput {
 	s.TotalCount = &v
 	return s
 }

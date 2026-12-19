@@ -62,6 +62,14 @@ type ECSAPI interface {
 	AttachKeyPairWithContext(volcengine.Context, *AttachKeyPairInput, ...request.Option) (*AttachKeyPairOutput, error)
 	AttachKeyPairRequest(*AttachKeyPairInput) (*request.Request, *AttachKeyPairOutput)
 
+	CancelPatchPlanCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CancelPatchPlanCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CancelPatchPlanCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CancelPatchPlan(*CancelPatchPlanInput) (*CancelPatchPlanOutput, error)
+	CancelPatchPlanWithContext(volcengine.Context, *CancelPatchPlanInput, ...request.Option) (*CancelPatchPlanOutput, error)
+	CancelPatchPlanRequest(*CancelPatchPlanInput) (*request.Request, *CancelPatchPlanOutput)
+
 	CopyImageCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CopyImageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CopyImageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -133,6 +141,22 @@ type ECSAPI interface {
 	CreateLaunchTemplateVersion(*CreateLaunchTemplateVersionInput) (*CreateLaunchTemplateVersionOutput, error)
 	CreateLaunchTemplateVersionWithContext(volcengine.Context, *CreateLaunchTemplateVersionInput, ...request.Option) (*CreateLaunchTemplateVersionOutput, error)
 	CreateLaunchTemplateVersionRequest(*CreateLaunchTemplateVersionInput) (*request.Request, *CreateLaunchTemplateVersionOutput)
+
+	CreatePatchBaselineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreatePatchBaselineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreatePatchBaselineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreatePatchBaseline(*CreatePatchBaselineInput) (*CreatePatchBaselineOutput, error)
+	CreatePatchBaselineWithContext(volcengine.Context, *CreatePatchBaselineInput, ...request.Option) (*CreatePatchBaselineOutput, error)
+	CreatePatchBaselineRequest(*CreatePatchBaselineInput) (*request.Request, *CreatePatchBaselineOutput)
+
+	CreatePatchPlanCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreatePatchPlanCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreatePatchPlanCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreatePatchPlan(*CreatePatchPlanInput) (*CreatePatchPlanOutput, error)
+	CreatePatchPlanWithContext(volcengine.Context, *CreatePatchPlanInput, ...request.Option) (*CreatePatchPlanOutput, error)
+	CreatePatchPlanRequest(*CreatePatchPlanInput) (*request.Request, *CreatePatchPlanOutput)
 
 	CreateScheduledInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateScheduledInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -245,6 +269,22 @@ type ECSAPI interface {
 	DeleteLaunchTemplateVersion(*DeleteLaunchTemplateVersionInput) (*DeleteLaunchTemplateVersionOutput, error)
 	DeleteLaunchTemplateVersionWithContext(volcengine.Context, *DeleteLaunchTemplateVersionInput, ...request.Option) (*DeleteLaunchTemplateVersionOutput, error)
 	DeleteLaunchTemplateVersionRequest(*DeleteLaunchTemplateVersionInput) (*request.Request, *DeleteLaunchTemplateVersionOutput)
+
+	DeletePatchBaselineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeletePatchBaselineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeletePatchBaselineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeletePatchBaseline(*DeletePatchBaselineInput) (*DeletePatchBaselineOutput, error)
+	DeletePatchBaselineWithContext(volcengine.Context, *DeletePatchBaselineInput, ...request.Option) (*DeletePatchBaselineOutput, error)
+	DeletePatchBaselineRequest(*DeletePatchBaselineInput) (*request.Request, *DeletePatchBaselineOutput)
+
+	DeletePatchPlanCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeletePatchPlanCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeletePatchPlanCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeletePatchPlan(*DeletePatchPlanInput) (*DeletePatchPlanOutput, error)
+	DeletePatchPlanWithContext(volcengine.Context, *DeletePatchPlanInput, ...request.Option) (*DeletePatchPlanOutput, error)
+	DeletePatchPlanRequest(*DeletePatchPlanInput) (*request.Request, *DeletePatchPlanOutput)
 
 	DeleteScheduledInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteScheduledInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -566,6 +606,14 @@ type ECSAPI interface {
 	DescribeUserDataWithContext(volcengine.Context, *DescribeUserDataInput, ...request.Option) (*DescribeUserDataOutput, error)
 	DescribeUserDataRequest(*DescribeUserDataInput) (*request.Request, *DescribeUserDataOutput)
 
+	DescribeVolumeOnlineReplaceSupportCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeVolumeOnlineReplaceSupportCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeVolumeOnlineReplaceSupportCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeVolumeOnlineReplaceSupport(*DescribeVolumeOnlineReplaceSupportInput) (*DescribeVolumeOnlineReplaceSupportOutput, error)
+	DescribeVolumeOnlineReplaceSupportWithContext(volcengine.Context, *DescribeVolumeOnlineReplaceSupportInput, ...request.Option) (*DescribeVolumeOnlineReplaceSupportOutput, error)
+	DescribeVolumeOnlineReplaceSupportRequest(*DescribeVolumeOnlineReplaceSupportInput) (*request.Request, *DescribeVolumeOnlineReplaceSupportOutput)
+
 	DescribeZonesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DescribeZonesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DescribeZonesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -622,6 +670,22 @@ type ECSAPI interface {
 	GetConsoleScreenshotWithContext(volcengine.Context, *GetConsoleScreenshotInput, ...request.Option) (*GetConsoleScreenshotOutput, error)
 	GetConsoleScreenshotRequest(*GetConsoleScreenshotInput) (*request.Request, *GetConsoleScreenshotOutput)
 
+	GetPatchBaselineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPatchBaselineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPatchBaselineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPatchBaseline(*GetPatchBaselineInput) (*GetPatchBaselineOutput, error)
+	GetPatchBaselineWithContext(volcengine.Context, *GetPatchBaselineInput, ...request.Option) (*GetPatchBaselineOutput, error)
+	GetPatchBaselineRequest(*GetPatchBaselineInput) (*request.Request, *GetPatchBaselineOutput)
+
+	GetPatchPlanCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPatchPlanCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPatchPlanCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPatchPlan(*GetPatchPlanInput) (*GetPatchPlanOutput, error)
+	GetPatchPlanWithContext(volcengine.Context, *GetPatchPlanInput, ...request.Option) (*GetPatchPlanOutput, error)
+	GetPatchPlanRequest(*GetPatchPlanInput) (*request.Request, *GetPatchPlanOutput)
+
 	GetScheduledInstanceLatestReleaseAtCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetScheduledInstanceLatestReleaseAtCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetScheduledInstanceLatestReleaseAtCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -661,6 +725,54 @@ type ECSAPI interface {
 	InvokeCommand(*InvokeCommandInput) (*InvokeCommandOutput, error)
 	InvokeCommandWithContext(volcengine.Context, *InvokeCommandInput, ...request.Option) (*InvokeCommandOutput, error)
 	InvokeCommandRequest(*InvokeCommandInput) (*request.Request, *InvokeCommandOutput)
+
+	ListInstancePatchReportsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListInstancePatchReportsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListInstancePatchReportsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListInstancePatchReports(*ListInstancePatchReportsInput) (*ListInstancePatchReportsOutput, error)
+	ListInstancePatchReportsWithContext(volcengine.Context, *ListInstancePatchReportsInput, ...request.Option) (*ListInstancePatchReportsOutput, error)
+	ListInstancePatchReportsRequest(*ListInstancePatchReportsInput) (*request.Request, *ListInstancePatchReportsOutput)
+
+	ListInstancePatchesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListInstancePatchesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListInstancePatchesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListInstancePatches(*ListInstancePatchesInput) (*ListInstancePatchesOutput, error)
+	ListInstancePatchesWithContext(volcengine.Context, *ListInstancePatchesInput, ...request.Option) (*ListInstancePatchesOutput, error)
+	ListInstancePatchesRequest(*ListInstancePatchesInput) (*request.Request, *ListInstancePatchesOutput)
+
+	ListPatchBaselinesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPatchBaselinesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPatchBaselinesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPatchBaselines(*ListPatchBaselinesInput) (*ListPatchBaselinesOutput, error)
+	ListPatchBaselinesWithContext(volcengine.Context, *ListPatchBaselinesInput, ...request.Option) (*ListPatchBaselinesOutput, error)
+	ListPatchBaselinesRequest(*ListPatchBaselinesInput) (*request.Request, *ListPatchBaselinesOutput)
+
+	ListPatchPlanTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPatchPlanTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPatchPlanTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPatchPlanTasks(*ListPatchPlanTasksInput) (*ListPatchPlanTasksOutput, error)
+	ListPatchPlanTasksWithContext(volcengine.Context, *ListPatchPlanTasksInput, ...request.Option) (*ListPatchPlanTasksOutput, error)
+	ListPatchPlanTasksRequest(*ListPatchPlanTasksInput) (*request.Request, *ListPatchPlanTasksOutput)
+
+	ListPatchPlansCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPatchPlansCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPatchPlansCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPatchPlans(*ListPatchPlansInput) (*ListPatchPlansOutput, error)
+	ListPatchPlansWithContext(volcengine.Context, *ListPatchPlansInput, ...request.Option) (*ListPatchPlansOutput, error)
+	ListPatchPlansRequest(*ListPatchPlansInput) (*request.Request, *ListPatchPlansOutput)
+
+	ListPatchPropertiesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListPatchPropertiesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListPatchPropertiesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListPatchProperties(*ListPatchPropertiesInput) (*ListPatchPropertiesOutput, error)
+	ListPatchPropertiesWithContext(volcengine.Context, *ListPatchPropertiesInput, ...request.Option) (*ListPatchPropertiesOutput, error)
+	ListPatchPropertiesRequest(*ListPatchPropertiesInput) (*request.Request, *ListPatchPropertiesOutput)
 
 	ListTagsForResourcesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListTagsForResourcesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -854,6 +966,14 @@ type ECSAPI interface {
 	RedeployDedicatedHostWithContext(volcengine.Context, *RedeployDedicatedHostInput, ...request.Option) (*RedeployDedicatedHostOutput, error)
 	RedeployDedicatedHostRequest(*RedeployDedicatedHostInput) (*request.Request, *RedeployDedicatedHostOutput)
 
+	RegisterDefaultPatchBaselineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	RegisterDefaultPatchBaselineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	RegisterDefaultPatchBaselineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	RegisterDefaultPatchBaseline(*RegisterDefaultPatchBaselineInput) (*RegisterDefaultPatchBaselineOutput, error)
+	RegisterDefaultPatchBaselineWithContext(volcengine.Context, *RegisterDefaultPatchBaselineInput, ...request.Option) (*RegisterDefaultPatchBaselineOutput, error)
+	RegisterDefaultPatchBaselineRequest(*RegisterDefaultPatchBaselineInput) (*request.Request, *RegisterDefaultPatchBaselineOutput)
+
 	RenewDedicatedHostCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RenewDedicatedHostCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	RenewDedicatedHostCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -981,6 +1101,22 @@ type ECSAPI interface {
 	UntagResources(*UntagResourcesInput) (*UntagResourcesOutput, error)
 	UntagResourcesWithContext(volcengine.Context, *UntagResourcesInput, ...request.Option) (*UntagResourcesOutput, error)
 	UntagResourcesRequest(*UntagResourcesInput) (*request.Request, *UntagResourcesOutput)
+
+	UpdateInstancePatchReportCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateInstancePatchReportCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateInstancePatchReportCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateInstancePatchReport(*UpdateInstancePatchReportInput) (*UpdateInstancePatchReportOutput, error)
+	UpdateInstancePatchReportWithContext(volcengine.Context, *UpdateInstancePatchReportInput, ...request.Option) (*UpdateInstancePatchReportOutput, error)
+	UpdateInstancePatchReportRequest(*UpdateInstancePatchReportInput) (*request.Request, *UpdateInstancePatchReportOutput)
+
+	UpdatePatchBaselineCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdatePatchBaselineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdatePatchBaselineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdatePatchBaseline(*UpdatePatchBaselineInput) (*UpdatePatchBaselineOutput, error)
+	UpdatePatchBaselineWithContext(volcengine.Context, *UpdatePatchBaselineInput, ...request.Option) (*UpdatePatchBaselineOutput, error)
+	UpdatePatchBaselineRequest(*UpdatePatchBaselineInput) (*request.Request, *UpdatePatchBaselineOutput)
 
 	UpdateSystemEventsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateSystemEventsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

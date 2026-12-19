@@ -286,17 +286,17 @@ func (s *ListWorkspacesOutput) SetWorkspaces(v []*WorkspaceForListWorkspacesOutp
 type WorkspaceForListWorkspacesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	AdminCnt *int32 `type:"int32" json:",omitempty"`
+	AdminCnt *string `type:"string" json:",omitempty"`
 
 	CreateTime *string `type:"string" json:",omitempty"`
 
 	Description *string `type:"string" json:",omitempty"`
 
-	DeveloperCnt *int32 `type:"int32" json:",omitempty"`
+	DeveloperCnt *string `type:"string" json:",omitempty"`
 
 	InvokeLimit *string `type:"string" json:",omitempty"`
 
-	MemberCnt *int32 `type:"int32" json:",omitempty"`
+	MemberCnt *string `type:"string" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -326,7 +326,7 @@ func (s WorkspaceForListWorkspacesOutput) GoString() string {
 }
 
 // SetAdminCnt sets the AdminCnt field's value.
-func (s *WorkspaceForListWorkspacesOutput) SetAdminCnt(v int32) *WorkspaceForListWorkspacesOutput {
+func (s *WorkspaceForListWorkspacesOutput) SetAdminCnt(v string) *WorkspaceForListWorkspacesOutput {
 	s.AdminCnt = &v
 	return s
 }
@@ -344,7 +344,7 @@ func (s *WorkspaceForListWorkspacesOutput) SetDescription(v string) *WorkspaceFo
 }
 
 // SetDeveloperCnt sets the DeveloperCnt field's value.
-func (s *WorkspaceForListWorkspacesOutput) SetDeveloperCnt(v int32) *WorkspaceForListWorkspacesOutput {
+func (s *WorkspaceForListWorkspacesOutput) SetDeveloperCnt(v string) *WorkspaceForListWorkspacesOutput {
 	s.DeveloperCnt = &v
 	return s
 }
@@ -356,7 +356,7 @@ func (s *WorkspaceForListWorkspacesOutput) SetInvokeLimit(v string) *WorkspaceFo
 }
 
 // SetMemberCnt sets the MemberCnt field's value.
-func (s *WorkspaceForListWorkspacesOutput) SetMemberCnt(v int32) *WorkspaceForListWorkspacesOutput {
+func (s *WorkspaceForListWorkspacesOutput) SetMemberCnt(v string) *WorkspaceForListWorkspacesOutput {
 	s.MemberCnt = &v
 	return s
 }

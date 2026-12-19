@@ -146,11 +146,9 @@ type CreateNatProxyRuleInput struct {
 
 	DomainPatterns *string `type:"string"`
 
-	// EgressType is a required field
-	EgressType *string `type:"string" required:"true"`
+	EgressType *string `type:"string"`
 
-	// EipIds is a required field
-	EipIds *string `type:"string" required:"true"`
+	EipIds *string `type:"string"`
 
 	// NatGatewayId is a required field
 	NatGatewayId *string `type:"string" required:"true"`
@@ -179,12 +177,6 @@ func (s CreateNatProxyRuleInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *CreateNatProxyRuleInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "CreateNatProxyRuleInput"}
-	if s.EgressType == nil {
-		invalidParams.Add(request.NewErrParamRequired("EgressType"))
-	}
-	if s.EipIds == nil {
-		invalidParams.Add(request.NewErrParamRequired("EipIds"))
-	}
 	if s.NatGatewayId == nil {
 		invalidParams.Add(request.NewErrParamRequired("NatGatewayId"))
 	}

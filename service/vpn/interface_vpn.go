@@ -174,6 +174,14 @@ type VPNAPI interface {
 	DescribeSslVpnClientCertsWithContext(volcengine.Context, *DescribeSslVpnClientCertsInput, ...request.Option) (*DescribeSslVpnClientCertsOutput, error)
 	DescribeSslVpnClientCertsRequest(*DescribeSslVpnClientCertsInput) (*request.Request, *DescribeSslVpnClientCertsOutput)
 
+	DescribeSslVpnServerSamlDataCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DescribeSslVpnServerSamlDataCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DescribeSslVpnServerSamlDataCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DescribeSslVpnServerSamlData(*DescribeSslVpnServerSamlDataInput) (*DescribeSslVpnServerSamlDataOutput, error)
+	DescribeSslVpnServerSamlDataWithContext(volcengine.Context, *DescribeSslVpnServerSamlDataInput, ...request.Option) (*DescribeSslVpnServerSamlDataOutput, error)
+	DescribeSslVpnServerSamlDataRequest(*DescribeSslVpnServerSamlDataInput) (*request.Request, *DescribeSslVpnServerSamlDataOutput)
+
 	DescribeSslVpnServersCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DescribeSslVpnServersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DescribeSslVpnServersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})

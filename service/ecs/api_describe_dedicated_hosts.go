@@ -202,7 +202,7 @@ type DedicatedHostForDescribeDedicatedHostsOutput struct {
 
 	ChargeType *string `type:"string"`
 
-	CpuOvercommitRatio *float64 `type:"float"`
+	CpuOvercommitRatio *float64 `type:"double"`
 
 	CreatedAt *string `type:"string"`
 

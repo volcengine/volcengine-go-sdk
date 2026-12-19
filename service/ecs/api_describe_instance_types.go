@@ -501,6 +501,8 @@ type NetworkForDescribeInstanceTypesOutput struct {
 	MaximumQueuesPerNetworkInterface *int32 `type:"int32"`
 
 	MaximumThroughputKpps *int32 `type:"int32"`
+
+	VrdmaCrossS2BandwidthMbps *int32 `type:"int32"`
 }
 
 // String returns the string representation
@@ -549,16 +551,22 @@ func (s *NetworkForDescribeInstanceTypesOutput) SetMaximumThroughputKpps(v int32
 	return s
 }
 
+// SetVrdmaCrossS2BandwidthMbps sets the VrdmaCrossS2BandwidthMbps field's value.
+func (s *NetworkForDescribeInstanceTypesOutput) SetVrdmaCrossS2BandwidthMbps(v int32) *NetworkForDescribeInstanceTypesOutput {
+	s.VrdmaCrossS2BandwidthMbps = &v
+	return s
+}
+
 type ProcessorForDescribeInstanceTypesOutput struct {
 	_ struct{} `type:"structure"`
 
-	BaseFrequency *float64 `type:"float"`
+	BaseFrequency *float64 `type:"double"`
 
 	Cpus *int32 `type:"int32"`
 
 	Model *string `type:"string"`
 
-	TurboFrequency *float64 `type:"float"`
+	TurboFrequency *float64 `type:"double"`
 }
 
 // String returns the string representation
