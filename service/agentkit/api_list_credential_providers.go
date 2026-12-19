@@ -385,6 +385,9 @@ func (s *CredentialProviderForListCredentialProvidersOutput) SetWorkspaceId(v st
 
 type CustomParametersForListCredentialProvidersOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation

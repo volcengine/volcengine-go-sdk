@@ -255,6 +255,12 @@ func (s *UnbindCredentialProviderInput) SetProviderName(v string) *UnbindCredent
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UnbindCredentialProviderInput) MarshalJSON() ([]byte, error) {
+	type plain UnbindCredentialProviderInput
+	return marshalInputLists(plain(s))
+}
+
 type UnbindCredentialProviderOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 

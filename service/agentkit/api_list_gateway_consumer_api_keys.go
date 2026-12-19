@@ -290,3 +290,9 @@ func (s *ListGatewayConsumerApiKeysOutput) SetTotal(v int32) *ListGatewayConsume
 	s.Total = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListGatewayConsumerApiKeysInput) MarshalJSON() ([]byte, error) {
+	type plain ListGatewayConsumerApiKeysInput
+	return marshalInputLists(plain(s))
+}

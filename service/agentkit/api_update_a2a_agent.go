@@ -590,3 +590,27 @@ func (s *VpcConfigurationForUpdateA2aAgentInput) SetVpcId(v string) *VpcConfigur
 	s.VpcId = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s JWTAuthorizerForUpdateA2aAgentInput) MarshalJSON() ([]byte, error) {
+	type plain JWTAuthorizerForUpdateA2aAgentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s KeyAuthForUpdateA2aAgentInput) MarshalJSON() ([]byte, error) {
+	type plain KeyAuthForUpdateA2aAgentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateA2aAgentInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateA2aAgentInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s VpcConfigurationForUpdateA2aAgentInput) MarshalJSON() ([]byte, error) {
+	type plain VpcConfigurationForUpdateA2aAgentInput
+	return marshalInputLists(plain(s))
+}

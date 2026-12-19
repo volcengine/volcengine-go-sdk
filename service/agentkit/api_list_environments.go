@@ -581,6 +581,9 @@ func (s *EfsMountConfigForListEnvironmentsOutput) SetReadOnly(v bool) *EfsMountC
 
 type EnvVarsForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -595,6 +598,9 @@ func (s EnvVarsForListEnvironmentsOutput) GoString() string {
 
 type EnvironmentForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -981,6 +987,9 @@ func (s *ListEnvironmentsOutput) SetTotalCount(v int64) *ListEnvironmentsOutput 
 
 type MetadataForListEnvironmentsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -993,9 +1002,7 @@ func (s MetadataForListEnvironmentsInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForListEnvironmentsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForListEnvironmentsOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForListEnvironmentsOutput) String() string {
@@ -1447,6 +1454,9 @@ func (s *TlsConfigurationForListEnvironmentsOutput) SetTlsTopicId(v string) *Tls
 
 type ToolForListEnvironmentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -1541,4 +1551,16 @@ func (s *VpcConfigurationForListEnvironmentsOutput) SetSubnetIds(v []*string) *V
 func (s *VpcConfigurationForListEnvironmentsOutput) SetVpcId(v string) *VpcConfigurationForListEnvironmentsOutput {
 	s.VpcId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s FilterForListEnvironmentsInput) MarshalJSON() ([]byte, error) {
+	type plain FilterForListEnvironmentsInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListEnvironmentsInput) MarshalJSON() ([]byte, error) {
+	type plain ListEnvironmentsInput
+	return marshalInputLists(plain(s))
 }

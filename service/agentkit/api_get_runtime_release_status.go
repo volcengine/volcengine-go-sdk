@@ -207,8 +207,6 @@ type GetRuntimeReleaseStatusOutput struct {
 	StatusMessage *string `type:"string" json:",omitempty"`
 
 	TargetTrafficWeight *int32 `type:"int32" json:",omitempty"`
-
-	TrafficRules *TrafficRulesForGetRuntimeReleaseStatusOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -290,103 +288,5 @@ func (s *GetRuntimeReleaseStatusOutput) SetStatusMessage(v string) *GetRuntimeRe
 // SetTargetTrafficWeight sets the TargetTrafficWeight field's value.
 func (s *GetRuntimeReleaseStatusOutput) SetTargetTrafficWeight(v int32) *GetRuntimeReleaseStatusOutput {
 	s.TargetTrafficWeight = &v
-	return s
-}
-
-// SetTrafficRules sets the TrafficRules field's value.
-func (s *GetRuntimeReleaseStatusOutput) SetTrafficRules(v *TrafficRulesForGetRuntimeReleaseStatusOutput) *GetRuntimeReleaseStatusOutput {
-	s.TrafficRules = v
-	return s
-}
-
-type RuleForGetRuntimeReleaseStatusOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	Operator *string `type:"string" json:",omitempty"`
-
-	Source *string `type:"string" json:",omitempty"`
-
-	Value *string `type:"string" json:",omitempty"`
-
-	Values []*string `type:"list"`
-
-	VersionNumber *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s RuleForGetRuntimeReleaseStatusOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s RuleForGetRuntimeReleaseStatusOutput) GoString() string {
-	return s.String()
-}
-
-// SetName sets the Name field's value.
-func (s *RuleForGetRuntimeReleaseStatusOutput) SetName(v string) *RuleForGetRuntimeReleaseStatusOutput {
-	s.Name = &v
-	return s
-}
-
-// SetOperator sets the Operator field's value.
-func (s *RuleForGetRuntimeReleaseStatusOutput) SetOperator(v string) *RuleForGetRuntimeReleaseStatusOutput {
-	s.Operator = &v
-	return s
-}
-
-// SetSource sets the Source field's value.
-func (s *RuleForGetRuntimeReleaseStatusOutput) SetSource(v string) *RuleForGetRuntimeReleaseStatusOutput {
-	s.Source = &v
-	return s
-}
-
-// SetValue sets the Value field's value.
-func (s *RuleForGetRuntimeReleaseStatusOutput) SetValue(v string) *RuleForGetRuntimeReleaseStatusOutput {
-	s.Value = &v
-	return s
-}
-
-// SetValues sets the Values field's value.
-func (s *RuleForGetRuntimeReleaseStatusOutput) SetValues(v []*string) *RuleForGetRuntimeReleaseStatusOutput {
-	s.Values = v
-	return s
-}
-
-// SetVersionNumber sets the VersionNumber field's value.
-func (s *RuleForGetRuntimeReleaseStatusOutput) SetVersionNumber(v string) *RuleForGetRuntimeReleaseStatusOutput {
-	s.VersionNumber = &v
-	return s
-}
-
-type TrafficRulesForGetRuntimeReleaseStatusOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	DefaultVersionNumber *int32 `type:"int32" json:",omitempty"`
-
-	Rules []*RuleForGetRuntimeReleaseStatusOutput `type:"list"`
-}
-
-// String returns the string representation
-func (s TrafficRulesForGetRuntimeReleaseStatusOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s TrafficRulesForGetRuntimeReleaseStatusOutput) GoString() string {
-	return s.String()
-}
-
-// SetDefaultVersionNumber sets the DefaultVersionNumber field's value.
-func (s *TrafficRulesForGetRuntimeReleaseStatusOutput) SetDefaultVersionNumber(v int32) *TrafficRulesForGetRuntimeReleaseStatusOutput {
-	s.DefaultVersionNumber = &v
-	return s
-}
-
-// SetRules sets the Rules field's value.
-func (s *TrafficRulesForGetRuntimeReleaseStatusOutput) SetRules(v []*RuleForGetRuntimeReleaseStatusOutput) *TrafficRulesForGetRuntimeReleaseStatusOutput {
-	s.Rules = v
 	return s
 }

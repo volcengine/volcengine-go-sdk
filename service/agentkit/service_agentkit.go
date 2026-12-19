@@ -62,7 +62,10 @@ func newClient(cfg volcengine.Config, handlers request.Handlers, endpoint, signi
 	svc.Handlers.Build.PushBackNamed(corehandlers.SDKVersionUserAgentHandler)
 	svc.Handlers.Build.PushBackNamed(corehandlers.AddHostExecEnvUserAgentHandler)
 	svc.Handlers.Sign.PushBackNamed(volc.SignRequestHandler)
-	svc.Handlers.Build.PushBackNamed(volcenginequery.BuildHandler)
+	svc.Handlers.Build.PushBackNamed(request.NamedHandler{
+		Name: volcenginequery.BuildHandler.Name,
+		Fn:   buildJSONModels,
+	})
 	svc.Handlers.Unmarshal.PushBackNamed(volcenginequery.UnmarshalHandler)
 	svc.Handlers.UnmarshalMeta.PushBackNamed(volcenginequery.UnmarshalMetaHandler)
 	svc.Handlers.UnmarshalError.PushBackNamed(volcenginequery.UnmarshalErrorHandler)

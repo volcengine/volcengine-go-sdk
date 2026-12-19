@@ -233,6 +233,18 @@ func (s *GrantAuthzPermissionInput) SetType(v string) *GrantAuthzPermissionInput
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s GrantAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain GrantAuthzPermissionInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s GroupForGrantAuthzPermissionInput) MarshalJSON() ([]byte, error) {
+	type plain GroupForGrantAuthzPermissionInput
+	return marshalInputLists(plain(s))
+}
+
 // SetWorkspaceId sets the WorkspaceId field's value.
 func (s *GrantAuthzPermissionInput) SetWorkspaceId(v string) *GrantAuthzPermissionInput {
 	s.WorkspaceId = &v

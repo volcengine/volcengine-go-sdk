@@ -566,3 +566,9 @@ func (s *UserPoolForCreateOrgServiceOutput) SetWebClientId(v string) *UserPoolFo
 	s.WebClientId = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ApigConfigForCreateOrgServiceInput) MarshalJSON() ([]byte, error) {
+	type plain ApigConfigForCreateOrgServiceInput
+	return marshalInputLists(plain(s))
+}
