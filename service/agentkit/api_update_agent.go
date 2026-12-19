@@ -145,9 +145,6 @@ func (c *AGENTKIT) UpdateAgentWithContext(ctx volcengine.Context, input *UpdateA
 
 type AdditionalFieldsForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -162,9 +159,6 @@ func (s AdditionalFieldsForUpdateAgentOutput) GoString() string {
 
 type KnowledgeContextForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -179,9 +173,6 @@ func (s KnowledgeContextForUpdateAgentInput) GoString() string {
 
 type KnowledgeContextForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -196,9 +187,6 @@ func (s KnowledgeContextForUpdateAgentOutput) GoString() string {
 
 type McpServerForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -213,9 +201,6 @@ func (s McpServerForUpdateAgentInput) GoString() string {
 
 type McpServerForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -230,9 +215,6 @@ func (s McpServerForUpdateAgentOutput) GoString() string {
 
 type MetadataForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -245,7 +227,9 @@ func (s MetadataForUpdateAgentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateAgentOutput map[string]interface{}
+type MetadataForUpdateAgentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForUpdateAgentOutput) String() string {
@@ -259,9 +243,6 @@ func (s MetadataForUpdateAgentOutput) GoString() string {
 
 type ModelForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -276,9 +257,6 @@ func (s ModelForUpdateAgentInput) GoString() string {
 
 type ModelForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -293,9 +271,6 @@ func (s ModelForUpdateAgentOutput) GoString() string {
 
 type MultiAgentForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -310,9 +285,6 @@ func (s MultiAgentForUpdateAgentInput) GoString() string {
 
 type MultiAgentForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -327,9 +299,6 @@ func (s MultiAgentForUpdateAgentOutput) GoString() string {
 
 type PayloadForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -344,9 +313,6 @@ func (s PayloadForUpdateAgentInput) GoString() string {
 
 type PayloadForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -361,9 +327,6 @@ func (s PayloadForUpdateAgentOutput) GoString() string {
 
 type SkillForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -378,9 +341,6 @@ func (s SkillForUpdateAgentInput) GoString() string {
 
 type SkillForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -395,9 +355,6 @@ func (s SkillForUpdateAgentOutput) GoString() string {
 
 type ToolForUpdateAgentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -412,9 +369,6 @@ func (s ToolForUpdateAgentInput) GoString() string {
 
 type ToolForUpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -594,7 +548,7 @@ func (s *UpdateAgentInput) SetTools(v []*ToolForUpdateAgentInput) *UpdateAgentIn
 type UpdateAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForUpdateAgentOutput `type:"structure" json:",omitempty"`
 
@@ -616,8 +570,7 @@ type UpdateAgentOutput struct {
 
 	McpServers []*McpServerForUpdateAgentOutput `type:"list"`
 
-	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
-	ServiceMetadata *MetadataForUpdateAgentOutput `type:"structure" json:"Metadata,omitempty"`
+	Metadata *MetadataForUpdateAgentOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForUpdateAgentOutput `type:"structure" json:",omitempty"`
 
@@ -718,9 +671,9 @@ func (s *UpdateAgentOutput) SetMcpServers(v []*McpServerForUpdateAgentOutput) *U
 	return s
 }
 
-// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
+// SetMetadata sets the Metadata field's value.
 func (s *UpdateAgentOutput) SetMetadata(v *MetadataForUpdateAgentOutput) *UpdateAgentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -806,10 +759,4 @@ func (s *UpdateAgentOutput) SetUpdatedAt(v string) *UpdateAgentOutput {
 func (s *UpdateAgentOutput) SetWorkspaceId(v string) *UpdateAgentOutput {
 	s.WorkspaceId = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UpdateAgentInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateAgentInput
-	return marshalInputLists(plain(s))
 }

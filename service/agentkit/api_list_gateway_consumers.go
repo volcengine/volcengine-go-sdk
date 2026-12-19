@@ -358,15 +358,3 @@ func (s *TagForListGatewayConsumersOutput) SetValue(v string) *TagForListGateway
 	s.Value = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListGatewayConsumersInput) MarshalJSON() ([]byte, error) {
-	type plain ListGatewayConsumersInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TagFilterForListGatewayConsumersInput) MarshalJSON() ([]byte, error) {
-	type plain TagFilterForListGatewayConsumersInput
-	return marshalInputLists(plain(s))
-}

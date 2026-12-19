@@ -262,9 +262,3 @@ func (s UpdateSkillSpaceGraphOutput) String() string {
 func (s UpdateSkillSpaceGraphOutput) GoString() string {
 	return s.String()
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s GraphForUpdateSkillSpaceGraphInput) MarshalJSON() ([]byte, error) {
-	type plain GraphForUpdateSkillSpaceGraphInput
-	return marshalInputLists(plain(s))
-}

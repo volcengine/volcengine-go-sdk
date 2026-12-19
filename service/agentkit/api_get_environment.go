@@ -581,9 +581,6 @@ func (s *EfsMountConfigForGetEnvironmentOutput) SetReadOnly(v bool) *EfsMountCon
 
 type EnvVarsForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -598,9 +595,6 @@ func (s EnvVarsForGetEnvironmentOutput) GoString() string {
 
 type EnvironmentForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -652,7 +646,7 @@ func (s *GetEnvironmentInput) SetEnvironmentId(v string) *GetEnvironmentInput {
 type GetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	ArchivedAt *string `type:"string" json:",omitempty"`
 
@@ -664,8 +658,7 @@ type GetEnvironmentOutput struct {
 
 	EnvironmentId *string `type:"string" json:",omitempty"`
 
-	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
-	ServiceMetadata *MetadataForGetEnvironmentOutput `type:"structure" json:"Metadata,omitempty"`
+	Metadata *MetadataForGetEnvironmentOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -722,9 +715,9 @@ func (s *GetEnvironmentOutput) SetEnvironmentId(v string) *GetEnvironmentOutput 
 	return s
 }
 
-// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
+// SetMetadata sets the Metadata field's value.
 func (s *GetEnvironmentOutput) SetMetadata(v *MetadataForGetEnvironmentOutput) *GetEnvironmentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -852,7 +845,9 @@ func (s *LifecycleForGetEnvironmentOutput) SetPreUp(v *PreUpForGetEnvironmentOut
 	return s
 }
 
-type MetadataForGetEnvironmentOutput map[string]interface{}
+type MetadataForGetEnvironmentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForGetEnvironmentOutput) String() string {
@@ -1304,9 +1299,6 @@ func (s *TlsConfigurationForGetEnvironmentOutput) SetTlsTopicId(v string) *TlsCo
 
 type ToolForGetEnvironmentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation

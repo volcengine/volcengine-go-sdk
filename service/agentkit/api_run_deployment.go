@@ -145,9 +145,6 @@ func (c *AGENTKIT) RunDeploymentWithContext(ctx volcengine.Context, input *RunDe
 
 type ErrorForRunDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -294,9 +291,6 @@ func (s *RunDeploymentOutput) SetType(v string) *RunDeploymentOutput {
 
 type TriggerContextForRunDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation

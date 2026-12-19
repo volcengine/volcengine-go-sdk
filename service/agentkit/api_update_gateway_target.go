@@ -197,9 +197,6 @@ func (s *NetworkSpecForUpdateGatewayTargetInput) SetType(v string) *NetworkSpecF
 
 type TargetConfigurationForUpdateGatewayTargetInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation

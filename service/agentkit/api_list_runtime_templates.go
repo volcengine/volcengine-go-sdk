@@ -145,9 +145,6 @@ func (c *AGENTKIT) ListRuntimeTemplatesWithContext(ctx volcengine.Context, input
 
 type DataForListRuntimeTemplatesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -412,9 +409,6 @@ func (s *ListRuntimeTemplatesOutput) SetResult(v *ResultForListRuntimeTemplatesO
 
 type MetaForListRuntimeTemplatesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -429,9 +423,6 @@ func (s MetaForListRuntimeTemplatesOutput) GoString() string {
 
 type MetadataForListRuntimeTemplatesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation

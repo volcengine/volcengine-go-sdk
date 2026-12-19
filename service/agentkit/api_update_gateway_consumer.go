@@ -221,12 +221,6 @@ func (s *UpdateGatewayConsumerInput) SetConsumerId(v string) *UpdateGatewayConsu
 	return s
 }
 
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UpdateGatewayConsumerInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateGatewayConsumerInput
-	return marshalInputLists(plain(s))
-}
-
 // SetEnable sets the Enable field's value.
 func (s *UpdateGatewayConsumerInput) SetEnable(v bool) *UpdateGatewayConsumerInput {
 	s.Enable = &v

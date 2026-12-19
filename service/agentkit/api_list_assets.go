@@ -916,9 +916,3 @@ const (
 	// EnumOfTypeForListAssetsInputAgent is a EnumOfTypeForListAssetsInput enum value
 	EnumOfTypeForListAssetsInputAgent = "agent"
 )
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListAssetsInput) MarshalJSON() ([]byte, error) {
-	type plain ListAssetsInput
-	return marshalInputLists(plain(s))
-}

@@ -445,12 +445,6 @@ func (s *ListDevboxInstancesInput) SetNextToken(v string) *ListDevboxInstancesIn
 	return s
 }
 
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListDevboxInstancesInput) MarshalJSON() ([]byte, error) {
-	type plain ListDevboxInstancesInput
-	return marshalInputLists(plain(s))
-}
-
 // SetProjectName sets the ProjectName field's value.
 func (s *ListDevboxInstancesInput) SetProjectName(v string) *ListDevboxInstancesInput {
 	s.ProjectName = &v

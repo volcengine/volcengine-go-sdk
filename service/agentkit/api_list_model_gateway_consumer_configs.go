@@ -677,18 +677,6 @@ func (s *RateLimitConfigForListModelGatewayConsumerConfigsOutput) SetRules(v []*
 	return s
 }
 
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListModelGatewayConsumerConfigsInput) MarshalJSON() ([]byte, error) {
-	type plain ListModelGatewayConsumerConfigsInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TagFilterForListModelGatewayConsumerConfigsInput) MarshalJSON() ([]byte, error) {
-	type plain TagFilterForListModelGatewayConsumerConfigsInput
-	return marshalInputLists(plain(s))
-}
-
 type RuleForListModelGatewayConsumerConfigsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
