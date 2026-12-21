@@ -14,9 +14,9 @@ const (
 	ClientEncryptInfoHeader  = "X-Encrypt-Info"
 	ClientIsEncryptedHeader  = "x-is-encrypted"
 
-	DefaultMandatoryRefreshTimeout = 10 * 60          // 10 min
-	DefaultAdvisoryRefreshTimeout  = 30 * 60          // 30 min
-	DefaultStsTimeout              = 7 * 24 * 60 * 60 // 7 days
+	DefaultMandatoryRefreshTimeout = 10 * 60 // 10 min
+	DefaultAdvisoryRefreshTimeout  = 30 * 60 // 30 min
+	DefaultStsTimeout              = 60 * 60 // 1 hour; aligned with GetApiKey default max DurationSeconds
 
 	InitialRetryDelay = 0.5
 	MaxRetryDelay     = 8.0
