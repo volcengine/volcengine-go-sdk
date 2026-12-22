@@ -62,6 +62,14 @@ type MSEAPI interface {
 	ListNacosRegistriesWithContext(volcengine.Context, *ListNacosRegistriesInput, ...request.Option) (*ListNacosRegistriesOutput, error)
 	ListNacosRegistriesRequest(*ListNacosRegistriesInput) (*request.Request, *ListNacosRegistriesOutput)
 
+	ListRegistryChangelogCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListRegistryChangelogCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListRegistryChangelogCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListRegistryChangelog(*ListRegistryChangelogInput) (*ListRegistryChangelogOutput, error)
+	ListRegistryChangelogWithContext(volcengine.Context, *ListRegistryChangelogInput, ...request.Option) (*ListRegistryChangelogOutput, error)
+	ListRegistryChangelogRequest(*ListRegistryChangelogInput) (*request.Request, *ListRegistryChangelogOutput)
+
 	UpdateNacosRegistryCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateNacosRegistryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdateNacosRegistryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
