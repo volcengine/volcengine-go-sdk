@@ -364,7 +364,7 @@ type ConfigForGetMonitorTaskOutput struct {
 
 	Judge *JudgeForGetMonitorTaskOutput `type:"structure" json:",omitempty"`
 
-	Keywords []*KeywordForGetMonitorTaskOutput `type:"list" json:",omitempty"`
+	KeywordGroups []*KeywordGroupForGetMonitorTaskOutput `type:"list" json:",omitempty"`
 
 	MonitorScope *MonitorScopeForGetMonitorTaskOutput `type:"structure" json:",omitempty"`
 
@@ -405,9 +405,9 @@ func (s *ConfigForGetMonitorTaskOutput) SetJudge(v *JudgeForGetMonitorTaskOutput
 	return s
 }
 
-// SetKeywords sets the Keywords field's value.
-func (s *ConfigForGetMonitorTaskOutput) SetKeywords(v []*KeywordForGetMonitorTaskOutput) *ConfigForGetMonitorTaskOutput {
-	s.Keywords = v
+// SetKeywordGroups sets the KeywordGroups field's value.
+func (s *ConfigForGetMonitorTaskOutput) SetKeywordGroups(v []*KeywordGroupForGetMonitorTaskOutput) *ConfigForGetMonitorTaskOutput {
+	s.KeywordGroups = v
 	return s
 }
 
@@ -518,7 +518,7 @@ type GetMonitorTaskOutput struct {
 
 	TaskStatus *int32 `type:"int32" json:",omitempty"`
 
-	Version *string `type:"string" json:",omitempty"`
+	VersionInfo *string `type:"string" json:"versionInfo,omitempty"`
 }
 
 // String returns the string representation
@@ -579,9 +579,9 @@ func (s *GetMonitorTaskOutput) SetTaskStatus(v int32) *GetMonitorTaskOutput {
 	return s
 }
 
-// SetVersion sets the Version field's value.
-func (s *GetMonitorTaskOutput) SetVersion(v string) *GetMonitorTaskOutput {
-	s.Version = &v
+// SetVersionInfo sets the VersionInfo field's value.
+func (s *GetMonitorTaskOutput) SetVersionInfo(v string) *GetMonitorTaskOutput {
+	s.VersionInfo = &v
 	return s
 }
 
@@ -615,24 +615,24 @@ func (s *JudgeForGetMonitorTaskOutput) SetSentimentCustomize(v *SentimentCustomi
 	return s
 }
 
-type KeywordForGetMonitorTaskOutput struct {
+type KeywordGroupForGetMonitorTaskOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Keywords []*string `type:"list" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s KeywordForGetMonitorTaskOutput) String() string {
+func (s KeywordGroupForGetMonitorTaskOutput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s KeywordForGetMonitorTaskOutput) GoString() string {
+func (s KeywordGroupForGetMonitorTaskOutput) GoString() string {
 	return s.String()
 }
 
 // SetKeywords sets the Keywords field's value.
-func (s *KeywordForGetMonitorTaskOutput) SetKeywords(v []*string) *KeywordForGetMonitorTaskOutput {
+func (s *KeywordGroupForGetMonitorTaskOutput) SetKeywords(v []*string) *KeywordGroupForGetMonitorTaskOutput {
 	s.Keywords = v
 	return s
 }

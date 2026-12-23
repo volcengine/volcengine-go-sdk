@@ -1,0 +1,14 @@
+{
+  "actions": [
+    "SubmitDiagnosisInstanceBySeedWords",
+    "SubmitDiagnosisInstanceBySeedWordsWithTopQuery",
+    "CreateMonitorTask",
+    "GetPostEngagement",
+    "GetMonitorTask",
+    "RefreshPostEngagement",
+    "UpdateMonitorTaskConfig"
+  ],
+  "description": "INSIGHT: 新增 SubmitDiagnosisInstanceBySeedWords, SubmitDiagnosisInstanceBySeedWordsWithTopQuery；修改 CreateMonitorTask, GetPostEngagement, GetMonitorTask, RefreshPostEngagement, UpdateMonitorTaskConfig",
+  "modules": "service/insight",
+  "type": "breaking-change"
+}

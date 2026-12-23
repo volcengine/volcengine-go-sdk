@@ -214,7 +214,7 @@ type ConfigForCreateMonitorTaskInput struct {
 
 	Judge *JudgeForCreateMonitorTaskInput `type:"structure" json:",omitempty"`
 
-	Keywords []*KeywordForCreateMonitorTaskInput `type:"list" json:",omitempty"`
+	KeywordGroups []*KeywordGroupForCreateMonitorTaskInput `type:"list" json:",omitempty"`
 
 	MonitorScope *MonitorScopeForCreateMonitorTaskInput `type:"structure" json:",omitempty"`
 
@@ -268,9 +268,9 @@ func (s *ConfigForCreateMonitorTaskInput) SetJudge(v *JudgeForCreateMonitorTaskI
 	return s
 }
 
-// SetKeywords sets the Keywords field's value.
-func (s *ConfigForCreateMonitorTaskInput) SetKeywords(v []*KeywordForCreateMonitorTaskInput) *ConfigForCreateMonitorTaskInput {
-	s.Keywords = v
+// SetKeywordGroups sets the KeywordGroups field's value.
+func (s *ConfigForCreateMonitorTaskInput) SetKeywordGroups(v []*KeywordGroupForCreateMonitorTaskInput) *ConfigForCreateMonitorTaskInput {
+	s.KeywordGroups = v
 	return s
 }
 
@@ -295,9 +295,9 @@ type CreateMonitorTaskInput struct {
 	Config *ConfigForCreateMonitorTaskInput `type:"structure" json:",omitempty"`
 
 	// Name is a required field
-	Name *string `max:"254" type:"string" json:",omitempty" required:"true"`
+	Name *string `min:"1" max:"128" type:"string" json:",omitempty" required:"true"`
 
-	Version *string `max:"128" type:"string" json:",omitempty"`
+	VersionInfo *string `max:"128" type:"string" json:"versionInfo,omitempty"`
 }
 
 // String returns the string representation
@@ -322,11 +322,14 @@ func (s *CreateMonitorTaskInput) Validate() error {
 	if s.Name == nil {
 		invalidParams.Add(request.NewErrParamRequired("Name"))
 	}
-	if s.Name != nil && len(*s.Name) > 254 {
-		invalidParams.Add(request.NewErrParamMaxLen("Name", 254, *s.Name))
+	if s.Name != nil && len(*s.Name) < 1 {
+		invalidParams.Add(request.NewErrParamMinLen("Name", 1))
 	}
-	if s.Version != nil && len(*s.Version) > 128 {
-		invalidParams.Add(request.NewErrParamMaxLen("Version", 128, *s.Version))
+	if s.Name != nil && len(*s.Name) > 128 {
+		invalidParams.Add(request.NewErrParamMaxLen("Name", 128, *s.Name))
+	}
+	if s.VersionInfo != nil && len(*s.VersionInfo) > 128 {
+		invalidParams.Add(request.NewErrParamMaxLen("VersionInfo", 128, *s.VersionInfo))
 	}
 	if s.Config != nil {
 		if err := s.Config.Validate(); err != nil {
@@ -358,9 +361,9 @@ func (s *CreateMonitorTaskInput) SetName(v string) *CreateMonitorTaskInput {
 	return s
 }
 
-// SetVersion sets the Version field's value.
-func (s *CreateMonitorTaskInput) SetVersion(v string) *CreateMonitorTaskInput {
-	s.Version = &v
+// SetVersionInfo sets the VersionInfo field's value.
+func (s *CreateMonitorTaskInput) SetVersionInfo(v string) *CreateMonitorTaskInput {
+	s.VersionInfo = &v
 	return s
 }
 
@@ -375,7 +378,7 @@ type CreateMonitorTaskOutput struct {
 
 	TaskStatus *int32 `type:"int32" json:",omitempty"`
 
-	Version *string `type:"string" json:",omitempty"`
+	VersionInfo *string `type:"string" json:"versionInfo,omitempty"`
 }
 
 // String returns the string representation
@@ -406,9 +409,9 @@ func (s *CreateMonitorTaskOutput) SetTaskStatus(v int32) *CreateMonitorTaskOutpu
 	return s
 }
 
-// SetVersion sets the Version field's value.
-func (s *CreateMonitorTaskOutput) SetVersion(v string) *CreateMonitorTaskOutput {
-	s.Version = &v
+// SetVersionInfo sets the VersionInfo field's value.
+func (s *CreateMonitorTaskOutput) SetVersionInfo(v string) *CreateMonitorTaskOutput {
+	s.VersionInfo = &v
 	return s
 }
 
@@ -480,24 +483,24 @@ func (s *JudgeForCreateMonitorTaskInput) SetSentimentCustomize(v *SentimentCusto
 	return s
 }
 
-type KeywordForCreateMonitorTaskInput struct {
+type KeywordGroupForCreateMonitorTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Keywords []*string `type:"list" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s KeywordForCreateMonitorTaskInput) String() string {
+func (s KeywordGroupForCreateMonitorTaskInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s KeywordForCreateMonitorTaskInput) GoString() string {
+func (s KeywordGroupForCreateMonitorTaskInput) GoString() string {
 	return s.String()
 }
 
 // SetKeywords sets the Keywords field's value.
-func (s *KeywordForCreateMonitorTaskInput) SetKeywords(v []*string) *KeywordForCreateMonitorTaskInput {
+func (s *KeywordGroupForCreateMonitorTaskInput) SetKeywords(v []*string) *KeywordGroupForCreateMonitorTaskInput {
 	s.Keywords = v
 	return s
 }
