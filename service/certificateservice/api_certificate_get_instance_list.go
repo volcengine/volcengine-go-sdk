@@ -170,6 +170,8 @@ type CertificateGetInstanceListInput struct {
 
 	Status []*string `type:"list" json:",omitempty"`
 
+	SubscriptionId *string `type:"string" json:",omitempty"`
+
 	Tag *string `type:"string" json:",omitempty"`
 
 	TagFilters []*TagFilterForCertificateGetInstanceListInput `type:"list" json:",omitempty"`
@@ -254,6 +256,12 @@ func (s *CertificateGetInstanceListInput) SetProjectName(v string) *CertificateG
 // SetStatus sets the Status field's value.
 func (s *CertificateGetInstanceListInput) SetStatus(v []*string) *CertificateGetInstanceListInput {
 	s.Status = v
+	return s
+}
+
+// SetSubscriptionId sets the SubscriptionId field's value.
+func (s *CertificateGetInstanceListInput) SetSubscriptionId(v string) *CertificateGetInstanceListInput {
+	s.SubscriptionId = &v
 	return s
 }
 
@@ -349,6 +357,8 @@ type InstanceForCertificateGetInstanceListOutput struct {
 	OrderBrand *string `type:"string" json:",omitempty"`
 
 	OrderPeriod *int32 `type:"int32" json:",omitempty"`
+
+	OrderValidityDays *int32 `type:"int32" json:",omitempty"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
@@ -460,6 +470,12 @@ func (s *InstanceForCertificateGetInstanceListOutput) SetOrderBrand(v string) *I
 // SetOrderPeriod sets the OrderPeriod field's value.
 func (s *InstanceForCertificateGetInstanceListOutput) SetOrderPeriod(v int32) *InstanceForCertificateGetInstanceListOutput {
 	s.OrderPeriod = &v
+	return s
+}
+
+// SetOrderValidityDays sets the OrderValidityDays field's value.
+func (s *InstanceForCertificateGetInstanceListOutput) SetOrderValidityDays(v int32) *InstanceForCertificateGetInstanceListOutput {
+	s.OrderValidityDays = &v
 	return s
 }
 

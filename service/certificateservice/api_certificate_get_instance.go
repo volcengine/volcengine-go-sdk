@@ -292,6 +292,8 @@ type CertificateGetInstanceOutput struct {
 
 	IsCertificateSm *bool `type:"boolean" json:",omitempty"`
 
+	MultiDomainInstanceConf *MultiDomainInstanceConfForCertificateGetInstanceOutput `type:"structure" json:",omitempty"`
+
 	NotAfter *string `type:"string" json:",omitempty"`
 
 	NotBefore *string `type:"string" json:",omitempty"`
@@ -304,6 +306,8 @@ type CertificateGetInstanceOutput struct {
 
 	OrderPlan *string `type:"string" json:",omitempty"`
 
+	OrderValidityDays *int32 `type:"int32" json:",omitempty"`
+
 	ProjectName *string `type:"string" json:",omitempty"`
 
 	San []*string `type:"list" json:",omitempty"`
@@ -315,6 +319,8 @@ type CertificateGetInstanceOutput struct {
 	Tag *string `type:"string" json:",omitempty"`
 
 	Tags []*TagForCertificateGetInstanceOutput `type:"list" json:",omitempty"`
+
+	ValidationType *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -393,6 +399,12 @@ func (s *CertificateGetInstanceOutput) SetIsCertificateSm(v bool) *CertificateGe
 	return s
 }
 
+// SetMultiDomainInstanceConf sets the MultiDomainInstanceConf field's value.
+func (s *CertificateGetInstanceOutput) SetMultiDomainInstanceConf(v *MultiDomainInstanceConfForCertificateGetInstanceOutput) *CertificateGetInstanceOutput {
+	s.MultiDomainInstanceConf = v
+	return s
+}
+
 // SetNotAfter sets the NotAfter field's value.
 func (s *CertificateGetInstanceOutput) SetNotAfter(v string) *CertificateGetInstanceOutput {
 	s.NotAfter = &v
@@ -429,6 +441,12 @@ func (s *CertificateGetInstanceOutput) SetOrderPlan(v string) *CertificateGetIns
 	return s
 }
 
+// SetOrderValidityDays sets the OrderValidityDays field's value.
+func (s *CertificateGetInstanceOutput) SetOrderValidityDays(v int32) *CertificateGetInstanceOutput {
+	s.OrderValidityDays = &v
+	return s
+}
+
 // SetProjectName sets the ProjectName field's value.
 func (s *CertificateGetInstanceOutput) SetProjectName(v string) *CertificateGetInstanceOutput {
 	s.ProjectName = &v
@@ -462,6 +480,12 @@ func (s *CertificateGetInstanceOutput) SetTag(v string) *CertificateGetInstanceO
 // SetTags sets the Tags field's value.
 func (s *CertificateGetInstanceOutput) SetTags(v []*TagForCertificateGetInstanceOutput) *CertificateGetInstanceOutput {
 	s.Tags = v
+	return s
+}
+
+// SetValidationType sets the ValidationType field's value.
+func (s *CertificateGetInstanceOutput) SetValidationType(v string) *CertificateGetInstanceOutput {
+	s.ValidationType = &v
 	return s
 }
 
@@ -626,6 +650,36 @@ func (s *IssuerForCertificateGetInstanceOutput) SetPostalCode(v string) *IssuerF
 // SetProvince sets the Province field's value.
 func (s *IssuerForCertificateGetInstanceOutput) SetProvince(v string) *IssuerForCertificateGetInstanceOutput {
 	s.Province = &v
+	return s
+}
+
+type MultiDomainInstanceConfForCertificateGetInstanceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	StandardDomainNumber *int32 `type:"int32" json:",omitempty"`
+
+	WildcardDomainNumber *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s MultiDomainInstanceConfForCertificateGetInstanceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s MultiDomainInstanceConfForCertificateGetInstanceOutput) GoString() string {
+	return s.String()
+}
+
+// SetStandardDomainNumber sets the StandardDomainNumber field's value.
+func (s *MultiDomainInstanceConfForCertificateGetInstanceOutput) SetStandardDomainNumber(v int32) *MultiDomainInstanceConfForCertificateGetInstanceOutput {
+	s.StandardDomainNumber = &v
+	return s
+}
+
+// SetWildcardDomainNumber sets the WildcardDomainNumber field's value.
+func (s *MultiDomainInstanceConfForCertificateGetInstanceOutput) SetWildcardDomainNumber(v int32) *MultiDomainInstanceConfForCertificateGetInstanceOutput {
+	s.WildcardDomainNumber = &v
 	return s
 }
 
