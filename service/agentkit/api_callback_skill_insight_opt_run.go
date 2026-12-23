@@ -474,33 +474,3 @@ func (s *VersionForCallbackSkillInsightOptRunInput) SetVersion(v string) *Versio
 	s.Version = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CallbackSkillInsightOptRunInput) MarshalJSON() ([]byte, error) {
-	type plain CallbackSkillInsightOptRunInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CustomForCallbackSkillInsightOptRunInput) MarshalJSON() ([]byte, error) {
-	type plain CustomForCallbackSkillInsightOptRunInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s IssueForCallbackSkillInsightOptRunInput) MarshalJSON() ([]byte, error) {
-	type plain IssueForCallbackSkillInsightOptRunInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s LocationForCallbackSkillInsightOptRunInput) MarshalJSON() ([]byte, error) {
-	type plain LocationForCallbackSkillInsightOptRunInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s VersionForCallbackSkillInsightOptRunInput) MarshalJSON() ([]byte, error) {
-	type plain VersionForCallbackSkillInsightOptRunInput
-	return marshalInputLists(plain(s))
-}

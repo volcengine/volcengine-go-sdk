@@ -264,9 +264,3 @@ func (s *GrantSystemAdminOutput) SetBindings(v []*BindingForGrantSystemAdminOutp
 	s.Bindings = v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s GrantSystemAdminInput) MarshalJSON() ([]byte, error) {
-	type plain GrantSystemAdminInput
-	return marshalInputLists(plain(s))
-}

@@ -152,6 +152,8 @@ type UpdateGatewayConsumerApiKeyInput struct {
 
 	// ConsumerApiKeyId is a required field
 	ConsumerApiKeyId *string `type:"string" json:",omitempty" required:"true"`
+
+	Enable *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -192,6 +194,12 @@ func (s *UpdateGatewayConsumerApiKeyInput) SetComments(v string) *UpdateGatewayC
 // SetConsumerApiKeyId sets the ConsumerApiKeyId field's value.
 func (s *UpdateGatewayConsumerApiKeyInput) SetConsumerApiKeyId(v string) *UpdateGatewayConsumerApiKeyInput {
 	s.ConsumerApiKeyId = &v
+	return s
+}
+
+// SetEnable sets the Enable field's value.
+func (s *UpdateGatewayConsumerApiKeyInput) SetEnable(v bool) *UpdateGatewayConsumerApiKeyInput {
+	s.Enable = &v
 	return s
 }
 

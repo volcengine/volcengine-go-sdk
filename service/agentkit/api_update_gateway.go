@@ -229,12 +229,6 @@ func (s *UpdateGatewayInput) SetGatewayId(v string) *UpdateGatewayInput {
 	return s
 }
 
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UpdateGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateGatewayInput
-	return marshalInputLists(plain(s))
-}
-
 // SetGatewayName sets the GatewayName field's value.
 func (s *UpdateGatewayInput) SetGatewayName(v string) *UpdateGatewayInput {
 	s.GatewayName = &v

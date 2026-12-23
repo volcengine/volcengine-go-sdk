@@ -175,9 +175,6 @@ func (s *ChoiceForPublishSkillEvaluatorVersionInput) SetScore(v float64) *Choice
 
 type EnvForPublishSkillEvaluatorVersionInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -380,16 +377,4 @@ func (s *ResourceForPublishSkillEvaluatorVersionInput) SetName(v string) *Resour
 func (s *ResourceForPublishSkillEvaluatorVersionInput) SetUri(v string) *ResourceForPublishSkillEvaluatorVersionInput {
 	s.Uri = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s MetricSpecForPublishSkillEvaluatorVersionInput) MarshalJSON() ([]byte, error) {
-	type plain MetricSpecForPublishSkillEvaluatorVersionInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PublishSkillEvaluatorVersionInput) MarshalJSON() ([]byte, error) {
-	type plain PublishSkillEvaluatorVersionInput
-	return marshalInputLists(plain(s))
 }

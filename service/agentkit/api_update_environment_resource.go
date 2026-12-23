@@ -687,9 +687,6 @@ func (s *EfsMountConfigForUpdateEnvironmentResourceOutput) SetReadOnly(v bool) *
 
 type EnvVarsForUpdateEnvironmentResourceInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -704,9 +701,6 @@ func (s EnvVarsForUpdateEnvironmentResourceInput) GoString() string {
 
 type EnvVarsForUpdateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -721,9 +715,6 @@ func (s EnvVarsForUpdateEnvironmentResourceOutput) GoString() string {
 
 type EnvironmentForUpdateEnvironmentResourceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -1808,18 +1799,6 @@ func (s *VpcConfigurationForUpdateEnvironmentResourceInput) SetSubnetIds(v []*st
 func (s *VpcConfigurationForUpdateEnvironmentResourceInput) SetVpcId(v string) *VpcConfigurationForUpdateEnvironmentResourceInput {
 	s.VpcId = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UpdateEnvironmentResourceInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateEnvironmentResourceInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s VpcConfigurationForUpdateEnvironmentResourceInput) MarshalJSON() ([]byte, error) {
-	type plain VpcConfigurationForUpdateEnvironmentResourceInput
-	return marshalInputLists(plain(s))
 }
 
 type VpcConfigurationForUpdateEnvironmentResourceOutput struct {

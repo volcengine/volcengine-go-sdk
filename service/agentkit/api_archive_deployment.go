@@ -190,7 +190,7 @@ func (s *ArchiveDeploymentInput) SetDeploymentId(v string) *ArchiveDeploymentInp
 type ArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -210,8 +210,7 @@ type ArchiveDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForArchiveDeploymentOutput `type:"list"`
 
-	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
-	ServiceMetadata *MetadataForArchiveDeploymentOutput `type:"structure" json:"Metadata,omitempty"`
+	Metadata *MetadataForArchiveDeploymentOutput `type:"structure" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -300,9 +299,9 @@ func (s *ArchiveDeploymentOutput) SetInitialEvents(v []*InitialEventForArchiveDe
 	return s
 }
 
-// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
+// SetMetadata sets the Metadata field's value.
 func (s *ArchiveDeploymentOutput) SetMetadata(v *MetadataForArchiveDeploymentOutput) *ArchiveDeploymentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -374,9 +373,6 @@ func (s *ArchiveDeploymentOutput) SetWorkspaceId(v string) *ArchiveDeploymentOut
 
 type InitialEventForArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -389,7 +385,9 @@ func (s InitialEventForArchiveDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForArchiveDeploymentOutput map[string]interface{}
+type MetadataForArchiveDeploymentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForArchiveDeploymentOutput) String() string {
@@ -403,9 +401,6 @@ func (s MetadataForArchiveDeploymentOutput) GoString() string {
 
 type PausedReasonForArchiveDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation

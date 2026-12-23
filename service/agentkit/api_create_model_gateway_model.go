@@ -488,33 +488,3 @@ func (s *SessionAffinityConfigForCreateModelGatewayModelInput) SetTtlSeconds(v i
 	s.TtlSeconds = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CreateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
-	type plain CreateModelGatewayModelInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s MetadataForCreateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
-	type plain MetadataForCreateModelGatewayModelInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ModelConfigForCreateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
-	type plain ModelConfigForCreateModelGatewayModelInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s RuleForCreateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
-	type plain RuleForCreateModelGatewayModelInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s SessionAffinityConfigForCreateModelGatewayModelInput) MarshalJSON() ([]byte, error) {
-	type plain SessionAffinityConfigForCreateModelGatewayModelInput
-	return marshalInputLists(plain(s))
-}

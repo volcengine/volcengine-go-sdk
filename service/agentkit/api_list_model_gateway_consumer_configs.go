@@ -360,6 +360,8 @@ func (s *ConsumerForListModelGatewayConsumerConfigsOutput) SetUsageLimitConfig(v
 type ConsumerSourceForListModelGatewayConsumerConfigsInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ResourceId *string `type:"string" json:",omitempty"`
+
 	ResourceName *string `type:"string" json:",omitempty"`
 
 	Type *string `type:"string" json:",omitempty"`
@@ -373,6 +375,12 @@ func (s ConsumerSourceForListModelGatewayConsumerConfigsInput) String() string {
 // GoString returns the string representation
 func (s ConsumerSourceForListModelGatewayConsumerConfigsInput) GoString() string {
 	return s.String()
+}
+
+// SetResourceId sets the ResourceId field's value.
+func (s *ConsumerSourceForListModelGatewayConsumerConfigsInput) SetResourceId(v string) *ConsumerSourceForListModelGatewayConsumerConfigsInput {
+	s.ResourceId = &v
+	return s
 }
 
 // SetResourceName sets the ResourceName field's value.
@@ -675,18 +683,6 @@ func (s *RateLimitConfigForListModelGatewayConsumerConfigsOutput) SetEnable(v bo
 func (s *RateLimitConfigForListModelGatewayConsumerConfigsOutput) SetRules(v []*RuleForListModelGatewayConsumerConfigsOutput) *RateLimitConfigForListModelGatewayConsumerConfigsOutput {
 	s.Rules = v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListModelGatewayConsumerConfigsInput) MarshalJSON() ([]byte, error) {
-	type plain ListModelGatewayConsumerConfigsInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TagFilterForListModelGatewayConsumerConfigsInput) MarshalJSON() ([]byte, error) {
-	type plain TagFilterForListModelGatewayConsumerConfigsInput
-	return marshalInputLists(plain(s))
 }
 
 type RuleForListModelGatewayConsumerConfigsOutput struct {

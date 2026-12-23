@@ -324,9 +324,3 @@ func (s *UsageForListModelGatewayConsumerRateLimitUsagesOutput) SetToken(v int64
 	s.Token = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListModelGatewayConsumerRateLimitUsagesInput) MarshalJSON() ([]byte, error) {
-	type plain ListModelGatewayConsumerRateLimitUsagesInput
-	return marshalInputLists(plain(s))
-}

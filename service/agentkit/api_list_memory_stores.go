@@ -353,7 +353,9 @@ func (s *ListMemoryStoresOutput) SetNextToken(v string) *ListMemoryStoresOutput 
 	return s
 }
 
-type MetadataForListMemoryStoresOutput map[string]interface{}
+type MetadataForListMemoryStoresOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForListMemoryStoresOutput) String() string {

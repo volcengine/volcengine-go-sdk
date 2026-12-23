@@ -218,9 +218,3 @@ func (s *SkillForPublishSkillToSkillSpaceInput) SetVersion(v string) *SkillForPu
 	s.Version = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PublishSkillToSkillSpaceInput) MarshalJSON() ([]byte, error) {
-	type plain PublishSkillToSkillSpaceInput
-	return marshalInputLists(plain(s))
-}

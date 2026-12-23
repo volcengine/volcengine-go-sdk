@@ -144,8 +144,6 @@ func (c *AGENTKIT) CreateMCPServiceWithContext(ctx volcengine.Context, input *Cr
 type AuthorizerForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
-	CustomJwtAuthorizer *CustomJwtAuthorizerForCreateMCPServiceInput `type:"structure"`
-
 	IdentityAuthorizer *IdentityAuthorizerForCreateMCPServiceInput `type:"structure"`
 
 	KeyAuth *KeyAuthForCreateMCPServiceInput `type:"structure"`
@@ -164,11 +162,6 @@ func (s AuthorizerForCreateMCPServiceInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *AuthorizerForCreateMCPServiceInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "AuthorizerForCreateMCPServiceInput"}
-	if s.CustomJwtAuthorizer != nil {
-		if err := s.CustomJwtAuthorizer.Validate(); err != nil {
-			invalidParams.AddNested("CustomJwtAuthorizer", err.(request.ErrInvalidParams))
-		}
-	}
 	if s.KeyAuth != nil {
 		if err := s.KeyAuth.Validate(); err != nil {
 			invalidParams.AddNested("KeyAuth", err.(request.ErrInvalidParams))
@@ -179,12 +172,6 @@ func (s *AuthorizerForCreateMCPServiceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
-}
-
-// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
-func (s *AuthorizerForCreateMCPServiceInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForCreateMCPServiceInput) *AuthorizerForCreateMCPServiceInput {
-	s.CustomJwtAuthorizer = v
-	return s
 }
 
 // SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
@@ -279,6 +266,8 @@ func (s *BackendConfigurationForCreateMCPServiceInput) SetVkeConfiguration(v *Vk
 type ConvertAuthorizerForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
+	CustomJwtAuthorizer *CustomJwtAuthorizerForCreateMCPServiceInput `type:"structure"`
+
 	IdentityAuthorizer *IdentityAuthorizerForCreateMCPServiceInput `type:"structure"`
 
 	KeyAuth *KeyAuthForCreateMCPServiceInput `type:"structure"`
@@ -297,6 +286,11 @@ func (s ConvertAuthorizerForCreateMCPServiceInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *ConvertAuthorizerForCreateMCPServiceInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ConvertAuthorizerForCreateMCPServiceInput"}
+	if s.CustomJwtAuthorizer != nil {
+		if err := s.CustomJwtAuthorizer.Validate(); err != nil {
+			invalidParams.AddNested("CustomJwtAuthorizer", err.(request.ErrInvalidParams))
+		}
+	}
 	if s.KeyAuth != nil {
 		if err := s.KeyAuth.Validate(); err != nil {
 			invalidParams.AddNested("KeyAuth", err.(request.ErrInvalidParams))
@@ -307,6 +301,12 @@ func (s *ConvertAuthorizerForCreateMCPServiceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetCustomJwtAuthorizer sets the CustomJwtAuthorizer field's value.
+func (s *ConvertAuthorizerForCreateMCPServiceInput) SetCustomJwtAuthorizer(v *CustomJwtAuthorizerForCreateMCPServiceInput) *ConvertAuthorizerForCreateMCPServiceInput {
+	s.CustomJwtAuthorizer = v
+	return s
 }
 
 // SetIdentityAuthorizer sets the IdentityAuthorizer field's value.
@@ -948,7 +948,7 @@ func (s *IdentityAuthorizerForCreateMCPServiceInput) SetWorkspaceId(v string) *I
 type InboundAuthorizerConfigurationForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
-	Authorizer *AuthorizerForCreateMCPServiceInput `type:"structure"`
+	Authorizer *ConvertAuthorizerForCreateMCPServiceInput `type:"structure"`
 
 	// AuthorizerType is a required field
 	AuthorizerType *string `type:"string" required:"true"`
@@ -983,7 +983,7 @@ func (s *InboundAuthorizerConfigurationForCreateMCPServiceInput) Validate() erro
 }
 
 // SetAuthorizer sets the Authorizer field's value.
-func (s *InboundAuthorizerConfigurationForCreateMCPServiceInput) SetAuthorizer(v *AuthorizerForCreateMCPServiceInput) *InboundAuthorizerConfigurationForCreateMCPServiceInput {
+func (s *InboundAuthorizerConfigurationForCreateMCPServiceInput) SetAuthorizer(v *ConvertAuthorizerForCreateMCPServiceInput) *InboundAuthorizerConfigurationForCreateMCPServiceInput {
 	s.Authorizer = v
 	return s
 }
@@ -997,7 +997,7 @@ func (s *InboundAuthorizerConfigurationForCreateMCPServiceInput) SetAuthorizerTy
 type InboundAuthorizerConfigurationListForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
-	Authorizer *AuthorizerForCreateMCPServiceInput `type:"structure"`
+	Authorizer *ConvertAuthorizerForCreateMCPServiceInput `type:"structure"`
 
 	// AuthorizerType is a required field
 	AuthorizerType *string `type:"string" required:"true"`
@@ -1032,7 +1032,7 @@ func (s *InboundAuthorizerConfigurationListForCreateMCPServiceInput) Validate() 
 }
 
 // SetAuthorizer sets the Authorizer field's value.
-func (s *InboundAuthorizerConfigurationListForCreateMCPServiceInput) SetAuthorizer(v *AuthorizerForCreateMCPServiceInput) *InboundAuthorizerConfigurationListForCreateMCPServiceInput {
+func (s *InboundAuthorizerConfigurationListForCreateMCPServiceInput) SetAuthorizer(v *ConvertAuthorizerForCreateMCPServiceInput) *InboundAuthorizerConfigurationListForCreateMCPServiceInput {
 	s.Authorizer = v
 	return s
 }
@@ -1255,7 +1255,7 @@ func (s *NetworkConfigurationForCreateMCPServiceInput) SetVpcConfiguration(v *Vp
 type OutboundAuthorizerConfigurationForCreateMCPServiceInput struct {
 	_ struct{} `type:"structure"`
 
-	Authorizer *ConvertAuthorizerForCreateMCPServiceInput `type:"structure"`
+	Authorizer *AuthorizerForCreateMCPServiceInput `type:"structure"`
 
 	// AuthorizerType is a required field
 	AuthorizerType *string `type:"string" required:"true"`
@@ -1290,7 +1290,7 @@ func (s *OutboundAuthorizerConfigurationForCreateMCPServiceInput) Validate() err
 }
 
 // SetAuthorizer sets the Authorizer field's value.
-func (s *OutboundAuthorizerConfigurationForCreateMCPServiceInput) SetAuthorizer(v *ConvertAuthorizerForCreateMCPServiceInput) *OutboundAuthorizerConfigurationForCreateMCPServiceInput {
+func (s *OutboundAuthorizerConfigurationForCreateMCPServiceInput) SetAuthorizer(v *AuthorizerForCreateMCPServiceInput) *OutboundAuthorizerConfigurationForCreateMCPServiceInput {
 	s.Authorizer = v
 	return s
 }

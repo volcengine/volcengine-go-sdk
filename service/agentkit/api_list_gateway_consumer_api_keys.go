@@ -160,6 +160,8 @@ type ConsumerApiKeyForListGatewayConsumerApiKeysOutput struct {
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
+	Enable *bool `type:"boolean" json:",omitempty"`
+
 	UpdatedAt *string `type:"string" json:",omitempty"`
 }
 
@@ -212,6 +214,12 @@ func (s *ConsumerApiKeyForListGatewayConsumerApiKeysOutput) SetConsumerName(v st
 // SetCreatedAt sets the CreatedAt field's value.
 func (s *ConsumerApiKeyForListGatewayConsumerApiKeysOutput) SetCreatedAt(v string) *ConsumerApiKeyForListGatewayConsumerApiKeysOutput {
 	s.CreatedAt = &v
+	return s
+}
+
+// SetEnable sets the Enable field's value.
+func (s *ConsumerApiKeyForListGatewayConsumerApiKeysOutput) SetEnable(v bool) *ConsumerApiKeyForListGatewayConsumerApiKeysOutput {
+	s.Enable = &v
 	return s
 }
 
@@ -289,10 +297,4 @@ func (s *ListGatewayConsumerApiKeysOutput) SetConsumerApiKeys(v []*ConsumerApiKe
 func (s *ListGatewayConsumerApiKeysOutput) SetTotal(v int32) *ListGatewayConsumerApiKeysOutput {
 	s.Total = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListGatewayConsumerApiKeysInput) MarshalJSON() ([]byte, error) {
-	type plain ListGatewayConsumerApiKeysInput
-	return marshalInputLists(plain(s))
 }

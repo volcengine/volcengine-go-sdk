@@ -168,6 +168,8 @@ func (s *ApiForCreateModelGatewayInput) SetApi(v string) *ApiForCreateModelGatew
 type ApiKeyForCreateModelGatewayInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	CredentialProviderName *string `type:"string" json:",omitempty"`
+
 	Name *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
@@ -181,6 +183,12 @@ func (s ApiKeyForCreateModelGatewayInput) String() string {
 // GoString returns the string representation
 func (s ApiKeyForCreateModelGatewayInput) GoString() string {
 	return s.String()
+}
+
+// SetCredentialProviderName sets the CredentialProviderName field's value.
+func (s *ApiKeyForCreateModelGatewayInput) SetCredentialProviderName(v string) *ApiKeyForCreateModelGatewayInput {
+	s.CredentialProviderName = &v
+	return s
 }
 
 // SetName sets the Name field's value.
@@ -300,6 +308,8 @@ type ConsumerForCreateModelGatewayInput struct {
 
 	ConsumerName *string `type:"string" json:",omitempty"`
 
+	ConsumerSource *ConsumerSourceForCreateModelGatewayInput `type:"structure" json:",omitempty"`
+
 	RateLimitConfig *RateLimitConfigForCreateModelGatewayInput `type:"structure" json:",omitempty"`
 
 	UsageLimitConfig *UsageLimitConfigForCreateModelGatewayInput `type:"structure" json:",omitempty"`
@@ -327,6 +337,12 @@ func (s *ConsumerForCreateModelGatewayInput) SetConsumerName(v string) *Consumer
 	return s
 }
 
+// SetConsumerSource sets the ConsumerSource field's value.
+func (s *ConsumerForCreateModelGatewayInput) SetConsumerSource(v *ConsumerSourceForCreateModelGatewayInput) *ConsumerForCreateModelGatewayInput {
+	s.ConsumerSource = v
+	return s
+}
+
 // SetRateLimitConfig sets the RateLimitConfig field's value.
 func (s *ConsumerForCreateModelGatewayInput) SetRateLimitConfig(v *RateLimitConfigForCreateModelGatewayInput) *ConsumerForCreateModelGatewayInput {
 	s.RateLimitConfig = v
@@ -336,6 +352,44 @@ func (s *ConsumerForCreateModelGatewayInput) SetRateLimitConfig(v *RateLimitConf
 // SetUsageLimitConfig sets the UsageLimitConfig field's value.
 func (s *ConsumerForCreateModelGatewayInput) SetUsageLimitConfig(v *UsageLimitConfigForCreateModelGatewayInput) *ConsumerForCreateModelGatewayInput {
 	s.UsageLimitConfig = v
+	return s
+}
+
+type ConsumerSourceForCreateModelGatewayInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ResourceId *string `type:"string" json:",omitempty"`
+
+	ResourceName *string `type:"string" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConsumerSourceForCreateModelGatewayInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConsumerSourceForCreateModelGatewayInput) GoString() string {
+	return s.String()
+}
+
+// SetResourceId sets the ResourceId field's value.
+func (s *ConsumerSourceForCreateModelGatewayInput) SetResourceId(v string) *ConsumerSourceForCreateModelGatewayInput {
+	s.ResourceId = &v
+	return s
+}
+
+// SetResourceName sets the ResourceName field's value.
+func (s *ConsumerSourceForCreateModelGatewayInput) SetResourceName(v string) *ConsumerSourceForCreateModelGatewayInput {
+	s.ResourceName = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *ConsumerSourceForCreateModelGatewayInput) SetType(v string) *ConsumerSourceForCreateModelGatewayInput {
+	s.Type = &v
 	return s
 }
 
@@ -1283,60 +1337,6 @@ func (s *RateLimitConfigForCreateModelGatewayInput) SetEnable(v bool) *RateLimit
 func (s *RateLimitConfigForCreateModelGatewayInput) SetRules(v []*RuleForCreateModelGatewayInput) *RateLimitConfigForCreateModelGatewayInput {
 	s.Rules = v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain CreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CredentialsForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain CredentialsForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CustomRouteConfigForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain CustomRouteConfigForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s MetadataForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain MetadataForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PeakOffPeakCreditForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain PeakOffPeakCreditForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PeakRuleForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain PeakRuleForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ProviderForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain ProviderForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s RateLimitConfigForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain RateLimitConfigForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UsageLimitConfigForCreateModelGatewayInput) MarshalJSON() ([]byte, error) {
-	type plain UsageLimitConfigForCreateModelGatewayInput
-	return marshalInputLists(plain(s))
 }
 
 type RetryPolicyForCreateModelGatewayInput struct {

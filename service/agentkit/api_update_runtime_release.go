@@ -143,6 +143,98 @@ func (c *AGENTKIT) UpdateRuntimeReleaseWithContext(ctx volcengine.Context, input
 	return out, req.Send()
 }
 
+type RuleForUpdateRuntimeReleaseInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	Operator *string `type:"string" json:",omitempty"`
+
+	Source *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+
+	Values []*string `type:"list"`
+
+	VersionNumber *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s RuleForUpdateRuntimeReleaseInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s RuleForUpdateRuntimeReleaseInput) GoString() string {
+	return s.String()
+}
+
+// SetName sets the Name field's value.
+func (s *RuleForUpdateRuntimeReleaseInput) SetName(v string) *RuleForUpdateRuntimeReleaseInput {
+	s.Name = &v
+	return s
+}
+
+// SetOperator sets the Operator field's value.
+func (s *RuleForUpdateRuntimeReleaseInput) SetOperator(v string) *RuleForUpdateRuntimeReleaseInput {
+	s.Operator = &v
+	return s
+}
+
+// SetSource sets the Source field's value.
+func (s *RuleForUpdateRuntimeReleaseInput) SetSource(v string) *RuleForUpdateRuntimeReleaseInput {
+	s.Source = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *RuleForUpdateRuntimeReleaseInput) SetValue(v string) *RuleForUpdateRuntimeReleaseInput {
+	s.Value = &v
+	return s
+}
+
+// SetValues sets the Values field's value.
+func (s *RuleForUpdateRuntimeReleaseInput) SetValues(v []*string) *RuleForUpdateRuntimeReleaseInput {
+	s.Values = v
+	return s
+}
+
+// SetVersionNumber sets the VersionNumber field's value.
+func (s *RuleForUpdateRuntimeReleaseInput) SetVersionNumber(v int32) *RuleForUpdateRuntimeReleaseInput {
+	s.VersionNumber = &v
+	return s
+}
+
+type TrafficRulesForUpdateRuntimeReleaseInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	DefaultVersionNumber *int32 `type:"int32" json:",omitempty"`
+
+	Rules []*RuleForUpdateRuntimeReleaseInput `type:"list"`
+}
+
+// String returns the string representation
+func (s TrafficRulesForUpdateRuntimeReleaseInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TrafficRulesForUpdateRuntimeReleaseInput) GoString() string {
+	return s.String()
+}
+
+// SetDefaultVersionNumber sets the DefaultVersionNumber field's value.
+func (s *TrafficRulesForUpdateRuntimeReleaseInput) SetDefaultVersionNumber(v int32) *TrafficRulesForUpdateRuntimeReleaseInput {
+	s.DefaultVersionNumber = &v
+	return s
+}
+
+// SetRules sets the Rules field's value.
+func (s *TrafficRulesForUpdateRuntimeReleaseInput) SetRules(v []*RuleForUpdateRuntimeReleaseInput) *TrafficRulesForUpdateRuntimeReleaseInput {
+	s.Rules = v
+	return s
+}
+
 type UpdateRuntimeReleaseInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -151,6 +243,10 @@ type UpdateRuntimeReleaseInput struct {
 
 	// TargetTrafficWeight is a required field
 	TargetTrafficWeight *int32 `type:"int32" json:",omitempty" required:"true"`
+
+	TrafficRules *TrafficRulesForUpdateRuntimeReleaseInput `type:"structure" json:",omitempty"`
+
+	VersionNumber *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -188,6 +284,18 @@ func (s *UpdateRuntimeReleaseInput) SetRuntimeId(v string) *UpdateRuntimeRelease
 // SetTargetTrafficWeight sets the TargetTrafficWeight field's value.
 func (s *UpdateRuntimeReleaseInput) SetTargetTrafficWeight(v int32) *UpdateRuntimeReleaseInput {
 	s.TargetTrafficWeight = &v
+	return s
+}
+
+// SetTrafficRules sets the TrafficRules field's value.
+func (s *UpdateRuntimeReleaseInput) SetTrafficRules(v *TrafficRulesForUpdateRuntimeReleaseInput) *UpdateRuntimeReleaseInput {
+	s.TrafficRules = v
+	return s
+}
+
+// SetVersionNumber sets the VersionNumber field's value.
+func (s *UpdateRuntimeReleaseInput) SetVersionNumber(v int32) *UpdateRuntimeReleaseInput {
+	s.VersionNumber = &v
 	return s
 }
 

@@ -431,21 +431,3 @@ func (s *TagForListSkillsOutput) SetValue(v string) *TagForListSkillsOutput {
 	s.Value = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s FilterForListSkillsInput) MarshalJSON() ([]byte, error) {
-	type plain FilterForListSkillsInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListSkillsInput) MarshalJSON() ([]byte, error) {
-	type plain ListSkillsInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TagFilterForListSkillsInput) MarshalJSON() ([]byte, error) {
-	type plain TagFilterForListSkillsInput
-	return marshalInputLists(plain(s))
-}

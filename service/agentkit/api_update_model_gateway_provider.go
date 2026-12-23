@@ -423,48 +423,6 @@ func (s *FallbackProviderModelForUpdateModelGatewayProviderInput) SetProviderId(
 	return s
 }
 
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CredentialsForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain CredentialsForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CustomRouteConfigForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain CustomRouteConfigForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s MetadataForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain MetadataForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PeakOffPeakCreditForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain PeakOffPeakCreditForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PeakRuleForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain PeakRuleForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s RateLimitConfigForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain RateLimitConfigForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
 // SetProviderModelName sets the ProviderModelName field's value.
 func (s *FallbackProviderModelForUpdateModelGatewayProviderInput) SetProviderModelName(v string) *FallbackProviderModelForUpdateModelGatewayProviderInput {
 	s.ProviderModelName = &v
