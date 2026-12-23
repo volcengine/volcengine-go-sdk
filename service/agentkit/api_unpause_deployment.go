@@ -145,6 +145,9 @@ func (c *AGENTKIT) UnpauseDeploymentWithContext(ctx volcengine.Context, input *U
 
 type InitialEventForUnpauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -157,9 +160,7 @@ func (s InitialEventForUnpauseDeploymentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUnpauseDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForUnpauseDeploymentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForUnpauseDeploymentOutput) String() string {
@@ -173,6 +174,9 @@ func (s MetadataForUnpauseDeploymentOutput) GoString() string {
 
 type PausedReasonForUnpauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -286,7 +290,7 @@ func (s *UnpauseDeploymentInput) SetDeploymentId(v string) *UnpauseDeploymentInp
 type UnpauseDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -306,7 +310,8 @@ type UnpauseDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForUnpauseDeploymentOutput `type:"list"`
 
-	Metadata *MetadataForUnpauseDeploymentOutput `type:"structure" json:",omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForUnpauseDeploymentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -395,9 +400,9 @@ func (s *UnpauseDeploymentOutput) SetInitialEvents(v []*InitialEventForUnpauseDe
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *UnpauseDeploymentOutput) SetMetadata(v *MetadataForUnpauseDeploymentOutput) *UnpauseDeploymentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 

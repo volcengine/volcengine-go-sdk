@@ -1238,3 +1238,45 @@ func (s *TimeWindowForCreateModelGatewayProviderInput) SetStartTime(v string) *T
 	s.StartTime = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
+	type plain CreateModelGatewayProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CredentialsForCreateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
+	type plain CredentialsForCreateModelGatewayProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CustomRouteConfigForCreateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
+	type plain CustomRouteConfigForCreateModelGatewayProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s MetadataForCreateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
+	type plain MetadataForCreateModelGatewayProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s PeakOffPeakCreditForCreateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
+	type plain PeakOffPeakCreditForCreateModelGatewayProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s PeakRuleForCreateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
+	type plain PeakRuleForCreateModelGatewayProviderInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s RateLimitConfigForCreateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
+	type plain RateLimitConfigForCreateModelGatewayProviderInput
+	return marshalInputLists(plain(s))
+}

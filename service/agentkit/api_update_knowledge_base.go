@@ -139,98 +139,8 @@ func (c *AGENTKIT) UpdateKnowledgeBaseWithContext(ctx volcengine.Context, input 
 	return out, req.Send()
 }
 
-type AuthConfigForUpdateKnowledgeBaseInput struct {
-	_ struct{} `type:"structure"`
-
-	KeyAuth *KeyAuthForUpdateKnowledgeBaseInput `type:"structure"`
-}
-
-// String returns the string representation
-func (s AuthConfigForUpdateKnowledgeBaseInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AuthConfigForUpdateKnowledgeBaseInput) GoString() string {
-	return s.String()
-}
-
-// SetKeyAuth sets the KeyAuth field's value.
-func (s *AuthConfigForUpdateKnowledgeBaseInput) SetKeyAuth(v *KeyAuthForUpdateKnowledgeBaseInput) *AuthConfigForUpdateKnowledgeBaseInput {
-	s.KeyAuth = v
-	return s
-}
-
-type AuthConfigForUpdateKnowledgeBaseOutput struct {
-	_ struct{} `type:"structure"`
-
-	KeyAuth *KeyAuthForUpdateKnowledgeBaseOutput `type:"structure"`
-}
-
-// String returns the string representation
-func (s AuthConfigForUpdateKnowledgeBaseOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AuthConfigForUpdateKnowledgeBaseOutput) GoString() string {
-	return s.String()
-}
-
-// SetKeyAuth sets the KeyAuth field's value.
-func (s *AuthConfigForUpdateKnowledgeBaseOutput) SetKeyAuth(v *KeyAuthForUpdateKnowledgeBaseOutput) *AuthConfigForUpdateKnowledgeBaseOutput {
-	s.KeyAuth = v
-	return s
-}
-
-type KeyAuthForUpdateKnowledgeBaseInput struct {
-	_ struct{} `type:"structure"`
-
-	Enabled *bool `type:"boolean"`
-}
-
-// String returns the string representation
-func (s KeyAuthForUpdateKnowledgeBaseInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s KeyAuthForUpdateKnowledgeBaseInput) GoString() string {
-	return s.String()
-}
-
-// SetEnabled sets the Enabled field's value.
-func (s *KeyAuthForUpdateKnowledgeBaseInput) SetEnabled(v bool) *KeyAuthForUpdateKnowledgeBaseInput {
-	s.Enabled = &v
-	return s
-}
-
-type KeyAuthForUpdateKnowledgeBaseOutput struct {
-	_ struct{} `type:"structure"`
-
-	Enabled *bool `type:"boolean"`
-}
-
-// String returns the string representation
-func (s KeyAuthForUpdateKnowledgeBaseOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s KeyAuthForUpdateKnowledgeBaseOutput) GoString() string {
-	return s.String()
-}
-
-// SetEnabled sets the Enabled field's value.
-func (s *KeyAuthForUpdateKnowledgeBaseOutput) SetEnabled(v bool) *KeyAuthForUpdateKnowledgeBaseOutput {
-	s.Enabled = &v
-	return s
-}
-
 type UpdateKnowledgeBaseInput struct {
 	_ struct{} `type:"structure"`
-
-	AuthConfig *AuthConfigForUpdateKnowledgeBaseInput `type:"structure"`
 
 	Description *string `type:"string"`
 
@@ -268,12 +178,6 @@ func (s *UpdateKnowledgeBaseInput) Validate() error {
 	return nil
 }
 
-// SetAuthConfig sets the AuthConfig field's value.
-func (s *UpdateKnowledgeBaseInput) SetAuthConfig(v *AuthConfigForUpdateKnowledgeBaseInput) *UpdateKnowledgeBaseInput {
-	s.AuthConfig = v
-	return s
-}
-
 // SetDescription sets the Description field's value.
 func (s *UpdateKnowledgeBaseInput) SetDescription(v string) *UpdateKnowledgeBaseInput {
 	s.Description = &v
@@ -297,8 +201,6 @@ type UpdateKnowledgeBaseOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	AuthConfig *AuthConfigForUpdateKnowledgeBaseOutput `type:"structure"`
-
 	KnowledgeId *string `type:"string"`
 
 	ProviderKnowledgeId *string `type:"string"`
@@ -314,12 +216,6 @@ func (s UpdateKnowledgeBaseOutput) String() string {
 // GoString returns the string representation
 func (s UpdateKnowledgeBaseOutput) GoString() string {
 	return s.String()
-}
-
-// SetAuthConfig sets the AuthConfig field's value.
-func (s *UpdateKnowledgeBaseOutput) SetAuthConfig(v *AuthConfigForUpdateKnowledgeBaseOutput) *UpdateKnowledgeBaseOutput {
-	s.AuthConfig = v
-	return s
 }
 
 // SetKnowledgeId sets the KnowledgeId field's value.

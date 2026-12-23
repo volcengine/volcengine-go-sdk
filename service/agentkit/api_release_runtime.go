@@ -299,6 +299,12 @@ func (s *RuleForReleaseRuntimeInput) SetValues(v []*string) *RuleForReleaseRunti
 	return s
 }
 
+// Preserve [] while omitting unset rule values, matching the existing JSON input fix.
+func (s RuleForReleaseRuntimeInput) MarshalJSON() ([]byte, error) {
+	type plain RuleForReleaseRuntimeInput
+	return marshalInputLists(plain(s))
+}
+
 // SetVersionNumber sets the VersionNumber field's value.
 func (s *RuleForReleaseRuntimeInput) SetVersionNumber(v int32) *RuleForReleaseRuntimeInput {
 	s.VersionNumber = &v
@@ -333,4 +339,10 @@ func (s *TrafficRulesForReleaseRuntimeInput) SetDefaultVersionNumber(v int32) *T
 func (s *TrafficRulesForReleaseRuntimeInput) SetRules(v []*RuleForReleaseRuntimeInput) *TrafficRulesForReleaseRuntimeInput {
 	s.Rules = v
 	return s
+}
+
+// An empty Rules array remains available to explicitly clear configured rules.
+func (s TrafficRulesForReleaseRuntimeInput) MarshalJSON() ([]byte, error) {
+	type plain TrafficRulesForReleaseRuntimeInput
+	return marshalInputLists(plain(s))
 }

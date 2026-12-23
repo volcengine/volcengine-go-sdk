@@ -273,44 +273,12 @@ func (s *AuthorizationServerMetadataForGetCredentialProviderOutput) SetTokenEndp
 	return s
 }
 
-type BoundResourceCountForGetCredentialProviderOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Count *int64 `type:"int64" json:",omitempty"`
-
-	ResourceType *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s BoundResourceCountForGetCredentialProviderOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s BoundResourceCountForGetCredentialProviderOutput) GoString() string {
-	return s.String()
-}
-
-// SetCount sets the Count field's value.
-func (s *BoundResourceCountForGetCredentialProviderOutput) SetCount(v int64) *BoundResourceCountForGetCredentialProviderOutput {
-	s.Count = &v
-	return s
-}
-
-// SetResourceType sets the ResourceType field's value.
-func (s *BoundResourceCountForGetCredentialProviderOutput) SetResourceType(v string) *BoundResourceCountForGetCredentialProviderOutput {
-	s.ResourceType = &v
-	return s
-}
-
 type CredentialProviderForGetCredentialProviderOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	ApiKeyConfig *ApiKeyConfigForGetCredentialProviderOutput `type:"structure" json:",omitempty"`
 
 	BoundResourceCount *int64 `type:"int64" json:",omitempty"`
-
-	BoundResourceCounts []*BoundResourceCountForGetCredentialProviderOutput `type:"list"`
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
@@ -352,12 +320,6 @@ func (s *CredentialProviderForGetCredentialProviderOutput) SetApiKeyConfig(v *Ap
 // SetBoundResourceCount sets the BoundResourceCount field's value.
 func (s *CredentialProviderForGetCredentialProviderOutput) SetBoundResourceCount(v int64) *CredentialProviderForGetCredentialProviderOutput {
 	s.BoundResourceCount = &v
-	return s
-}
-
-// SetBoundResourceCounts sets the BoundResourceCounts field's value.
-func (s *CredentialProviderForGetCredentialProviderOutput) SetBoundResourceCounts(v []*BoundResourceCountForGetCredentialProviderOutput) *CredentialProviderForGetCredentialProviderOutput {
-	s.BoundResourceCounts = v
 	return s
 }
 
@@ -423,6 +385,9 @@ func (s *CredentialProviderForGetCredentialProviderOutput) SetWorkspaceId(v stri
 
 type CustomParametersForGetCredentialProviderOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation

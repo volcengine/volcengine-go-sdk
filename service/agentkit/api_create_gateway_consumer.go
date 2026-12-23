@@ -155,8 +155,6 @@ type CreateGatewayConsumerInput struct {
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
-	ProjectName *string `type:"string" json:",omitempty"`
-
 	Tags []*TagForCreateGatewayConsumerInput `type:"list"`
 }
 
@@ -204,12 +202,6 @@ func (s *CreateGatewayConsumerInput) SetCreateDefaultApiKey(v bool) *CreateGatew
 // SetEnable sets the Enable field's value.
 func (s *CreateGatewayConsumerInput) SetEnable(v bool) *CreateGatewayConsumerInput {
 	s.Enable = &v
-	return s
-}
-
-// SetProjectName sets the ProjectName field's value.
-func (s *CreateGatewayConsumerInput) SetProjectName(v string) *CreateGatewayConsumerInput {
-	s.ProjectName = &v
 	return s
 }
 
@@ -279,4 +271,10 @@ func (s *TagForCreateGatewayConsumerInput) SetKey(v string) *TagForCreateGateway
 func (s *TagForCreateGatewayConsumerInput) SetValue(v string) *TagForCreateGatewayConsumerInput {
 	s.Value = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateGatewayConsumerInput) MarshalJSON() ([]byte, error) {
+	type plain CreateGatewayConsumerInput
+	return marshalInputLists(plain(s))
 }

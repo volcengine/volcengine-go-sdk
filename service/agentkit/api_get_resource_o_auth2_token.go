@@ -145,6 +145,9 @@ func (c *AGENTKIT) GetResourceOAuth2TokenWithContext(ctx volcengine.Context, inp
 
 type CustomParametersForGetResourceOAuth2TokenInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -287,6 +290,12 @@ func (s *GetResourceOAuth2TokenInput) SetScopes(v []*string) *GetResourceOAuth2T
 func (s *GetResourceOAuth2TokenInput) SetSessionUri(v string) *GetResourceOAuth2TokenInput {
 	s.SessionUri = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s GetResourceOAuth2TokenInput) MarshalJSON() ([]byte, error) {
+	type plain GetResourceOAuth2TokenInput
+	return marshalInputLists(plain(s))
 }
 
 // SetUserToken sets the UserToken field's value.

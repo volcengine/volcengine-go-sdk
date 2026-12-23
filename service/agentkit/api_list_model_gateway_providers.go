@@ -1406,3 +1406,15 @@ func (s *TimeWindowForListModelGatewayProvidersOutput) SetStartTime(v string) *T
 	s.StartTime = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListModelGatewayProvidersInput) MarshalJSON() ([]byte, error) {
+	type plain ListModelGatewayProvidersInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s TagFilterForListModelGatewayProvidersInput) MarshalJSON() ([]byte, error) {
+	type plain TagFilterForListModelGatewayProvidersInput
+	return marshalInputLists(plain(s))
+}

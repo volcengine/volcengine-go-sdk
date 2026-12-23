@@ -54,14 +54,6 @@ type AGENTKITAPI interface {
 	AddMemoryCollectionWithContext(volcengine.Context, *AddMemoryCollectionInput, ...request.Option) (*AddMemoryCollectionOutput, error)
 	AddMemoryCollectionRequest(*AddMemoryCollectionInput) (*request.Request, *AddMemoryCollectionOutput)
 
-	AddOrganizationMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	AddOrganizationMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	AddOrganizationMemberCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	AddOrganizationMember(*AddOrganizationMemberInput) (*AddOrganizationMemberOutput, error)
-	AddOrganizationMemberWithContext(volcengine.Context, *AddOrganizationMemberInput, ...request.Option) (*AddOrganizationMemberOutput, error)
-	AddOrganizationMemberRequest(*AddOrganizationMemberInput) (*request.Request, *AddOrganizationMemberOutput)
-
 	AddSessionStoreCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	AddSessionStoreCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	AddSessionStoreCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -69,14 +61,6 @@ type AGENTKITAPI interface {
 	AddSessionStore(*AddSessionStoreInput) (*AddSessionStoreOutput, error)
 	AddSessionStoreWithContext(volcengine.Context, *AddSessionStoreInput, ...request.Option) (*AddSessionStoreOutput, error)
 	AddSessionStoreRequest(*AddSessionStoreInput) (*request.Request, *AddSessionStoreOutput)
-
-	AddUsersToGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	AddUsersToGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	AddUsersToGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	AddUsersToGroup(*AddUsersToGroupInput) (*AddUsersToGroupOutput, error)
-	AddUsersToGroupWithContext(volcengine.Context, *AddUsersToGroupInput, ...request.Option) (*AddUsersToGroupOutput, error)
-	AddUsersToGroupRequest(*AddUsersToGroupInput) (*request.Request, *AddUsersToGroupOutput)
 
 	AddWorkspaceMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	AddWorkspaceMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -174,14 +158,6 @@ type AGENTKITAPI interface {
 	CallbackSkillInsightOptRunWithContext(volcengine.Context, *CallbackSkillInsightOptRunInput, ...request.Option) (*CallbackSkillInsightOptRunOutput, error)
 	CallbackSkillInsightOptRunRequest(*CallbackSkillInsightOptRunInput) (*request.Request, *CallbackSkillInsightOptRunOutput)
 
-	ChangeUsersGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ChangeUsersGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ChangeUsersGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ChangeUsersGroup(*ChangeUsersGroupInput) (*ChangeUsersGroupOutput, error)
-	ChangeUsersGroupWithContext(volcengine.Context, *ChangeUsersGroupInput, ...request.Option) (*ChangeUsersGroupOutput, error)
-	ChangeUsersGroupRequest(*ChangeUsersGroupInput) (*request.Request, *ChangeUsersGroupOutput)
-
 	CheckA2aAgentExistsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CheckA2aAgentExistsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CheckA2aAgentExistsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -197,14 +173,6 @@ type AGENTKITAPI interface {
 	CheckAuthzAccess(*CheckAuthzAccessInput) (*CheckAuthzAccessOutput, error)
 	CheckAuthzAccessWithContext(volcengine.Context, *CheckAuthzAccessInput, ...request.Option) (*CheckAuthzAccessOutput, error)
 	CheckAuthzAccessRequest(*CheckAuthzAccessInput) (*request.Request, *CheckAuthzAccessOutput)
-
-	CheckCredentialProviderNameCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CheckCredentialProviderNameCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CheckCredentialProviderNameCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CheckCredentialProviderName(*CheckCredentialProviderNameInput) (*CheckCredentialProviderNameOutput, error)
-	CheckCredentialProviderNameWithContext(volcengine.Context, *CheckCredentialProviderNameInput, ...request.Option) (*CheckCredentialProviderNameOutput, error)
-	CheckCredentialProviderNameRequest(*CheckCredentialProviderNameInput) (*request.Request, *CheckCredentialProviderNameOutput)
 
 	ClaimSkillSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ClaimSkillSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -381,14 +349,6 @@ type AGENTKITAPI interface {
 	CreateGatewayTarget(*CreateGatewayTargetInput) (*CreateGatewayTargetOutput, error)
 	CreateGatewayTargetWithContext(volcengine.Context, *CreateGatewayTargetInput, ...request.Option) (*CreateGatewayTargetOutput, error)
 	CreateGatewayTargetRequest(*CreateGatewayTargetInput) (*request.Request, *CreateGatewayTargetOutput)
-
-	CreateGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateGroup(*CreateGroupInput) (*CreateGroupOutput, error)
-	CreateGroupWithContext(volcengine.Context, *CreateGroupInput, ...request.Option) (*CreateGroupOutput, error)
-	CreateGroupRequest(*CreateGroupInput) (*request.Request, *CreateGroupOutput)
 
 	CreateHarnessCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateHarnessCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -574,14 +534,6 @@ type AGENTKITAPI interface {
 	CreateToolWithContext(volcengine.Context, *CreateToolInput, ...request.Option) (*CreateToolOutput, error)
 	CreateToolRequest(*CreateToolInput) (*request.Request, *CreateToolOutput)
 
-	CreateUsersCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateUsersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateUsersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateUsers(*CreateUsersInput) (*CreateUsersOutput, error)
-	CreateUsersWithContext(volcengine.Context, *CreateUsersInput, ...request.Option) (*CreateUsersOutput, error)
-	CreateUsersRequest(*CreateUsersInput) (*request.Request, *CreateUsersOutput)
-
 	CreateVibeSessionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateVibeSessionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateVibeSessionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -766,14 +718,6 @@ type AGENTKITAPI interface {
 	DeleteGatewayTargetWithContext(volcengine.Context, *DeleteGatewayTargetInput, ...request.Option) (*DeleteGatewayTargetOutput, error)
 	DeleteGatewayTargetRequest(*DeleteGatewayTargetInput) (*request.Request, *DeleteGatewayTargetOutput)
 
-	DeleteGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteGroup(*DeleteGroupInput) (*DeleteGroupOutput, error)
-	DeleteGroupWithContext(volcengine.Context, *DeleteGroupInput, ...request.Option) (*DeleteGroupOutput, error)
-	DeleteGroupRequest(*DeleteGroupInput) (*request.Request, *DeleteGroupOutput)
-
 	DeleteHarnessCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteHarnessCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeleteHarnessCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -949,14 +893,6 @@ type AGENTKITAPI interface {
 	DeleteTool(*DeleteToolInput) (*DeleteToolOutput, error)
 	DeleteToolWithContext(volcengine.Context, *DeleteToolInput, ...request.Option) (*DeleteToolOutput, error)
 	DeleteToolRequest(*DeleteToolInput) (*request.Request, *DeleteToolOutput)
-
-	DeleteUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteUserCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteUser(*DeleteUserInput) (*DeleteUserOutput, error)
-	DeleteUserWithContext(volcengine.Context, *DeleteUserInput, ...request.Option) (*DeleteUserOutput, error)
-	DeleteUserRequest(*DeleteUserInput) (*request.Request, *DeleteUserOutput)
 
 	DeleteWorkloadPoolCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteWorkloadPoolCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -1646,14 +1582,6 @@ type AGENTKITAPI interface {
 	GetToolWebshellEndpointWithContext(volcengine.Context, *GetToolWebshellEndpointInput, ...request.Option) (*GetToolWebshellEndpointOutput, error)
 	GetToolWebshellEndpointRequest(*GetToolWebshellEndpointInput) (*request.Request, *GetToolWebshellEndpointOutput)
 
-	GetUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetUserCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetUser(*GetUserInput) (*GetUserOutput, error)
-	GetUserWithContext(volcengine.Context, *GetUserInput, ...request.Option) (*GetUserOutput, error)
-	GetUserRequest(*GetUserInput) (*request.Request, *GetUserOutput)
-
 	GetVibeSessionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetVibeSessionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetVibeSessionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -1725,14 +1653,6 @@ type AGENTKITAPI interface {
 	GrantSystemAdmin(*GrantSystemAdminInput) (*GrantSystemAdminOutput, error)
 	GrantSystemAdminWithContext(volcengine.Context, *GrantSystemAdminInput, ...request.Option) (*GrantSystemAdminOutput, error)
 	GrantSystemAdminRequest(*GrantSystemAdminInput) (*request.Request, *GrantSystemAdminOutput)
-
-	ImportUsersCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ImportUsersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ImportUsersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ImportUsers(*ImportUsersInput) (*ImportUsersOutput, error)
-	ImportUsersWithContext(volcengine.Context, *ImportUsersInput, ...request.Option) (*ImportUsersOutput, error)
-	ImportUsersRequest(*ImportUsersInput) (*request.Request, *ImportUsersOutput)
 
 	ListA2aAgentVersionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListA2aAgentVersionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -1950,14 +1870,6 @@ type AGENTKITAPI interface {
 	ListGatewaysWithContext(volcengine.Context, *ListGatewaysInput, ...request.Option) (*ListGatewaysOutput, error)
 	ListGatewaysRequest(*ListGatewaysInput) (*request.Request, *ListGatewaysOutput)
 
-	ListGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListGroups(*ListGroupsInput) (*ListGroupsOutput, error)
-	ListGroupsWithContext(volcengine.Context, *ListGroupsInput, ...request.Option) (*ListGroupsOutput, error)
-	ListGroupsRequest(*ListGroupsInput) (*request.Request, *ListGroupsOutput)
-
 	ListHarnessVersionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListHarnessVersionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListHarnessVersionsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -2085,14 +1997,6 @@ type AGENTKITAPI interface {
 	ListModelGateways(*ListModelGatewaysInput) (*ListModelGatewaysOutput, error)
 	ListModelGatewaysWithContext(volcengine.Context, *ListModelGatewaysInput, ...request.Option) (*ListModelGatewaysOutput, error)
 	ListModelGatewaysRequest(*ListModelGatewaysInput) (*request.Request, *ListModelGatewaysOutput)
-
-	ListOrganizationMembersCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListOrganizationMembersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListOrganizationMembersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListOrganizationMembers(*ListOrganizationMembersInput) (*ListOrganizationMembersOutput, error)
-	ListOrganizationMembersWithContext(volcengine.Context, *ListOrganizationMembersInput, ...request.Option) (*ListOrganizationMembersOutput, error)
-	ListOrganizationMembersRequest(*ListOrganizationMembersInput) (*request.Request, *ListOrganizationMembersOutput)
 
 	ListPluginEvaluationCasesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListPluginEvaluationCasesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -2470,14 +2374,6 @@ type AGENTKITAPI interface {
 	RemoveConsumerFromModelGatewayWithContext(volcengine.Context, *RemoveConsumerFromModelGatewayInput, ...request.Option) (*RemoveConsumerFromModelGatewayOutput, error)
 	RemoveConsumerFromModelGatewayRequest(*RemoveConsumerFromModelGatewayInput) (*request.Request, *RemoveConsumerFromModelGatewayOutput)
 
-	RemoveOrganizationMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	RemoveOrganizationMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	RemoveOrganizationMemberCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	RemoveOrganizationMember(*RemoveOrganizationMemberInput) (*RemoveOrganizationMemberOutput, error)
-	RemoveOrganizationMemberWithContext(volcengine.Context, *RemoveOrganizationMemberInput, ...request.Option) (*RemoveOrganizationMemberOutput, error)
-	RemoveOrganizationMemberRequest(*RemoveOrganizationMemberInput) (*request.Request, *RemoveOrganizationMemberOutput)
-
 	RemoveSkillFromSkillSpaceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RemoveSkillFromSkillSpaceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	RemoveSkillFromSkillSpaceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -2485,14 +2381,6 @@ type AGENTKITAPI interface {
 	RemoveSkillFromSkillSpace(*RemoveSkillFromSkillSpaceInput) (*RemoveSkillFromSkillSpaceOutput, error)
 	RemoveSkillFromSkillSpaceWithContext(volcengine.Context, *RemoveSkillFromSkillSpaceInput, ...request.Option) (*RemoveSkillFromSkillSpaceOutput, error)
 	RemoveSkillFromSkillSpaceRequest(*RemoveSkillFromSkillSpaceInput) (*request.Request, *RemoveSkillFromSkillSpaceOutput)
-
-	RemoveUsersFromGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	RemoveUsersFromGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	RemoveUsersFromGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	RemoveUsersFromGroup(*RemoveUsersFromGroupInput) (*RemoveUsersFromGroupOutput, error)
-	RemoveUsersFromGroupWithContext(volcengine.Context, *RemoveUsersFromGroupInput, ...request.Option) (*RemoveUsersFromGroupOutput, error)
-	RemoveUsersFromGroupRequest(*RemoveUsersFromGroupInput) (*request.Request, *RemoveUsersFromGroupOutput)
 
 	RemoveWorkspaceMemberCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RemoveWorkspaceMemberCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -2629,14 +2517,6 @@ type AGENTKITAPI interface {
 	SuspendAsset(*SuspendAssetInput) (*SuspendAssetOutput, error)
 	SuspendAssetWithContext(volcengine.Context, *SuspendAssetInput, ...request.Option) (*SuspendAssetOutput, error)
 	SuspendAssetRequest(*SuspendAssetInput) (*request.Request, *SuspendAssetOutput)
-
-	SyncUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	SyncUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	SyncUserCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	SyncUser(*SyncUserInput) (*SyncUserOutput, error)
-	SyncUserWithContext(volcengine.Context, *SyncUserInput, ...request.Option) (*SyncUserOutput, error)
-	SyncUserRequest(*SyncUserInput) (*request.Request, *SyncUserOutput)
 
 	TagResourcesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	TagResourcesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -2830,14 +2710,6 @@ type AGENTKITAPI interface {
 	UpdateGatewayTargetWithContext(volcengine.Context, *UpdateGatewayTargetInput, ...request.Option) (*UpdateGatewayTargetOutput, error)
 	UpdateGatewayTargetRequest(*UpdateGatewayTargetInput) (*request.Request, *UpdateGatewayTargetOutput)
 
-	UpdateGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdateGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdateGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdateGroup(*UpdateGroupInput) (*UpdateGroupOutput, error)
-	UpdateGroupWithContext(volcengine.Context, *UpdateGroupInput, ...request.Option) (*UpdateGroupOutput, error)
-	UpdateGroupRequest(*UpdateGroupInput) (*request.Request, *UpdateGroupOutput)
-
 	UpdateHarnessCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateHarnessCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdateHarnessCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -3013,14 +2885,6 @@ type AGENTKITAPI interface {
 	UpdateTool(*UpdateToolInput) (*UpdateToolOutput, error)
 	UpdateToolWithContext(volcengine.Context, *UpdateToolInput, ...request.Option) (*UpdateToolOutput, error)
 	UpdateToolRequest(*UpdateToolInput) (*request.Request, *UpdateToolOutput)
-
-	UpdateUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdateUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdateUserCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdateUser(*UpdateUserInput) (*UpdateUserOutput, error)
-	UpdateUserWithContext(volcengine.Context, *UpdateUserInput, ...request.Option) (*UpdateUserOutput, error)
-	UpdateUserRequest(*UpdateUserInput) (*request.Request, *UpdateUserOutput)
 
 	UpdateWorkloadPoolCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateWorkloadPoolCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

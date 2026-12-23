@@ -254,3 +254,9 @@ func (s *GetWorkloadAccessTokenForUserIdOutput) SetWorkloadAccessToken(v string)
 	s.WorkloadAccessToken = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s GetWorkloadAccessTokenForUserIdInput) MarshalJSON() ([]byte, error) {
+	type plain GetWorkloadAccessTokenForUserIdInput
+	return marshalInputLists(plain(s))
+}

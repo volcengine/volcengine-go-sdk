@@ -249,6 +249,9 @@ func (s *PrepareMCPZipUploadOutput) SetUploadHeaders(v *UploadHeadersForPrepareM
 
 type UploadHeadersForPrepareMCPZipUploadOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation

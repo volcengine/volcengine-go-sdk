@@ -160,8 +160,6 @@ type ConsumerApiKeyForGetGatewayConsumerApiKeyOutput struct {
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
-	Enable *bool `type:"boolean" json:",omitempty"`
-
 	UpdatedAt *string `type:"string" json:",omitempty"`
 }
 
@@ -214,12 +212,6 @@ func (s *ConsumerApiKeyForGetGatewayConsumerApiKeyOutput) SetConsumerName(v stri
 // SetCreatedAt sets the CreatedAt field's value.
 func (s *ConsumerApiKeyForGetGatewayConsumerApiKeyOutput) SetCreatedAt(v string) *ConsumerApiKeyForGetGatewayConsumerApiKeyOutput {
 	s.CreatedAt = &v
-	return s
-}
-
-// SetEnable sets the Enable field's value.
-func (s *ConsumerApiKeyForGetGatewayConsumerApiKeyOutput) SetEnable(v bool) *ConsumerApiKeyForGetGatewayConsumerApiKeyOutput {
-	s.Enable = &v
 	return s
 }
 
