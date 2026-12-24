@@ -215,6 +215,26 @@ type DescribeFullSqlStatusOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
+
+	ArchiveStorageDays *int32 `type:"int32" json:",omitempty"`
+
+	BusinessStatus *string `type:"string" json:",omitempty"`
+
+	ColdStorageDays *int32 `type:"int32" json:",omitempty"`
+
+	CustomStorageSqlMethods []*string `type:"list" json:",omitempty"`
+
+	DetailStatus *string `type:"string" json:",omitempty"`
+
+	HotStorageDays *int32 `type:"int32" json:",omitempty"`
+
+	InstanceID *string `type:"string" json:",omitempty"`
+
+	InstanceStatus *string `type:"string" json:",omitempty"`
+
+	SqlAnalysisFunStatus *string `type:"string" json:",omitempty"`
+
+	SqlRetentionDay *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -225,4 +245,64 @@ func (s DescribeFullSqlStatusOutput) String() string {
 // GoString returns the string representation
 func (s DescribeFullSqlStatusOutput) GoString() string {
 	return s.String()
+}
+
+// SetArchiveStorageDays sets the ArchiveStorageDays field's value.
+func (s *DescribeFullSqlStatusOutput) SetArchiveStorageDays(v int32) *DescribeFullSqlStatusOutput {
+	s.ArchiveStorageDays = &v
+	return s
+}
+
+// SetBusinessStatus sets the BusinessStatus field's value.
+func (s *DescribeFullSqlStatusOutput) SetBusinessStatus(v string) *DescribeFullSqlStatusOutput {
+	s.BusinessStatus = &v
+	return s
+}
+
+// SetColdStorageDays sets the ColdStorageDays field's value.
+func (s *DescribeFullSqlStatusOutput) SetColdStorageDays(v int32) *DescribeFullSqlStatusOutput {
+	s.ColdStorageDays = &v
+	return s
+}
+
+// SetCustomStorageSqlMethods sets the CustomStorageSqlMethods field's value.
+func (s *DescribeFullSqlStatusOutput) SetCustomStorageSqlMethods(v []*string) *DescribeFullSqlStatusOutput {
+	s.CustomStorageSqlMethods = v
+	return s
+}
+
+// SetDetailStatus sets the DetailStatus field's value.
+func (s *DescribeFullSqlStatusOutput) SetDetailStatus(v string) *DescribeFullSqlStatusOutput {
+	s.DetailStatus = &v
+	return s
+}
+
+// SetHotStorageDays sets the HotStorageDays field's value.
+func (s *DescribeFullSqlStatusOutput) SetHotStorageDays(v int32) *DescribeFullSqlStatusOutput {
+	s.HotStorageDays = &v
+	return s
+}
+
+// SetInstanceID sets the InstanceID field's value.
+func (s *DescribeFullSqlStatusOutput) SetInstanceID(v string) *DescribeFullSqlStatusOutput {
+	s.InstanceID = &v
+	return s
+}
+
+// SetInstanceStatus sets the InstanceStatus field's value.
+func (s *DescribeFullSqlStatusOutput) SetInstanceStatus(v string) *DescribeFullSqlStatusOutput {
+	s.InstanceStatus = &v
+	return s
+}
+
+// SetSqlAnalysisFunStatus sets the SqlAnalysisFunStatus field's value.
+func (s *DescribeFullSqlStatusOutput) SetSqlAnalysisFunStatus(v string) *DescribeFullSqlStatusOutput {
+	s.SqlAnalysisFunStatus = &v
+	return s
+}
+
+// SetSqlRetentionDay sets the SqlRetentionDay field's value.
+func (s *DescribeFullSqlStatusOutput) SetSqlRetentionDay(v int32) *DescribeFullSqlStatusOutput {
+	s.SqlRetentionDay = &v
+	return s
 }
