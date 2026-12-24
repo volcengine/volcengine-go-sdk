@@ -207,6 +207,8 @@ type CreateRuntimeInput struct {
 
 	Description *string `type:"string"`
 
+	EgressNetworkConfiguration *EgressNetworkConfigurationForCreateRuntimeInput `type:"structure"`
+
 	Envs []*EnvForCreateRuntimeInput `type:"list"`
 
 	GatewayInstanceId *string `type:"string"`
@@ -294,11 +296,6 @@ func (s *CreateRuntimeInput) Validate() error {
 			}
 		}
 	}
-	if s.NetworkConfiguration != nil {
-		if err := s.NetworkConfiguration.Validate(); err != nil {
-			invalidParams.AddNested("NetworkConfiguration", err.(request.ErrInvalidParams))
-		}
-	}
 	if s.Tags != nil {
 		for i, v := range s.Tags {
 			if v == nil {
@@ -361,6 +358,12 @@ func (s *CreateRuntimeInput) SetCpuMilli(v int32) *CreateRuntimeInput {
 // SetDescription sets the Description field's value.
 func (s *CreateRuntimeInput) SetDescription(v string) *CreateRuntimeInput {
 	s.Description = &v
+	return s
+}
+
+// SetEgressNetworkConfiguration sets the EgressNetworkConfiguration field's value.
+func (s *CreateRuntimeInput) SetEgressNetworkConfiguration(v *EgressNetworkConfigurationForCreateRuntimeInput) *CreateRuntimeInput {
+	s.EgressNetworkConfiguration = v
 	return s
 }
 
@@ -594,6 +597,36 @@ func (s *CustomJwtAuthorizerForCreateRuntimeInput) SetDiscoveryUrl(v string) *Cu
 	return s
 }
 
+type EgressNetworkConfigurationForCreateRuntimeInput struct {
+	_ struct{} `type:"structure"`
+
+	EnablePrivateNetwork *bool `type:"boolean"`
+
+	VpcConfiguration *VpcConfigurationForCreateRuntimeInput `type:"structure"`
+}
+
+// String returns the string representation
+func (s EgressNetworkConfigurationForCreateRuntimeInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressNetworkConfigurationForCreateRuntimeInput) GoString() string {
+	return s.String()
+}
+
+// SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
+func (s *EgressNetworkConfigurationForCreateRuntimeInput) SetEnablePrivateNetwork(v bool) *EgressNetworkConfigurationForCreateRuntimeInput {
+	s.EnablePrivateNetwork = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *EgressNetworkConfigurationForCreateRuntimeInput) SetVpcConfiguration(v *VpcConfigurationForCreateRuntimeInput) *EgressNetworkConfigurationForCreateRuntimeInput {
+	s.VpcConfiguration = v
+	return s
+}
+
 type EnvForCreateRuntimeInput struct {
 	_ struct{} `type:"structure"`
 
@@ -686,21 +719,6 @@ func (s NetworkConfigurationForCreateRuntimeInput) String() string {
 // GoString returns the string representation
 func (s NetworkConfigurationForCreateRuntimeInput) GoString() string {
 	return s.String()
-}
-
-// Validate inspects the fields of the type to determine if they are valid.
-func (s *NetworkConfigurationForCreateRuntimeInput) Validate() error {
-	invalidParams := request.ErrInvalidParams{Context: "NetworkConfigurationForCreateRuntimeInput"}
-	if s.VpcConfiguration != nil {
-		if err := s.VpcConfiguration.Validate(); err != nil {
-			invalidParams.AddNested("VpcConfiguration", err.(request.ErrInvalidParams))
-		}
-	}
-
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	}
-	return nil
 }
 
 // SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
@@ -902,8 +920,7 @@ type VpcConfigurationForCreateRuntimeInput struct {
 
 	SubnetIds []*string `type:"list"`
 
-	// VpcId is a required field
-	VpcId *string `type:"string" required:"true"`
+	VpcId *string `type:"string"`
 }
 
 // String returns the string representation
@@ -914,19 +931,6 @@ func (s VpcConfigurationForCreateRuntimeInput) String() string {
 // GoString returns the string representation
 func (s VpcConfigurationForCreateRuntimeInput) GoString() string {
 	return s.String()
-}
-
-// Validate inspects the fields of the type to determine if they are valid.
-func (s *VpcConfigurationForCreateRuntimeInput) Validate() error {
-	invalidParams := request.ErrInvalidParams{Context: "VpcConfigurationForCreateRuntimeInput"}
-	if s.VpcId == nil {
-		invalidParams.Add(request.NewErrParamRequired("VpcId"))
-	}
-
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	}
-	return nil
 }
 
 // SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.

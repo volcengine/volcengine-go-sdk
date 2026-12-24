@@ -173,6 +173,52 @@ func (s *AuthorizerConfigurationForGetRuntimeOutput) SetKeyAuth(v *KeyAuthForGet
 	return s
 }
 
+type ConvertVpcConfigurationForGetRuntimeOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
+
+	SecurityGroupIds []*string `type:"list"`
+
+	SubnetIds []*string `type:"list"`
+
+	VpcId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertVpcConfigurationForGetRuntimeOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertVpcConfigurationForGetRuntimeOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *ConvertVpcConfigurationForGetRuntimeOutput) SetEnableSharedInternetAccess(v bool) *ConvertVpcConfigurationForGetRuntimeOutput {
+	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *ConvertVpcConfigurationForGetRuntimeOutput) SetSecurityGroupIds(v []*string) *ConvertVpcConfigurationForGetRuntimeOutput {
+	s.SecurityGroupIds = v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *ConvertVpcConfigurationForGetRuntimeOutput) SetSubnetIds(v []*string) *ConvertVpcConfigurationForGetRuntimeOutput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *ConvertVpcConfigurationForGetRuntimeOutput) SetVpcId(v string) *ConvertVpcConfigurationForGetRuntimeOutput {
+	s.VpcId = &v
+	return s
+}
+
 type CredentialsForGetRuntimeOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -230,6 +276,36 @@ func (s *CustomJwtAuthorizerForGetRuntimeOutput) SetAllowedClients(v []*string) 
 // SetDiscoveryUrl sets the DiscoveryUrl field's value.
 func (s *CustomJwtAuthorizerForGetRuntimeOutput) SetDiscoveryUrl(v string) *CustomJwtAuthorizerForGetRuntimeOutput {
 	s.DiscoveryUrl = &v
+	return s
+}
+
+type EgressNetworkConfigurationForGetRuntimeOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnablePrivateNetwork *bool `type:"boolean" json:",omitempty"`
+
+	VpcConfiguration *VpcConfigurationForGetRuntimeOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EgressNetworkConfigurationForGetRuntimeOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressNetworkConfigurationForGetRuntimeOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
+func (s *EgressNetworkConfigurationForGetRuntimeOutput) SetEnablePrivateNetwork(v bool) *EgressNetworkConfigurationForGetRuntimeOutput {
+	s.EnablePrivateNetwork = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *EgressNetworkConfigurationForGetRuntimeOutput) SetVpcConfiguration(v *VpcConfigurationForGetRuntimeOutput) *EgressNetworkConfigurationForGetRuntimeOutput {
+	s.VpcConfiguration = v
 	return s
 }
 
@@ -323,6 +399,8 @@ type GetRuntimeOutput struct {
 	CurrentVersionNumber *int32 `type:"int32" json:",omitempty"`
 
 	Description *string `type:"string" json:",omitempty"`
+
+	EgressNetworkConfiguration *EgressNetworkConfigurationForGetRuntimeOutput `type:"structure" json:",omitempty"`
 
 	Endpoint *string `type:"string" json:",omitempty"`
 
@@ -448,6 +526,12 @@ func (s *GetRuntimeOutput) SetCurrentVersionNumber(v int32) *GetRuntimeOutput {
 // SetDescription sets the Description field's value.
 func (s *GetRuntimeOutput) SetDescription(v string) *GetRuntimeOutput {
 	s.Description = &v
+	return s
+}
+
+// SetEgressNetworkConfiguration sets the EgressNetworkConfiguration field's value.
+func (s *GetRuntimeOutput) SetEgressNetworkConfiguration(v *EgressNetworkConfigurationForGetRuntimeOutput) *GetRuntimeOutput {
+	s.EgressNetworkConfiguration = v
 	return s
 }
 
@@ -718,7 +802,7 @@ type NetworkConfigurationForGetRuntimeOutput struct {
 
 	NetworkType *string `type:"string" json:",omitempty"`
 
-	VpcConfiguration *VpcConfigurationForGetRuntimeOutput `type:"structure" json:",omitempty"`
+	VpcConfiguration *ConvertVpcConfigurationForGetRuntimeOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -744,7 +828,7 @@ func (s *NetworkConfigurationForGetRuntimeOutput) SetNetworkType(v string) *Netw
 }
 
 // SetVpcConfiguration sets the VpcConfiguration field's value.
-func (s *NetworkConfigurationForGetRuntimeOutput) SetVpcConfiguration(v *VpcConfigurationForGetRuntimeOutput) *NetworkConfigurationForGetRuntimeOutput {
+func (s *NetworkConfigurationForGetRuntimeOutput) SetVpcConfiguration(v *ConvertVpcConfigurationForGetRuntimeOutput) *NetworkConfigurationForGetRuntimeOutput {
 	s.VpcConfiguration = v
 	return s
 }
@@ -860,8 +944,6 @@ type VpcConfigurationForGetRuntimeOutput struct {
 
 	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
 
-	SecurityGroupIds []*string `type:"list"`
-
 	SubnetIds []*string `type:"list"`
 
 	VpcId *string `type:"string" json:",omitempty"`
@@ -880,12 +962,6 @@ func (s VpcConfigurationForGetRuntimeOutput) GoString() string {
 // SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
 func (s *VpcConfigurationForGetRuntimeOutput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForGetRuntimeOutput {
 	s.EnableSharedInternetAccess = &v
-	return s
-}
-
-// SetSecurityGroupIds sets the SecurityGroupIds field's value.
-func (s *VpcConfigurationForGetRuntimeOutput) SetSecurityGroupIds(v []*string) *VpcConfigurationForGetRuntimeOutput {
-	s.SecurityGroupIds = v
 	return s
 }
 
