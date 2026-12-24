@@ -215,6 +215,8 @@ type CertificateGetOrganizationOutput struct {
 	Tag *string `type:"string" json:",omitempty"`
 
 	Tags []*TagForCertificateGetOrganizationOutput `type:"list" json:",omitempty"`
+
+	Type *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -320,6 +322,12 @@ func (s *CertificateGetOrganizationOutput) SetTag(v string) *CertificateGetOrgan
 // SetTags sets the Tags field's value.
 func (s *CertificateGetOrganizationOutput) SetTags(v []*TagForCertificateGetOrganizationOutput) *CertificateGetOrganizationOutput {
 	s.Tags = v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *CertificateGetOrganizationOutput) SetType(v string) *CertificateGetOrganizationOutput {
+	s.Type = &v
 	return s
 }
 
