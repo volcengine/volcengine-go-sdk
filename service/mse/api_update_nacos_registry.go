@@ -146,7 +146,7 @@ func (c *MSE) UpdateNacosRegistryWithContext(ctx volcengine.Context, input *Upda
 type ChargeSpecForUpdateNacosRegistryInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	AutoRenew *bool `type:"boolean" json:",omitempty"`
+	AutoRenew *int32 `type:"int32" json:",omitempty"`
 
 	ChargeType *string `type:"string" json:",omitempty"`
 
@@ -179,7 +179,7 @@ func (s *ChargeSpecForUpdateNacosRegistryInput) Validate() error {
 }
 
 // SetAutoRenew sets the AutoRenew field's value.
-func (s *ChargeSpecForUpdateNacosRegistryInput) SetAutoRenew(v bool) *ChargeSpecForUpdateNacosRegistryInput {
+func (s *ChargeSpecForUpdateNacosRegistryInput) SetAutoRenew(v int32) *ChargeSpecForUpdateNacosRegistryInput {
 	s.AutoRenew = &v
 	return s
 }
@@ -205,7 +205,7 @@ func (s *ChargeSpecForUpdateNacosRegistryInput) SetPeriodUnit(v string) *ChargeS
 type EnvForUpdateNacosRegistryInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Key *string `type:"string" json:",omitempty"`
+	Name *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
 }
@@ -220,9 +220,9 @@ func (s EnvForUpdateNacosRegistryInput) GoString() string {
 	return s.String()
 }
 
-// SetKey sets the Key field's value.
-func (s *EnvForUpdateNacosRegistryInput) SetKey(v string) *EnvForUpdateNacosRegistryInput {
-	s.Key = &v
+// SetName sets the Name field's value.
+func (s *EnvForUpdateNacosRegistryInput) SetName(v string) *EnvForUpdateNacosRegistryInput {
+	s.Name = &v
 	return s
 }
 
@@ -305,6 +305,36 @@ func (s *NetworkSpecForUpdateNacosRegistryInput) SetSubnetId(v []*string) *Netwo
 // SetVpcId sets the VpcId field's value.
 func (s *NetworkSpecForUpdateNacosRegistryInput) SetVpcId(v string) *NetworkSpecForUpdateNacosRegistryInput {
 	s.VpcId = &v
+	return s
+}
+
+type TagForUpdateNacosRegistryOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TagForUpdateNacosRegistryOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForUpdateNacosRegistryOutput) GoString() string {
+	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForUpdateNacosRegistryOutput) SetKey(v string) *TagForUpdateNacosRegistryOutput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForUpdateNacosRegistryOutput) SetValue(v string) *TagForUpdateNacosRegistryOutput {
+	s.Value = &v
 	return s
 }
 
@@ -403,6 +433,8 @@ type UpdateNacosRegistryOutput struct {
 	Metadata *response.ResponseMetadata
 
 	Id *string `type:"string" json:",omitempty"`
+
+	Tags []*TagForUpdateNacosRegistryOutput `type:"list"`
 }
 
 // String returns the string representation
@@ -418,5 +450,11 @@ func (s UpdateNacosRegistryOutput) GoString() string {
 // SetId sets the Id field's value.
 func (s *UpdateNacosRegistryOutput) SetId(v string) *UpdateNacosRegistryOutput {
 	s.Id = &v
+	return s
+}
+
+// SetTags sets the Tags field's value.
+func (s *UpdateNacosRegistryOutput) SetTags(v []*TagForUpdateNacosRegistryOutput) *UpdateNacosRegistryOutput {
+	s.Tags = v
 	return s
 }
