@@ -233,6 +233,36 @@ func (s *CustomJwtAuthorizerForGetRuntimeVersionOutput) SetDiscoveryUrl(v string
 	return s
 }
 
+type EgressNetworkConfigurationForGetRuntimeVersionOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnablePrivateNetwork *bool `type:"boolean" json:",omitempty"`
+
+	VpcConfiguration *VpcConfigurationForGetRuntimeVersionOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EgressNetworkConfigurationForGetRuntimeVersionOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressNetworkConfigurationForGetRuntimeVersionOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
+func (s *EgressNetworkConfigurationForGetRuntimeVersionOutput) SetEnablePrivateNetwork(v bool) *EgressNetworkConfigurationForGetRuntimeVersionOutput {
+	s.EnablePrivateNetwork = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *EgressNetworkConfigurationForGetRuntimeVersionOutput) SetVpcConfiguration(v *VpcConfigurationForGetRuntimeVersionOutput) *EgressNetworkConfigurationForGetRuntimeVersionOutput {
+	s.VpcConfiguration = v
+	return s
+}
+
 type EnvForGetRuntimeVersionOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -328,6 +358,8 @@ type GetRuntimeVersionOutput struct {
 
 	Description *string `type:"string" json:",omitempty"`
 
+	EgressNetworkConfiguration *EgressNetworkConfigurationForGetRuntimeVersionOutput `type:"structure" json:",omitempty"`
+
 	Endpoint *string `type:"string" json:",omitempty"`
 
 	Envs []*EnvForGetRuntimeVersionOutput `type:"list"`
@@ -420,6 +452,12 @@ func (s *GetRuntimeVersionOutput) SetCreatedAt(v string) *GetRuntimeVersionOutpu
 // SetDescription sets the Description field's value.
 func (s *GetRuntimeVersionOutput) SetDescription(v string) *GetRuntimeVersionOutput {
 	s.Description = &v
+	return s
+}
+
+// SetEgressNetworkConfiguration sets the EgressNetworkConfiguration field's value.
+func (s *GetRuntimeVersionOutput) SetEgressNetworkConfiguration(v *EgressNetworkConfigurationForGetRuntimeVersionOutput) *GetRuntimeVersionOutput {
+	s.EgressNetworkConfiguration = v
 	return s
 }
 
@@ -734,5 +772,43 @@ func (s *TosMountConfigForGetRuntimeVersionOutput) SetEnableTos(v bool) *TosMoun
 // SetMountPoints sets the MountPoints field's value.
 func (s *TosMountConfigForGetRuntimeVersionOutput) SetMountPoints(v []*MountPointForGetRuntimeVersionOutput) *TosMountConfigForGetRuntimeVersionOutput {
 	s.MountPoints = v
+	return s
+}
+
+type VpcConfigurationForGetRuntimeVersionOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
+
+	SubnetIds []*string `type:"list"`
+
+	VpcId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s VpcConfigurationForGetRuntimeVersionOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VpcConfigurationForGetRuntimeVersionOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *VpcConfigurationForGetRuntimeVersionOutput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForGetRuntimeVersionOutput {
+	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *VpcConfigurationForGetRuntimeVersionOutput) SetSubnetIds(v []*string) *VpcConfigurationForGetRuntimeVersionOutput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *VpcConfigurationForGetRuntimeVersionOutput) SetVpcId(v string) *VpcConfigurationForGetRuntimeVersionOutput {
+	s.VpcId = &v
 	return s
 }

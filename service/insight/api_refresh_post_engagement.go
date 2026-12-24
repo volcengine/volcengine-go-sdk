@@ -275,9 +275,9 @@ type RefreshPostEngagementOutput struct {
 
 	Items []*ItemForRefreshPostEngagementOutput `type:"list" json:",omitempty"`
 
-	RefreshID *string `type:"string" json:",omitempty"`
+	NotSubmittedCount *int32 `type:"int32" json:",omitempty"`
 
-	SkippedCount *int32 `type:"int32" json:",omitempty"`
+	RefreshID *string `type:"string" json:",omitempty"`
 
 	SubmittedCount *int32 `type:"int32" json:",omitempty"`
 
@@ -306,15 +306,15 @@ func (s *RefreshPostEngagementOutput) SetItems(v []*ItemForRefreshPostEngagement
 	return s
 }
 
-// SetRefreshID sets the RefreshID field's value.
-func (s *RefreshPostEngagementOutput) SetRefreshID(v string) *RefreshPostEngagementOutput {
-	s.RefreshID = &v
+// SetNotSubmittedCount sets the NotSubmittedCount field's value.
+func (s *RefreshPostEngagementOutput) SetNotSubmittedCount(v int32) *RefreshPostEngagementOutput {
+	s.NotSubmittedCount = &v
 	return s
 }
 
-// SetSkippedCount sets the SkippedCount field's value.
-func (s *RefreshPostEngagementOutput) SetSkippedCount(v int32) *RefreshPostEngagementOutput {
-	s.SkippedCount = &v
+// SetRefreshID sets the RefreshID field's value.
+func (s *RefreshPostEngagementOutput) SetRefreshID(v string) *RefreshPostEngagementOutput {
+	s.RefreshID = &v
 	return s
 }
 

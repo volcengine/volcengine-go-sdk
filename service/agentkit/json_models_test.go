@@ -664,8 +664,9 @@ func arrayRequests() ([]reflect.Method, map[reflect.Type]bool) {
 // containing array cannot conceal a broken nested MarshalJSON implementation.
 func TestAllOptionalArrayModels(t *testing.T) {
 	methods, models := arrayRequests()
-	if len(methods) != 81 || len(models) != 178 {
-		t.Fatalf("array coverage changed: %d APIs, %d models; expected 81/178", len(methods), len(models))
+	// Runtime traffic rules add two JSON APIs and four nested optional-array models.
+	if len(methods) != 83 || len(models) != 182 {
+		t.Fatalf("array coverage changed: %d APIs, %d models; expected 83/182", len(methods), len(models))
 	}
 	names := make([]reflect.Type, 0, len(models))
 	for typ := range models {
@@ -729,8 +730,8 @@ func TestAllOptionalArrayModels(t *testing.T) {
 			}
 		})
 	}
-	if fields != 272 {
-		t.Fatalf("covered %d optional array fields; expected 272", fields)
+	if fields != 276 {
+		t.Fatalf("covered %d optional array fields; expected 276", fields)
 	}
 	t.Logf("Covered all %d optional arrays in %d models and %d POST APIs (nil/empty/populated)", fields, len(models), len(methods))
 }

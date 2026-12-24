@@ -214,7 +214,7 @@ type ConfigForUpdateMonitorTaskConfigInput struct {
 
 	Judge *JudgeForUpdateMonitorTaskConfigInput `type:"structure" json:",omitempty"`
 
-	Keywords []*KeywordForUpdateMonitorTaskConfigInput `type:"list" json:",omitempty"`
+	KeywordGroups []*KeywordGroupForUpdateMonitorTaskConfigInput `type:"list" json:",omitempty"`
 
 	MonitorScope *MonitorScopeForUpdateMonitorTaskConfigInput `type:"structure" json:",omitempty"`
 
@@ -268,9 +268,9 @@ func (s *ConfigForUpdateMonitorTaskConfigInput) SetJudge(v *JudgeForUpdateMonito
 	return s
 }
 
-// SetKeywords sets the Keywords field's value.
-func (s *ConfigForUpdateMonitorTaskConfigInput) SetKeywords(v []*KeywordForUpdateMonitorTaskConfigInput) *ConfigForUpdateMonitorTaskConfigInput {
-	s.Keywords = v
+// SetKeywordGroups sets the KeywordGroups field's value.
+func (s *ConfigForUpdateMonitorTaskConfigInput) SetKeywordGroups(v []*KeywordGroupForUpdateMonitorTaskConfigInput) *ConfigForUpdateMonitorTaskConfigInput {
+	s.KeywordGroups = v
 	return s
 }
 
@@ -354,24 +354,24 @@ func (s *JudgeForUpdateMonitorTaskConfigInput) SetSentimentCustomize(v *Sentimen
 	return s
 }
 
-type KeywordForUpdateMonitorTaskConfigInput struct {
+type KeywordGroupForUpdateMonitorTaskConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Keywords []*string `type:"list" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s KeywordForUpdateMonitorTaskConfigInput) String() string {
+func (s KeywordGroupForUpdateMonitorTaskConfigInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s KeywordForUpdateMonitorTaskConfigInput) GoString() string {
+func (s KeywordGroupForUpdateMonitorTaskConfigInput) GoString() string {
 	return s.String()
 }
 
 // SetKeywords sets the Keywords field's value.
-func (s *KeywordForUpdateMonitorTaskConfigInput) SetKeywords(v []*string) *KeywordForUpdateMonitorTaskConfigInput {
+func (s *KeywordGroupForUpdateMonitorTaskConfigInput) SetKeywords(v []*string) *KeywordGroupForUpdateMonitorTaskConfigInput {
 	s.Keywords = v
 	return s
 }
@@ -507,7 +507,7 @@ type UpdateMonitorTaskConfigInput struct {
 	// TaskID is a required field
 	TaskID *int64 `type:"int64" json:",omitempty" required:"true"`
 
-	Version *string `max:"128" type:"string" json:",omitempty"`
+	VersionInfo *string `max:"128" type:"string" json:"versionInfo,omitempty"`
 }
 
 // String returns the string representation
@@ -532,8 +532,8 @@ func (s *UpdateMonitorTaskConfigInput) Validate() error {
 	if s.TaskID == nil {
 		invalidParams.Add(request.NewErrParamRequired("TaskID"))
 	}
-	if s.Version != nil && len(*s.Version) > 128 {
-		invalidParams.Add(request.NewErrParamMaxLen("Version", 128, *s.Version))
+	if s.VersionInfo != nil && len(*s.VersionInfo) > 128 {
+		invalidParams.Add(request.NewErrParamMaxLen("VersionInfo", 128, *s.VersionInfo))
 	}
 	if s.Config != nil {
 		if err := s.Config.Validate(); err != nil {
@@ -565,9 +565,9 @@ func (s *UpdateMonitorTaskConfigInput) SetTaskID(v int64) *UpdateMonitorTaskConf
 	return s
 }
 
-// SetVersion sets the Version field's value.
-func (s *UpdateMonitorTaskConfigInput) SetVersion(v string) *UpdateMonitorTaskConfigInput {
-	s.Version = &v
+// SetVersionInfo sets the VersionInfo field's value.
+func (s *UpdateMonitorTaskConfigInput) SetVersionInfo(v string) *UpdateMonitorTaskConfigInput {
+	s.VersionInfo = &v
 	return s
 }
 
@@ -580,7 +580,7 @@ type UpdateMonitorTaskConfigOutput struct {
 
 	TaskID *int64 `type:"int64" json:",omitempty"`
 
-	Version *string `type:"string" json:",omitempty"`
+	VersionInfo *string `type:"string" json:"versionInfo,omitempty"`
 }
 
 // String returns the string representation
@@ -605,8 +605,8 @@ func (s *UpdateMonitorTaskConfigOutput) SetTaskID(v int64) *UpdateMonitorTaskCon
 	return s
 }
 
-// SetVersion sets the Version field's value.
-func (s *UpdateMonitorTaskConfigOutput) SetVersion(v string) *UpdateMonitorTaskConfigOutput {
-	s.Version = &v
+// SetVersionInfo sets the VersionInfo field's value.
+func (s *UpdateMonitorTaskConfigOutput) SetVersionInfo(v string) *UpdateMonitorTaskConfigOutput {
+	s.VersionInfo = &v
 	return s
 }

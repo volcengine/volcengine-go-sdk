@@ -214,6 +214,22 @@ type INSIGHTAPI interface {
 	RefreshPostEngagementWithContext(volcengine.Context, *RefreshPostEngagementInput, ...request.Option) (*RefreshPostEngagementOutput, error)
 	RefreshPostEngagementRequest(*RefreshPostEngagementInput) (*request.Request, *RefreshPostEngagementOutput)
 
+	SubmitDiagnosisInstanceBySeedWordsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	SubmitDiagnosisInstanceBySeedWordsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	SubmitDiagnosisInstanceBySeedWordsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	SubmitDiagnosisInstanceBySeedWords(*SubmitDiagnosisInstanceBySeedWordsInput) (*SubmitDiagnosisInstanceBySeedWordsOutput, error)
+	SubmitDiagnosisInstanceBySeedWordsWithContext(volcengine.Context, *SubmitDiagnosisInstanceBySeedWordsInput, ...request.Option) (*SubmitDiagnosisInstanceBySeedWordsOutput, error)
+	SubmitDiagnosisInstanceBySeedWordsRequest(*SubmitDiagnosisInstanceBySeedWordsInput) (*request.Request, *SubmitDiagnosisInstanceBySeedWordsOutput)
+
+	SubmitDiagnosisInstanceBySeedWordsWithTopQueryCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	SubmitDiagnosisInstanceBySeedWordsWithTopQueryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	SubmitDiagnosisInstanceBySeedWordsWithTopQueryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	SubmitDiagnosisInstanceBySeedWordsWithTopQuery(*SubmitDiagnosisInstanceBySeedWordsWithTopQueryInput) (*SubmitDiagnosisInstanceBySeedWordsWithTopQueryOutput, error)
+	SubmitDiagnosisInstanceBySeedWordsWithTopQueryWithContext(volcengine.Context, *SubmitDiagnosisInstanceBySeedWordsWithTopQueryInput, ...request.Option) (*SubmitDiagnosisInstanceBySeedWordsWithTopQueryOutput, error)
+	SubmitDiagnosisInstanceBySeedWordsWithTopQueryRequest(*SubmitDiagnosisInstanceBySeedWordsWithTopQueryInput) (*request.Request, *SubmitDiagnosisInstanceBySeedWordsWithTopQueryOutput)
+
 	SubmitDiagnosisInstanceWithTopQueryCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	SubmitDiagnosisInstanceWithTopQueryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	SubmitDiagnosisInstanceWithTopQueryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})

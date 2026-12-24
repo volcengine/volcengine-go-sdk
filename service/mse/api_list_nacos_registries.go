@@ -227,8 +227,6 @@ type FilterForListNacosRegistriesInput struct {
 	Name *string `type:"string" json:",omitempty"`
 
 	Status []*string `type:"list"`
-
-	VpcId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -259,12 +257,6 @@ func (s *FilterForListNacosRegistriesInput) SetStatus(v []*string) *FilterForLis
 	return s
 }
 
-// SetVpcId sets the VpcId field's value.
-func (s *FilterForListNacosRegistriesInput) SetVpcId(v string) *FilterForListNacosRegistriesInput {
-	s.VpcId = &v
-	return s
-}
-
 type ItemForListNacosRegistriesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -274,7 +266,7 @@ type ItemForListNacosRegistriesOutput struct {
 
 	CreateTime *string `type:"string" json:",omitempty"`
 
-	Description *string `type:"string" json:",omitempty"`
+	DeletionProtectionEnabled *bool `type:"boolean" json:",omitempty"`
 
 	Env []*EnvForListNacosRegistriesOutput `type:"list"`
 
@@ -339,9 +331,9 @@ func (s *ItemForListNacosRegistriesOutput) SetCreateTime(v string) *ItemForListN
 	return s
 }
 
-// SetDescription sets the Description field's value.
-func (s *ItemForListNacosRegistriesOutput) SetDescription(v string) *ItemForListNacosRegistriesOutput {
-	s.Description = &v
+// SetDeletionProtectionEnabled sets the DeletionProtectionEnabled field's value.
+func (s *ItemForListNacosRegistriesOutput) SetDeletionProtectionEnabled(v bool) *ItemForListNacosRegistriesOutput {
+	s.DeletionProtectionEnabled = &v
 	return s
 }
 
@@ -620,6 +612,8 @@ type OrderInfoForListNacosRegistriesOutput struct {
 
 	InstanceNos *string `type:"string" json:",omitempty"`
 
+	RenewType *int32 `type:"int32" json:",omitempty"`
+
 	Status *string `type:"string" json:",omitempty"`
 }
 
@@ -654,6 +648,12 @@ func (s *OrderInfoForListNacosRegistriesOutput) SetExpiredTime(v string) *OrderI
 // SetInstanceNos sets the InstanceNos field's value.
 func (s *OrderInfoForListNacosRegistriesOutput) SetInstanceNos(v string) *OrderInfoForListNacosRegistriesOutput {
 	s.InstanceNos = &v
+	return s
+}
+
+// SetRenewType sets the RenewType field's value.
+func (s *OrderInfoForListNacosRegistriesOutput) SetRenewType(v int32) *OrderInfoForListNacosRegistriesOutput {
+	s.RenewType = &v
 	return s
 }
 

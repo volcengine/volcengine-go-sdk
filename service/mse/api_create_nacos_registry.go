@@ -146,7 +146,7 @@ func (c *MSE) CreateNacosRegistryWithContext(ctx volcengine.Context, input *Crea
 type ChargeSpecForCreateNacosRegistryInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	AutoRenew *bool `type:"boolean" json:",omitempty"`
+	AutoRenew *int32 `type:"int32" json:",omitempty"`
 
 	ChargeType *string `type:"string" json:",omitempty"`
 
@@ -179,7 +179,7 @@ func (s *ChargeSpecForCreateNacosRegistryInput) Validate() error {
 }
 
 // SetAutoRenew sets the AutoRenew field's value.
-func (s *ChargeSpecForCreateNacosRegistryInput) SetAutoRenew(v bool) *ChargeSpecForCreateNacosRegistryInput {
+func (s *ChargeSpecForCreateNacosRegistryInput) SetAutoRenew(v int32) *ChargeSpecForCreateNacosRegistryInput {
 	s.AutoRenew = &v
 	return s
 }
@@ -206,6 +206,8 @@ type CreateNacosRegistryInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	ChargeSpec *ChargeSpecForCreateNacosRegistryInput `type:"structure" json:",omitempty"`
+
+	DeletionProtectionEnabled *bool `type:"boolean" json:",omitempty"`
 
 	Env []*EnvForCreateNacosRegistryInput `type:"list"`
 
@@ -270,6 +272,12 @@ func (s *CreateNacosRegistryInput) Validate() error {
 // SetChargeSpec sets the ChargeSpec field's value.
 func (s *CreateNacosRegistryInput) SetChargeSpec(v *ChargeSpecForCreateNacosRegistryInput) *CreateNacosRegistryInput {
 	s.ChargeSpec = v
+	return s
+}
+
+// SetDeletionProtectionEnabled sets the DeletionProtectionEnabled field's value.
+func (s *CreateNacosRegistryInput) SetDeletionProtectionEnabled(v bool) *CreateNacosRegistryInput {
+	s.DeletionProtectionEnabled = &v
 	return s
 }
 
@@ -362,7 +370,7 @@ func (s *CreateNacosRegistryOutput) SetTags(v []*TagForCreateNacosRegistryOutput
 type EnvForCreateNacosRegistryInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Key *string `type:"string" json:",omitempty"`
+	Name *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
 }
@@ -377,9 +385,9 @@ func (s EnvForCreateNacosRegistryInput) GoString() string {
 	return s.String()
 }
 
-// SetKey sets the Key field's value.
-func (s *EnvForCreateNacosRegistryInput) SetKey(v string) *EnvForCreateNacosRegistryInput {
-	s.Key = &v
+// SetName sets the Name field's value.
+func (s *EnvForCreateNacosRegistryInput) SetName(v string) *EnvForCreateNacosRegistryInput {
+	s.Name = &v
 	return s
 }
 

@@ -143,6 +143,28 @@ func (c *DBW) DescribeSqlAuditStatusWithContext(ctx volcengine.Context, input *D
 	return out, req.Send()
 }
 
+type CapabilitiesFlagsForDescribeSqlAuditStatusOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	QueryDetailKeyword *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s CapabilitiesFlagsForDescribeSqlAuditStatusOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s CapabilitiesFlagsForDescribeSqlAuditStatusOutput) GoString() string {
+	return s.String()
+}
+
+// SetQueryDetailKeyword sets the QueryDetailKeyword field's value.
+func (s *CapabilitiesFlagsForDescribeSqlAuditStatusOutput) SetQueryDetailKeyword(v bool) *CapabilitiesFlagsForDescribeSqlAuditStatusOutput {
+	s.QueryDetailKeyword = &v
+	return s
+}
+
 type DescribeSqlAuditStatusInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -215,6 +237,18 @@ type DescribeSqlAuditStatusOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
+
+	BusinessStatus *string `type:"string" json:",omitempty"`
+
+	CapabilitiesFlags *CapabilitiesFlagsForDescribeSqlAuditStatusOutput `type:"structure" json:",omitempty"`
+
+	FuncStatus *string `type:"string" json:"funcStatus,omitempty"`
+
+	InstanceID *string `type:"string" json:",omitempty"`
+
+	InstanceStatus *string `type:"string" json:",omitempty"`
+
+	SqlAnalysisFunStatus *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -225,4 +259,40 @@ func (s DescribeSqlAuditStatusOutput) String() string {
 // GoString returns the string representation
 func (s DescribeSqlAuditStatusOutput) GoString() string {
 	return s.String()
+}
+
+// SetBusinessStatus sets the BusinessStatus field's value.
+func (s *DescribeSqlAuditStatusOutput) SetBusinessStatus(v string) *DescribeSqlAuditStatusOutput {
+	s.BusinessStatus = &v
+	return s
+}
+
+// SetCapabilitiesFlags sets the CapabilitiesFlags field's value.
+func (s *DescribeSqlAuditStatusOutput) SetCapabilitiesFlags(v *CapabilitiesFlagsForDescribeSqlAuditStatusOutput) *DescribeSqlAuditStatusOutput {
+	s.CapabilitiesFlags = v
+	return s
+}
+
+// SetFuncStatus sets the FuncStatus field's value.
+func (s *DescribeSqlAuditStatusOutput) SetFuncStatus(v string) *DescribeSqlAuditStatusOutput {
+	s.FuncStatus = &v
+	return s
+}
+
+// SetInstanceID sets the InstanceID field's value.
+func (s *DescribeSqlAuditStatusOutput) SetInstanceID(v string) *DescribeSqlAuditStatusOutput {
+	s.InstanceID = &v
+	return s
+}
+
+// SetInstanceStatus sets the InstanceStatus field's value.
+func (s *DescribeSqlAuditStatusOutput) SetInstanceStatus(v string) *DescribeSqlAuditStatusOutput {
+	s.InstanceStatus = &v
+	return s
+}
+
+// SetSqlAnalysisFunStatus sets the SqlAnalysisFunStatus field's value.
+func (s *DescribeSqlAuditStatusOutput) SetSqlAnalysisFunStatus(v string) *DescribeSqlAuditStatusOutput {
+	s.SqlAnalysisFunStatus = &v
+	return s
 }

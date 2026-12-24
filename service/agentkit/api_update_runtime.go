@@ -3,8 +3,6 @@
 package agentkit
 
 import (
-	"fmt"
-
 	"github.com/volcengine/volcengine-go-sdk/volcengine"
 	"github.com/volcengine/volcengine-go-sdk/volcengine/request"
 	"github.com/volcengine/volcengine-go-sdk/volcengine/response"
@@ -171,11 +169,40 @@ func (s *CredentialsForUpdateRuntimeInput) SetSecretAccessKey(v string) *Credent
 	return s
 }
 
+type EgressNetworkConfigurationForUpdateRuntimeInput struct {
+	_ struct{} `type:"structure"`
+
+	EnablePrivateNetwork *bool `type:"boolean"`
+
+	VpcConfiguration *VpcConfigurationForUpdateRuntimeInput `type:"structure"`
+}
+
+// String returns the string representation
+func (s EgressNetworkConfigurationForUpdateRuntimeInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressNetworkConfigurationForUpdateRuntimeInput) GoString() string {
+	return s.String()
+}
+
+// SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
+func (s *EgressNetworkConfigurationForUpdateRuntimeInput) SetEnablePrivateNetwork(v bool) *EgressNetworkConfigurationForUpdateRuntimeInput {
+	s.EnablePrivateNetwork = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *EgressNetworkConfigurationForUpdateRuntimeInput) SetVpcConfiguration(v *VpcConfigurationForUpdateRuntimeInput) *EgressNetworkConfigurationForUpdateRuntimeInput {
+	s.VpcConfiguration = v
+	return s
+}
+
 type EnvForUpdateRuntimeInput struct {
 	_ struct{} `type:"structure"`
 
-	// Key is a required field
-	Key *string `type:"string" required:"true"`
+	Key *string `type:"string"`
 
 	Value *string `type:"string"`
 }
@@ -188,19 +215,6 @@ func (s EnvForUpdateRuntimeInput) String() string {
 // GoString returns the string representation
 func (s EnvForUpdateRuntimeInput) GoString() string {
 	return s.String()
-}
-
-// Validate inspects the fields of the type to determine if they are valid.
-func (s *EnvForUpdateRuntimeInput) Validate() error {
-	invalidParams := request.ErrInvalidParams{Context: "EnvForUpdateRuntimeInput"}
-	if s.Key == nil {
-		invalidParams.Add(request.NewErrParamRequired("Key"))
-	}
-
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	}
-	return nil
 }
 
 // SetKey sets the Key field's value.
@@ -248,8 +262,7 @@ func (s *RequestModifierConfigForUpdateRuntimeInput) SetPath(v string) *RequestM
 type TagForUpdateRuntimeInput struct {
 	_ struct{} `type:"structure"`
 
-	// Key is a required field
-	Key *string `type:"string" required:"true"`
+	Key *string `type:"string"`
 
 	Type *string `type:"string"`
 
@@ -264,19 +277,6 @@ func (s TagForUpdateRuntimeInput) String() string {
 // GoString returns the string representation
 func (s TagForUpdateRuntimeInput) GoString() string {
 	return s.String()
-}
-
-// Validate inspects the fields of the type to determine if they are valid.
-func (s *TagForUpdateRuntimeInput) Validate() error {
-	invalidParams := request.ErrInvalidParams{Context: "TagForUpdateRuntimeInput"}
-	if s.Key == nil {
-		invalidParams.Add(request.NewErrParamRequired("Key"))
-	}
-
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	}
-	return nil
 }
 
 // SetKey sets the Key field's value.
@@ -404,6 +404,8 @@ type UpdateRuntimeInput struct {
 
 	Description *string `type:"string"`
 
+	EgressNetworkConfiguration *EgressNetworkConfigurationForUpdateRuntimeInput `type:"structure"`
+
 	Envs []*EnvForUpdateRuntimeInput `type:"list"`
 
 	KnowledgeId *string `type:"string"`
@@ -460,26 +462,6 @@ func (s *UpdateRuntimeInput) Validate() error {
 	if s.RuntimeId == nil {
 		invalidParams.Add(request.NewErrParamRequired("RuntimeId"))
 	}
-	if s.Envs != nil {
-		for i, v := range s.Envs {
-			if v == nil {
-				continue
-			}
-			if err := v.Validate(); err != nil {
-				invalidParams.AddNested(fmt.Sprintf("%s[%v]", "Envs", i), err.(request.ErrInvalidParams))
-			}
-		}
-	}
-	if s.Tags != nil {
-		for i, v := range s.Tags {
-			if v == nil {
-				continue
-			}
-			if err := v.Validate(); err != nil {
-				invalidParams.AddNested(fmt.Sprintf("%s[%v]", "Tags", i), err.(request.ErrInvalidParams))
-			}
-		}
-	}
 
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -520,6 +502,12 @@ func (s *UpdateRuntimeInput) SetCpuMilli(v int32) *UpdateRuntimeInput {
 // SetDescription sets the Description field's value.
 func (s *UpdateRuntimeInput) SetDescription(v string) *UpdateRuntimeInput {
 	s.Description = &v
+	return s
+}
+
+// SetEgressNetworkConfiguration sets the EgressNetworkConfiguration field's value.
+func (s *UpdateRuntimeInput) SetEgressNetworkConfiguration(v *EgressNetworkConfigurationForUpdateRuntimeInput) *UpdateRuntimeInput {
+	s.EgressNetworkConfiguration = v
 	return s
 }
 
@@ -658,5 +646,43 @@ func (s UpdateRuntimeOutput) GoString() string {
 // SetRuntimeId sets the RuntimeId field's value.
 func (s *UpdateRuntimeOutput) SetRuntimeId(v string) *UpdateRuntimeOutput {
 	s.RuntimeId = &v
+	return s
+}
+
+type VpcConfigurationForUpdateRuntimeInput struct {
+	_ struct{} `type:"structure"`
+
+	EnableSharedInternetAccess *bool `type:"boolean"`
+
+	SubnetIds []*string `type:"list"`
+
+	VpcId *string `type:"string"`
+}
+
+// String returns the string representation
+func (s VpcConfigurationForUpdateRuntimeInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VpcConfigurationForUpdateRuntimeInput) GoString() string {
+	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *VpcConfigurationForUpdateRuntimeInput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForUpdateRuntimeInput {
+	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *VpcConfigurationForUpdateRuntimeInput) SetSubnetIds(v []*string) *VpcConfigurationForUpdateRuntimeInput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *VpcConfigurationForUpdateRuntimeInput) SetVpcId(v string) *VpcConfigurationForUpdateRuntimeInput {
+	s.VpcId = &v
 	return s
 }

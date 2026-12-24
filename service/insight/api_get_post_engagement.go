@@ -236,7 +236,7 @@ type ItemForGetPostEngagementOutput struct {
 
 	PostStats *PostStatsForGetPostEngagementOutput `type:"structure" json:",omitempty"`
 
-	Status *int32 `max:"4" type:"int32" json:",omitempty"`
+	Status *int32 `max:"5" type:"int32" json:",omitempty"`
 
 	URL *string `type:"string" json:",omitempty"`
 }

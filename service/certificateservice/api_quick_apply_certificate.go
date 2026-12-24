@@ -152,6 +152,8 @@ type QuickApplyCertificateInput struct {
 
 	KeyAlg *string `type:"string" json:",omitempty" enum:"EnumOfKeyAlgForQuickApplyCertificateInput"`
 
+	KeySize *int32 `type:"int32" json:",omitempty"`
+
 	// OrganizationId is a required field
 	OrganizationId *string `type:"string" json:",omitempty" required:"true"`
 
@@ -216,6 +218,12 @@ func (s *QuickApplyCertificateInput) SetCsr(v string) *QuickApplyCertificateInpu
 // SetKeyAlg sets the KeyAlg field's value.
 func (s *QuickApplyCertificateInput) SetKeyAlg(v string) *QuickApplyCertificateInput {
 	s.KeyAlg = &v
+	return s
+}
+
+// SetKeySize sets the KeySize field's value.
+func (s *QuickApplyCertificateInput) SetKeySize(v int32) *QuickApplyCertificateInput {
+	s.KeySize = &v
 	return s
 }
 

@@ -310,7 +310,7 @@ type NacosRegistryForGetNacosRegistryOutput struct {
 
 	CreateTime *string `type:"string" json:",omitempty"`
 
-	Description *string `type:"string" json:",omitempty"`
+	DeletionProtectionEnabled *bool `type:"boolean" json:",omitempty"`
 
 	Env []*EnvForGetNacosRegistryOutput `type:"list"`
 
@@ -375,9 +375,9 @@ func (s *NacosRegistryForGetNacosRegistryOutput) SetCreateTime(v string) *NacosR
 	return s
 }
 
-// SetDescription sets the Description field's value.
-func (s *NacosRegistryForGetNacosRegistryOutput) SetDescription(v string) *NacosRegistryForGetNacosRegistryOutput {
-	s.Description = &v
+// SetDeletionProtectionEnabled sets the DeletionProtectionEnabled field's value.
+func (s *NacosRegistryForGetNacosRegistryOutput) SetDeletionProtectionEnabled(v bool) *NacosRegistryForGetNacosRegistryOutput {
+	s.DeletionProtectionEnabled = &v
 	return s
 }
 
@@ -548,6 +548,8 @@ type OrderInfoForGetNacosRegistryOutput struct {
 
 	InstanceNos *string `type:"string" json:",omitempty"`
 
+	RenewType *int32 `type:"int32" json:",omitempty"`
+
 	Status *string `type:"string" json:",omitempty"`
 }
 
@@ -582,6 +584,12 @@ func (s *OrderInfoForGetNacosRegistryOutput) SetExpiredTime(v string) *OrderInfo
 // SetInstanceNos sets the InstanceNos field's value.
 func (s *OrderInfoForGetNacosRegistryOutput) SetInstanceNos(v string) *OrderInfoForGetNacosRegistryOutput {
 	s.InstanceNos = &v
+	return s
+}
+
+// SetRenewType sets the RenewType field's value.
+func (s *OrderInfoForGetNacosRegistryOutput) SetRenewType(v int32) *OrderInfoForGetNacosRegistryOutput {
+	s.RenewType = &v
 	return s
 }
 
