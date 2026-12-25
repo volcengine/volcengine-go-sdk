@@ -388,7 +388,7 @@ type ItemForListTriggersOutput struct {
 
 	Resources []*ResourceForListTriggersOutput `type:"list" json:",omitempty"`
 
-	Type *string `type:"string" json:",omitempty"`
+	Type *string `type:"string" json:",omitempty" enum:"EnumOfTypeForListTriggersOutput"`
 
 	UpdateTime *string `type:"string" json:",omitempty"`
 
@@ -716,3 +716,23 @@ func (s *WebhookForListTriggersOutput) SetURL(v string) *WebhookForListTriggersO
 	s.URL = &v
 	return s
 }
+
+const (
+	// EnumOfTypeForListTriggersOutputWebhook is a EnumOfTypeForListTriggersOutput enum value
+	EnumOfTypeForListTriggersOutputWebhook = "Webhook"
+
+	// EnumOfTypeForListTriggersOutputGitWebhook is a EnumOfTypeForListTriggersOutput enum value
+	EnumOfTypeForListTriggersOutputGitWebhook = "GitWebhook"
+
+	// EnumOfTypeForListTriggersOutputPerforceWebhook is a EnumOfTypeForListTriggersOutput enum value
+	EnumOfTypeForListTriggersOutputPerforceWebhook = "PerforceWebhook"
+
+	// EnumOfTypeForListTriggersOutputCrwebhook is a EnumOfTypeForListTriggersOutput enum value
+	EnumOfTypeForListTriggersOutputCrwebhook = "CRWebhook"
+
+	// EnumOfTypeForListTriggersOutputSchedule is a EnumOfTypeForListTriggersOutput enum value
+	EnumOfTypeForListTriggersOutputSchedule = "Schedule"
+
+	// EnumOfTypeForListTriggersOutputManual is a EnumOfTypeForListTriggersOutput enum value
+	EnumOfTypeForListTriggersOutputManual = "Manual"
+)

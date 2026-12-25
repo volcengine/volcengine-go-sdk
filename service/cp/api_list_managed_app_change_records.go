@@ -314,13 +314,13 @@ func (s *AppMonitoringConfigForListManagedAppChangeRecordsOutput) SetAPMPlusConf
 type AppServiceForListManagedAppChangeRecordsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	AddressType *string `type:"string" json:",omitempty"`
+	AddressType *string `type:"string" json:",omitempty" enum:"EnumOfAddressTypeForListManagedAppChangeRecordsOutput"`
 
-	ExternalTrafficPolicy *string `type:"string" json:",omitempty"`
+	ExternalTrafficPolicy *string `type:"string" json:",omitempty" enum:"EnumOfExternalTrafficPolicyForListManagedAppChangeRecordsOutput"`
 
 	Name *string `type:"string" json:",omitempty"`
 
-	Scheduler *string `type:"string" json:",omitempty"`
+	Scheduler *string `type:"string" json:",omitempty" enum:"EnumOfSchedulerForListManagedAppChangeRecordsOutput"`
 
 	ServicePortMapping []*ServicePortMappingForListManagedAppChangeRecordsOutput `type:"list" json:",omitempty"`
 }
@@ -408,7 +408,7 @@ type BasicConfigForListManagedAppChangeRecordsOutput struct {
 
 	AppServices []*AppServiceForListManagedAppChangeRecordsOutput `type:"list" json:",omitempty"`
 
-	DeployType *string `type:"string" json:",omitempty"`
+	DeployType *string `type:"string" json:",omitempty" enum:"EnumOfDeployTypeForListManagedAppChangeRecordsOutput"`
 
 	ImageConfig *ImageConfigForListManagedAppChangeRecordsOutput `type:"structure" json:",omitempty"`
 
@@ -996,7 +996,7 @@ type ItemForListManagedAppChangeRecordsOutput struct {
 
 	AppId *string `type:"string" json:",omitempty"`
 
-	AppStack *string `type:"string" json:",omitempty"`
+	AppStack *string `type:"string" json:",omitempty" enum:"EnumOfAppStackForListManagedAppChangeRecordsOutput"`
 
 	AppVersion *string `type:"string" json:",omitempty"`
 
@@ -1008,7 +1008,7 @@ type ItemForListManagedAppChangeRecordsOutput struct {
 
 	DeployResourceId *string `type:"string" json:",omitempty"`
 
-	DeployType *string `type:"string" json:",omitempty"`
+	DeployType *string `type:"string" json:",omitempty" enum:"ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutput"`
 
 	Description *string `type:"string" json:",omitempty"`
 
@@ -1018,7 +1018,7 @@ type ItemForListManagedAppChangeRecordsOutput struct {
 
 	Status *string `type:"string" json:",omitempty"`
 
-	TriggerType *string `type:"string" json:",omitempty"`
+	TriggerType *string `type:"string" json:",omitempty" enum:"EnumOfTriggerTypeForListManagedAppChangeRecordsOutput"`
 
 	Type *string `type:"string" json:",omitempty"`
 
@@ -1396,7 +1396,7 @@ func (s *ServiceAccessConfigForListManagedAppChangeRecordsOutput) SetType(v stri
 type ServicePortMappingForListManagedAppChangeRecordsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Protocol *string `type:"string" json:",omitempty"`
+	Protocol *string `type:"string" json:",omitempty" enum:"EnumOfProtocolForListManagedAppChangeRecordsOutput"`
 
 	ServicePort *int32 `type:"int32" json:",omitempty"`
 
@@ -1508,7 +1508,7 @@ type StartConfigForListManagedAppChangeRecordsOutput struct {
 
 	CustomScript *CustomScriptForListManagedAppChangeRecordsOutput `type:"structure" json:",omitempty"`
 
-	Type *string `type:"string" json:",omitempty"`
+	Type *string `type:"string" json:",omitempty" enum:"EnumOfTypeForListManagedAppChangeRecordsOutput"`
 }
 
 // String returns the string representation
@@ -1606,3 +1606,90 @@ func (s *TimeConfigForListManagedAppChangeRecordsOutput) SetTimeout(v int64) *Ti
 	s.Timeout = &v
 	return s
 }
+
+const (
+	// ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutputK8sYaml is a ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutput enum value
+	ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutputK8sYaml = "K8sYaml"
+
+	// ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutputHelm is a ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutput enum value
+	ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutputHelm = "Helm"
+
+	// ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutputHost is a ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutput enum value
+	ConvertEnumOfDeployTypeForListManagedAppChangeRecordsOutputHost = "Host"
+)
+
+const (
+	// EnumOfAddressTypeForListManagedAppChangeRecordsOutputClusterIp is a EnumOfAddressTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfAddressTypeForListManagedAppChangeRecordsOutputClusterIp = "ClusterIP"
+
+	// EnumOfAddressTypeForListManagedAppChangeRecordsOutputPublic is a EnumOfAddressTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfAddressTypeForListManagedAppChangeRecordsOutputPublic = "PUBLIC"
+
+	// EnumOfAddressTypeForListManagedAppChangeRecordsOutputPrivate is a EnumOfAddressTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfAddressTypeForListManagedAppChangeRecordsOutputPrivate = "PRIVATE"
+
+	// EnumOfAddressTypeForListManagedAppChangeRecordsOutputApig is a EnumOfAddressTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfAddressTypeForListManagedAppChangeRecordsOutputApig = "APIG"
+)
+
+const (
+	// EnumOfAppStackForListManagedAppChangeRecordsOutputJava is a EnumOfAppStackForListManagedAppChangeRecordsOutput enum value
+	EnumOfAppStackForListManagedAppChangeRecordsOutputJava = "Java"
+
+	// EnumOfAppStackForListManagedAppChangeRecordsOutputOther is a EnumOfAppStackForListManagedAppChangeRecordsOutput enum value
+	EnumOfAppStackForListManagedAppChangeRecordsOutputOther = "Other"
+)
+
+const (
+	// EnumOfDeployTypeForListManagedAppChangeRecordsOutputBinary is a EnumOfDeployTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfDeployTypeForListManagedAppChangeRecordsOutputBinary = "Binary"
+
+	// EnumOfDeployTypeForListManagedAppChangeRecordsOutputImage is a EnumOfDeployTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfDeployTypeForListManagedAppChangeRecordsOutputImage = "Image"
+
+	// EnumOfDeployTypeForListManagedAppChangeRecordsOutputAimodel is a EnumOfDeployTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfDeployTypeForListManagedAppChangeRecordsOutputAimodel = "AIModel"
+)
+
+const (
+	// EnumOfExternalTrafficPolicyForListManagedAppChangeRecordsOutputCluster is a EnumOfExternalTrafficPolicyForListManagedAppChangeRecordsOutput enum value
+	EnumOfExternalTrafficPolicyForListManagedAppChangeRecordsOutputCluster = "Cluster"
+
+	// EnumOfExternalTrafficPolicyForListManagedAppChangeRecordsOutputLocal is a EnumOfExternalTrafficPolicyForListManagedAppChangeRecordsOutput enum value
+	EnumOfExternalTrafficPolicyForListManagedAppChangeRecordsOutputLocal = "Local"
+)
+
+const (
+	// EnumOfProtocolForListManagedAppChangeRecordsOutputTcp is a EnumOfProtocolForListManagedAppChangeRecordsOutput enum value
+	EnumOfProtocolForListManagedAppChangeRecordsOutputTcp = "TCP"
+
+	// EnumOfProtocolForListManagedAppChangeRecordsOutputUdp is a EnumOfProtocolForListManagedAppChangeRecordsOutput enum value
+	EnumOfProtocolForListManagedAppChangeRecordsOutputUdp = "UDP"
+)
+
+const (
+	// EnumOfSchedulerForListManagedAppChangeRecordsOutputWrr is a EnumOfSchedulerForListManagedAppChangeRecordsOutput enum value
+	EnumOfSchedulerForListManagedAppChangeRecordsOutputWrr = "wrr"
+
+	// EnumOfSchedulerForListManagedAppChangeRecordsOutputWlc is a EnumOfSchedulerForListManagedAppChangeRecordsOutput enum value
+	EnumOfSchedulerForListManagedAppChangeRecordsOutputWlc = "wlc"
+
+	// EnumOfSchedulerForListManagedAppChangeRecordsOutputSh is a EnumOfSchedulerForListManagedAppChangeRecordsOutput enum value
+	EnumOfSchedulerForListManagedAppChangeRecordsOutputSh = "sh"
+)
+
+const (
+	// EnumOfTriggerTypeForListManagedAppChangeRecordsOutputManual is a EnumOfTriggerTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfTriggerTypeForListManagedAppChangeRecordsOutputManual = "Manual"
+
+	// EnumOfTriggerTypeForListManagedAppChangeRecordsOutputPipeline is a EnumOfTriggerTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfTriggerTypeForListManagedAppChangeRecordsOutputPipeline = "Pipeline"
+)
+
+const (
+	// EnumOfTypeForListManagedAppChangeRecordsOutputCloudNative is a EnumOfTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfTypeForListManagedAppChangeRecordsOutputCloudNative = "CloudNative"
+
+	// EnumOfTypeForListManagedAppChangeRecordsOutputCustomScript is a EnumOfTypeForListManagedAppChangeRecordsOutput enum value
+	EnumOfTypeForListManagedAppChangeRecordsOutputCustomScript = "CustomScript"
+)
