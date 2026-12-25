@@ -243,6 +243,44 @@ func (s *ChangeForGetExecutionPlanOutput) SetResourceType(v string) *ChangeForGe
 	return s
 }
 
+type ConvertAttributeForGetExecutionPlanOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	PreviousValue *PreviousValueForGetExecutionPlanOutput `type:"structure" json:",omitempty"`
+
+	TargetValue *TargetValueForGetExecutionPlanOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ConvertAttributeForGetExecutionPlanOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ConvertAttributeForGetExecutionPlanOutput) GoString() string {
+	return s.String()
+}
+
+// SetName sets the Name field's value.
+func (s *ConvertAttributeForGetExecutionPlanOutput) SetName(v string) *ConvertAttributeForGetExecutionPlanOutput {
+	s.Name = &v
+	return s
+}
+
+// SetPreviousValue sets the PreviousValue field's value.
+func (s *ConvertAttributeForGetExecutionPlanOutput) SetPreviousValue(v *PreviousValueForGetExecutionPlanOutput) *ConvertAttributeForGetExecutionPlanOutput {
+	s.PreviousValue = v
+	return s
+}
+
+// SetTargetValue sets the TargetValue field's value.
+func (s *ConvertAttributeForGetExecutionPlanOutput) SetTargetValue(v *TargetValueForGetExecutionPlanOutput) *ConvertAttributeForGetExecutionPlanOutput {
+	s.TargetValue = v
+	return s
+}
+
 type ExecutionPlanForGetExecutionPlanOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -257,6 +295,8 @@ type ExecutionPlanForGetExecutionPlanOutput struct {
 	ExecutionPlanID *string `type:"string" json:",omitempty"`
 
 	ExecutionPlanName *string `type:"string" json:",omitempty"`
+
+	Mode *string `type:"string" json:",omitempty"`
 
 	StackID *string `type:"string" json:",omitempty"`
 
@@ -310,6 +350,12 @@ func (s *ExecutionPlanForGetExecutionPlanOutput) SetExecutionPlanID(v string) *E
 // SetExecutionPlanName sets the ExecutionPlanName field's value.
 func (s *ExecutionPlanForGetExecutionPlanOutput) SetExecutionPlanName(v string) *ExecutionPlanForGetExecutionPlanOutput {
 	s.ExecutionPlanName = &v
+	return s
+}
+
+// SetMode sets the Mode field's value.
+func (s *ExecutionPlanForGetExecutionPlanOutput) SetMode(v string) *ExecutionPlanForGetExecutionPlanOutput {
+	s.Mode = &v
 	return s
 }
 
@@ -426,6 +472,8 @@ type GetExecutionPlanOutput struct {
 
 	NextToken *string `type:"string" json:",omitempty"`
 
+	RefreshChanges []*RefreshChangeForGetExecutionPlanOutput `type:"list"`
+
 	TotalCount *int32 `type:"int32" json:",omitempty"`
 }
 
@@ -457,8 +505,104 @@ func (s *GetExecutionPlanOutput) SetNextToken(v string) *GetExecutionPlanOutput 
 	return s
 }
 
+// SetRefreshChanges sets the RefreshChanges field's value.
+func (s *GetExecutionPlanOutput) SetRefreshChanges(v []*RefreshChangeForGetExecutionPlanOutput) *GetExecutionPlanOutput {
+	s.RefreshChanges = v
+	return s
+}
+
 // SetTotalCount sets the TotalCount field's value.
 func (s *GetExecutionPlanOutput) SetTotalCount(v int32) *GetExecutionPlanOutput {
 	s.TotalCount = &v
 	return s
+}
+
+type PreviousValueForGetExecutionPlanOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s PreviousValueForGetExecutionPlanOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PreviousValueForGetExecutionPlanOutput) GoString() string {
+	return s.String()
+}
+
+type RefreshChangeForGetExecutionPlanOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Action *string `type:"string" json:",omitempty"`
+
+	Attributes []*ConvertAttributeForGetExecutionPlanOutput `type:"list"`
+
+	ChangeIndex *int32 `type:"int32" json:",omitempty"`
+
+	ProviderName *string `type:"string" json:",omitempty"`
+
+	ResourceID *string `type:"string" json:",omitempty"`
+
+	ResourceType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s RefreshChangeForGetExecutionPlanOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s RefreshChangeForGetExecutionPlanOutput) GoString() string {
+	return s.String()
+}
+
+// SetAction sets the Action field's value.
+func (s *RefreshChangeForGetExecutionPlanOutput) SetAction(v string) *RefreshChangeForGetExecutionPlanOutput {
+	s.Action = &v
+	return s
+}
+
+// SetAttributes sets the Attributes field's value.
+func (s *RefreshChangeForGetExecutionPlanOutput) SetAttributes(v []*ConvertAttributeForGetExecutionPlanOutput) *RefreshChangeForGetExecutionPlanOutput {
+	s.Attributes = v
+	return s
+}
+
+// SetChangeIndex sets the ChangeIndex field's value.
+func (s *RefreshChangeForGetExecutionPlanOutput) SetChangeIndex(v int32) *RefreshChangeForGetExecutionPlanOutput {
+	s.ChangeIndex = &v
+	return s
+}
+
+// SetProviderName sets the ProviderName field's value.
+func (s *RefreshChangeForGetExecutionPlanOutput) SetProviderName(v string) *RefreshChangeForGetExecutionPlanOutput {
+	s.ProviderName = &v
+	return s
+}
+
+// SetResourceID sets the ResourceID field's value.
+func (s *RefreshChangeForGetExecutionPlanOutput) SetResourceID(v string) *RefreshChangeForGetExecutionPlanOutput {
+	s.ResourceID = &v
+	return s
+}
+
+// SetResourceType sets the ResourceType field's value.
+func (s *RefreshChangeForGetExecutionPlanOutput) SetResourceType(v string) *RefreshChangeForGetExecutionPlanOutput {
+	s.ResourceType = &v
+	return s
+}
+
+type TargetValueForGetExecutionPlanOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s TargetValueForGetExecutionPlanOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TargetValueForGetExecutionPlanOutput) GoString() string {
+	return s.String()
 }
