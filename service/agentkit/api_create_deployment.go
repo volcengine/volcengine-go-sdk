@@ -294,7 +294,7 @@ func (s *CreateDeploymentInput) SetSchedule(v *ScheduleForCreateDeploymentInput)
 type CreateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -314,7 +314,8 @@ type CreateDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForCreateDeploymentOutput `type:"list"`
 
-	Metadata *MetadataForCreateDeploymentOutput `type:"structure" json:",omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForCreateDeploymentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -403,9 +404,9 @@ func (s *CreateDeploymentOutput) SetInitialEvents(v []*InitialEventForCreateDepl
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *CreateDeploymentOutput) SetMetadata(v *MetadataForCreateDeploymentOutput) *CreateDeploymentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -477,6 +478,9 @@ func (s *CreateDeploymentOutput) SetWorkspaceId(v string) *CreateDeploymentOutpu
 
 type InitialEventForCreateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -491,6 +495,9 @@ func (s InitialEventForCreateDeploymentInput) GoString() string {
 
 type InitialEventForCreateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -505,6 +512,9 @@ func (s InitialEventForCreateDeploymentOutput) GoString() string {
 
 type MetadataForCreateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -517,9 +527,7 @@ func (s MetadataForCreateDeploymentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForCreateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForCreateDeploymentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForCreateDeploymentOutput) String() string {
@@ -533,6 +541,9 @@ func (s MetadataForCreateDeploymentOutput) GoString() string {
 
 type PausedReasonForCreateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -635,4 +646,10 @@ func (s *ScheduleForCreateDeploymentOutput) SetType(v string) *ScheduleForCreate
 func (s *ScheduleForCreateDeploymentOutput) SetUpcomingRunsAt(v []*string) *ScheduleForCreateDeploymentOutput {
 	s.UpcomingRunsAt = v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateDeploymentInput) MarshalJSON() ([]byte, error) {
+	type plain CreateDeploymentInput
+	return marshalInputLists(plain(s))
 }

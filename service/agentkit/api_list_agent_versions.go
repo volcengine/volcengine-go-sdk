@@ -145,6 +145,9 @@ func (c *AGENTKIT) ListAgentVersionsWithContext(ctx volcengine.Context, input *L
 
 type AdditionalFieldsForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -373,6 +376,9 @@ func (s *ItemForListAgentVersionsOutput) SetWorkspaceId(v string) *ItemForListAg
 
 type KnowledgeContextForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -471,6 +477,9 @@ func (s *ListAgentVersionsOutput) SetNextToken(v string) *ListAgentVersionsOutpu
 
 type McpServerForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -483,9 +492,7 @@ func (s McpServerForListAgentVersionsOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForListAgentVersionsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForListAgentVersionsOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForListAgentVersionsOutput) String() string {
@@ -499,6 +506,9 @@ func (s MetadataForListAgentVersionsOutput) GoString() string {
 
 type ModelForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -513,6 +523,9 @@ func (s ModelForListAgentVersionsOutput) GoString() string {
 
 type MultiAgentForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -527,6 +540,9 @@ func (s MultiAgentForListAgentVersionsOutput) GoString() string {
 
 type PayloadForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -541,6 +557,9 @@ func (s PayloadForListAgentVersionsOutput) GoString() string {
 
 type SkillForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -555,6 +574,9 @@ func (s SkillForListAgentVersionsOutput) GoString() string {
 
 type ToolForListAgentVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation

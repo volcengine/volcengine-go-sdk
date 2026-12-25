@@ -780,3 +780,9 @@ func (s *UpdateOrganizationOutput) SetOrganization(v *OrganizationForUpdateOrgan
 	s.Organization = v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s OrgGatewayConfigForUpdateOrganizationInput) MarshalJSON() ([]byte, error) {
+	type plain OrgGatewayConfigForUpdateOrganizationInput
+	return marshalInputLists(plain(s))
+}

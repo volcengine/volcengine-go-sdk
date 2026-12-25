@@ -333,6 +333,9 @@ func (s *CreateOrganizationStudioOutput) SetStudioId(v string) *CreateOrganizati
 
 type EnvForCreateOrganizationStudioInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -441,4 +444,16 @@ func (s *VpcConfigurationForCreateOrganizationStudioInput) SetSubnetIds(v []*str
 func (s *VpcConfigurationForCreateOrganizationStudioInput) SetVpcId(v string) *VpcConfigurationForCreateOrganizationStudioInput {
 	s.VpcId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateOrganizationStudioInput) MarshalJSON() ([]byte, error) {
+	type plain CreateOrganizationStudioInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s VpcConfigurationForCreateOrganizationStudioInput) MarshalJSON() ([]byte, error) {
+	type plain VpcConfigurationForCreateOrganizationStudioInput
+	return marshalInputLists(plain(s))
 }

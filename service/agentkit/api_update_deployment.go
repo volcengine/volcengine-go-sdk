@@ -145,6 +145,9 @@ func (c *AGENTKIT) UpdateDeploymentWithContext(ctx volcengine.Context, input *Up
 
 type InitialEventForUpdateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -159,6 +162,9 @@ func (s InitialEventForUpdateDeploymentInput) GoString() string {
 
 type InitialEventForUpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -173,6 +179,9 @@ func (s InitialEventForUpdateDeploymentOutput) GoString() string {
 
 type MetadataForUpdateDeploymentInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -185,9 +194,7 @@ func (s MetadataForUpdateDeploymentInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateDeploymentOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForUpdateDeploymentOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForUpdateDeploymentOutput) String() string {
@@ -201,6 +208,9 @@ func (s MetadataForUpdateDeploymentOutput) GoString() string {
 
 type PausedReasonForUpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -456,7 +466,7 @@ func (s *UpdateDeploymentInput) SetSchedule(v *ScheduleForUpdateDeploymentInput)
 type UpdateDeploymentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AgentID *string `type:"string" json:",omitempty"`
 
@@ -476,7 +486,8 @@ type UpdateDeploymentOutput struct {
 
 	InitialEvents []*InitialEventForUpdateDeploymentOutput `type:"list"`
 
-	Metadata *MetadataForUpdateDeploymentOutput `type:"structure" json:",omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForUpdateDeploymentOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -565,9 +576,9 @@ func (s *UpdateDeploymentOutput) SetInitialEvents(v []*InitialEventForUpdateDepl
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *UpdateDeploymentOutput) SetMetadata(v *MetadataForUpdateDeploymentOutput) *UpdateDeploymentOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -635,4 +646,10 @@ func (s *UpdateDeploymentOutput) SetUpdatedAt(v string) *UpdateDeploymentOutput 
 func (s *UpdateDeploymentOutput) SetWorkspaceId(v string) *UpdateDeploymentOutput {
 	s.WorkspaceId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateDeploymentInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateDeploymentInput
+	return marshalInputLists(plain(s))
 }

@@ -340,3 +340,9 @@ func (s *UserForCreateUsersInput) SetPreferredUsername(v string) *UserForCreateU
 	s.PreferredUsername = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateUsersInput) MarshalJSON() ([]byte, error) {
+	type plain CreateUsersInput
+	return marshalInputLists(plain(s))
+}

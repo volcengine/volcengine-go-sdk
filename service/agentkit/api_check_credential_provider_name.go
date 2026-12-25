@@ -226,3 +226,9 @@ func (s *ResultForCheckCredentialProviderNameOutput) SetName(v string) *ResultFo
 	s.Name = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CheckCredentialProviderNameInput) MarshalJSON() ([]byte, error) {
+	type plain CheckCredentialProviderNameInput
+	return marshalInputLists(plain(s))
+}
