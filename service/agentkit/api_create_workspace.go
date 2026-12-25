@@ -146,6 +146,8 @@ func (c *AGENTKIT) CreateWorkspaceWithContext(ctx volcengine.Context, input *Cre
 type CreateWorkspaceInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	CreateSpaceNetwork *bool `type:"boolean" json:",omitempty"`
+
 	Description *string `type:"string" json:",omitempty"`
 
 	// Name is a required field
@@ -185,6 +187,12 @@ func (s *CreateWorkspaceInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetCreateSpaceNetwork sets the CreateSpaceNetwork field's value.
+func (s *CreateWorkspaceInput) SetCreateSpaceNetwork(v bool) *CreateWorkspaceInput {
+	s.CreateSpaceNetwork = &v
+	return s
 }
 
 // SetDescription sets the Description field's value.

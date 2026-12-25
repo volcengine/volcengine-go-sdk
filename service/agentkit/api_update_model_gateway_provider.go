@@ -168,6 +168,8 @@ func (s *ApiForUpdateModelGatewayProviderInput) SetApi(v string) *ApiForUpdateMo
 type ApiKeyForUpdateModelGatewayProviderInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	CredentialProviderName *string `type:"string" json:",omitempty"`
+
 	Name *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
@@ -181,6 +183,12 @@ func (s ApiKeyForUpdateModelGatewayProviderInput) String() string {
 // GoString returns the string representation
 func (s ApiKeyForUpdateModelGatewayProviderInput) GoString() string {
 	return s.String()
+}
+
+// SetCredentialProviderName sets the CredentialProviderName field's value.
+func (s *ApiKeyForUpdateModelGatewayProviderInput) SetCredentialProviderName(v string) *ApiKeyForUpdateModelGatewayProviderInput {
+	s.CredentialProviderName = &v
+	return s
 }
 
 // SetName sets the Name field's value.
@@ -421,48 +429,6 @@ func (s FallbackProviderModelForUpdateModelGatewayProviderInput) GoString() stri
 func (s *FallbackProviderModelForUpdateModelGatewayProviderInput) SetProviderId(v string) *FallbackProviderModelForUpdateModelGatewayProviderInput {
 	s.ProviderId = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CredentialsForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain CredentialsForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CustomRouteConfigForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain CustomRouteConfigForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s MetadataForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain MetadataForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PeakOffPeakCreditForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain PeakOffPeakCreditForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PeakRuleForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain PeakRuleForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s RateLimitConfigForUpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain RateLimitConfigForUpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UpdateModelGatewayProviderInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateModelGatewayProviderInput
-	return marshalInputLists(plain(s))
 }
 
 // SetProviderModelName sets the ProviderModelName field's value.

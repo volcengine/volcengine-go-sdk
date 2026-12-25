@@ -149,6 +149,10 @@ type EndpointForGetOrganizationOutput struct {
 	BaseUrl *string `type:"string" json:",omitempty"`
 
 	Id *string `type:"string" json:",omitempty"`
+
+	PrivateUrl *string `type:"string" json:",omitempty"`
+
+	PublicUrl *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -170,6 +174,18 @@ func (s *EndpointForGetOrganizationOutput) SetBaseUrl(v string) *EndpointForGetO
 // SetId sets the Id field's value.
 func (s *EndpointForGetOrganizationOutput) SetId(v string) *EndpointForGetOrganizationOutput {
 	s.Id = &v
+	return s
+}
+
+// SetPrivateUrl sets the PrivateUrl field's value.
+func (s *EndpointForGetOrganizationOutput) SetPrivateUrl(v string) *EndpointForGetOrganizationOutput {
+	s.PrivateUrl = &v
+	return s
+}
+
+// SetPublicUrl sets the PublicUrl field's value.
+func (s *EndpointForGetOrganizationOutput) SetPublicUrl(v string) *EndpointForGetOrganizationOutput {
+	s.PublicUrl = &v
 	return s
 }
 
@@ -390,8 +406,6 @@ type OrganizationForGetOrganizationOutput struct {
 
 	UserPoolId *string `type:"string" json:",omitempty"`
 
-	WorkloadPoolId *string `type:"string" json:",omitempty"`
-
 	WorkloadPoolName *string `type:"string" json:",omitempty"`
 }
 
@@ -510,12 +524,6 @@ func (s *OrganizationForGetOrganizationOutput) SetUpdateTime(v string) *Organiza
 // SetUserPoolId sets the UserPoolId field's value.
 func (s *OrganizationForGetOrganizationOutput) SetUserPoolId(v string) *OrganizationForGetOrganizationOutput {
 	s.UserPoolId = &v
-	return s
-}
-
-// SetWorkloadPoolId sets the WorkloadPoolId field's value.
-func (s *OrganizationForGetOrganizationOutput) SetWorkloadPoolId(v string) *OrganizationForGetOrganizationOutput {
-	s.WorkloadPoolId = &v
 	return s
 }
 

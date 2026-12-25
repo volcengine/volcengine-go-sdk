@@ -156,6 +156,8 @@ type ConsumerForListGatewayConsumersOutput struct {
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
+	ProjectName *string `type:"string" json:",omitempty"`
+
 	Tags []*TagForListGatewayConsumersOutput `type:"list"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
@@ -201,6 +203,12 @@ func (s *ConsumerForListGatewayConsumersOutput) SetEnable(v bool) *ConsumerForLi
 	return s
 }
 
+// SetProjectName sets the ProjectName field's value.
+func (s *ConsumerForListGatewayConsumersOutput) SetProjectName(v string) *ConsumerForListGatewayConsumersOutput {
+	s.ProjectName = &v
+	return s
+}
+
 // SetTags sets the Tags field's value.
 func (s *ConsumerForListGatewayConsumersOutput) SetTags(v []*TagForListGatewayConsumersOutput) *ConsumerForListGatewayConsumersOutput {
 	s.Tags = v
@@ -216,13 +224,19 @@ func (s *ConsumerForListGatewayConsumersOutput) SetUpdatedAt(v string) *Consumer
 type ListGatewayConsumersInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ConsumerIds []*string `type:"list"`
+
 	ConsumerName *string `type:"string" json:",omitempty"`
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
+	ModelGatewayId *string `type:"string" json:",omitempty"`
+
 	PageNumber *int32 `type:"int32" json:",omitempty"`
 
 	PageSize *int32 `type:"int32" json:",omitempty"`
+
+	ProjectName *string `type:"string" json:",omitempty"`
 
 	TagFilters []*TagFilterForListGatewayConsumersInput `type:"list"`
 }
@@ -237,6 +251,12 @@ func (s ListGatewayConsumersInput) GoString() string {
 	return s.String()
 }
 
+// SetConsumerIds sets the ConsumerIds field's value.
+func (s *ListGatewayConsumersInput) SetConsumerIds(v []*string) *ListGatewayConsumersInput {
+	s.ConsumerIds = v
+	return s
+}
+
 // SetConsumerName sets the ConsumerName field's value.
 func (s *ListGatewayConsumersInput) SetConsumerName(v string) *ListGatewayConsumersInput {
 	s.ConsumerName = &v
@@ -249,6 +269,12 @@ func (s *ListGatewayConsumersInput) SetEnable(v bool) *ListGatewayConsumersInput
 	return s
 }
 
+// SetModelGatewayId sets the ModelGatewayId field's value.
+func (s *ListGatewayConsumersInput) SetModelGatewayId(v string) *ListGatewayConsumersInput {
+	s.ModelGatewayId = &v
+	return s
+}
+
 // SetPageNumber sets the PageNumber field's value.
 func (s *ListGatewayConsumersInput) SetPageNumber(v int32) *ListGatewayConsumersInput {
 	s.PageNumber = &v
@@ -258,6 +284,12 @@ func (s *ListGatewayConsumersInput) SetPageNumber(v int32) *ListGatewayConsumers
 // SetPageSize sets the PageSize field's value.
 func (s *ListGatewayConsumersInput) SetPageSize(v int32) *ListGatewayConsumersInput {
 	s.PageSize = &v
+	return s
+}
+
+// SetProjectName sets the ProjectName field's value.
+func (s *ListGatewayConsumersInput) SetProjectName(v string) *ListGatewayConsumersInput {
+	s.ProjectName = &v
 	return s
 }
 
@@ -357,16 +389,4 @@ func (s *TagForListGatewayConsumersOutput) SetKey(v string) *TagForListGatewayCo
 func (s *TagForListGatewayConsumersOutput) SetValue(v string) *TagForListGatewayConsumersOutput {
 	s.Value = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListGatewayConsumersInput) MarshalJSON() ([]byte, error) {
-	type plain ListGatewayConsumersInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TagFilterForListGatewayConsumersInput) MarshalJSON() ([]byte, error) {
-	type plain TagFilterForListGatewayConsumersInput
-	return marshalInputLists(plain(s))
 }

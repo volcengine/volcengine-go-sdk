@@ -145,9 +145,6 @@ func (c *AGENTKIT) ArchiveAgentWithContext(ctx volcengine.Context, input *Archiv
 
 type AdditionalFieldsForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -207,7 +204,7 @@ func (s *ArchiveAgentInput) SetClientToken(v string) *ArchiveAgentInput {
 type ArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForArchiveAgentOutput `type:"structure" json:",omitempty"`
 
@@ -229,8 +226,7 @@ type ArchiveAgentOutput struct {
 
 	McpServers []*McpServerForArchiveAgentOutput `type:"list"`
 
-	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
-	ServiceMetadata *MetadataForArchiveAgentOutput `type:"structure" json:"Metadata,omitempty"`
+	Metadata *MetadataForArchiveAgentOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForArchiveAgentOutput `type:"structure" json:",omitempty"`
 
@@ -331,9 +327,9 @@ func (s *ArchiveAgentOutput) SetMcpServers(v []*McpServerForArchiveAgentOutput) 
 	return s
 }
 
-// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
+// SetMetadata sets the Metadata field's value.
 func (s *ArchiveAgentOutput) SetMetadata(v *MetadataForArchiveAgentOutput) *ArchiveAgentOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -423,9 +419,6 @@ func (s *ArchiveAgentOutput) SetWorkspaceId(v string) *ArchiveAgentOutput {
 
 type KnowledgeContextForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -440,9 +433,6 @@ func (s KnowledgeContextForArchiveAgentOutput) GoString() string {
 
 type McpServerForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -455,7 +445,9 @@ func (s McpServerForArchiveAgentOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForArchiveAgentOutput map[string]interface{}
+type MetadataForArchiveAgentOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForArchiveAgentOutput) String() string {
@@ -469,9 +461,6 @@ func (s MetadataForArchiveAgentOutput) GoString() string {
 
 type ModelForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -486,9 +475,6 @@ func (s ModelForArchiveAgentOutput) GoString() string {
 
 type MultiAgentForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -503,9 +489,6 @@ func (s MultiAgentForArchiveAgentOutput) GoString() string {
 
 type PayloadForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -520,9 +503,6 @@ func (s PayloadForArchiveAgentOutput) GoString() string {
 
 type SkillForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -537,9 +517,6 @@ func (s SkillForArchiveAgentOutput) GoString() string {
 
 type ToolForArchiveAgentOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation

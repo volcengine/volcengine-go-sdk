@@ -218,9 +218,3 @@ func (s *ListModelGatewayConsumerBudgetsOutput) SetConsumerBudgets(v []*Consumer
 	s.ConsumerBudgets = v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListModelGatewayConsumerBudgetsInput) MarshalJSON() ([]byte, error) {
-	type plain ListModelGatewayConsumerBudgetsInput
-	return marshalInputLists(plain(s))
-}

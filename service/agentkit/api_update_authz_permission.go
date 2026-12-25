@@ -464,27 +464,3 @@ func (s *UpdateAuthzPermissionOutput) SetPermissions(v []*PermissionForUpdateAut
 	s.Permissions = v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s AddForUpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
-	type plain AddForUpdateAuthzPermissionInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ChangeForUpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
-	type plain ChangeForUpdateAuthzPermissionInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s RemoveForUpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
-	type plain RemoveForUpdateAuthzPermissionInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s UpdateAuthzPermissionInput) MarshalJSON() ([]byte, error) {
-	type plain UpdateAuthzPermissionInput
-	return marshalInputLists(plain(s))
-}

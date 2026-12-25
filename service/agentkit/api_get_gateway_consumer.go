@@ -156,6 +156,8 @@ type ConsumerForGetGatewayConsumerOutput struct {
 
 	Enable *bool `type:"boolean" json:",omitempty"`
 
+	ProjectName *string `type:"string" json:",omitempty"`
+
 	Tags []*TagForGetGatewayConsumerOutput `type:"list"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
@@ -198,6 +200,12 @@ func (s *ConsumerForGetGatewayConsumerOutput) SetCreatedAt(v string) *ConsumerFo
 // SetEnable sets the Enable field's value.
 func (s *ConsumerForGetGatewayConsumerOutput) SetEnable(v bool) *ConsumerForGetGatewayConsumerOutput {
 	s.Enable = &v
+	return s
+}
+
+// SetProjectName sets the ProjectName field's value.
+func (s *ConsumerForGetGatewayConsumerOutput) SetProjectName(v string) *ConsumerForGetGatewayConsumerOutput {
+	s.ProjectName = &v
 	return s
 }
 

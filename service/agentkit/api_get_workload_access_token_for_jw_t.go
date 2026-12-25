@@ -254,9 +254,3 @@ func (s *GetWorkloadAccessTokenForJWTOutput) SetWorkloadAccessToken(v string) *G
 	s.WorkloadAccessToken = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s GetWorkloadAccessTokenForJWTInput) MarshalJSON() ([]byte, error) {
-	type plain GetWorkloadAccessTokenForJWTInput
-	return marshalInputLists(plain(s))
-}

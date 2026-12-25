@@ -145,9 +145,6 @@ func (c *AGENTKIT) ArchiveHarnessWithContext(ctx volcengine.Context, input *Arch
 
 type AdditionalFieldsForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -207,7 +204,7 @@ func (s *ArchiveHarnessInput) SetHarnessId(v string) *ArchiveHarnessInput {
 type ArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
+	Metadata *response.ResponseMetadata
 
 	AdditionalFields *AdditionalFieldsForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -229,8 +226,7 @@ type ArchiveHarnessOutput struct {
 
 	McpServers []*McpServerForArchiveHarnessOutput `type:"list"`
 
-	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
-	ServiceMetadata *MetadataForArchiveHarnessOutput `type:"structure" json:"Metadata,omitempty"`
+	Metadata *MetadataForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
 	Model *ModelForArchiveHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -331,9 +327,9 @@ func (s *ArchiveHarnessOutput) SetMcpServers(v []*McpServerForArchiveHarnessOutp
 	return s
 }
 
-// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
+// SetMetadata sets the Metadata field's value.
 func (s *ArchiveHarnessOutput) SetMetadata(v *MetadataForArchiveHarnessOutput) *ArchiveHarnessOutput {
-	s.ServiceMetadata = v
+	s.Metadata = v
 	return s
 }
 
@@ -423,9 +419,6 @@ func (s *ArchiveHarnessOutput) SetWorkspaceId(v string) *ArchiveHarnessOutput {
 
 type KnowledgeContextForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -440,9 +433,6 @@ func (s KnowledgeContextForArchiveHarnessOutput) GoString() string {
 
 type McpServerForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -455,7 +445,9 @@ func (s McpServerForArchiveHarnessOutput) GoString() string {
 	return s.String()
 }
 
-type MetadataForArchiveHarnessOutput map[string]interface{}
+type MetadataForArchiveHarnessOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+}
 
 // String returns the string representation
 func (s MetadataForArchiveHarnessOutput) String() string {
@@ -469,9 +461,6 @@ func (s MetadataForArchiveHarnessOutput) GoString() string {
 
 type ModelForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -486,9 +475,6 @@ func (s ModelForArchiveHarnessOutput) GoString() string {
 
 type MultiAgentForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -503,9 +489,6 @@ func (s MultiAgentForArchiveHarnessOutput) GoString() string {
 
 type PayloadForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -520,9 +503,6 @@ func (s PayloadForArchiveHarnessOutput) GoString() string {
 
 type SkillForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -537,9 +517,6 @@ func (s SkillForArchiveHarnessOutput) GoString() string {
 
 type ToolForArchiveHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation

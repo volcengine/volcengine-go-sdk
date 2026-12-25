@@ -366,9 +366,3 @@ func (s *ListSkillSpacesBySharingSkillOutput) SetTotalCount(v int32) *ListSkillS
 	s.TotalCount = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s FilterForListSkillSpacesBySharingSkillInput) MarshalJSON() ([]byte, error) {
-	type plain FilterForListSkillSpacesBySharingSkillInput
-	return marshalInputLists(plain(s))
-}

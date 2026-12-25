@@ -503,6 +503,8 @@ type TemplateForGetMemoryCollectionOutput struct {
 	ExtractionInstructions *string `type:"string" json:",omitempty"`
 
 	MemoryType *string `type:"string" json:",omitempty"`
+
+	MemoryTypeName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -524,6 +526,12 @@ func (s *TemplateForGetMemoryCollectionOutput) SetExtractionInstructions(v strin
 // SetMemoryType sets the MemoryType field's value.
 func (s *TemplateForGetMemoryCollectionOutput) SetMemoryType(v string) *TemplateForGetMemoryCollectionOutput {
 	s.MemoryType = &v
+	return s
+}
+
+// SetMemoryTypeName sets the MemoryTypeName field's value.
+func (s *TemplateForGetMemoryCollectionOutput) SetMemoryTypeName(v string) *TemplateForGetMemoryCollectionOutput {
+	s.MemoryTypeName = &v
 	return s
 }
 

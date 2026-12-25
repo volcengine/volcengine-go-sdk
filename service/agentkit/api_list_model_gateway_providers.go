@@ -168,6 +168,8 @@ func (s *ApiForListModelGatewayProvidersOutput) SetApi(v string) *ApiForListMode
 type ApiKeyForListModelGatewayProvidersOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	CredentialProviderName *string `type:"string" json:",omitempty"`
+
 	Name *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
@@ -181,6 +183,12 @@ func (s ApiKeyForListModelGatewayProvidersOutput) String() string {
 // GoString returns the string representation
 func (s ApiKeyForListModelGatewayProvidersOutput) GoString() string {
 	return s.String()
+}
+
+// SetCredentialProviderName sets the CredentialProviderName field's value.
+func (s *ApiKeyForListModelGatewayProvidersOutput) SetCredentialProviderName(v string) *ApiKeyForListModelGatewayProvidersOutput {
+	s.CredentialProviderName = &v
+	return s
 }
 
 // SetName sets the Name field's value.
@@ -1405,16 +1413,4 @@ func (s *TimeWindowForListModelGatewayProvidersOutput) SetEndTime(v string) *Tim
 func (s *TimeWindowForListModelGatewayProvidersOutput) SetStartTime(v string) *TimeWindowForListModelGatewayProvidersOutput {
 	s.StartTime = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListModelGatewayProvidersInput) MarshalJSON() ([]byte, error) {
-	type plain ListModelGatewayProvidersInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TagFilterForListModelGatewayProvidersInput) MarshalJSON() ([]byte, error) {
-	type plain TagFilterForListModelGatewayProvidersInput
-	return marshalInputLists(plain(s))
 }

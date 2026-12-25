@@ -235,6 +235,8 @@ type GradingEvaluatorForStartSkillEvaluationInput struct {
 	EvaluatorId *string `type:"string" json:",omitempty"`
 
 	Version *int32 `min:"1" type:"int32" json:",omitempty"`
+
+	VersionId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -269,6 +271,12 @@ func (s *GradingEvaluatorForStartSkillEvaluationInput) SetEvaluatorId(v string) 
 // SetVersion sets the Version field's value.
 func (s *GradingEvaluatorForStartSkillEvaluationInput) SetVersion(v int32) *GradingEvaluatorForStartSkillEvaluationInput {
 	s.Version = &v
+	return s
+}
+
+// SetVersionId sets the VersionId field's value.
+func (s *GradingEvaluatorForStartSkillEvaluationInput) SetVersionId(v string) *GradingEvaluatorForStartSkillEvaluationInput {
+	s.VersionId = &v
 	return s
 }
 
@@ -561,10 +569,4 @@ func (s *StartSkillEvaluationOutput) SetEvaluationId(v string) *StartSkillEvalua
 func (s *StartSkillEvaluationOutput) SetStatus(v string) *StartSkillEvaluationOutput {
 	s.Status = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s StartSkillEvaluationInput) MarshalJSON() ([]byte, error) {
-	type plain StartSkillEvaluationInput
-	return marshalInputLists(plain(s))
 }
