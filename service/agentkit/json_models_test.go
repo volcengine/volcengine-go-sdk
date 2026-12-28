@@ -6,8 +6,10 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"reflect"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -16,6 +18,7 @@ import (
 	"github.com/volcengine/volcengine-go-sdk/volcengine/request"
 	"github.com/volcengine/volcengine-go-sdk/volcengine/response"
 	"github.com/volcengine/volcengine-go-sdk/volcengine/session"
+	"github.com/volcengine/volcengine-go-sdk/volcengine/volcengineerr"
 )
 
 var modelInterface = reflect.TypeOf((*jsonModel)(nil)).Elem()
@@ -664,9 +667,9 @@ func arrayRequests() ([]reflect.Method, map[reflect.Type]bool) {
 // containing array cannot conceal a broken nested MarshalJSON implementation.
 func TestAllOptionalArrayModels(t *testing.T) {
 	methods, models := arrayRequests()
-	// Runtime traffic rules add two JSON APIs and four nested optional-array models.
-	if len(methods) != 83 || len(models) != 182 {
-		t.Fatalf("array coverage changed: %d APIs, %d models; expected 83/182", len(methods), len(models))
+	// Include all generated APIs, including organization members, users and groups.
+	if len(methods) != 86 || len(models) != 185 {
+		t.Fatalf("array coverage changed: %d APIs, %d models; expected 86/185", len(methods), len(models))
 	}
 	names := make([]reflect.Type, 0, len(models))
 	for typ := range models {
@@ -730,8 +733,8 @@ func TestAllOptionalArrayModels(t *testing.T) {
 			}
 		})
 	}
-	if fields != 276 {
-		t.Fatalf("covered %d optional array fields; expected 276", fields)
+	if fields != 281 {
+		t.Fatalf("covered %d optional array fields; expected 281", fields)
 	}
 	t.Logf("Covered all %d optional arrays in %d models and %d POST APIs (nil/empty/populated)", fields, len(models), len(methods))
 }
@@ -810,6 +813,159 @@ func TestAllOptionalArrayHTTPRequests(t *testing.T) {
 				verifyModels(t, called[1])
 				logJSONEvidence(t, req, actual, reply, called[1].Interface())
 			})
+		}
+	}
+}
+
+// Exercise every generated typed API through Request.Send, including APIs with
+// no hack. The fixture server isolates SDK contracts from cloud permissions.
+func TestAllGeneratedAPIHTTPContracts(t *testing.T) {
+	clientType := reflect.TypeOf((*AGENTKIT)(nil))
+	count := 0
+	for i := 0; i < clientType.NumMethod(); i++ {
+		method := clientType.Method(i)
+		if !strings.HasSuffix(method.Name, "Request") || strings.HasSuffix(method.Name, "CommonRequest") ||
+			method.Type.NumIn() != 2 || method.Type.NumOut() != 2 ||
+			method.Type.In(1).Kind() != reflect.Ptr || method.Type.In(1).Elem().Kind() != reflect.Struct {
+			continue
+		}
+		count++
+		api := strings.TrimSuffix(method.Name, "Request")
+		for _, status := range []int{http.StatusOK, http.StatusBadRequest} {
+			state := "success"
+			if status != http.StatusOK {
+				state = "error400"
+			}
+			t.Run(api+"/"+state, func(t *testing.T) {
+				input := reflect.New(method.Type.In(1).Elem())
+				data, err := json.Marshal(fixtureFor(input.Type()))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := json.Unmarshal(data, input.Interface()); err != nil {
+					t.Fatal(err)
+				}
+				result := fixtureFor(method.Type.Out(1))
+				meta := map[string]interface{}{"RequestId": "contract-request", "Action": api, "Service": "agentkit", "Version": "2025-10-30"}
+				if status != http.StatusOK {
+					meta["Error"] = map[string]interface{}{"Code": "InvalidParameter", "Message": "fixture invalid parameter"}
+					result = nil
+				}
+				reply, err := json.Marshal(map[string]interface{}{"ResponseMetadata": meta, "Result": result})
+				if err != nil {
+					t.Fatal(err)
+				}
+				sent := make(chan []byte, 1)
+				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					body, err := ioutil.ReadAll(r.Body)
+					if err != nil {
+						t.Error(err)
+					}
+					sent <- body
+					if r.URL.Query().Get("Action") != api || r.URL.Query().Get("Version") != "2025-10-30" || r.Header.Get("Authorization") == "" {
+						t.Errorf("missing API routing or signature: %s", r.URL.RawQuery)
+					}
+					w.Header().Set("Content-Type", "application/json")
+					w.WriteHeader(status)
+					w.Write(reply)
+				}))
+				defer server.Close()
+				called := method.Func.Call([]reflect.Value{reflect.ValueOf(testClient(server.URL)), input})
+				req := called[0].Interface().(*request.Request)
+				err = req.Send()
+				if status == http.StatusOK && err != nil {
+					t.Fatal(err)
+				}
+				if status != http.StatusOK {
+					failure, ok := err.(volcengineerr.RequestFailure)
+					if !ok || failure.Code() != "InvalidParameter" || failure.Message() != "fixture invalid parameter" || failure.StatusCode() != status || failure.RequestID() != "contract-request" {
+						t.Fatalf("error details changed: %v", err)
+					}
+				}
+				body := <-sent
+				if req.HTTPRequest.Method != "GET" {
+					want, err := json.Marshal(input.Interface())
+					if err != nil || !bytes.Equal(canonical(t, body), canonical(t, want)) {
+						t.Fatalf("request fields lost: %s", body)
+					}
+				} else {
+					verifyQueryLeaves(t, input, "", req.HTTPRequest.URL.Query())
+				}
+				if status == http.StatusOK {
+					if req.Metadata.RequestId != "contract-request" {
+						t.Fatalf("platform metadata lost: %+v", req.Metadata)
+					}
+					actual, err := json.Marshal(called[1].Interface())
+					if err != nil {
+						t.Fatal(err)
+					}
+					var fields map[string]json.RawMessage
+					if err := json.Unmarshal(actual, &fields); err != nil {
+						t.Fatal(err)
+					}
+					platform, _ := called[1].Elem().Type().FieldByName("Metadata")
+					name := strings.Split(platform.Tag.Get("json"), ",")[0]
+					if name == "" {
+						name = "Metadata"
+					}
+					delete(fields, name)
+					actual, _ = json.Marshal(fields)
+					want, _ := json.Marshal(result)
+					if !bytes.Equal(canonical(t, actual), canonical(t, want)) {
+						t.Fatalf("response fields lost: %s; want %s", actual, want)
+					}
+				}
+				logJSONEvidence(t, req, body, reply, called[1].Interface())
+			})
+		}
+	}
+	if count != 377 {
+		t.Fatalf("expected 377 typed APIs; got %d", count)
+	}
+	t.Logf("Covered all %d generated APIs with HTTP success and error contracts", count)
+}
+
+// Check every nested scalar and populated list element, so a GET request cannot
+// pass merely because its top-level identifiers survived serialization.
+func verifyQueryLeaves(t *testing.T, value reflect.Value, prefix string, query url.Values) {
+	t.Helper()
+	for value.Kind() == reflect.Ptr {
+		if value.IsNil() {
+			return
+		}
+		value = value.Elem()
+	}
+	switch value.Kind() {
+	case reflect.Struct:
+		for i := 0; i < value.NumField(); i++ {
+			field := value.Type().Field(i)
+			if field.PkgPath != "" || field.Tag.Get("ignore") != "" {
+				continue
+			}
+			name := field.Tag.Get("locationName")
+			if name == "" {
+				name = field.Name
+			}
+			if prefix != "" {
+				name = prefix + "." + name
+			}
+			verifyQueryLeaves(t, value.Field(i), name, query)
+		}
+	case reflect.Slice:
+		for i := 0; i < value.Len(); i++ {
+			verifyQueryLeaves(t, value.Index(i), prefix+"."+strconv.Itoa(i+1), query)
+		}
+	case reflect.String, reflect.Bool, reflect.Int, reflect.Int32, reflect.Int64, reflect.Float32, reflect.Float64:
+		want, err := json.Marshal(value.Interface())
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(want)
+		if value.Kind() == reflect.String {
+			text = value.String()
+		}
+		if query.Get(prefix) != text {
+			t.Fatalf("GET %s lost: %q; want %q", prefix, query.Get(prefix), text)
 		}
 	}
 }

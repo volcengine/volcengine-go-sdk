@@ -262,7 +262,7 @@ type GetOrgServiceOutput struct {
 
 	Apig *ApigForGetOrgServiceOutput `type:"structure" json:",omitempty"`
 
-	CreatingStage *string `type:"string" json:"creatingStage,omitempty"`
+	CreatingStage *string `type:"string" json:",omitempty"`
 
 	Error *ErrorForGetOrgServiceOutput `type:"structure" json:",omitempty"`
 
@@ -273,6 +273,8 @@ type GetOrgServiceOutput struct {
 	Route *RouteForGetOrgServiceOutput `type:"structure" json:",omitempty"`
 
 	ServiceType *string `type:"string" json:",omitempty"`
+
+	Services []*ServiceForGetOrgServiceOutput `type:"list"`
 
 	Status *string `type:"string" json:",omitempty"`
 
@@ -331,6 +333,12 @@ func (s *GetOrgServiceOutput) SetServiceType(v string) *GetOrgServiceOutput {
 	return s
 }
 
+// SetServices sets the Services field's value.
+func (s *GetOrgServiceOutput) SetServices(v []*ServiceForGetOrgServiceOutput) *GetOrgServiceOutput {
+	s.Services = v
+	return s
+}
+
 // SetStatus sets the Status field's value.
 func (s *GetOrgServiceOutput) SetStatus(v string) *GetOrgServiceOutput {
 	s.Status = &v
@@ -371,6 +379,10 @@ type RouteForGetOrgServiceOutput struct {
 	BaseUrl *string `type:"string" json:",omitempty"`
 
 	EndpointId *string `type:"string" json:",omitempty"`
+
+	PrivateUrl *string `type:"string" json:",omitempty"`
+
+	PublicUrl *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -392,6 +404,96 @@ func (s *RouteForGetOrgServiceOutput) SetBaseUrl(v string) *RouteForGetOrgServic
 // SetEndpointId sets the EndpointId field's value.
 func (s *RouteForGetOrgServiceOutput) SetEndpointId(v string) *RouteForGetOrgServiceOutput {
 	s.EndpointId = &v
+	return s
+}
+
+// SetPrivateUrl sets the PrivateUrl field's value.
+func (s *RouteForGetOrgServiceOutput) SetPrivateUrl(v string) *RouteForGetOrgServiceOutput {
+	s.PrivateUrl = &v
+	return s
+}
+
+// SetPublicUrl sets the PublicUrl field's value.
+func (s *RouteForGetOrgServiceOutput) SetPublicUrl(v string) *RouteForGetOrgServiceOutput {
+	s.PublicUrl = &v
+	return s
+}
+
+type ServiceForGetOrgServiceOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Apig *ApigForGetOrgServiceOutput `type:"structure" json:",omitempty"`
+
+	CreatingStage *string `type:"string" json:",omitempty"`
+
+	Error *ErrorForGetOrgServiceOutput `type:"structure" json:",omitempty"`
+
+	Registry *RegistryForGetOrgServiceOutput `type:"structure" json:",omitempty"`
+
+	Route *RouteForGetOrgServiceOutput `type:"structure" json:",omitempty"`
+
+	ServiceType *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+
+	UserPool *UserPoolForGetOrgServiceOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ServiceForGetOrgServiceOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ServiceForGetOrgServiceOutput) GoString() string {
+	return s.String()
+}
+
+// SetApig sets the Apig field's value.
+func (s *ServiceForGetOrgServiceOutput) SetApig(v *ApigForGetOrgServiceOutput) *ServiceForGetOrgServiceOutput {
+	s.Apig = v
+	return s
+}
+
+// SetCreatingStage sets the CreatingStage field's value.
+func (s *ServiceForGetOrgServiceOutput) SetCreatingStage(v string) *ServiceForGetOrgServiceOutput {
+	s.CreatingStage = &v
+	return s
+}
+
+// SetError sets the Error field's value.
+func (s *ServiceForGetOrgServiceOutput) SetError(v *ErrorForGetOrgServiceOutput) *ServiceForGetOrgServiceOutput {
+	s.Error = v
+	return s
+}
+
+// SetRegistry sets the Registry field's value.
+func (s *ServiceForGetOrgServiceOutput) SetRegistry(v *RegistryForGetOrgServiceOutput) *ServiceForGetOrgServiceOutput {
+	s.Registry = v
+	return s
+}
+
+// SetRoute sets the Route field's value.
+func (s *ServiceForGetOrgServiceOutput) SetRoute(v *RouteForGetOrgServiceOutput) *ServiceForGetOrgServiceOutput {
+	s.Route = v
+	return s
+}
+
+// SetServiceType sets the ServiceType field's value.
+func (s *ServiceForGetOrgServiceOutput) SetServiceType(v string) *ServiceForGetOrgServiceOutput {
+	s.ServiceType = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *ServiceForGetOrgServiceOutput) SetStatus(v string) *ServiceForGetOrgServiceOutput {
+	s.Status = &v
+	return s
+}
+
+// SetUserPool sets the UserPool field's value.
+func (s *ServiceForGetOrgServiceOutput) SetUserPool(v *UserPoolForGetOrgServiceOutput) *ServiceForGetOrgServiceOutput {
+	s.UserPool = v
 	return s
 }
 

@@ -286,6 +286,11 @@ func (s *CreateRuntimeInput) Validate() error {
 			invalidParams.AddNested("AuthorizerConfiguration", err.(request.ErrInvalidParams))
 		}
 	}
+	if s.EgressNetworkConfiguration != nil {
+		if err := s.EgressNetworkConfiguration.Validate(); err != nil {
+			invalidParams.AddNested("EgressNetworkConfiguration", err.(request.ErrInvalidParams))
+		}
+	}
 	if s.Envs != nil {
 		for i, v := range s.Envs {
 			if v == nil {
@@ -294,6 +299,11 @@ func (s *CreateRuntimeInput) Validate() error {
 			if err := v.Validate(); err != nil {
 				invalidParams.AddNested(fmt.Sprintf("%s[%v]", "Envs", i), err.(request.ErrInvalidParams))
 			}
+		}
+	}
+	if s.NetworkConfiguration != nil {
+		if err := s.NetworkConfiguration.Validate(); err != nil {
+			invalidParams.AddNested("NetworkConfiguration", err.(request.ErrInvalidParams))
 		}
 	}
 	if s.Tags != nil {
@@ -615,6 +625,21 @@ func (s EgressNetworkConfigurationForCreateRuntimeInput) GoString() string {
 	return s.String()
 }
 
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *EgressNetworkConfigurationForCreateRuntimeInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "EgressNetworkConfigurationForCreateRuntimeInput"}
+	if s.VpcConfiguration != nil {
+		if err := s.VpcConfiguration.Validate(); err != nil {
+			invalidParams.AddNested("VpcConfiguration", err.(request.ErrInvalidParams))
+		}
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
 // SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
 func (s *EgressNetworkConfigurationForCreateRuntimeInput) SetEnablePrivateNetwork(v bool) *EgressNetworkConfigurationForCreateRuntimeInput {
 	s.EnablePrivateNetwork = &v
@@ -719,6 +744,21 @@ func (s NetworkConfigurationForCreateRuntimeInput) String() string {
 // GoString returns the string representation
 func (s NetworkConfigurationForCreateRuntimeInput) GoString() string {
 	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *NetworkConfigurationForCreateRuntimeInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "NetworkConfigurationForCreateRuntimeInput"}
+	if s.VpcConfiguration != nil {
+		if err := s.VpcConfiguration.Validate(); err != nil {
+			invalidParams.AddNested("VpcConfiguration", err.(request.ErrInvalidParams))
+		}
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
 }
 
 // SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
@@ -920,7 +960,8 @@ type VpcConfigurationForCreateRuntimeInput struct {
 
 	SubnetIds []*string `type:"list"`
 
-	VpcId *string `type:"string"`
+	// VpcId is a required field
+	VpcId *string `type:"string" required:"true"`
 }
 
 // String returns the string representation
@@ -931,6 +972,19 @@ func (s VpcConfigurationForCreateRuntimeInput) String() string {
 // GoString returns the string representation
 func (s VpcConfigurationForCreateRuntimeInput) GoString() string {
 	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *VpcConfigurationForCreateRuntimeInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "VpcConfigurationForCreateRuntimeInput"}
+	if s.VpcId == nil {
+		invalidParams.Add(request.NewErrParamRequired("VpcId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
 }
 
 // SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.

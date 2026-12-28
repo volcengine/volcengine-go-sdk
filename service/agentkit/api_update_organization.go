@@ -32,7 +32,7 @@ const opUpdateOrganizationCommon = "UpdateOrganization"
 func (c *AGENTKIT) UpdateOrganizationCommonRequest(input *map[string]interface{}) (req *request.Request, output *map[string]interface{}) {
 	op := &request.Operation{
 		Name:       opUpdateOrganizationCommon,
-		HTTPMethod: "GET",
+		HTTPMethod: "POST",
 		HTTPPath:   "/",
 	}
 
@@ -42,6 +42,8 @@ func (c *AGENTKIT) UpdateOrganizationCommonRequest(input *map[string]interface{}
 
 	output = &map[string]interface{}{}
 	req = c.newRequest(op, input, output)
+
+	req.HTTPRequest.Header.Set("Content-Type", "application/json; charset=utf-8")
 
 	return
 }
@@ -97,7 +99,7 @@ const opUpdateOrganization = "UpdateOrganization"
 func (c *AGENTKIT) UpdateOrganizationRequest(input *UpdateOrganizationInput) (req *request.Request, output *UpdateOrganizationOutput) {
 	op := &request.Operation{
 		Name:       opUpdateOrganization,
-		HTTPMethod: "GET",
+		HTTPMethod: "POST",
 		HTTPPath:   "/",
 	}
 
@@ -107,6 +109,8 @@ func (c *AGENTKIT) UpdateOrganizationRequest(input *UpdateOrganizationInput) (re
 
 	output = &UpdateOrganizationOutput{}
 	req = c.newRequest(op, input, output)
+
+	req.HTTPRequest.Header.Set("Content-Type", "application/json; charset=utf-8")
 
 	return
 }
@@ -140,11 +144,11 @@ func (c *AGENTKIT) UpdateOrganizationWithContext(ctx volcengine.Context, input *
 }
 
 type EndpointForUpdateOrganizationInput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	BaseUrl *string `type:"string"`
+	BaseUrl *string `type:"string" json:",omitempty"`
 
-	Id *string `type:"string"`
+	Id *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -170,11 +174,15 @@ func (s *EndpointForUpdateOrganizationInput) SetId(v string) *EndpointForUpdateO
 }
 
 type EndpointForUpdateOrganizationOutput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	BaseUrl *string `type:"string"`
+	BaseUrl *string `type:"string" json:",omitempty"`
 
-	Id *string `type:"string"`
+	Id *string `type:"string" json:",omitempty"`
+
+	PrivateUrl *string `type:"string" json:",omitempty"`
+
+	PublicUrl *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -199,14 +207,26 @@ func (s *EndpointForUpdateOrganizationOutput) SetId(v string) *EndpointForUpdate
 	return s
 }
 
+// SetPrivateUrl sets the PrivateUrl field's value.
+func (s *EndpointForUpdateOrganizationOutput) SetPrivateUrl(v string) *EndpointForUpdateOrganizationOutput {
+	s.PrivateUrl = &v
+	return s
+}
+
+// SetPublicUrl sets the PublicUrl field's value.
+func (s *EndpointForUpdateOrganizationOutput) SetPublicUrl(v string) *EndpointForUpdateOrganizationOutput {
+	s.PublicUrl = &v
+	return s
+}
+
 type LogSpecForUpdateOrganizationInput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	Enable *bool `type:"boolean"`
+	Enable *bool `type:"boolean" json:",omitempty"`
 
-	ProjectId *string `type:"string"`
+	ProjectId *string `type:"string" json:",omitempty"`
 
-	TopicId *string `type:"string"`
+	TopicId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -238,13 +258,13 @@ func (s *LogSpecForUpdateOrganizationInput) SetTopicId(v string) *LogSpecForUpda
 }
 
 type LogSpecForUpdateOrganizationOutput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	Enable *bool `type:"boolean"`
+	Enable *bool `type:"boolean" json:",omitempty"`
 
-	ProjectId *string `type:"string"`
+	ProjectId *string `type:"string" json:",omitempty"`
 
-	TopicId *string `type:"string"`
+	TopicId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -276,27 +296,27 @@ func (s *LogSpecForUpdateOrganizationOutput) SetTopicId(v string) *LogSpecForUpd
 }
 
 type OrgGatewayConfigForUpdateOrganizationInput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	ConfigRecorded *bool `type:"boolean"`
+	ConfigRecorded *bool `type:"boolean" json:",omitempty"`
 
-	EnablePrivateNetwork *bool `type:"boolean"`
+	EnablePrivateNetwork *bool `type:"boolean" json:",omitempty"`
 
-	EnablePublicNetwork *bool `type:"boolean"`
+	EnablePublicNetwork *bool `type:"boolean" json:",omitempty"`
 
-	GatewayId *string `type:"string"`
+	GatewayId *string `type:"string" json:",omitempty"`
 
-	InstanceId *string `type:"string"`
+	InstanceId *string `type:"string" json:",omitempty"`
 
-	LogSpec *LogSpecForUpdateOrganizationInput `type:"structure"`
+	LogSpec *LogSpecForUpdateOrganizationInput `type:"structure" json:",omitempty"`
 
-	ServiceId *string `type:"string"`
+	ServiceId *string `type:"string" json:",omitempty"`
 
-	SubnetIds []*string `type:"list"`
+	SubnetIdsN []*string `type:"list" json:"SubnetIds.N"`
 
-	VpcId *string `type:"string"`
+	VpcId *string `type:"string" json:",omitempty"`
 
-	ZoneIds []*string `type:"list"`
+	ZoneIdsN []*string `type:"list" json:"ZoneIds.N"`
 }
 
 // String returns the string representation
@@ -351,9 +371,9 @@ func (s *OrgGatewayConfigForUpdateOrganizationInput) SetServiceId(v string) *Org
 	return s
 }
 
-// SetSubnetIds sets the SubnetIds field's value.
-func (s *OrgGatewayConfigForUpdateOrganizationInput) SetSubnetIds(v []*string) *OrgGatewayConfigForUpdateOrganizationInput {
-	s.SubnetIds = v
+// SetSubnetIdsN sets the SubnetIdsN field's value.
+func (s *OrgGatewayConfigForUpdateOrganizationInput) SetSubnetIdsN(v []*string) *OrgGatewayConfigForUpdateOrganizationInput {
+	s.SubnetIdsN = v
 	return s
 }
 
@@ -363,32 +383,32 @@ func (s *OrgGatewayConfigForUpdateOrganizationInput) SetVpcId(v string) *OrgGate
 	return s
 }
 
-// SetZoneIds sets the ZoneIds field's value.
-func (s *OrgGatewayConfigForUpdateOrganizationInput) SetZoneIds(v []*string) *OrgGatewayConfigForUpdateOrganizationInput {
-	s.ZoneIds = v
+// SetZoneIdsN sets the ZoneIdsN field's value.
+func (s *OrgGatewayConfigForUpdateOrganizationInput) SetZoneIdsN(v []*string) *OrgGatewayConfigForUpdateOrganizationInput {
+	s.ZoneIdsN = v
 	return s
 }
 
 type OrgGatewayConfigForUpdateOrganizationOutput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	ConfigRecorded *bool `type:"boolean"`
+	ConfigRecorded *bool `type:"boolean" json:",omitempty"`
 
-	EnablePrivateNetwork *bool `type:"boolean"`
+	EnablePrivateNetwork *bool `type:"boolean" json:",omitempty"`
 
-	EnablePublicNetwork *bool `type:"boolean"`
+	EnablePublicNetwork *bool `type:"boolean" json:",omitempty"`
 
-	GatewayId *string `type:"string"`
+	GatewayId *string `type:"string" json:",omitempty"`
 
-	InstanceId *string `type:"string"`
+	InstanceId *string `type:"string" json:",omitempty"`
 
-	LogSpec *LogSpecForUpdateOrganizationOutput `type:"structure"`
+	LogSpec *LogSpecForUpdateOrganizationOutput `type:"structure" json:",omitempty"`
 
-	ServiceId *string `type:"string"`
+	ServiceId *string `type:"string" json:",omitempty"`
 
 	SubnetIds []*string `type:"list"`
 
-	VpcId *string `type:"string"`
+	VpcId *string `type:"string" json:",omitempty"`
 
 	ZoneIds []*string `type:"list"`
 }
@@ -464,47 +484,45 @@ func (s *OrgGatewayConfigForUpdateOrganizationOutput) SetZoneIds(v []*string) *O
 }
 
 type OrganizationForUpdateOrganizationOutput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	AccountId *string `type:"string"`
+	AccountId *string `type:"string" json:",omitempty"`
 
-	CreateTime *string `type:"string"`
+	CreateTime *string `type:"string" json:",omitempty"`
 
-	CreatingStage *string `type:"string"`
+	CreatingStage *string `type:"string" json:",omitempty"`
 
-	DefaultUserPoolCliClientId *string `type:"string"`
+	DefaultUserPoolCliClientId *string `type:"string" json:",omitempty"`
 
-	DefaultUserPoolClientId *string `type:"string"`
+	DefaultUserPoolClientId *string `type:"string" json:",omitempty"`
 
-	DefaultWorkspaceId *string `type:"string"`
+	DefaultWorkspaceId *string `type:"string" json:",omitempty"`
 
-	Endpoint *EndpointForUpdateOrganizationOutput `type:"structure"`
+	Endpoint *EndpointForUpdateOrganizationOutput `type:"structure" json:",omitempty"`
 
-	ExtInfo *string `type:"string"`
+	ExtInfo *string `type:"string" json:",omitempty"`
 
-	FailureMessage *string `type:"string"`
+	FailureMessage *string `type:"string" json:",omitempty"`
 
-	IdpId *string `type:"string"`
+	IdpId *string `type:"string" json:",omitempty"`
 
-	Name *string `type:"string"`
+	Name *string `type:"string" json:",omitempty"`
 
-	OrgGatewayConfig *OrgGatewayConfigForUpdateOrganizationOutput `type:"structure"`
+	OrgGatewayConfig *OrgGatewayConfigForUpdateOrganizationOutput `type:"structure" json:",omitempty"`
 
-	OrgId *string `type:"string"`
+	OrgId *string `type:"string" json:",omitempty"`
 
-	ProjectName *string `type:"string"`
+	ProjectName *string `type:"string" json:",omitempty"`
 
-	RegistryId *string `type:"string"`
+	RegistryId *string `type:"string" json:",omitempty"`
 
-	Status *string `type:"string"`
+	Status *string `type:"string" json:",omitempty"`
 
-	UpdateTime *string `type:"string"`
+	UpdateTime *string `type:"string" json:",omitempty"`
 
-	UserPoolId *string `type:"string"`
+	UserPoolId *string `type:"string" json:",omitempty"`
 
-	WorkloadPoolId *string `type:"string"`
-
-	WorkloadPoolName *string `type:"string"`
+	WorkloadPoolName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -625,12 +643,6 @@ func (s *OrganizationForUpdateOrganizationOutput) SetUserPoolId(v string) *Organ
 	return s
 }
 
-// SetWorkloadPoolId sets the WorkloadPoolId field's value.
-func (s *OrganizationForUpdateOrganizationOutput) SetWorkloadPoolId(v string) *OrganizationForUpdateOrganizationOutput {
-	s.WorkloadPoolId = &v
-	return s
-}
-
 // SetWorkloadPoolName sets the WorkloadPoolName field's value.
 func (s *OrganizationForUpdateOrganizationOutput) SetWorkloadPoolName(v string) *OrganizationForUpdateOrganizationOutput {
 	s.WorkloadPoolName = &v
@@ -638,28 +650,28 @@ func (s *OrganizationForUpdateOrganizationOutput) SetWorkloadPoolName(v string) 
 }
 
 type UpdateOrganizationInput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
-	Endpoint *EndpointForUpdateOrganizationInput `type:"structure"`
+	Endpoint *EndpointForUpdateOrganizationInput `type:"structure" json:",omitempty"`
 
-	ExtInfo *string `type:"string"`
+	ExtInfo *string `type:"string" json:",omitempty"`
 
-	IdpId *string `type:"string"`
+	IdpId *string `type:"string" json:",omitempty"`
 
-	Name *string `type:"string"`
+	Name *string `type:"string" json:",omitempty"`
 
-	OrgGatewayConfig *OrgGatewayConfigForUpdateOrganizationInput `type:"structure"`
+	OrgGatewayConfig *OrgGatewayConfigForUpdateOrganizationInput `type:"structure" json:",omitempty"`
 
 	// OrgId is a required field
-	OrgId *string `type:"string" required:"true"`
+	OrgId *string `type:"string" json:",omitempty" required:"true"`
 
-	UserPoolCliClientId *string `type:"string"`
+	UserPoolCliClientId *string `type:"string" json:",omitempty"`
 
-	UserPoolClientId *string `type:"string"`
+	UserPoolClientId *string `type:"string" json:",omitempty"`
 
-	UserPoolClientSecret *string `type:"string"`
+	UserPoolClientSecret *string `type:"string" json:",omitempty"`
 
-	UserPoolId *string `type:"string"`
+	UserPoolId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -746,11 +758,11 @@ func (s *UpdateOrganizationInput) SetUserPoolId(v string) *UpdateOrganizationInp
 }
 
 type UpdateOrganizationOutput struct {
-	_ struct{} `type:"structure"`
+	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
 
-	Organization *OrganizationForUpdateOrganizationOutput `type:"structure"`
+	Organization *OrganizationForUpdateOrganizationOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -767,4 +779,10 @@ func (s UpdateOrganizationOutput) GoString() string {
 func (s *UpdateOrganizationOutput) SetOrganization(v *OrganizationForUpdateOrganizationOutput) *UpdateOrganizationOutput {
 	s.Organization = v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s OrgGatewayConfigForUpdateOrganizationInput) MarshalJSON() ([]byte, error) {
+	type plain OrgGatewayConfigForUpdateOrganizationInput
+	return marshalInputLists(plain(s))
 }

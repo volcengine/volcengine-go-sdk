@@ -168,6 +168,8 @@ func (s *ApiForGetModelGatewayProviderOutput) SetApi(v string) *ApiForGetModelGa
 type ApiKeyForGetModelGatewayProviderOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	CredentialProviderName *string `type:"string" json:",omitempty"`
+
 	Name *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
@@ -181,6 +183,12 @@ func (s ApiKeyForGetModelGatewayProviderOutput) String() string {
 // GoString returns the string representation
 func (s ApiKeyForGetModelGatewayProviderOutput) GoString() string {
 	return s.String()
+}
+
+// SetCredentialProviderName sets the CredentialProviderName field's value.
+func (s *ApiKeyForGetModelGatewayProviderOutput) SetCredentialProviderName(v string) *ApiKeyForGetModelGatewayProviderOutput {
+	s.CredentialProviderName = &v
+	return s
 }
 
 // SetName sets the Name field's value.

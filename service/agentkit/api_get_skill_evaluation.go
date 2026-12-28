@@ -519,6 +519,8 @@ type GradingEvaluatorForGetSkillEvaluationOutput struct {
 	EvaluatorId *string `type:"string" json:",omitempty"`
 
 	Version *int32 `type:"int32" json:",omitempty"`
+
+	VersionId *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -540,6 +542,12 @@ func (s *GradingEvaluatorForGetSkillEvaluationOutput) SetEvaluatorId(v string) *
 // SetVersion sets the Version field's value.
 func (s *GradingEvaluatorForGetSkillEvaluationOutput) SetVersion(v int32) *GradingEvaluatorForGetSkillEvaluationOutput {
 	s.Version = &v
+	return s
+}
+
+// SetVersionId sets the VersionId field's value.
+func (s *GradingEvaluatorForGetSkillEvaluationOutput) SetVersionId(v string) *GradingEvaluatorForGetSkillEvaluationOutput {
+	s.VersionId = &v
 	return s
 }
 

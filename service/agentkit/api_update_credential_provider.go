@@ -411,12 +411,44 @@ func (s *AuthorizationServerMetadataForUpdateCredentialProviderOutput) SetTokenE
 	return s
 }
 
+type BoundResourceCountForUpdateCredentialProviderOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Count *int64 `type:"int64" json:",omitempty"`
+
+	ResourceType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s BoundResourceCountForUpdateCredentialProviderOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s BoundResourceCountForUpdateCredentialProviderOutput) GoString() string {
+	return s.String()
+}
+
+// SetCount sets the Count field's value.
+func (s *BoundResourceCountForUpdateCredentialProviderOutput) SetCount(v int64) *BoundResourceCountForUpdateCredentialProviderOutput {
+	s.Count = &v
+	return s
+}
+
+// SetResourceType sets the ResourceType field's value.
+func (s *BoundResourceCountForUpdateCredentialProviderOutput) SetResourceType(v string) *BoundResourceCountForUpdateCredentialProviderOutput {
+	s.ResourceType = &v
+	return s
+}
+
 type CredentialProviderForUpdateCredentialProviderOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	ApiKeyConfig *ApiKeyConfigForUpdateCredentialProviderOutput `type:"structure" json:",omitempty"`
 
 	BoundResourceCount *int64 `type:"int64" json:",omitempty"`
+
+	BoundResourceCounts []*BoundResourceCountForUpdateCredentialProviderOutput `type:"list"`
 
 	CreatedAt *string `type:"string" json:",omitempty"`
 
@@ -458,6 +490,12 @@ func (s *CredentialProviderForUpdateCredentialProviderOutput) SetApiKeyConfig(v 
 // SetBoundResourceCount sets the BoundResourceCount field's value.
 func (s *CredentialProviderForUpdateCredentialProviderOutput) SetBoundResourceCount(v int64) *CredentialProviderForUpdateCredentialProviderOutput {
 	s.BoundResourceCount = &v
+	return s
+}
+
+// SetBoundResourceCounts sets the BoundResourceCounts field's value.
+func (s *CredentialProviderForUpdateCredentialProviderOutput) SetBoundResourceCounts(v []*BoundResourceCountForUpdateCredentialProviderOutput) *CredentialProviderForUpdateCredentialProviderOutput {
+	s.BoundResourceCounts = v
 	return s
 }
 

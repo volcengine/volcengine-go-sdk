@@ -663,6 +663,8 @@ func (s *CustomJwtAuthorizerForCreateToolInput) SetDiscoveryUrl(v string) *Custo
 type DnsConfigForCreateToolInput struct {
 	_ struct{} `type:"structure"`
 
+	HostAliases []*DnsConfigHostAliasForCreateToolInput `type:"list"`
+
 	Nameservers []*string `type:"list"`
 }
 
@@ -676,9 +678,45 @@ func (s DnsConfigForCreateToolInput) GoString() string {
 	return s.String()
 }
 
+// SetHostAliases sets the HostAliases field's value.
+func (s *DnsConfigForCreateToolInput) SetHostAliases(v []*DnsConfigHostAliasForCreateToolInput) *DnsConfigForCreateToolInput {
+	s.HostAliases = v
+	return s
+}
+
 // SetNameservers sets the Nameservers field's value.
 func (s *DnsConfigForCreateToolInput) SetNameservers(v []*string) *DnsConfigForCreateToolInput {
 	s.Nameservers = v
+	return s
+}
+
+type DnsConfigHostAliasForCreateToolInput struct {
+	_ struct{} `type:"structure"`
+
+	Hostnames []*string `type:"list"`
+
+	Ip *string `type:"string"`
+}
+
+// String returns the string representation
+func (s DnsConfigHostAliasForCreateToolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigHostAliasForCreateToolInput) GoString() string {
+	return s.String()
+}
+
+// SetHostnames sets the Hostnames field's value.
+func (s *DnsConfigHostAliasForCreateToolInput) SetHostnames(v []*string) *DnsConfigHostAliasForCreateToolInput {
+	s.Hostnames = v
+	return s
+}
+
+// SetIp sets the Ip field's value.
+func (s *DnsConfigHostAliasForCreateToolInput) SetIp(v string) *DnsConfigHostAliasForCreateToolInput {
+	s.Ip = &v
 	return s
 }
 
