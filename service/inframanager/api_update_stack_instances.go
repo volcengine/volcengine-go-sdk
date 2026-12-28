@@ -280,6 +280,8 @@ type UpdateStackInstancesInput struct {
 
 	TimeoutInMinutes *int32 `min:"10" max:"720" type:"int32" json:",omitempty"`
 
+	UsePreviousVariables *bool `type:"boolean" json:",omitempty"`
+
 	VariableOverrides []*VariableOverrideForUpdateStackInstancesInput `type:"list"`
 }
 
@@ -366,6 +368,12 @@ func (s *UpdateStackInstancesInput) SetStackSetID(v string) *UpdateStackInstance
 // SetTimeoutInMinutes sets the TimeoutInMinutes field's value.
 func (s *UpdateStackInstancesInput) SetTimeoutInMinutes(v int32) *UpdateStackInstancesInput {
 	s.TimeoutInMinutes = &v
+	return s
+}
+
+// SetUsePreviousVariables sets the UsePreviousVariables field's value.
+func (s *UpdateStackInstancesInput) SetUsePreviousVariables(v bool) *UpdateStackInstancesInput {
+	s.UsePreviousVariables = &v
 	return s
 }
 

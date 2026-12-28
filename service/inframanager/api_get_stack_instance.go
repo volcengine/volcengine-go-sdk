@@ -232,7 +232,19 @@ type StackInstanceForGetStackInstanceOutput struct {
 
 	CreatedTime *string `type:"string" json:",omitempty"`
 
+	DetectionID *string `type:"string" json:",omitempty"`
+
+	DetectionStatus *string `type:"string" json:",omitempty"`
+
+	DetectionStatusReason *string `type:"string" json:",omitempty"`
+
+	DriftStatus *string `type:"string" json:",omitempty"`
+
+	DriftedStackResourceCount *int32 `type:"int32" json:",omitempty"`
+
 	LastDeploymentID *string `type:"string" json:",omitempty"`
+
+	LastDriftCheckTime *string `type:"string" json:",omitempty"`
 
 	LastOperationID *string `type:"string" json:",omitempty"`
 
@@ -271,9 +283,45 @@ func (s *StackInstanceForGetStackInstanceOutput) SetCreatedTime(v string) *Stack
 	return s
 }
 
+// SetDetectionID sets the DetectionID field's value.
+func (s *StackInstanceForGetStackInstanceOutput) SetDetectionID(v string) *StackInstanceForGetStackInstanceOutput {
+	s.DetectionID = &v
+	return s
+}
+
+// SetDetectionStatus sets the DetectionStatus field's value.
+func (s *StackInstanceForGetStackInstanceOutput) SetDetectionStatus(v string) *StackInstanceForGetStackInstanceOutput {
+	s.DetectionStatus = &v
+	return s
+}
+
+// SetDetectionStatusReason sets the DetectionStatusReason field's value.
+func (s *StackInstanceForGetStackInstanceOutput) SetDetectionStatusReason(v string) *StackInstanceForGetStackInstanceOutput {
+	s.DetectionStatusReason = &v
+	return s
+}
+
+// SetDriftStatus sets the DriftStatus field's value.
+func (s *StackInstanceForGetStackInstanceOutput) SetDriftStatus(v string) *StackInstanceForGetStackInstanceOutput {
+	s.DriftStatus = &v
+	return s
+}
+
+// SetDriftedStackResourceCount sets the DriftedStackResourceCount field's value.
+func (s *StackInstanceForGetStackInstanceOutput) SetDriftedStackResourceCount(v int32) *StackInstanceForGetStackInstanceOutput {
+	s.DriftedStackResourceCount = &v
+	return s
+}
+
 // SetLastDeploymentID sets the LastDeploymentID field's value.
 func (s *StackInstanceForGetStackInstanceOutput) SetLastDeploymentID(v string) *StackInstanceForGetStackInstanceOutput {
 	s.LastDeploymentID = &v
+	return s
+}
+
+// SetLastDriftCheckTime sets the LastDriftCheckTime field's value.
+func (s *StackInstanceForGetStackInstanceOutput) SetLastDriftCheckTime(v string) *StackInstanceForGetStackInstanceOutput {
+	s.LastDriftCheckTime = &v
 	return s
 }
 

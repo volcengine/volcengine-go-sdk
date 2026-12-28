@@ -1,0 +1,22 @@
+{
+  "actions": [
+    "DetectStackDrift",
+    "DetectStackSetDrift",
+    "GetStackDriftDetection",
+    "GetExecutionPlan",
+    "ListStackResourceDrifts",
+    "ListStackInstances",
+    "UpdateStack",
+    "UpdateStackInstances",
+    "UpdateStackSet",
+    "ListExecutionPlans",
+    "ListStackInstanceResourceDrifts",
+    "GetStackInstance",
+    "ListStackSetOperationResults",
+    "CreateStackSet",
+    "CreateExecutionPlan"
+  ],
+  "description": "INFRAMANAGER: 新增 DetectStackDrift, DetectStackSetDrift, GetStackDriftDetection, ListStackInstanceResourceDrifts, ListStackResourceDrifts；修改 GetStackInstance, ListStackInstances, ListStackSetOperationResults, UpdateStack, UpdateStackInstances, UpdateStackSet, CreateStackSet, CreateExecutionPlan, GetExecutionPlan, ListExecutionPlans",
+  "modules": "service/inframanager",
+  "type": "breaking-change"
+}
