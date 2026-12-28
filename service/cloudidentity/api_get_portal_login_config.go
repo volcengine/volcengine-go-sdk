@@ -166,6 +166,8 @@ type GetPortalLoginConfigOutput struct {
 
 	PortalURL *string `type:"string" json:",omitempty"`
 
+	SessionDuration *int64 `type:"int64" json:",omitempty"`
+
 	Subdomain *string `type:"string" json:",omitempty"`
 }
 
@@ -188,6 +190,12 @@ func (s *GetPortalLoginConfigOutput) SetLoginType(v string) *GetPortalLoginConfi
 // SetPortalURL sets the PortalURL field's value.
 func (s *GetPortalLoginConfigOutput) SetPortalURL(v string) *GetPortalLoginConfigOutput {
 	s.PortalURL = &v
+	return s
+}
+
+// SetSessionDuration sets the SessionDuration field's value.
+func (s *GetPortalLoginConfigOutput) SetSessionDuration(v int64) *GetPortalLoginConfigOutput {
+	s.SessionDuration = &v
 	return s
 }
 
