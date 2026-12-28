@@ -46,6 +46,14 @@ type DATALEAP20260301API interface {
 	AbortTaskDebugInstanceStatusWithContext(volcengine.Context, *AbortTaskDebugInstanceStatusInput, ...request.Option) (*AbortTaskDebugInstanceStatusOutput, error)
 	AbortTaskDebugInstanceStatusRequest(*AbortTaskDebugInstanceStatusInput) (*request.Request, *AbortTaskDebugInstanceStatusOutput)
 
+	ActivityInstanceRerunCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ActivityInstanceRerunCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ActivityInstanceRerunCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ActivityInstanceRerun(*ActivityInstanceRerunInput) (*ActivityInstanceRerunOutput, error)
+	ActivityInstanceRerunWithContext(volcengine.Context, *ActivityInstanceRerunInput, ...request.Option) (*ActivityInstanceRerunOutput, error)
+	ActivityInstanceRerunRequest(*ActivityInstanceRerunInput) (*request.Request, *ActivityInstanceRerunOutput)
+
 	AddSecurityUserGroupMembersCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	AddSecurityUserGroupMembersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	AddSecurityUserGroupMembersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -446,6 +454,14 @@ type DATALEAP20260301API interface {
 	GetBackfillInstancesWithContext(volcengine.Context, *GetBackfillInstancesInput, ...request.Option) (*GetBackfillInstancesOutput, error)
 	GetBackfillInstancesRequest(*GetBackfillInstancesInput) (*request.Request, *GetBackfillInstancesOutput)
 
+	GetDataIntegrationResourceGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetDataIntegrationResourceGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetDataIntegrationResourceGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetDataIntegrationResourceGroup(*GetDataIntegrationResourceGroupInput) (*GetDataIntegrationResourceGroupOutput, error)
+	GetDataIntegrationResourceGroupWithContext(volcengine.Context, *GetDataIntegrationResourceGroupInput, ...request.Option) (*GetDataIntegrationResourceGroupOutput, error)
+	GetDataIntegrationResourceGroupRequest(*GetDataIntegrationResourceGroupInput) (*request.Request, *GetDataIntegrationResourceGroupOutput)
+
 	GetDataSourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetDataSourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetDataSourceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -598,6 +614,14 @@ type DATALEAP20260301API interface {
 	GetPublishPipelineStatusWithContext(volcengine.Context, *GetPublishPipelineStatusInput, ...request.Option) (*GetPublishPipelineStatusOutput, error)
 	GetPublishPipelineStatusRequest(*GetPublishPipelineStatusInput) (*request.Request, *GetPublishPipelineStatusOutput)
 
+	GetSecurityResourceSettingCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetSecurityResourceSettingCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetSecurityResourceSettingCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetSecurityResourceSetting(*GetSecurityResourceSettingInput) (*GetSecurityResourceSettingOutput, error)
+	GetSecurityResourceSettingWithContext(volcengine.Context, *GetSecurityResourceSettingInput, ...request.Option) (*GetSecurityResourceSettingOutput, error)
+	GetSecurityResourceSettingRequest(*GetSecurityResourceSettingInput) (*request.Request, *GetSecurityResourceSettingOutput)
+
 	GetSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetSolutionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -725,6 +749,14 @@ type DATALEAP20260301API interface {
 	ListBatchTasks(*ListBatchTasksInput) (*ListBatchTasksOutput, error)
 	ListBatchTasksWithContext(volcengine.Context, *ListBatchTasksInput, ...request.Option) (*ListBatchTasksOutput, error)
 	ListBatchTasksRequest(*ListBatchTasksInput) (*request.Request, *ListBatchTasksOutput)
+
+	ListDataIntegrationResourceGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListDataIntegrationResourceGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListDataIntegrationResourceGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListDataIntegrationResourceGroups(*ListDataIntegrationResourceGroupsInput) (*ListDataIntegrationResourceGroupsOutput, error)
+	ListDataIntegrationResourceGroupsWithContext(volcengine.Context, *ListDataIntegrationResourceGroupsInput, ...request.Option) (*ListDataIntegrationResourceGroupsOutput, error)
+	ListDataIntegrationResourceGroupsRequest(*ListDataIntegrationResourceGroupsInput) (*request.Request, *ListDataIntegrationResourceGroupsOutput)
 
 	ListDataSourcesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListDataSourcesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -1021,6 +1053,14 @@ type DATALEAP20260301API interface {
 	RunAdHocTask(*RunAdHocTaskInput) (*RunAdHocTaskOutput, error)
 	RunAdHocTaskWithContext(volcengine.Context, *RunAdHocTaskInput, ...request.Option) (*RunAdHocTaskOutput, error)
 	RunAdHocTaskRequest(*RunAdHocTaskInput) (*request.Request, *RunAdHocTaskOutput)
+
+	SetSecurityResourceSensitivityCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	SetSecurityResourceSensitivityCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	SetSecurityResourceSensitivityCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	SetSecurityResourceSensitivity(*SetSecurityResourceSensitivityInput) (*SetSecurityResourceSensitivityOutput, error)
+	SetSecurityResourceSensitivityWithContext(volcengine.Context, *SetSecurityResourceSensitivityInput, ...request.Option) (*SetSecurityResourceSensitivityOutput, error)
+	SetSecurityResourceSensitivityRequest(*SetSecurityResourceSensitivityInput) (*request.Request, *SetSecurityResourceSensitivityOutput)
 
 	StartSolutionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	StartSolutionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
