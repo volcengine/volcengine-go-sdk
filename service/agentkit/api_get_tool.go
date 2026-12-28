@@ -350,6 +350,8 @@ func (s *CustomJwtAuthorizerForGetToolOutput) SetDiscoveryUrl(v string) *CustomJ
 type DnsConfigForGetToolOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	HostAliases []*HostAliasForGetToolOutput `type:"list"`
+
 	Nameservers []*string `type:"list"`
 }
 
@@ -361,6 +363,12 @@ func (s DnsConfigForGetToolOutput) String() string {
 // GoString returns the string representation
 func (s DnsConfigForGetToolOutput) GoString() string {
 	return s.String()
+}
+
+// SetHostAliases sets the HostAliases field's value.
+func (s *DnsConfigForGetToolOutput) SetHostAliases(v []*HostAliasForGetToolOutput) *DnsConfigForGetToolOutput {
+	s.HostAliases = v
+	return s
 }
 
 // SetNameservers sets the Nameservers field's value.
@@ -388,6 +396,44 @@ func (s EfsMountConfigForGetToolOutput) GoString() string {
 // SetMountPoints sets the MountPoints field's value.
 func (s *EfsMountConfigForGetToolOutput) SetMountPoints(v []*MountPointForGetToolOutput) *EfsMountConfigForGetToolOutput {
 	s.MountPoints = v
+	return s
+}
+
+type EgressNetworkConfigurationForGetToolOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnablePrivateNetwork *bool `type:"boolean" json:",omitempty"`
+
+	EnablePublicNetwork *bool `type:"boolean" json:",omitempty"`
+
+	VpcConfiguration *VpcConfigurationForGetToolOutput `type:"structure" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s EgressNetworkConfigurationForGetToolOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s EgressNetworkConfigurationForGetToolOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
+func (s *EgressNetworkConfigurationForGetToolOutput) SetEnablePrivateNetwork(v bool) *EgressNetworkConfigurationForGetToolOutput {
+	s.EnablePrivateNetwork = &v
+	return s
+}
+
+// SetEnablePublicNetwork sets the EnablePublicNetwork field's value.
+func (s *EgressNetworkConfigurationForGetToolOutput) SetEnablePublicNetwork(v bool) *EgressNetworkConfigurationForGetToolOutput {
+	s.EnablePublicNetwork = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *EgressNetworkConfigurationForGetToolOutput) SetVpcConfiguration(v *VpcConfigurationForGetToolOutput) *EgressNetworkConfigurationForGetToolOutput {
+	s.VpcConfiguration = v
 	return s
 }
 
@@ -483,6 +529,8 @@ type GetToolOutput struct {
 	E2BTemplateId *string `type:"string" json:",omitempty"`
 
 	EfsMountConfig *EfsMountConfigForGetToolOutput `type:"structure" json:",omitempty"`
+
+	EgressNetworkConfiguration *EgressNetworkConfigurationForGetToolOutput `type:"structure" json:",omitempty"`
 
 	EnableE2B *bool `type:"boolean" json:",omitempty"`
 
@@ -622,6 +670,12 @@ func (s *GetToolOutput) SetE2BTemplateId(v string) *GetToolOutput {
 // SetEfsMountConfig sets the EfsMountConfig field's value.
 func (s *GetToolOutput) SetEfsMountConfig(v *EfsMountConfigForGetToolOutput) *GetToolOutput {
 	s.EfsMountConfig = v
+	return s
+}
+
+// SetEgressNetworkConfiguration sets the EgressNetworkConfiguration field's value.
+func (s *GetToolOutput) SetEgressNetworkConfiguration(v *EgressNetworkConfigurationForGetToolOutput) *GetToolOutput {
+	s.EgressNetworkConfiguration = v
 	return s
 }
 
@@ -814,6 +868,36 @@ func (s *GetToolOutput) SetUseCodingPlan(v bool) *GetToolOutput {
 // SetWorkspaceId sets the WorkspaceId field's value.
 func (s *GetToolOutput) SetWorkspaceId(v string) *GetToolOutput {
 	s.WorkspaceId = &v
+	return s
+}
+
+type HostAliasForGetToolOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Hostnames []*string `type:"list"`
+
+	Ip *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s HostAliasForGetToolOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s HostAliasForGetToolOutput) GoString() string {
+	return s.String()
+}
+
+// SetHostnames sets the Hostnames field's value.
+func (s *HostAliasForGetToolOutput) SetHostnames(v []*string) *HostAliasForGetToolOutput {
+	s.Hostnames = v
+	return s
+}
+
+// SetIp sets the Ip field's value.
+func (s *HostAliasForGetToolOutput) SetIp(v string) *HostAliasForGetToolOutput {
+	s.Ip = &v
 	return s
 }
 

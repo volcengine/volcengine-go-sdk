@@ -175,6 +175,8 @@ type UpdateStackInput struct {
 
 	TimeoutInMinutes *int32 `min:"10" max:"720" type:"int32" json:",omitempty"`
 
+	UsePreviousVariables *bool `type:"boolean" json:",omitempty"`
+
 	Variables []*VariableForUpdateStackInput `type:"list"`
 }
 
@@ -315,6 +317,12 @@ func (s *UpdateStackInput) SetTemplateVersion(v int64) *UpdateStackInput {
 // SetTimeoutInMinutes sets the TimeoutInMinutes field's value.
 func (s *UpdateStackInput) SetTimeoutInMinutes(v int32) *UpdateStackInput {
 	s.TimeoutInMinutes = &v
+	return s
+}
+
+// SetUsePreviousVariables sets the UsePreviousVariables field's value.
+func (s *UpdateStackInput) SetUsePreviousVariables(v bool) *UpdateStackInput {
+	s.UsePreviousVariables = &v
 	return s
 }
 

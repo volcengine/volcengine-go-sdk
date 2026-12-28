@@ -143,6 +143,114 @@ func (c *AGENTKIT) ListWorkspacesWithContext(ctx volcengine.Context, input *List
 	return out, req.Send()
 }
 
+type DefaultCloudResourceConfigForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	EnvironmentId *string `type:"string" json:",omitempty"`
+
+	McpSetId *string `type:"string" json:",omitempty"`
+
+	ModelKeyId *string `type:"string" json:",omitempty"`
+
+	RuntimeId *string `type:"string" json:",omitempty"`
+
+	SessionStoreId *string `type:"string" json:",omitempty"`
+
+	SkillsSpaceId *string `type:"string" json:",omitempty"`
+
+	SpacenetworkId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s DefaultCloudResourceConfigForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DefaultCloudResourceConfigForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetEnvironmentId sets the EnvironmentId field's value.
+func (s *DefaultCloudResourceConfigForListWorkspacesOutput) SetEnvironmentId(v string) *DefaultCloudResourceConfigForListWorkspacesOutput {
+	s.EnvironmentId = &v
+	return s
+}
+
+// SetMcpSetId sets the McpSetId field's value.
+func (s *DefaultCloudResourceConfigForListWorkspacesOutput) SetMcpSetId(v string) *DefaultCloudResourceConfigForListWorkspacesOutput {
+	s.McpSetId = &v
+	return s
+}
+
+// SetModelKeyId sets the ModelKeyId field's value.
+func (s *DefaultCloudResourceConfigForListWorkspacesOutput) SetModelKeyId(v string) *DefaultCloudResourceConfigForListWorkspacesOutput {
+	s.ModelKeyId = &v
+	return s
+}
+
+// SetRuntimeId sets the RuntimeId field's value.
+func (s *DefaultCloudResourceConfigForListWorkspacesOutput) SetRuntimeId(v string) *DefaultCloudResourceConfigForListWorkspacesOutput {
+	s.RuntimeId = &v
+	return s
+}
+
+// SetSessionStoreId sets the SessionStoreId field's value.
+func (s *DefaultCloudResourceConfigForListWorkspacesOutput) SetSessionStoreId(v string) *DefaultCloudResourceConfigForListWorkspacesOutput {
+	s.SessionStoreId = &v
+	return s
+}
+
+// SetSkillsSpaceId sets the SkillsSpaceId field's value.
+func (s *DefaultCloudResourceConfigForListWorkspacesOutput) SetSkillsSpaceId(v string) *DefaultCloudResourceConfigForListWorkspacesOutput {
+	s.SkillsSpaceId = &v
+	return s
+}
+
+// SetSpacenetworkId sets the SpacenetworkId field's value.
+func (s *DefaultCloudResourceConfigForListWorkspacesOutput) SetSpacenetworkId(v string) *DefaultCloudResourceConfigForListWorkspacesOutput {
+	s.SpacenetworkId = &v
+	return s
+}
+
+type GatewayConfigForListWorkspacesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AgentGatewayInstanceId *string `type:"string" json:",omitempty"`
+
+	McpGatewayInstanceId *string `type:"string" json:",omitempty"`
+
+	ModelGatewayInstanceId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s GatewayConfigForListWorkspacesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s GatewayConfigForListWorkspacesOutput) GoString() string {
+	return s.String()
+}
+
+// SetAgentGatewayInstanceId sets the AgentGatewayInstanceId field's value.
+func (s *GatewayConfigForListWorkspacesOutput) SetAgentGatewayInstanceId(v string) *GatewayConfigForListWorkspacesOutput {
+	s.AgentGatewayInstanceId = &v
+	return s
+}
+
+// SetMcpGatewayInstanceId sets the McpGatewayInstanceId field's value.
+func (s *GatewayConfigForListWorkspacesOutput) SetMcpGatewayInstanceId(v string) *GatewayConfigForListWorkspacesOutput {
+	s.McpGatewayInstanceId = &v
+	return s
+}
+
+// SetModelGatewayInstanceId sets the ModelGatewayInstanceId field's value.
+func (s *GatewayConfigForListWorkspacesOutput) SetModelGatewayInstanceId(v string) *GatewayConfigForListWorkspacesOutput {
+	s.ModelGatewayInstanceId = &v
+	return s
+}
+
 type ListWorkspacesInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -156,6 +264,8 @@ type ListWorkspacesInput struct {
 	PageNumber *int32 `type:"int32" json:",omitempty"`
 
 	PageSize *int32 `type:"int32" json:",omitempty"`
+
+	ProjectName *string `type:"string" json:",omitempty"`
 
 	Status *string `type:"string" json:",omitempty"`
 
@@ -212,6 +322,12 @@ func (s *ListWorkspacesInput) SetPageNumber(v int32) *ListWorkspacesInput {
 // SetPageSize sets the PageSize field's value.
 func (s *ListWorkspacesInput) SetPageSize(v int32) *ListWorkspacesInput {
 	s.PageSize = &v
+	return s
+}
+
+// SetProjectName sets the ProjectName field's value.
+func (s *ListWorkspacesInput) SetProjectName(v string) *ListWorkspacesInput {
+	s.ProjectName = &v
 	return s
 }
 
@@ -290,9 +406,13 @@ type WorkspaceForListWorkspacesOutput struct {
 
 	CreateTime *string `type:"string" json:",omitempty"`
 
+	DefaultCloudResourceConfig *DefaultCloudResourceConfigForListWorkspacesOutput `type:"structure" json:",omitempty"`
+
 	Description *string `type:"string" json:",omitempty"`
 
 	DeveloperCnt *string `type:"string" json:",omitempty"`
+
+	GatewayConfig *GatewayConfigForListWorkspacesOutput `type:"structure" json:",omitempty"`
 
 	InvokeLimit *string `type:"string" json:",omitempty"`
 
@@ -337,6 +457,12 @@ func (s *WorkspaceForListWorkspacesOutput) SetCreateTime(v string) *WorkspaceFor
 	return s
 }
 
+// SetDefaultCloudResourceConfig sets the DefaultCloudResourceConfig field's value.
+func (s *WorkspaceForListWorkspacesOutput) SetDefaultCloudResourceConfig(v *DefaultCloudResourceConfigForListWorkspacesOutput) *WorkspaceForListWorkspacesOutput {
+	s.DefaultCloudResourceConfig = v
+	return s
+}
+
 // SetDescription sets the Description field's value.
 func (s *WorkspaceForListWorkspacesOutput) SetDescription(v string) *WorkspaceForListWorkspacesOutput {
 	s.Description = &v
@@ -346,6 +472,12 @@ func (s *WorkspaceForListWorkspacesOutput) SetDescription(v string) *WorkspaceFo
 // SetDeveloperCnt sets the DeveloperCnt field's value.
 func (s *WorkspaceForListWorkspacesOutput) SetDeveloperCnt(v string) *WorkspaceForListWorkspacesOutput {
 	s.DeveloperCnt = &v
+	return s
+}
+
+// SetGatewayConfig sets the GatewayConfig field's value.
+func (s *WorkspaceForListWorkspacesOutput) SetGatewayConfig(v *GatewayConfigForListWorkspacesOutput) *WorkspaceForListWorkspacesOutput {
+	s.GatewayConfig = v
 	return s
 }
 

@@ -141,16 +141,6 @@ func (c *AGENTKIT) CreateOrganizationWithContext(ctx volcengine.Context, input *
 
 type CreateOrganizationInput struct {
 	_ struct{} `type:"structure"`
-
-	OrgGatewayConfig *OrgGatewayConfigForCreateOrganizationInput `type:"structure"`
-
-	ProjectName *string `type:"string"`
-
-	SkipCreateUserPool *bool `type:"boolean"`
-
-	UserPoolId *string `type:"string"`
-
-	UserPoolName *string `type:"string"`
 }
 
 // String returns the string representation
@@ -161,36 +151,6 @@ func (s CreateOrganizationInput) String() string {
 // GoString returns the string representation
 func (s CreateOrganizationInput) GoString() string {
 	return s.String()
-}
-
-// SetOrgGatewayConfig sets the OrgGatewayConfig field's value.
-func (s *CreateOrganizationInput) SetOrgGatewayConfig(v *OrgGatewayConfigForCreateOrganizationInput) *CreateOrganizationInput {
-	s.OrgGatewayConfig = v
-	return s
-}
-
-// SetProjectName sets the ProjectName field's value.
-func (s *CreateOrganizationInput) SetProjectName(v string) *CreateOrganizationInput {
-	s.ProjectName = &v
-	return s
-}
-
-// SetSkipCreateUserPool sets the SkipCreateUserPool field's value.
-func (s *CreateOrganizationInput) SetSkipCreateUserPool(v bool) *CreateOrganizationInput {
-	s.SkipCreateUserPool = &v
-	return s
-}
-
-// SetUserPoolId sets the UserPoolId field's value.
-func (s *CreateOrganizationInput) SetUserPoolId(v string) *CreateOrganizationInput {
-	s.UserPoolId = &v
-	return s
-}
-
-// SetUserPoolName sets the UserPoolName field's value.
-func (s *CreateOrganizationInput) SetUserPoolName(v string) *CreateOrganizationInput {
-	s.UserPoolName = &v
-	return s
 }
 
 type CreateOrganizationOutput struct {
@@ -231,6 +191,10 @@ type EndpointForCreateOrganizationOutput struct {
 	BaseUrl *string `type:"string"`
 
 	Id *string `type:"string"`
+
+	PrivateUrl *string `type:"string"`
+
+	PublicUrl *string `type:"string"`
 }
 
 // String returns the string representation
@@ -255,41 +219,15 @@ func (s *EndpointForCreateOrganizationOutput) SetId(v string) *EndpointForCreate
 	return s
 }
 
-type LogSpecForCreateOrganizationInput struct {
-	_ struct{} `type:"structure"`
-
-	Enable *bool `type:"boolean"`
-
-	ProjectId *string `type:"string"`
-
-	TopicId *string `type:"string"`
-}
-
-// String returns the string representation
-func (s LogSpecForCreateOrganizationInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s LogSpecForCreateOrganizationInput) GoString() string {
-	return s.String()
-}
-
-// SetEnable sets the Enable field's value.
-func (s *LogSpecForCreateOrganizationInput) SetEnable(v bool) *LogSpecForCreateOrganizationInput {
-	s.Enable = &v
+// SetPrivateUrl sets the PrivateUrl field's value.
+func (s *EndpointForCreateOrganizationOutput) SetPrivateUrl(v string) *EndpointForCreateOrganizationOutput {
+	s.PrivateUrl = &v
 	return s
 }
 
-// SetProjectId sets the ProjectId field's value.
-func (s *LogSpecForCreateOrganizationInput) SetProjectId(v string) *LogSpecForCreateOrganizationInput {
-	s.ProjectId = &v
-	return s
-}
-
-// SetTopicId sets the TopicId field's value.
-func (s *LogSpecForCreateOrganizationInput) SetTopicId(v string) *LogSpecForCreateOrganizationInput {
-	s.TopicId = &v
+// SetPublicUrl sets the PublicUrl field's value.
+func (s *EndpointForCreateOrganizationOutput) SetPublicUrl(v string) *EndpointForCreateOrganizationOutput {
+	s.PublicUrl = &v
 	return s
 }
 
@@ -328,100 +266,6 @@ func (s *LogSpecForCreateOrganizationOutput) SetProjectId(v string) *LogSpecForC
 // SetTopicId sets the TopicId field's value.
 func (s *LogSpecForCreateOrganizationOutput) SetTopicId(v string) *LogSpecForCreateOrganizationOutput {
 	s.TopicId = &v
-	return s
-}
-
-type OrgGatewayConfigForCreateOrganizationInput struct {
-	_ struct{} `type:"structure"`
-
-	ConfigRecorded *bool `type:"boolean"`
-
-	EnablePrivateNetwork *bool `type:"boolean"`
-
-	EnablePublicNetwork *bool `type:"boolean"`
-
-	GatewayId *string `type:"string"`
-
-	InstanceId *string `type:"string"`
-
-	LogSpec *LogSpecForCreateOrganizationInput `type:"structure"`
-
-	ServiceId *string `type:"string"`
-
-	SubnetIds []*string `type:"list"`
-
-	VpcId *string `type:"string"`
-
-	ZoneIds []*string `type:"list"`
-}
-
-// String returns the string representation
-func (s OrgGatewayConfigForCreateOrganizationInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s OrgGatewayConfigForCreateOrganizationInput) GoString() string {
-	return s.String()
-}
-
-// SetConfigRecorded sets the ConfigRecorded field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetConfigRecorded(v bool) *OrgGatewayConfigForCreateOrganizationInput {
-	s.ConfigRecorded = &v
-	return s
-}
-
-// SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetEnablePrivateNetwork(v bool) *OrgGatewayConfigForCreateOrganizationInput {
-	s.EnablePrivateNetwork = &v
-	return s
-}
-
-// SetEnablePublicNetwork sets the EnablePublicNetwork field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetEnablePublicNetwork(v bool) *OrgGatewayConfigForCreateOrganizationInput {
-	s.EnablePublicNetwork = &v
-	return s
-}
-
-// SetGatewayId sets the GatewayId field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetGatewayId(v string) *OrgGatewayConfigForCreateOrganizationInput {
-	s.GatewayId = &v
-	return s
-}
-
-// SetInstanceId sets the InstanceId field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetInstanceId(v string) *OrgGatewayConfigForCreateOrganizationInput {
-	s.InstanceId = &v
-	return s
-}
-
-// SetLogSpec sets the LogSpec field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetLogSpec(v *LogSpecForCreateOrganizationInput) *OrgGatewayConfigForCreateOrganizationInput {
-	s.LogSpec = v
-	return s
-}
-
-// SetServiceId sets the ServiceId field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetServiceId(v string) *OrgGatewayConfigForCreateOrganizationInput {
-	s.ServiceId = &v
-	return s
-}
-
-// SetSubnetIds sets the SubnetIds field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetSubnetIds(v []*string) *OrgGatewayConfigForCreateOrganizationInput {
-	s.SubnetIds = v
-	return s
-}
-
-// SetVpcId sets the VpcId field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetVpcId(v string) *OrgGatewayConfigForCreateOrganizationInput {
-	s.VpcId = &v
-	return s
-}
-
-// SetZoneIds sets the ZoneIds field's value.
-func (s *OrgGatewayConfigForCreateOrganizationInput) SetZoneIds(v []*string) *OrgGatewayConfigForCreateOrganizationInput {
-	s.ZoneIds = v
 	return s
 }
 
@@ -558,8 +402,6 @@ type OrganizationForCreateOrganizationOutput struct {
 
 	UserPoolId *string `type:"string"`
 
-	WorkloadPoolId *string `type:"string"`
-
 	WorkloadPoolName *string `type:"string"`
 }
 
@@ -678,12 +520,6 @@ func (s *OrganizationForCreateOrganizationOutput) SetUpdateTime(v string) *Organ
 // SetUserPoolId sets the UserPoolId field's value.
 func (s *OrganizationForCreateOrganizationOutput) SetUserPoolId(v string) *OrganizationForCreateOrganizationOutput {
 	s.UserPoolId = &v
-	return s
-}
-
-// SetWorkloadPoolId sets the WorkloadPoolId field's value.
-func (s *OrganizationForCreateOrganizationOutput) SetWorkloadPoolId(v string) *OrganizationForCreateOrganizationOutput {
-	s.WorkloadPoolId = &v
 	return s
 }
 

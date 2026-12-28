@@ -411,12 +411,44 @@ func (s *AuthorizationServerMetadataForCreateCredentialProviderOutput) SetTokenE
 	return s
 }
 
+type BoundResourceCountForCreateCredentialProviderOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	Count *int64 `type:"int64" json:",omitempty"`
+
+	ResourceType *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s BoundResourceCountForCreateCredentialProviderOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s BoundResourceCountForCreateCredentialProviderOutput) GoString() string {
+	return s.String()
+}
+
+// SetCount sets the Count field's value.
+func (s *BoundResourceCountForCreateCredentialProviderOutput) SetCount(v int64) *BoundResourceCountForCreateCredentialProviderOutput {
+	s.Count = &v
+	return s
+}
+
+// SetResourceType sets the ResourceType field's value.
+func (s *BoundResourceCountForCreateCredentialProviderOutput) SetResourceType(v string) *BoundResourceCountForCreateCredentialProviderOutput {
+	s.ResourceType = &v
+	return s
+}
+
 type CreateCredentialProviderInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	ApiKeyConfig *ApiKeyConfigForCreateCredentialProviderInput `type:"structure" json:",omitempty"`
 
 	Description *string `type:"string" json:",omitempty"`
+
+	DisableAutoPrefix *bool `type:"boolean" json:",omitempty"`
 
 	// Name is a required field
 	Name *string `type:"string" json:",omitempty" required:"true"`
@@ -468,6 +500,12 @@ func (s *CreateCredentialProviderInput) SetApiKeyConfig(v *ApiKeyConfigForCreate
 // SetDescription sets the Description field's value.
 func (s *CreateCredentialProviderInput) SetDescription(v string) *CreateCredentialProviderInput {
 	s.Description = &v
+	return s
+}
+
+// SetDisableAutoPrefix sets the DisableAutoPrefix field's value.
+func (s *CreateCredentialProviderInput) SetDisableAutoPrefix(v bool) *CreateCredentialProviderInput {
+	s.DisableAutoPrefix = &v
 	return s
 }
 
@@ -538,6 +576,8 @@ type CredentialProviderForCreateCredentialProviderOutput struct {
 
 	BoundResourceCount *int64 `type:"int64" json:",omitempty"`
 
+	BoundResourceCounts []*BoundResourceCountForCreateCredentialProviderOutput `type:"list"`
+
 	CreatedAt *string `type:"string" json:",omitempty"`
 
 	CredentialProviderTrn *string `type:"string" json:",omitempty"`
@@ -578,6 +618,12 @@ func (s *CredentialProviderForCreateCredentialProviderOutput) SetApiKeyConfig(v 
 // SetBoundResourceCount sets the BoundResourceCount field's value.
 func (s *CredentialProviderForCreateCredentialProviderOutput) SetBoundResourceCount(v int64) *CredentialProviderForCreateCredentialProviderOutput {
 	s.BoundResourceCount = &v
+	return s
+}
+
+// SetBoundResourceCounts sets the BoundResourceCounts field's value.
+func (s *CredentialProviderForCreateCredentialProviderOutput) SetBoundResourceCounts(v []*BoundResourceCountForCreateCredentialProviderOutput) *CredentialProviderForCreateCredentialProviderOutput {
+	s.BoundResourceCounts = v
 	return s
 }
 

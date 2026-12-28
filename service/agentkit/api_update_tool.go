@@ -174,6 +174,8 @@ func (s *CredentialsForUpdateToolInput) SetSecretAccessKey(v string) *Credential
 type DnsConfigForUpdateToolInput struct {
 	_ struct{} `type:"structure"`
 
+	HostAliases []*DnsConfigHostAliasForUpdateToolInput `type:"list"`
+
 	Nameservers []*string `type:"list"`
 }
 
@@ -187,9 +189,45 @@ func (s DnsConfigForUpdateToolInput) GoString() string {
 	return s.String()
 }
 
+// SetHostAliases sets the HostAliases field's value.
+func (s *DnsConfigForUpdateToolInput) SetHostAliases(v []*DnsConfigHostAliasForUpdateToolInput) *DnsConfigForUpdateToolInput {
+	s.HostAliases = v
+	return s
+}
+
 // SetNameservers sets the Nameservers field's value.
 func (s *DnsConfigForUpdateToolInput) SetNameservers(v []*string) *DnsConfigForUpdateToolInput {
 	s.Nameservers = v
+	return s
+}
+
+type DnsConfigHostAliasForUpdateToolInput struct {
+	_ struct{} `type:"structure"`
+
+	Hostnames []*string `type:"list"`
+
+	Ip *string `type:"string"`
+}
+
+// String returns the string representation
+func (s DnsConfigHostAliasForUpdateToolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s DnsConfigHostAliasForUpdateToolInput) GoString() string {
+	return s.String()
+}
+
+// SetHostnames sets the Hostnames field's value.
+func (s *DnsConfigHostAliasForUpdateToolInput) SetHostnames(v []*string) *DnsConfigHostAliasForUpdateToolInput {
+	s.Hostnames = v
+	return s
+}
+
+// SetIp sets the Ip field's value.
+func (s *DnsConfigHostAliasForUpdateToolInput) SetIp(v string) *DnsConfigHostAliasForUpdateToolInput {
+	s.Ip = &v
 	return s
 }
 
@@ -240,6 +278,44 @@ func (s *EnvForUpdateToolInput) SetKey(v string) *EnvForUpdateToolInput {
 // SetValue sets the Value field's value.
 func (s *EnvForUpdateToolInput) SetValue(v string) *EnvForUpdateToolInput {
 	s.Value = &v
+	return s
+}
+
+type NetworkConfigurationForUpdateToolInput struct {
+	_ struct{} `type:"structure"`
+
+	EnablePrivateNetwork *bool `type:"boolean"`
+
+	EnablePublicNetwork *bool `type:"boolean"`
+
+	VpcConfiguration *VpcConfigurationForUpdateToolInput `type:"structure"`
+}
+
+// String returns the string representation
+func (s NetworkConfigurationForUpdateToolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s NetworkConfigurationForUpdateToolInput) GoString() string {
+	return s.String()
+}
+
+// SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
+func (s *NetworkConfigurationForUpdateToolInput) SetEnablePrivateNetwork(v bool) *NetworkConfigurationForUpdateToolInput {
+	s.EnablePrivateNetwork = &v
+	return s
+}
+
+// SetEnablePublicNetwork sets the EnablePublicNetwork field's value.
+func (s *NetworkConfigurationForUpdateToolInput) SetEnablePublicNetwork(v bool) *NetworkConfigurationForUpdateToolInput {
+	s.EnablePublicNetwork = &v
+	return s
+}
+
+// SetVpcConfiguration sets the VpcConfiguration field's value.
+func (s *NetworkConfigurationForUpdateToolInput) SetVpcConfiguration(v *VpcConfigurationForUpdateToolInput) *NetworkConfigurationForUpdateToolInput {
+	s.VpcConfiguration = v
 	return s
 }
 
@@ -381,6 +457,8 @@ type UpdateToolInput struct {
 	MemoryMb *int32 `type:"int32"`
 
 	ModelAgentName *string `max:"255" type:"string"`
+
+	NetworkConfiguration *NetworkConfigurationForUpdateToolInput `type:"structure"`
 
 	Port *int32 `type:"int32"`
 
@@ -547,6 +625,12 @@ func (s *UpdateToolInput) SetModelAgentName(v string) *UpdateToolInput {
 	return s
 }
 
+// SetNetworkConfiguration sets the NetworkConfiguration field's value.
+func (s *UpdateToolInput) SetNetworkConfiguration(v *NetworkConfigurationForUpdateToolInput) *UpdateToolInput {
+	s.NetworkConfiguration = v
+	return s
+}
+
 // SetPort sets the Port field's value.
 func (s *UpdateToolInput) SetPort(v int32) *UpdateToolInput {
 	s.Port = &v
@@ -598,5 +682,51 @@ func (s UpdateToolOutput) GoString() string {
 // SetToolId sets the ToolId field's value.
 func (s *UpdateToolOutput) SetToolId(v string) *UpdateToolOutput {
 	s.ToolId = &v
+	return s
+}
+
+type VpcConfigurationForUpdateToolInput struct {
+	_ struct{} `type:"structure"`
+
+	EnableSharedInternetAccess *bool `type:"boolean"`
+
+	SecurityGroupIds []*string `type:"list"`
+
+	SubnetIds []*string `type:"list"`
+
+	VpcId *string `type:"string"`
+}
+
+// String returns the string representation
+func (s VpcConfigurationForUpdateToolInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s VpcConfigurationForUpdateToolInput) GoString() string {
+	return s.String()
+}
+
+// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
+func (s *VpcConfigurationForUpdateToolInput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForUpdateToolInput {
+	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *VpcConfigurationForUpdateToolInput) SetSecurityGroupIds(v []*string) *VpcConfigurationForUpdateToolInput {
+	s.SecurityGroupIds = v
+	return s
+}
+
+// SetSubnetIds sets the SubnetIds field's value.
+func (s *VpcConfigurationForUpdateToolInput) SetSubnetIds(v []*string) *VpcConfigurationForUpdateToolInput {
+	s.SubnetIds = v
+	return s
+}
+
+// SetVpcId sets the VpcId field's value.
+func (s *VpcConfigurationForUpdateToolInput) SetVpcId(v string) *VpcConfigurationForUpdateToolInput {
+	s.VpcId = &v
 	return s
 }

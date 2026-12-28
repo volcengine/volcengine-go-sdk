@@ -267,28 +267,6 @@ func (s *CustomJwtAuthorizerForListToolsOutput) SetDiscoveryUrl(v string) *Custo
 	return s
 }
 
-type DnsConfigForListToolsOutput struct {
-	_ struct{} `type:"structure"`
-
-	Nameservers []*string `type:"list"`
-}
-
-// String returns the string representation
-func (s DnsConfigForListToolsOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s DnsConfigForListToolsOutput) GoString() string {
-	return s.String()
-}
-
-// SetNameservers sets the Nameservers field's value.
-func (s *DnsConfigForListToolsOutput) SetNameservers(v []*string) *DnsConfigForListToolsOutput {
-	s.Nameservers = v
-	return s
-}
-
 type EfsMountConfigForListToolsOutput struct {
 	_ struct{} `type:"structure"`
 
@@ -864,8 +842,6 @@ type ToolForListToolsOutput struct {
 
 	DiskMB *int32 `type:"int32"`
 
-	DnsConfig *DnsConfigForListToolsOutput `type:"structure"`
-
 	E2BTemplateId *string `type:"string"`
 
 	EfsMountConfig *EfsMountConfigForListToolsOutput `type:"structure"`
@@ -966,12 +942,6 @@ func (s *ToolForListToolsOutput) SetDescription(v string) *ToolForListToolsOutpu
 // SetDiskMB sets the DiskMB field's value.
 func (s *ToolForListToolsOutput) SetDiskMB(v int32) *ToolForListToolsOutput {
 	s.DiskMB = &v
-	return s
-}
-
-// SetDnsConfig sets the DnsConfig field's value.
-func (s *ToolForListToolsOutput) SetDnsConfig(v *DnsConfigForListToolsOutput) *ToolForListToolsOutput {
-	s.DnsConfig = v
 	return s
 }
 

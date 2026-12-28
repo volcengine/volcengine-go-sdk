@@ -309,36 +309,6 @@ func (s *ByteHouseCeSqlTaskParamsForGetTaskOutput) SetEngineConfig(v *ConvertEng
 	return s
 }
 
-type ComputeConfigForGetTaskOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ComputeGroupName *string `type:"string" json:",omitempty"`
-
-	QueueName *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ComputeConfigForGetTaskOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ComputeConfigForGetTaskOutput) GoString() string {
-	return s.String()
-}
-
-// SetComputeGroupName sets the ComputeGroupName field's value.
-func (s *ComputeConfigForGetTaskOutput) SetComputeGroupName(v string) *ComputeConfigForGetTaskOutput {
-	s.ComputeGroupName = &v
-	return s
-}
-
-// SetQueueName sets the QueueName field's value.
-func (s *ComputeConfigForGetTaskOutput) SetQueueName(v string) *ComputeConfigForGetTaskOutput {
-	s.QueueName = &v
-	return s
-}
-
 type ConvertConvertConvertConvertConvertConvertEngineConfigForGetTaskOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -1916,9 +1886,7 @@ func (s *EmrServerlessSparkForGetTaskOutput) SetServiceInstanceId(v string) *Emr
 type EmrServerlessSparkPythonConfigForGetTaskOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	ComputeConfig *ComputeConfigForGetTaskOutput `type:"structure" json:",omitempty"`
-
-	Engine *EngineForGetTaskOutput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertConvertConvertConvertEngineConfigForGetTaskOutput `type:"structure" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -1937,15 +1905,9 @@ func (s EmrServerlessSparkPythonConfigForGetTaskOutput) GoString() string {
 	return s.String()
 }
 
-// SetComputeConfig sets the ComputeConfig field's value.
-func (s *EmrServerlessSparkPythonConfigForGetTaskOutput) SetComputeConfig(v *ComputeConfigForGetTaskOutput) *EmrServerlessSparkPythonConfigForGetTaskOutput {
-	s.ComputeConfig = v
-	return s
-}
-
-// SetEngine sets the Engine field's value.
-func (s *EmrServerlessSparkPythonConfigForGetTaskOutput) SetEngine(v *EngineForGetTaskOutput) *EmrServerlessSparkPythonConfigForGetTaskOutput {
-	s.Engine = v
+// SetEngineConfig sets the EngineConfig field's value.
+func (s *EmrServerlessSparkPythonConfigForGetTaskOutput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForGetTaskOutput) *EmrServerlessSparkPythonConfigForGetTaskOutput {
+	s.EngineConfig = v
 	return s
 }
 
@@ -2132,7 +2094,7 @@ type EmrSparkPythonConfigForGetTaskOutput struct {
 
 	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
 
-	Engine *EngineForGetTaskOutput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertEngineConfigForGetTaskOutput `type:"structure" json:",omitempty"`
 
 	SparkConfigs []*SparkConfigForGetTaskOutput `type:"list" json:",omitempty"`
 }
@@ -2153,9 +2115,9 @@ func (s *EmrSparkPythonConfigForGetTaskOutput) SetCpuCores(v float64) *EmrSparkP
 	return s
 }
 
-// SetEngine sets the Engine field's value.
-func (s *EmrSparkPythonConfigForGetTaskOutput) SetEngine(v *EngineForGetTaskOutput) *EmrSparkPythonConfigForGetTaskOutput {
-	s.Engine = v
+// SetEngineConfig sets the EngineConfig field's value.
+func (s *EmrSparkPythonConfigForGetTaskOutput) SetEngineConfig(v *ConvertEngineConfigForGetTaskOutput) *EmrSparkPythonConfigForGetTaskOutput {
+	s.EngineConfig = v
 	return s
 }
 
@@ -2996,9 +2958,7 @@ func (s *LasForGetTaskOutput) SetServiceInstanceName(v string) *LasForGetTaskOut
 type LasSparkPythonConfigForGetTaskOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	ComputeConfig *ComputeConfigForGetTaskOutput `type:"structure" json:",omitempty"`
-
-	Engine *EngineForGetTaskOutput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertConvertConvertConvertConvertEngineConfigForGetTaskOutput `type:"structure" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -3015,15 +2975,9 @@ func (s LasSparkPythonConfigForGetTaskOutput) GoString() string {
 	return s.String()
 }
 
-// SetComputeConfig sets the ComputeConfig field's value.
-func (s *LasSparkPythonConfigForGetTaskOutput) SetComputeConfig(v *ComputeConfigForGetTaskOutput) *LasSparkPythonConfigForGetTaskOutput {
-	s.ComputeConfig = v
-	return s
-}
-
-// SetEngine sets the Engine field's value.
-func (s *LasSparkPythonConfigForGetTaskOutput) SetEngine(v *EngineForGetTaskOutput) *LasSparkPythonConfigForGetTaskOutput {
-	s.Engine = v
+// SetEngineConfig sets the EngineConfig field's value.
+func (s *LasSparkPythonConfigForGetTaskOutput) SetEngineConfig(v *ConvertConvertConvertConvertConvertEngineConfigForGetTaskOutput) *LasSparkPythonConfigForGetTaskOutput {
+	s.EngineConfig = v
 	return s
 }
 
@@ -3388,11 +3342,11 @@ type NotebookTaskParamsForGetTaskOutput struct {
 
 	ComputingGroupId *int64 `type:"int64" json:",omitempty"`
 
+	Content *string `type:"string" json:",omitempty"`
+
 	KernelConfig *KernelConfigForGetTaskOutput `type:"structure" json:",omitempty"`
 
 	KernelType *string `type:"string" json:",omitempty"`
-
-	SourceUrl *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -3411,6 +3365,12 @@ func (s *NotebookTaskParamsForGetTaskOutput) SetComputingGroupId(v int64) *Noteb
 	return s
 }
 
+// SetContent sets the Content field's value.
+func (s *NotebookTaskParamsForGetTaskOutput) SetContent(v string) *NotebookTaskParamsForGetTaskOutput {
+	s.Content = &v
+	return s
+}
+
 // SetKernelConfig sets the KernelConfig field's value.
 func (s *NotebookTaskParamsForGetTaskOutput) SetKernelConfig(v *KernelConfigForGetTaskOutput) *NotebookTaskParamsForGetTaskOutput {
 	s.KernelConfig = v
@@ -3420,12 +3380,6 @@ func (s *NotebookTaskParamsForGetTaskOutput) SetKernelConfig(v *KernelConfigForG
 // SetKernelType sets the KernelType field's value.
 func (s *NotebookTaskParamsForGetTaskOutput) SetKernelType(v string) *NotebookTaskParamsForGetTaskOutput {
 	s.KernelType = &v
-	return s
-}
-
-// SetSourceUrl sets the SourceUrl field's value.
-func (s *NotebookTaskParamsForGetTaskOutput) SetSourceUrl(v string) *NotebookTaskParamsForGetTaskOutput {
-	s.SourceUrl = &v
 	return s
 }
 
@@ -3900,11 +3854,9 @@ func (s *QueueForGetTaskOutput) SetQueueName(v string) *QueueForGetTaskOutput {
 type RayConfigForGetTaskOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	ComputeConfig *ComputeConfigForGetTaskOutput `type:"structure" json:",omitempty"`
-
 	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
 
-	Engine *EngineForGetTaskOutput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertConvertConvertConvertEngineConfigForGetTaskOutput `type:"structure" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -3921,21 +3873,15 @@ func (s RayConfigForGetTaskOutput) GoString() string {
 	return s.String()
 }
 
-// SetComputeConfig sets the ComputeConfig field's value.
-func (s *RayConfigForGetTaskOutput) SetComputeConfig(v *ComputeConfigForGetTaskOutput) *RayConfigForGetTaskOutput {
-	s.ComputeConfig = v
-	return s
-}
-
 // SetCpuCores sets the CpuCores field's value.
 func (s *RayConfigForGetTaskOutput) SetCpuCores(v float64) *RayConfigForGetTaskOutput {
 	s.CpuCores = &v
 	return s
 }
 
-// SetEngine sets the Engine field's value.
-func (s *RayConfigForGetTaskOutput) SetEngine(v *EngineForGetTaskOutput) *RayConfigForGetTaskOutput {
-	s.Engine = v
+// SetEngineConfig sets the EngineConfig field's value.
+func (s *RayConfigForGetTaskOutput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForGetTaskOutput) *RayConfigForGetTaskOutput {
+	s.EngineConfig = v
 	return s
 }
 

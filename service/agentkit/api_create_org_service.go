@@ -475,6 +475,10 @@ type RouteForCreateOrgServiceOutput struct {
 	BaseUrl *string `type:"string" json:",omitempty"`
 
 	EndpointId *string `type:"string" json:",omitempty"`
+
+	PrivateUrl *string `type:"string" json:",omitempty"`
+
+	PublicUrl *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -496,6 +500,18 @@ func (s *RouteForCreateOrgServiceOutput) SetBaseUrl(v string) *RouteForCreateOrg
 // SetEndpointId sets the EndpointId field's value.
 func (s *RouteForCreateOrgServiceOutput) SetEndpointId(v string) *RouteForCreateOrgServiceOutput {
 	s.EndpointId = &v
+	return s
+}
+
+// SetPrivateUrl sets the PrivateUrl field's value.
+func (s *RouteForCreateOrgServiceOutput) SetPrivateUrl(v string) *RouteForCreateOrgServiceOutput {
+	s.PrivateUrl = &v
+	return s
+}
+
+// SetPublicUrl sets the PublicUrl field's value.
+func (s *RouteForCreateOrgServiceOutput) SetPublicUrl(v string) *RouteForCreateOrgServiceOutput {
+	s.PublicUrl = &v
 	return s
 }
 
