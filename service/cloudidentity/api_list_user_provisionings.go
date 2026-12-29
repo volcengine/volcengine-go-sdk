@@ -151,10 +151,6 @@ type ListUserProvisioningsInput struct {
 	PageNumber *int32 `type:"int32" json:",omitempty"`
 
 	PageSize *int32 `type:"int32" json:",omitempty"`
-
-	PrincipalId *string `type:"string" json:",omitempty"`
-
-	PrincipalType *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -182,18 +178,6 @@ func (s *ListUserProvisioningsInput) SetPageNumber(v int32) *ListUserProvisionin
 // SetPageSize sets the PageSize field's value.
 func (s *ListUserProvisioningsInput) SetPageSize(v int32) *ListUserProvisioningsInput {
 	s.PageSize = &v
-	return s
-}
-
-// SetPrincipalId sets the PrincipalId field's value.
-func (s *ListUserProvisioningsInput) SetPrincipalId(v string) *ListUserProvisioningsInput {
-	s.PrincipalId = &v
-	return s
-}
-
-// SetPrincipalType sets the PrincipalType field's value.
-func (s *ListUserProvisioningsInput) SetPrincipalType(v string) *ListUserProvisioningsInput {
-	s.PrincipalType = &v
 	return s
 }
 
@@ -269,8 +253,6 @@ type UserProvisioningForListUserProvisioningsOutput struct {
 	ProvisionStatus *string `type:"string" json:",omitempty"`
 
 	TargetId *string `type:"string" json:",omitempty"`
-
-	TargetName *string `type:"string" json:",omitempty"`
 
 	UpdatedTime *string `type:"string" json:",omitempty"`
 
@@ -350,12 +332,6 @@ func (s *UserProvisioningForListUserProvisioningsOutput) SetProvisionStatus(v st
 // SetTargetId sets the TargetId field's value.
 func (s *UserProvisioningForListUserProvisioningsOutput) SetTargetId(v string) *UserProvisioningForListUserProvisioningsOutput {
 	s.TargetId = &v
-	return s
-}
-
-// SetTargetName sets the TargetName field's value.
-func (s *UserProvisioningForListUserProvisioningsOutput) SetTargetName(v string) *UserProvisioningForListUserProvisioningsOutput {
-	s.TargetName = &v
 	return s
 }
 

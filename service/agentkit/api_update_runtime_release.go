@@ -281,6 +281,18 @@ func (s *UpdateRuntimeReleaseInput) SetRuntimeId(v string) *UpdateRuntimeRelease
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s RuleForUpdateRuntimeReleaseInput) MarshalJSON() ([]byte, error) {
+	type plain RuleForUpdateRuntimeReleaseInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s TrafficRulesForUpdateRuntimeReleaseInput) MarshalJSON() ([]byte, error) {
+	type plain TrafficRulesForUpdateRuntimeReleaseInput
+	return marshalInputLists(plain(s))
+}
+
 // SetTargetTrafficWeight sets the TargetTrafficWeight field's value.
 func (s *UpdateRuntimeReleaseInput) SetTargetTrafficWeight(v int32) *UpdateRuntimeReleaseInput {
 	s.TargetTrafficWeight = &v

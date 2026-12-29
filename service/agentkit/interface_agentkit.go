@@ -142,22 +142,6 @@ type AGENTKITAPI interface {
 	BatchUpdateWorkspaceMembersWithContext(volcengine.Context, *BatchUpdateWorkspaceMembersInput, ...request.Option) (*BatchUpdateWorkspaceMembersOutput, error)
 	BatchUpdateWorkspaceMembersRequest(*BatchUpdateWorkspaceMembersInput) (*request.Request, *BatchUpdateWorkspaceMembersOutput)
 
-	BindContextDomainEntriesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	BindContextDomainEntriesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	BindContextDomainEntriesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	BindContextDomainEntries(*BindContextDomainEntriesInput) (*BindContextDomainEntriesOutput, error)
-	BindContextDomainEntriesWithContext(volcengine.Context, *BindContextDomainEntriesInput, ...request.Option) (*BindContextDomainEntriesOutput, error)
-	BindContextDomainEntriesRequest(*BindContextDomainEntriesInput) (*request.Request, *BindContextDomainEntriesOutput)
-
-	BindContextEntryGroupEntriesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	BindContextEntryGroupEntriesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	BindContextEntryGroupEntriesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	BindContextEntryGroupEntries(*BindContextEntryGroupEntriesInput) (*BindContextEntryGroupEntriesOutput, error)
-	BindContextEntryGroupEntriesWithContext(volcengine.Context, *BindContextEntryGroupEntriesInput, ...request.Option) (*BindContextEntryGroupEntriesOutput, error)
-	BindContextEntryGroupEntriesRequest(*BindContextEntryGroupEntriesInput) (*request.Request, *BindContextEntryGroupEntriesOutput)
-
 	BindCredentialProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	BindCredentialProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	BindCredentialProviderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -190,30 +174,6 @@ type AGENTKITAPI interface {
 	CallbackSkillInsightOptRunWithContext(volcengine.Context, *CallbackSkillInsightOptRunInput, ...request.Option) (*CallbackSkillInsightOptRunOutput, error)
 	CallbackSkillInsightOptRunRequest(*CallbackSkillInsightOptRunInput) (*request.Request, *CallbackSkillInsightOptRunOutput)
 
-	CancelContextTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CancelContextTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CancelContextTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CancelContextTask(*CancelContextTaskInput) (*CancelContextTaskOutput, error)
-	CancelContextTaskWithContext(volcengine.Context, *CancelContextTaskInput, ...request.Option) (*CancelContextTaskOutput, error)
-	CancelContextTaskRequest(*CancelContextTaskInput) (*request.Request, *CancelContextTaskOutput)
-
-	CancelContextWorkbenchTurnCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CancelContextWorkbenchTurnCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CancelContextWorkbenchTurnCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CancelContextWorkbenchTurn(*CancelContextWorkbenchTurnInput) (*CancelContextWorkbenchTurnOutput, error)
-	CancelContextWorkbenchTurnWithContext(volcengine.Context, *CancelContextWorkbenchTurnInput, ...request.Option) (*CancelContextWorkbenchTurnOutput, error)
-	CancelContextWorkbenchTurnRequest(*CancelContextWorkbenchTurnInput) (*request.Request, *CancelContextWorkbenchTurnOutput)
-
-	CertifyContextEntryCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CertifyContextEntryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CertifyContextEntryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CertifyContextEntry(*CertifyContextEntryInput) (*CertifyContextEntryOutput, error)
-	CertifyContextEntryWithContext(volcengine.Context, *CertifyContextEntryInput, ...request.Option) (*CertifyContextEntryOutput, error)
-	CertifyContextEntryRequest(*CertifyContextEntryInput) (*request.Request, *CertifyContextEntryOutput)
-
 	ChangeUsersGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ChangeUsersGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ChangeUsersGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -245,14 +205,6 @@ type AGENTKITAPI interface {
 	CheckCredentialProviderName(*CheckCredentialProviderNameInput) (*CheckCredentialProviderNameOutput, error)
 	CheckCredentialProviderNameWithContext(volcengine.Context, *CheckCredentialProviderNameInput, ...request.Option) (*CheckCredentialProviderNameOutput, error)
 	CheckCredentialProviderNameRequest(*CheckCredentialProviderNameInput) (*request.Request, *CheckCredentialProviderNameOutput)
-
-	CheckSkillBucketBindingCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CheckSkillBucketBindingCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CheckSkillBucketBindingCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CheckSkillBucketBinding(*CheckSkillBucketBindingInput) (*CheckSkillBucketBindingOutput, error)
-	CheckSkillBucketBindingWithContext(volcengine.Context, *CheckSkillBucketBindingInput, ...request.Option) (*CheckSkillBucketBindingOutput, error)
-	CheckSkillBucketBindingRequest(*CheckSkillBucketBindingInput) (*request.Request, *CheckSkillBucketBindingOutput)
 
 	ClaimSkillSandboxCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ClaimSkillSandboxCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -309,62 +261,6 @@ type AGENTKITAPI interface {
 	CreateAgentWorkloadIdentity(*CreateAgentWorkloadIdentityInput) (*CreateAgentWorkloadIdentityOutput, error)
 	CreateAgentWorkloadIdentityWithContext(volcengine.Context, *CreateAgentWorkloadIdentityInput, ...request.Option) (*CreateAgentWorkloadIdentityOutput, error)
 	CreateAgentWorkloadIdentityRequest(*CreateAgentWorkloadIdentityInput) (*request.Request, *CreateAgentWorkloadIdentityOutput)
-
-	CreateContextConnectionCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateContextConnectionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateContextConnectionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateContextConnection(*CreateContextConnectionInput) (*CreateContextConnectionOutput, error)
-	CreateContextConnectionWithContext(volcengine.Context, *CreateContextConnectionInput, ...request.Option) (*CreateContextConnectionOutput, error)
-	CreateContextConnectionRequest(*CreateContextConnectionInput) (*request.Request, *CreateContextConnectionOutput)
-
-	CreateContextDomainCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateContextDomainCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateContextDomainCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateContextDomain(*CreateContextDomainInput) (*CreateContextDomainOutput, error)
-	CreateContextDomainWithContext(volcengine.Context, *CreateContextDomainInput, ...request.Option) (*CreateContextDomainOutput, error)
-	CreateContextDomainRequest(*CreateContextDomainInput) (*request.Request, *CreateContextDomainOutput)
-
-	CreateContextEntryCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateContextEntryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateContextEntryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateContextEntry(*CreateContextEntryInput) (*CreateContextEntryOutput, error)
-	CreateContextEntryWithContext(volcengine.Context, *CreateContextEntryInput, ...request.Option) (*CreateContextEntryOutput, error)
-	CreateContextEntryRequest(*CreateContextEntryInput) (*request.Request, *CreateContextEntryOutput)
-
-	CreateContextEntryGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateContextEntryGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateContextEntryGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateContextEntryGroup(*CreateContextEntryGroupInput) (*CreateContextEntryGroupOutput, error)
-	CreateContextEntryGroupWithContext(volcengine.Context, *CreateContextEntryGroupInput, ...request.Option) (*CreateContextEntryGroupOutput, error)
-	CreateContextEntryGroupRequest(*CreateContextEntryGroupInput) (*request.Request, *CreateContextEntryGroupOutput)
-
-	CreateContextPipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateContextPipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateContextPipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateContextPipeline(*CreateContextPipelineInput) (*CreateContextPipelineOutput, error)
-	CreateContextPipelineWithContext(volcengine.Context, *CreateContextPipelineInput, ...request.Option) (*CreateContextPipelineOutput, error)
-	CreateContextPipelineRequest(*CreateContextPipelineInput) (*request.Request, *CreateContextPipelineOutput)
-
-	CreateContextTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateContextTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateContextTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateContextTask(*CreateContextTaskInput) (*CreateContextTaskOutput, error)
-	CreateContextTaskWithContext(volcengine.Context, *CreateContextTaskInput, ...request.Option) (*CreateContextTaskOutput, error)
-	CreateContextTaskRequest(*CreateContextTaskInput) (*request.Request, *CreateContextTaskOutput)
-
-	CreateContextWorkbenchSessionCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	CreateContextWorkbenchSessionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	CreateContextWorkbenchSessionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	CreateContextWorkbenchSession(*CreateContextWorkbenchSessionInput) (*CreateContextWorkbenchSessionOutput, error)
-	CreateContextWorkbenchSessionWithContext(volcengine.Context, *CreateContextWorkbenchSessionInput, ...request.Option) (*CreateContextWorkbenchSessionOutput, error)
-	CreateContextWorkbenchSessionRequest(*CreateContextWorkbenchSessionInput) (*request.Request, *CreateContextWorkbenchSessionOutput)
 
 	CreateCredentialProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateCredentialProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -774,46 +670,6 @@ type AGENTKITAPI interface {
 	DeleteAuthzPermissionWithContext(volcengine.Context, *DeleteAuthzPermissionInput, ...request.Option) (*DeleteAuthzPermissionOutput, error)
 	DeleteAuthzPermissionRequest(*DeleteAuthzPermissionInput) (*request.Request, *DeleteAuthzPermissionOutput)
 
-	DeleteContextAuthPersonaCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteContextAuthPersonaCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteContextAuthPersonaCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteContextAuthPersona(*DeleteContextAuthPersonaInput) (*DeleteContextAuthPersonaOutput, error)
-	DeleteContextAuthPersonaWithContext(volcengine.Context, *DeleteContextAuthPersonaInput, ...request.Option) (*DeleteContextAuthPersonaOutput, error)
-	DeleteContextAuthPersonaRequest(*DeleteContextAuthPersonaInput) (*request.Request, *DeleteContextAuthPersonaOutput)
-
-	DeleteContextDataAuthPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteContextDataAuthPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteContextDataAuthPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteContextDataAuthPolicy(*DeleteContextDataAuthPolicyInput) (*DeleteContextDataAuthPolicyOutput, error)
-	DeleteContextDataAuthPolicyWithContext(volcengine.Context, *DeleteContextDataAuthPolicyInput, ...request.Option) (*DeleteContextDataAuthPolicyOutput, error)
-	DeleteContextDataAuthPolicyRequest(*DeleteContextDataAuthPolicyInput) (*request.Request, *DeleteContextDataAuthPolicyOutput)
-
-	DeleteContextDomainCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteContextDomainCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteContextDomainCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteContextDomain(*DeleteContextDomainInput) (*DeleteContextDomainOutput, error)
-	DeleteContextDomainWithContext(volcengine.Context, *DeleteContextDomainInput, ...request.Option) (*DeleteContextDomainOutput, error)
-	DeleteContextDomainRequest(*DeleteContextDomainInput) (*request.Request, *DeleteContextDomainOutput)
-
-	DeleteContextEntryGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteContextEntryGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteContextEntryGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteContextEntryGroup(*DeleteContextEntryGroupInput) (*DeleteContextEntryGroupOutput, error)
-	DeleteContextEntryGroupWithContext(volcengine.Context, *DeleteContextEntryGroupInput, ...request.Option) (*DeleteContextEntryGroupOutput, error)
-	DeleteContextEntryGroupRequest(*DeleteContextEntryGroupInput) (*request.Request, *DeleteContextEntryGroupOutput)
-
-	DeleteContextPipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteContextPipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteContextPipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteContextPipeline(*DeleteContextPipelineInput) (*DeleteContextPipelineOutput, error)
-	DeleteContextPipelineWithContext(volcengine.Context, *DeleteContextPipelineInput, ...request.Option) (*DeleteContextPipelineOutput, error)
-	DeleteContextPipelineRequest(*DeleteContextPipelineInput) (*request.Request, *DeleteContextPipelineOutput)
-
 	DeleteCredentialProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteCredentialProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeleteCredentialProviderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -1062,14 +918,6 @@ type AGENTKITAPI interface {
 	DeleteSkillWithContext(volcengine.Context, *DeleteSkillInput, ...request.Option) (*DeleteSkillOutput, error)
 	DeleteSkillRequest(*DeleteSkillInput) (*request.Request, *DeleteSkillOutput)
 
-	DeleteSkillBucketBindingCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DeleteSkillBucketBindingCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DeleteSkillBucketBindingCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DeleteSkillBucketBinding(*DeleteSkillBucketBindingInput) (*DeleteSkillBucketBindingOutput, error)
-	DeleteSkillBucketBindingWithContext(volcengine.Context, *DeleteSkillBucketBindingInput, ...request.Option) (*DeleteSkillBucketBindingOutput, error)
-	DeleteSkillBucketBindingRequest(*DeleteSkillBucketBindingInput) (*request.Request, *DeleteSkillBucketBindingOutput)
-
 	DeleteSkillEvaluationCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteSkillEvaluationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeleteSkillEvaluationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -1134,14 +982,6 @@ type AGENTKITAPI interface {
 	DeprecateAssetWithContext(volcengine.Context, *DeprecateAssetInput, ...request.Option) (*DeprecateAssetOutput, error)
 	DeprecateAssetRequest(*DeprecateAssetInput) (*request.Request, *DeprecateAssetOutput)
 
-	DisableContextDomainServiceCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DisableContextDomainServiceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DisableContextDomainServiceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DisableContextDomainService(*DisableContextDomainServiceInput) (*DisableContextDomainServiceOutput, error)
-	DisableContextDomainServiceWithContext(volcengine.Context, *DisableContextDomainServiceInput, ...request.Option) (*DisableContextDomainServiceOutput, error)
-	DisableContextDomainServiceRequest(*DisableContextDomainServiceInput) (*request.Request, *DisableContextDomainServiceOutput)
-
 	EnableRuntimePreviewCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	EnableRuntimePreviewCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	EnableRuntimePreviewCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -1150,14 +990,6 @@ type AGENTKITAPI interface {
 	EnableRuntimePreviewWithContext(volcengine.Context, *EnableRuntimePreviewInput, ...request.Option) (*EnableRuntimePreviewOutput, error)
 	EnableRuntimePreviewRequest(*EnableRuntimePreviewInput) (*request.Request, *EnableRuntimePreviewOutput)
 
-	EvaluateContextDataAccessCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	EvaluateContextDataAccessCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	EvaluateContextDataAccessCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	EvaluateContextDataAccess(*EvaluateContextDataAccessInput) (*EvaluateContextDataAccessOutput, error)
-	EvaluateContextDataAccessWithContext(volcengine.Context, *EvaluateContextDataAccessInput, ...request.Option) (*EvaluateContextDataAccessOutput, error)
-	EvaluateContextDataAccessRequest(*EvaluateContextDataAccessInput) (*request.Request, *EvaluateContextDataAccessOutput)
-
 	ExecuteDevboxInstanceCommandCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ExecuteDevboxInstanceCommandCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ExecuteDevboxInstanceCommandCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -1165,22 +997,6 @@ type AGENTKITAPI interface {
 	ExecuteDevboxInstanceCommand(*ExecuteDevboxInstanceCommandInput) (*ExecuteDevboxInstanceCommandOutput, error)
 	ExecuteDevboxInstanceCommandWithContext(volcengine.Context, *ExecuteDevboxInstanceCommandInput, ...request.Option) (*ExecuteDevboxInstanceCommandOutput, error)
 	ExecuteDevboxInstanceCommandRequest(*ExecuteDevboxInstanceCommandInput) (*request.Request, *ExecuteDevboxInstanceCommandOutput)
-
-	ExploreContextSourceCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ExploreContextSourceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ExploreContextSourceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ExploreContextSource(*ExploreContextSourceInput) (*ExploreContextSourceOutput, error)
-	ExploreContextSourceWithContext(volcengine.Context, *ExploreContextSourceInput, ...request.Option) (*ExploreContextSourceOutput, error)
-	ExploreContextSourceRequest(*ExploreContextSourceInput) (*request.Request, *ExploreContextSourceOutput)
-
-	ExportContextWorkbenchTurnCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ExportContextWorkbenchTurnCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ExportContextWorkbenchTurnCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ExportContextWorkbenchTurn(*ExportContextWorkbenchTurnInput) (*ExportContextWorkbenchTurnOutput, error)
-	ExportContextWorkbenchTurnWithContext(volcengine.Context, *ExportContextWorkbenchTurnInput, ...request.Option) (*ExportContextWorkbenchTurnOutput, error)
-	ExportContextWorkbenchTurnRequest(*ExportContextWorkbenchTurnInput) (*request.Request, *ExportContextWorkbenchTurnOutput)
 
 	GenDownloadUrlCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GenDownloadUrlCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -1285,78 +1101,6 @@ type AGENTKITAPI interface {
 	GetAuthzPermission(*GetAuthzPermissionInput) (*GetAuthzPermissionOutput, error)
 	GetAuthzPermissionWithContext(volcengine.Context, *GetAuthzPermissionInput, ...request.Option) (*GetAuthzPermissionOutput, error)
 	GetAuthzPermissionRequest(*GetAuthzPermissionInput) (*request.Request, *GetAuthzPermissionOutput)
-
-	GetContextChangeRequestCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextChangeRequestCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextChangeRequestCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextChangeRequest(*GetContextChangeRequestInput) (*GetContextChangeRequestOutput, error)
-	GetContextChangeRequestWithContext(volcengine.Context, *GetContextChangeRequestInput, ...request.Option) (*GetContextChangeRequestOutput, error)
-	GetContextChangeRequestRequest(*GetContextChangeRequestInput) (*request.Request, *GetContextChangeRequestOutput)
-
-	GetContextConnectionCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextConnectionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextConnectionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextConnection(*GetContextConnectionInput) (*GetContextConnectionOutput, error)
-	GetContextConnectionWithContext(volcengine.Context, *GetContextConnectionInput, ...request.Option) (*GetContextConnectionOutput, error)
-	GetContextConnectionRequest(*GetContextConnectionInput) (*request.Request, *GetContextConnectionOutput)
-
-	GetContextDomainCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextDomainCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextDomainCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextDomain(*GetContextDomainInput) (*GetContextDomainOutput, error)
-	GetContextDomainWithContext(volcengine.Context, *GetContextDomainInput, ...request.Option) (*GetContextDomainOutput, error)
-	GetContextDomainRequest(*GetContextDomainInput) (*request.Request, *GetContextDomainOutput)
-
-	GetContextDomainServiceCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextDomainServiceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextDomainServiceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextDomainService(*GetContextDomainServiceInput) (*GetContextDomainServiceOutput, error)
-	GetContextDomainServiceWithContext(volcengine.Context, *GetContextDomainServiceInput, ...request.Option) (*GetContextDomainServiceOutput, error)
-	GetContextDomainServiceRequest(*GetContextDomainServiceInput) (*request.Request, *GetContextDomainServiceOutput)
-
-	GetContextEntryCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextEntryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextEntryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextEntry(*GetContextEntryInput) (*GetContextEntryOutput, error)
-	GetContextEntryWithContext(volcengine.Context, *GetContextEntryInput, ...request.Option) (*GetContextEntryOutput, error)
-	GetContextEntryRequest(*GetContextEntryInput) (*request.Request, *GetContextEntryOutput)
-
-	GetContextEntryPermissionCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextEntryPermissionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextEntryPermissionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextEntryPermission(*GetContextEntryPermissionInput) (*GetContextEntryPermissionOutput, error)
-	GetContextEntryPermissionWithContext(volcengine.Context, *GetContextEntryPermissionInput, ...request.Option) (*GetContextEntryPermissionOutput, error)
-	GetContextEntryPermissionRequest(*GetContextEntryPermissionInput) (*request.Request, *GetContextEntryPermissionOutput)
-
-	GetContextTaskCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextTaskCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextTaskCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextTask(*GetContextTaskInput) (*GetContextTaskOutput, error)
-	GetContextTaskWithContext(volcengine.Context, *GetContextTaskInput, ...request.Option) (*GetContextTaskOutput, error)
-	GetContextTaskRequest(*GetContextTaskInput) (*request.Request, *GetContextTaskOutput)
-
-	GetContextWorkbenchSessionCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextWorkbenchSessionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextWorkbenchSessionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextWorkbenchSession(*GetContextWorkbenchSessionInput) (*GetContextWorkbenchSessionOutput, error)
-	GetContextWorkbenchSessionWithContext(volcengine.Context, *GetContextWorkbenchSessionInput, ...request.Option) (*GetContextWorkbenchSessionOutput, error)
-	GetContextWorkbenchSessionRequest(*GetContextWorkbenchSessionInput) (*request.Request, *GetContextWorkbenchSessionOutput)
-
-	GetContextWorkbenchTurnCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetContextWorkbenchTurnCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetContextWorkbenchTurnCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetContextWorkbenchTurn(*GetContextWorkbenchTurnInput) (*GetContextWorkbenchTurnOutput, error)
-	GetContextWorkbenchTurnWithContext(volcengine.Context, *GetContextWorkbenchTurnInput, ...request.Option) (*GetContextWorkbenchTurnOutput, error)
-	GetContextWorkbenchTurnRequest(*GetContextWorkbenchTurnInput) (*request.Request, *GetContextWorkbenchTurnOutput)
 
 	GetCredentialProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetCredentialProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -2078,118 +1822,6 @@ type AGENTKITAPI interface {
 	ListAuthzPermissionsWithContext(volcengine.Context, *ListAuthzPermissionsInput, ...request.Option) (*ListAuthzPermissionsOutput, error)
 	ListAuthzPermissionsRequest(*ListAuthzPermissionsInput) (*request.Request, *ListAuthzPermissionsOutput)
 
-	ListContextAuthPersonasCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextAuthPersonasCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextAuthPersonasCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextAuthPersonas(*ListContextAuthPersonasInput) (*ListContextAuthPersonasOutput, error)
-	ListContextAuthPersonasWithContext(volcengine.Context, *ListContextAuthPersonasInput, ...request.Option) (*ListContextAuthPersonasOutput, error)
-	ListContextAuthPersonasRequest(*ListContextAuthPersonasInput) (*request.Request, *ListContextAuthPersonasOutput)
-
-	ListContextChangeRequestsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextChangeRequestsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextChangeRequestsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextChangeRequests(*ListContextChangeRequestsInput) (*ListContextChangeRequestsOutput, error)
-	ListContextChangeRequestsWithContext(volcengine.Context, *ListContextChangeRequestsInput, ...request.Option) (*ListContextChangeRequestsOutput, error)
-	ListContextChangeRequestsRequest(*ListContextChangeRequestsInput) (*request.Request, *ListContextChangeRequestsOutput)
-
-	ListContextConnectionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextConnectionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextConnectionsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextConnections(*ListContextConnectionsInput) (*ListContextConnectionsOutput, error)
-	ListContextConnectionsWithContext(volcengine.Context, *ListContextConnectionsInput, ...request.Option) (*ListContextConnectionsOutput, error)
-	ListContextConnectionsRequest(*ListContextConnectionsInput) (*request.Request, *ListContextConnectionsOutput)
-
-	ListContextDataAuthPoliciesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextDataAuthPoliciesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextDataAuthPoliciesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextDataAuthPolicies(*ListContextDataAuthPoliciesInput) (*ListContextDataAuthPoliciesOutput, error)
-	ListContextDataAuthPoliciesWithContext(volcengine.Context, *ListContextDataAuthPoliciesInput, ...request.Option) (*ListContextDataAuthPoliciesOutput, error)
-	ListContextDataAuthPoliciesRequest(*ListContextDataAuthPoliciesInput) (*request.Request, *ListContextDataAuthPoliciesOutput)
-
-	ListContextDomainActivitiesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextDomainActivitiesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextDomainActivitiesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextDomainActivities(*ListContextDomainActivitiesInput) (*ListContextDomainActivitiesOutput, error)
-	ListContextDomainActivitiesWithContext(volcengine.Context, *ListContextDomainActivitiesInput, ...request.Option) (*ListContextDomainActivitiesOutput, error)
-	ListContextDomainActivitiesRequest(*ListContextDomainActivitiesInput) (*request.Request, *ListContextDomainActivitiesOutput)
-
-	ListContextDomainReleasesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextDomainReleasesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextDomainReleasesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextDomainReleases(*ListContextDomainReleasesInput) (*ListContextDomainReleasesOutput, error)
-	ListContextDomainReleasesWithContext(volcengine.Context, *ListContextDomainReleasesInput, ...request.Option) (*ListContextDomainReleasesOutput, error)
-	ListContextDomainReleasesRequest(*ListContextDomainReleasesInput) (*request.Request, *ListContextDomainReleasesOutput)
-
-	ListContextDomainsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextDomainsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextDomainsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextDomains(*ListContextDomainsInput) (*ListContextDomainsOutput, error)
-	ListContextDomainsWithContext(volcengine.Context, *ListContextDomainsInput, ...request.Option) (*ListContextDomainsOutput, error)
-	ListContextDomainsRequest(*ListContextDomainsInput) (*request.Request, *ListContextDomainsOutput)
-
-	ListContextEntriesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextEntriesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextEntriesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextEntries(*ListContextEntriesInput) (*ListContextEntriesOutput, error)
-	ListContextEntriesWithContext(volcengine.Context, *ListContextEntriesInput, ...request.Option) (*ListContextEntriesOutput, error)
-	ListContextEntriesRequest(*ListContextEntriesInput) (*request.Request, *ListContextEntriesOutput)
-
-	ListContextEntryGroupsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextEntryGroupsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextEntryGroupsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextEntryGroups(*ListContextEntryGroupsInput) (*ListContextEntryGroupsOutput, error)
-	ListContextEntryGroupsWithContext(volcengine.Context, *ListContextEntryGroupsInput, ...request.Option) (*ListContextEntryGroupsOutput, error)
-	ListContextEntryGroupsRequest(*ListContextEntryGroupsInput) (*request.Request, *ListContextEntryGroupsOutput)
-
-	ListContextEntryLinksCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextEntryLinksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextEntryLinksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextEntryLinks(*ListContextEntryLinksInput) (*ListContextEntryLinksOutput, error)
-	ListContextEntryLinksWithContext(volcengine.Context, *ListContextEntryLinksInput, ...request.Option) (*ListContextEntryLinksOutput, error)
-	ListContextEntryLinksRequest(*ListContextEntryLinksInput) (*request.Request, *ListContextEntryLinksOutput)
-
-	ListContextModelsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextModelsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextModelsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextModels(*ListContextModelsInput) (*ListContextModelsOutput, error)
-	ListContextModelsWithContext(volcengine.Context, *ListContextModelsInput, ...request.Option) (*ListContextModelsOutput, error)
-	ListContextModelsRequest(*ListContextModelsInput) (*request.Request, *ListContextModelsOutput)
-
-	ListContextPipelinesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextPipelinesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextPipelinesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextPipelines(*ListContextPipelinesInput) (*ListContextPipelinesOutput, error)
-	ListContextPipelinesWithContext(volcengine.Context, *ListContextPipelinesInput, ...request.Option) (*ListContextPipelinesOutput, error)
-	ListContextPipelinesRequest(*ListContextPipelinesInput) (*request.Request, *ListContextPipelinesOutput)
-
-	ListContextTasksCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextTasksCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextTasksCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextTasks(*ListContextTasksInput) (*ListContextTasksOutput, error)
-	ListContextTasksWithContext(volcengine.Context, *ListContextTasksInput, ...request.Option) (*ListContextTasksOutput, error)
-	ListContextTasksRequest(*ListContextTasksInput) (*request.Request, *ListContextTasksOutput)
-
-	ListContextWorkbenchSessionsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListContextWorkbenchSessionsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListContextWorkbenchSessionsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListContextWorkbenchSessions(*ListContextWorkbenchSessionsInput) (*ListContextWorkbenchSessionsOutput, error)
-	ListContextWorkbenchSessionsWithContext(volcengine.Context, *ListContextWorkbenchSessionsInput, ...request.Option) (*ListContextWorkbenchSessionsOutput, error)
-	ListContextWorkbenchSessionsRequest(*ListContextWorkbenchSessionsInput) (*request.Request, *ListContextWorkbenchSessionsOutput)
-
 	ListCredentialProvidersCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListCredentialProvidersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListCredentialProvidersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -2766,14 +2398,6 @@ type AGENTKITAPI interface {
 	ParseGitHubSkillsWithContext(volcengine.Context, *ParseGitHubSkillsInput, ...request.Option) (*ParseGitHubSkillsOutput, error)
 	ParseGitHubSkillsRequest(*ParseGitHubSkillsInput) (*request.Request, *ParseGitHubSkillsOutput)
 
-	PauseContextDomainServiceCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	PauseContextDomainServiceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	PauseContextDomainServiceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	PauseContextDomainService(*PauseContextDomainServiceInput) (*PauseContextDomainServiceOutput, error)
-	PauseContextDomainServiceWithContext(volcengine.Context, *PauseContextDomainServiceInput, ...request.Option) (*PauseContextDomainServiceOutput, error)
-	PauseContextDomainServiceRequest(*PauseContextDomainServiceInput) (*request.Request, *PauseContextDomainServiceOutput)
-
 	PauseDeploymentCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	PauseDeploymentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	PauseDeploymentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -2797,22 +2421,6 @@ type AGENTKITAPI interface {
 	PrepareMCPZipUpload(*PrepareMCPZipUploadInput) (*PrepareMCPZipUploadOutput, error)
 	PrepareMCPZipUploadWithContext(volcengine.Context, *PrepareMCPZipUploadInput, ...request.Option) (*PrepareMCPZipUploadOutput, error)
 	PrepareMCPZipUploadRequest(*PrepareMCPZipUploadInput) (*request.Request, *PrepareMCPZipUploadOutput)
-
-	PreviewContextEntryContentCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	PreviewContextEntryContentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	PreviewContextEntryContentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	PreviewContextEntryContent(*PreviewContextEntryContentInput) (*PreviewContextEntryContentOutput, error)
-	PreviewContextEntryContentWithContext(volcengine.Context, *PreviewContextEntryContentInput, ...request.Option) (*PreviewContextEntryContentOutput, error)
-	PreviewContextEntryContentRequest(*PreviewContextEntryContentInput) (*request.Request, *PreviewContextEntryContentOutput)
-
-	PublishContextDomainReleaseCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	PublishContextDomainReleaseCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	PublishContextDomainReleaseCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	PublishContextDomainRelease(*PublishContextDomainReleaseInput) (*PublishContextDomainReleaseOutput, error)
-	PublishContextDomainReleaseWithContext(volcengine.Context, *PublishContextDomainReleaseInput, ...request.Option) (*PublishContextDomainReleaseOutput, error)
-	PublishContextDomainReleaseRequest(*PublishContextDomainReleaseInput) (*request.Request, *PublishContextDomainReleaseOutput)
 
 	PublishSkillEvaluatorVersionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	PublishSkillEvaluatorVersionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -2902,14 +2510,6 @@ type AGENTKITAPI interface {
 	ResumeAssetWithContext(volcengine.Context, *ResumeAssetInput, ...request.Option) (*ResumeAssetOutput, error)
 	ResumeAssetRequest(*ResumeAssetInput) (*request.Request, *ResumeAssetOutput)
 
-	ResumeContextDomainServiceCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ResumeContextDomainServiceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ResumeContextDomainServiceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ResumeContextDomainService(*ResumeContextDomainServiceInput) (*ResumeContextDomainServiceOutput, error)
-	ResumeContextDomainServiceWithContext(volcengine.Context, *ResumeContextDomainServiceInput, ...request.Option) (*ResumeContextDomainServiceOutput, error)
-	ResumeContextDomainServiceRequest(*ResumeContextDomainServiceInput) (*request.Request, *ResumeContextDomainServiceOutput)
-
 	ResumeSessionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ResumeSessionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ResumeSessionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -2942,14 +2542,6 @@ type AGENTKITAPI interface {
 	ReturnSkillSandboxWithContext(volcengine.Context, *ReturnSkillSandboxInput, ...request.Option) (*ReturnSkillSandboxOutput, error)
 	ReturnSkillSandboxRequest(*ReturnSkillSandboxInput) (*request.Request, *ReturnSkillSandboxOutput)
 
-	ReviewContextChangeRequestCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ReviewContextChangeRequestCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ReviewContextChangeRequestCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ReviewContextChangeRequest(*ReviewContextChangeRequestInput) (*ReviewContextChangeRequestOutput, error)
-	ReviewContextChangeRequestWithContext(volcengine.Context, *ReviewContextChangeRequestInput, ...request.Option) (*ReviewContextChangeRequestOutput, error)
-	ReviewContextChangeRequestRequest(*ReviewContextChangeRequestInput) (*request.Request, *ReviewContextChangeRequestOutput)
-
 	RunDeploymentCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RunDeploymentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	RunDeploymentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -2965,22 +2557,6 @@ type AGENTKITAPI interface {
 	SearchAgentCards(*SearchAgentCardsInput) (*SearchAgentCardsOutput, error)
 	SearchAgentCardsWithContext(volcengine.Context, *SearchAgentCardsInput, ...request.Option) (*SearchAgentCardsOutput, error)
 	SearchAgentCardsRequest(*SearchAgentCardsInput) (*request.Request, *SearchAgentCardsOutput)
-
-	SearchContextEntriesCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	SearchContextEntriesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	SearchContextEntriesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	SearchContextEntries(*SearchContextEntriesInput) (*SearchContextEntriesOutput, error)
-	SearchContextEntriesWithContext(volcengine.Context, *SearchContextEntriesInput, ...request.Option) (*SearchContextEntriesOutput, error)
-	SearchContextEntriesRequest(*SearchContextEntriesInput) (*request.Request, *SearchContextEntriesOutput)
-
-	SendContextWorkbenchMessageCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	SendContextWorkbenchMessageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	SendContextWorkbenchMessageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	SendContextWorkbenchMessage(*SendContextWorkbenchMessageInput) (*SendContextWorkbenchMessageOutput, error)
-	SendContextWorkbenchMessageWithContext(volcengine.Context, *SendContextWorkbenchMessageInput, ...request.Option) (*SendContextWorkbenchMessageOutput, error)
-	SendContextWorkbenchMessageRequest(*SendContextWorkbenchMessageInput) (*request.Request, *SendContextWorkbenchMessageOutput)
 
 	SetDefaultAssetVersionCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	SetDefaultAssetVersionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -3005,14 +2581,6 @@ type AGENTKITAPI interface {
 	SkillCallback(*SkillCallbackInput) (*SkillCallbackOutput, error)
 	SkillCallbackWithContext(volcengine.Context, *SkillCallbackInput, ...request.Option) (*SkillCallbackOutput, error)
 	SkillCallbackRequest(*SkillCallbackInput) (*request.Request, *SkillCallbackOutput)
-
-	StartAgentAssetSyncCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	StartAgentAssetSyncCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	StartAgentAssetSyncCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	StartAgentAssetSync(*StartAgentAssetSyncInput) (*StartAgentAssetSyncOutput, error)
-	StartAgentAssetSyncWithContext(volcengine.Context, *StartAgentAssetSyncInput, ...request.Option) (*StartAgentAssetSyncOutput, error)
-	StartAgentAssetSyncRequest(*StartAgentAssetSyncInput) (*request.Request, *StartAgentAssetSyncOutput)
 
 	StartDevboxInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	StartDevboxInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -3165,46 +2733,6 @@ type AGENTKITAPI interface {
 	UpdateAuthzPermission(*UpdateAuthzPermissionInput) (*UpdateAuthzPermissionOutput, error)
 	UpdateAuthzPermissionWithContext(volcengine.Context, *UpdateAuthzPermissionInput, ...request.Option) (*UpdateAuthzPermissionOutput, error)
 	UpdateAuthzPermissionRequest(*UpdateAuthzPermissionInput) (*request.Request, *UpdateAuthzPermissionOutput)
-
-	UpdateContextConnectionCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdateContextConnectionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdateContextConnectionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdateContextConnection(*UpdateContextConnectionInput) (*UpdateContextConnectionOutput, error)
-	UpdateContextConnectionWithContext(volcengine.Context, *UpdateContextConnectionInput, ...request.Option) (*UpdateContextConnectionOutput, error)
-	UpdateContextConnectionRequest(*UpdateContextConnectionInput) (*request.Request, *UpdateContextConnectionOutput)
-
-	UpdateContextDomainCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdateContextDomainCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdateContextDomainCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdateContextDomain(*UpdateContextDomainInput) (*UpdateContextDomainOutput, error)
-	UpdateContextDomainWithContext(volcengine.Context, *UpdateContextDomainInput, ...request.Option) (*UpdateContextDomainOutput, error)
-	UpdateContextDomainRequest(*UpdateContextDomainInput) (*request.Request, *UpdateContextDomainOutput)
-
-	UpdateContextEntryCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdateContextEntryCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdateContextEntryCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdateContextEntry(*UpdateContextEntryInput) (*UpdateContextEntryOutput, error)
-	UpdateContextEntryWithContext(volcengine.Context, *UpdateContextEntryInput, ...request.Option) (*UpdateContextEntryOutput, error)
-	UpdateContextEntryRequest(*UpdateContextEntryInput) (*request.Request, *UpdateContextEntryOutput)
-
-	UpdateContextEntryGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdateContextEntryGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdateContextEntryGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdateContextEntryGroup(*UpdateContextEntryGroupInput) (*UpdateContextEntryGroupOutput, error)
-	UpdateContextEntryGroupWithContext(volcengine.Context, *UpdateContextEntryGroupInput, ...request.Option) (*UpdateContextEntryGroupOutput, error)
-	UpdateContextEntryGroupRequest(*UpdateContextEntryGroupInput) (*request.Request, *UpdateContextEntryGroupOutput)
-
-	UpdateContextPipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdateContextPipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdateContextPipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdateContextPipeline(*UpdateContextPipelineInput) (*UpdateContextPipelineOutput, error)
-	UpdateContextPipelineWithContext(volcengine.Context, *UpdateContextPipelineInput, ...request.Option) (*UpdateContextPipelineOutput, error)
-	UpdateContextPipelineRequest(*UpdateContextPipelineInput) (*request.Request, *UpdateContextPipelineOutput)
 
 	UpdateCredentialProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateCredentialProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -3517,22 +3045,6 @@ type AGENTKITAPI interface {
 	UpdateWorkspaceMemberRole(*UpdateWorkspaceMemberRoleInput) (*UpdateWorkspaceMemberRoleOutput, error)
 	UpdateWorkspaceMemberRoleWithContext(volcengine.Context, *UpdateWorkspaceMemberRoleInput, ...request.Option) (*UpdateWorkspaceMemberRoleOutput, error)
 	UpdateWorkspaceMemberRoleRequest(*UpdateWorkspaceMemberRoleInput) (*request.Request, *UpdateWorkspaceMemberRoleOutput)
-
-	UpsertContextAuthPersonaCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpsertContextAuthPersonaCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpsertContextAuthPersonaCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpsertContextAuthPersona(*UpsertContextAuthPersonaInput) (*UpsertContextAuthPersonaOutput, error)
-	UpsertContextAuthPersonaWithContext(volcengine.Context, *UpsertContextAuthPersonaInput, ...request.Option) (*UpsertContextAuthPersonaOutput, error)
-	UpsertContextAuthPersonaRequest(*UpsertContextAuthPersonaInput) (*request.Request, *UpsertContextAuthPersonaOutput)
-
-	UpsertContextDataAuthPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpsertContextDataAuthPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpsertContextDataAuthPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpsertContextDataAuthPolicy(*UpsertContextDataAuthPolicyInput) (*UpsertContextDataAuthPolicyOutput, error)
-	UpsertContextDataAuthPolicyWithContext(volcengine.Context, *UpsertContextDataAuthPolicyInput, ...request.Option) (*UpsertContextDataAuthPolicyOutput, error)
-	UpsertContextDataAuthPolicyRequest(*UpsertContextDataAuthPolicyInput) (*request.Request, *UpsertContextDataAuthPolicyOutput)
 }
 
 var _ AGENTKITAPI = (*AGENTKIT)(nil)

@@ -143,52 +143,6 @@ func (c *CP) UpdateTriggerWithContext(ctx volcengine.Context, input *UpdateTrigg
 	return out, req.Send()
 }
 
-type BranchInfoForUpdateTriggerInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	CommitID *string `type:"string" json:",omitempty"`
-
-	IsDeleted *bool `type:"boolean" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	Status *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s BranchInfoForUpdateTriggerInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s BranchInfoForUpdateTriggerInput) GoString() string {
-	return s.String()
-}
-
-// SetCommitID sets the CommitID field's value.
-func (s *BranchInfoForUpdateTriggerInput) SetCommitID(v string) *BranchInfoForUpdateTriggerInput {
-	s.CommitID = &v
-	return s
-}
-
-// SetIsDeleted sets the IsDeleted field's value.
-func (s *BranchInfoForUpdateTriggerInput) SetIsDeleted(v bool) *BranchInfoForUpdateTriggerInput {
-	s.IsDeleted = &v
-	return s
-}
-
-// SetName sets the Name field's value.
-func (s *BranchInfoForUpdateTriggerInput) SetName(v string) *BranchInfoForUpdateTriggerInput {
-	s.Name = &v
-	return s
-}
-
-// SetStatus sets the Status field's value.
-func (s *BranchInfoForUpdateTriggerInput) SetStatus(v string) *BranchInfoForUpdateTriggerInput {
-	s.Status = &v
-	return s
-}
-
 type CRForUpdateTriggerInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -435,52 +389,6 @@ func (s *ScheduleForUpdateTriggerInput) SetScheduleConfig(v string) *ScheduleFor
 	return s
 }
 
-type SourceForUpdateTriggerInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	BranchInfos []*BranchInfoForUpdateTriggerInput `type:"list" json:",omitempty"`
-
-	CreateRelease *bool `type:"boolean" json:",omitempty"`
-
-	Reference *string `type:"string" json:",omitempty"`
-
-	SourceName *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s SourceForUpdateTriggerInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s SourceForUpdateTriggerInput) GoString() string {
-	return s.String()
-}
-
-// SetBranchInfos sets the BranchInfos field's value.
-func (s *SourceForUpdateTriggerInput) SetBranchInfos(v []*BranchInfoForUpdateTriggerInput) *SourceForUpdateTriggerInput {
-	s.BranchInfos = v
-	return s
-}
-
-// SetCreateRelease sets the CreateRelease field's value.
-func (s *SourceForUpdateTriggerInput) SetCreateRelease(v bool) *SourceForUpdateTriggerInput {
-	s.CreateRelease = &v
-	return s
-}
-
-// SetReference sets the Reference field's value.
-func (s *SourceForUpdateTriggerInput) SetReference(v string) *SourceForUpdateTriggerInput {
-	s.Reference = &v
-	return s
-}
-
-// SetSourceName sets the SourceName field's value.
-func (s *SourceForUpdateTriggerInput) SetSourceName(v string) *SourceForUpdateTriggerInput {
-	s.SourceName = &v
-	return s
-}
-
 type UpdateTriggerInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -499,8 +407,6 @@ type UpdateTriggerInput struct {
 	PipelineId *string `type:"string" json:",omitempty" required:"true"`
 
 	Resources []*ResourceForUpdateTriggerInput `type:"list" json:",omitempty"`
-
-	Sources []*SourceForUpdateTriggerInput `type:"list" json:",omitempty"`
 
 	// WorkspaceId is a required field
 	WorkspaceId *string `type:"string" json:",omitempty" required:"true"`
@@ -574,12 +480,6 @@ func (s *UpdateTriggerInput) SetPipelineId(v string) *UpdateTriggerInput {
 // SetResources sets the Resources field's value.
 func (s *UpdateTriggerInput) SetResources(v []*ResourceForUpdateTriggerInput) *UpdateTriggerInput {
 	s.Resources = v
-	return s
-}
-
-// SetSources sets the Sources field's value.
-func (s *UpdateTriggerInput) SetSources(v []*SourceForUpdateTriggerInput) *UpdateTriggerInput {
-	s.Sources = v
 	return s
 }
 

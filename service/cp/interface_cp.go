@@ -526,14 +526,6 @@ type CPAPI interface {
 	UpdateParameterGroupWithContext(volcengine.Context, *UpdateParameterGroupInput, ...request.Option) (*UpdateParameterGroupOutput, error)
 	UpdateParameterGroupRequest(*UpdateParameterGroupInput) (*request.Request, *UpdateParameterGroupOutput)
 
-	UpdatePipelineCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	UpdatePipelineCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	UpdatePipelineCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	UpdatePipeline(*UpdatePipelineInput) (*UpdatePipelineOutput, error)
-	UpdatePipelineWithContext(volcengine.Context, *UpdatePipelineInput, ...request.Option) (*UpdatePipelineOutput, error)
-	UpdatePipelineRequest(*UpdatePipelineInput) (*request.Request, *UpdatePipelineOutput)
-
 	UpdatePipelineGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdatePipelineGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdatePipelineGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})

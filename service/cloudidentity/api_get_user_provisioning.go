@@ -206,8 +206,6 @@ type GetUserProvisioningOutput struct {
 
 	TargetId *string `type:"string" json:",omitempty"`
 
-	TargetName *string `type:"string" json:",omitempty"`
-
 	UpdatedTime *string `type:"string" json:",omitempty"`
 
 	UserProvisioningId *string `type:"string" json:",omitempty"`
@@ -286,12 +284,6 @@ func (s *GetUserProvisioningOutput) SetProvisionStatus(v string) *GetUserProvisi
 // SetTargetId sets the TargetId field's value.
 func (s *GetUserProvisioningOutput) SetTargetId(v string) *GetUserProvisioningOutput {
 	s.TargetId = &v
-	return s
-}
-
-// SetTargetName sets the TargetName field's value.
-func (s *GetUserProvisioningOutput) SetTargetName(v string) *GetUserProvisioningOutput {
-	s.TargetName = &v
 	return s
 }
 

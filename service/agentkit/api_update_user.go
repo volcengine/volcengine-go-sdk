@@ -146,13 +146,13 @@ func (c *AGENTKIT) UpdateUserWithContext(ctx volcengine.Context, input *UpdateUs
 type UpdateUserInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Email *string `type:"string" json:",omitempty"`
+	EmailValue *string `type:"string" json:"Email.Value,omitempty"`
 
-	Name *string `type:"string" json:",omitempty"`
+	NameValue *string `type:"string" json:"Name.Value,omitempty"`
 
-	Phone *string `type:"string" json:",omitempty"`
+	PhoneValue *string `type:"string" json:"Phone.Value,omitempty"`
 
-	PreferredUsername *string `type:"string" json:",omitempty"`
+	PreferredUsernameValue *string `type:"string" json:"PreferredUsername.Value,omitempty"`
 
 	// UserId is a required field
 	UserId *string `type:"string" json:",omitempty" required:"true"`
@@ -183,27 +183,27 @@ func (s *UpdateUserInput) Validate() error {
 	return nil
 }
 
-// SetEmail sets the Email field's value.
-func (s *UpdateUserInput) SetEmail(v string) *UpdateUserInput {
-	s.Email = &v
+// SetEmailValue sets the EmailValue field's value.
+func (s *UpdateUserInput) SetEmailValue(v string) *UpdateUserInput {
+	s.EmailValue = &v
 	return s
 }
 
-// SetName sets the Name field's value.
-func (s *UpdateUserInput) SetName(v string) *UpdateUserInput {
-	s.Name = &v
+// SetNameValue sets the NameValue field's value.
+func (s *UpdateUserInput) SetNameValue(v string) *UpdateUserInput {
+	s.NameValue = &v
 	return s
 }
 
-// SetPhone sets the Phone field's value.
-func (s *UpdateUserInput) SetPhone(v string) *UpdateUserInput {
-	s.Phone = &v
+// SetPhoneValue sets the PhoneValue field's value.
+func (s *UpdateUserInput) SetPhoneValue(v string) *UpdateUserInput {
+	s.PhoneValue = &v
 	return s
 }
 
-// SetPreferredUsername sets the PreferredUsername field's value.
-func (s *UpdateUserInput) SetPreferredUsername(v string) *UpdateUserInput {
-	s.PreferredUsername = &v
+// SetPreferredUsernameValue sets the PreferredUsernameValue field's value.
+func (s *UpdateUserInput) SetPreferredUsernameValue(v string) *UpdateUserInput {
+	s.PreferredUsernameValue = &v
 	return s
 }
 

@@ -145,6 +145,9 @@ func (c *AGENTKIT) ListDeploymentsWithContext(ctx volcengine.Context, input *Lis
 
 type InitialEventForListDeploymentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -441,9 +444,7 @@ func (s *ListDeploymentsOutput) SetNextToken(v string) *ListDeploymentsOutput {
 	return s
 }
 
-type MetadataForListDeploymentsOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForListDeploymentsOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForListDeploymentsOutput) String() string {
@@ -457,6 +458,9 @@ func (s MetadataForListDeploymentsOutput) GoString() string {
 
 type PausedReasonForListDeploymentsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation

@@ -148,12 +148,11 @@ type CreateExecutionPlanInput struct {
 
 	Description *string `max:"512" type:"string" json:",omitempty"`
 
-	EngineVersion *string `type:"string" json:",omitempty" enum:"EnumOfEngineVersionForCreateExecutionPlanInput"`
+	// EngineVersion is a required field
+	EngineVersion *string `type:"string" json:",omitempty" required:"true" enum:"EnumOfEngineVersionForCreateExecutionPlanInput"`
 
 	// ExecutionPlanName is a required field
 	ExecutionPlanName *string `min:"1" max:"256" type:"string" json:",omitempty" required:"true"`
-
-	Mode *string `type:"string" json:",omitempty" enum:"EnumOfModeForCreateExecutionPlanInput"`
 
 	ModuleID *string `max:"64" type:"string" json:",omitempty"`
 
@@ -169,8 +168,6 @@ type CreateExecutionPlanInput struct {
 	TemplateURL *string `max:"4096" type:"string" json:",omitempty"`
 
 	TemplateVersion *int64 `min:"1" type:"int64" json:",omitempty"`
-
-	UsePreviousVariables *bool `type:"boolean" json:",omitempty"`
 
 	Variables []*VariableForCreateExecutionPlanInput `type:"list"`
 }
@@ -190,6 +187,9 @@ func (s *CreateExecutionPlanInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "CreateExecutionPlanInput"}
 	if s.Description != nil && len(*s.Description) > 512 {
 		invalidParams.Add(request.NewErrParamMaxLen("Description", 512, *s.Description))
+	}
+	if s.EngineVersion == nil {
+		invalidParams.Add(request.NewErrParamRequired("EngineVersion"))
 	}
 	if s.ExecutionPlanName == nil {
 		invalidParams.Add(request.NewErrParamRequired("ExecutionPlanName"))
@@ -246,12 +246,6 @@ func (s *CreateExecutionPlanInput) SetExecutionPlanName(v string) *CreateExecuti
 	return s
 }
 
-// SetMode sets the Mode field's value.
-func (s *CreateExecutionPlanInput) SetMode(v string) *CreateExecutionPlanInput {
-	s.Mode = &v
-	return s
-}
-
 // SetModuleID sets the ModuleID field's value.
 func (s *CreateExecutionPlanInput) SetModuleID(v string) *CreateExecutionPlanInput {
 	s.ModuleID = &v
@@ -294,12 +288,6 @@ func (s *CreateExecutionPlanInput) SetTemplateVersion(v int64) *CreateExecutionP
 	return s
 }
 
-// SetUsePreviousVariables sets the UsePreviousVariables field's value.
-func (s *CreateExecutionPlanInput) SetUsePreviousVariables(v bool) *CreateExecutionPlanInput {
-	s.UsePreviousVariables = &v
-	return s
-}
-
 // SetVariables sets the Variables field's value.
 func (s *CreateExecutionPlanInput) SetVariables(v []*VariableForCreateExecutionPlanInput) *CreateExecutionPlanInput {
 	s.Variables = v
@@ -312,8 +300,6 @@ type CreateExecutionPlanOutput struct {
 	Metadata *response.ResponseMetadata
 
 	ExecutionPlanID *string `type:"string" json:",omitempty"`
-
-	Mode *string `type:"string" json:",omitempty"`
 
 	StackID *string `type:"string" json:",omitempty"`
 
@@ -333,12 +319,6 @@ func (s CreateExecutionPlanOutput) GoString() string {
 // SetExecutionPlanID sets the ExecutionPlanID field's value.
 func (s *CreateExecutionPlanOutput) SetExecutionPlanID(v string) *CreateExecutionPlanOutput {
 	s.ExecutionPlanID = &v
-	return s
-}
-
-// SetMode sets the Mode field's value.
-func (s *CreateExecutionPlanOutput) SetMode(v string) *CreateExecutionPlanOutput {
-	s.Mode = &v
 	return s
 }
 
@@ -405,12 +385,4 @@ const (
 
 	// EnumOfEngineVersionForCreateExecutionPlanInputTofu1118 is a EnumOfEngineVersionForCreateExecutionPlanInput enum value
 	EnumOfEngineVersionForCreateExecutionPlanInputTofu1118 = "tofu-1.11.8"
-)
-
-const (
-	// EnumOfModeForCreateExecutionPlanInputNormal is a EnumOfModeForCreateExecutionPlanInput enum value
-	EnumOfModeForCreateExecutionPlanInputNormal = "Normal"
-
-	// EnumOfModeForCreateExecutionPlanInputRefreshOnly is a EnumOfModeForCreateExecutionPlanInput enum value
-	EnumOfModeForCreateExecutionPlanInputRefreshOnly = "RefreshOnly"
 )

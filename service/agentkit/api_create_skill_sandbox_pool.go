@@ -400,3 +400,9 @@ func (s *SkillForCreateSkillSandboxPoolInput) SetVersion(v string) *SkillForCrea
 	s.Version = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateSkillSandboxPoolInput) MarshalJSON() ([]byte, error) {
+	type plain CreateSkillSandboxPoolInput
+	return marshalInputLists(plain(s))
+}

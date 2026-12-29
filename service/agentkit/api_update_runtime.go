@@ -654,8 +654,6 @@ type VpcConfigurationForUpdateRuntimeInput struct {
 
 	EnableSharedInternetAccess *bool `type:"boolean"`
 
-	SecurityGroupIds []*string `type:"list"`
-
 	SubnetIds []*string `type:"list"`
 
 	VpcId *string `type:"string"`
@@ -674,12 +672,6 @@ func (s VpcConfigurationForUpdateRuntimeInput) GoString() string {
 // SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
 func (s *VpcConfigurationForUpdateRuntimeInput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForUpdateRuntimeInput {
 	s.EnableSharedInternetAccess = &v
-	return s
-}
-
-// SetSecurityGroupIds sets the SecurityGroupIds field's value.
-func (s *VpcConfigurationForUpdateRuntimeInput) SetSecurityGroupIds(v []*string) *VpcConfigurationForUpdateRuntimeInput {
-	s.SecurityGroupIds = v
 	return s
 }
 

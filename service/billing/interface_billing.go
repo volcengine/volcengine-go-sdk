@@ -422,22 +422,6 @@ type BILLINGAPI interface {
 	ListResourcePackagesWithContext(volcengine.Context, *ListResourcePackagesInput, ...request.Option) (*ListResourcePackagesOutput, error)
 	ListResourcePackagesRequest(*ListResourcePackagesInput) (*request.Request, *ListResourcePackagesOutput)
 
-	ListSavingPlanUsageDetailsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListSavingPlanUsageDetailsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListSavingPlanUsageDetailsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListSavingPlanUsageDetails(*ListSavingPlanUsageDetailsInput) (*ListSavingPlanUsageDetailsOutput, error)
-	ListSavingPlanUsageDetailsWithContext(volcengine.Context, *ListSavingPlanUsageDetailsInput, ...request.Option) (*ListSavingPlanUsageDetailsOutput, error)
-	ListSavingPlanUsageDetailsRequest(*ListSavingPlanUsageDetailsInput) (*request.Request, *ListSavingPlanUsageDetailsOutput)
-
-	ListSavingPlansCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListSavingPlansCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListSavingPlansCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListSavingPlans(*ListSavingPlansInput) (*ListSavingPlansOutput, error)
-	ListSavingPlansWithContext(volcengine.Context, *ListSavingPlansInput, ...request.Option) (*ListSavingPlansOutput, error)
-	ListSavingPlansRequest(*ListSavingPlansInput) (*request.Request, *ListSavingPlansOutput)
-
 	ListSplitBillDetailCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListSplitBillDetailCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListSplitBillDetailCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})

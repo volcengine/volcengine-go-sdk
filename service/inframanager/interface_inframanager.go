@@ -134,22 +134,6 @@ type INFRAMANAGERAPI interface {
 	DeployStackWithContext(volcengine.Context, *DeployStackInput, ...request.Option) (*DeployStackOutput, error)
 	DeployStackRequest(*DeployStackInput) (*request.Request, *DeployStackOutput)
 
-	DetectStackDriftCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DetectStackDriftCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DetectStackDriftCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DetectStackDrift(*DetectStackDriftInput) (*DetectStackDriftOutput, error)
-	DetectStackDriftWithContext(volcengine.Context, *DetectStackDriftInput, ...request.Option) (*DetectStackDriftOutput, error)
-	DetectStackDriftRequest(*DetectStackDriftInput) (*request.Request, *DetectStackDriftOutput)
-
-	DetectStackSetDriftCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	DetectStackSetDriftCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	DetectStackSetDriftCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	DetectStackSetDrift(*DetectStackSetDriftInput) (*DetectStackSetDriftOutput, error)
-	DetectStackSetDriftWithContext(volcengine.Context, *DetectStackSetDriftInput, ...request.Option) (*DetectStackSetDriftOutput, error)
-	DetectStackSetDriftRequest(*DetectStackSetDriftInput) (*request.Request, *DetectStackSetDriftOutput)
-
 	DisableOrganizationAccessCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DisableOrganizationAccessCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DisableOrganizationAccessCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -197,14 +181,6 @@ type INFRAMANAGERAPI interface {
 	GetStack(*GetStackInput) (*GetStackOutput, error)
 	GetStackWithContext(volcengine.Context, *GetStackInput, ...request.Option) (*GetStackOutput, error)
 	GetStackRequest(*GetStackInput) (*request.Request, *GetStackOutput)
-
-	GetStackDriftDetectionCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	GetStackDriftDetectionCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	GetStackDriftDetectionCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	GetStackDriftDetection(*GetStackDriftDetectionInput) (*GetStackDriftDetectionOutput, error)
-	GetStackDriftDetectionWithContext(volcengine.Context, *GetStackDriftDetectionInput, ...request.Option) (*GetStackDriftDetectionOutput, error)
-	GetStackDriftDetectionRequest(*GetStackDriftDetectionInput) (*request.Request, *GetStackDriftDetectionOutput)
 
 	GetStackInstanceCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetStackInstanceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -286,14 +262,6 @@ type INFRAMANAGERAPI interface {
 	ListStackEventsWithContext(volcengine.Context, *ListStackEventsInput, ...request.Option) (*ListStackEventsOutput, error)
 	ListStackEventsRequest(*ListStackEventsInput) (*request.Request, *ListStackEventsOutput)
 
-	ListStackInstanceResourceDriftsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListStackInstanceResourceDriftsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListStackInstanceResourceDriftsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListStackInstanceResourceDrifts(*ListStackInstanceResourceDriftsInput) (*ListStackInstanceResourceDriftsOutput, error)
-	ListStackInstanceResourceDriftsWithContext(volcengine.Context, *ListStackInstanceResourceDriftsInput, ...request.Option) (*ListStackInstanceResourceDriftsOutput, error)
-	ListStackInstanceResourceDriftsRequest(*ListStackInstanceResourceDriftsInput) (*request.Request, *ListStackInstanceResourceDriftsOutput)
-
 	ListStackInstancesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListStackInstancesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListStackInstancesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -301,14 +269,6 @@ type INFRAMANAGERAPI interface {
 	ListStackInstances(*ListStackInstancesInput) (*ListStackInstancesOutput, error)
 	ListStackInstancesWithContext(volcengine.Context, *ListStackInstancesInput, ...request.Option) (*ListStackInstancesOutput, error)
 	ListStackInstancesRequest(*ListStackInstancesInput) (*request.Request, *ListStackInstancesOutput)
-
-	ListStackResourceDriftsCommon(*map[string]interface{}) (*map[string]interface{}, error)
-	ListStackResourceDriftsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
-	ListStackResourceDriftsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
-
-	ListStackResourceDrifts(*ListStackResourceDriftsInput) (*ListStackResourceDriftsOutput, error)
-	ListStackResourceDriftsWithContext(volcengine.Context, *ListStackResourceDriftsInput, ...request.Option) (*ListStackResourceDriftsOutput, error)
-	ListStackResourceDriftsRequest(*ListStackResourceDriftsInput) (*request.Request, *ListStackResourceDriftsOutput)
 
 	ListStackResourcesCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListStackResourcesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

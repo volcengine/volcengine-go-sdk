@@ -146,25 +146,15 @@ func (c *AGENTKIT) UpdateWorkspaceMemberRoleWithContext(ctx volcengine.Context, 
 type BindingForUpdateWorkspaceMemberRoleOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	AccountId *string `type:"string" json:",omitempty"`
-
 	BindingId *string `type:"string" json:",omitempty"`
 
 	CreateTime *string `type:"string" json:",omitempty"`
-
-	Email *string `type:"string" json:",omitempty"`
-
-	Phone *string `type:"string" json:",omitempty"`
-
-	PreferredUsername *string `type:"string" json:",omitempty"`
 
 	Role *string `type:"string" json:",omitempty"`
 
 	UpdateTime *string `type:"string" json:",omitempty"`
 
 	UserId *string `type:"string" json:",omitempty"`
-
-	Username *string `type:"string" json:",omitempty"`
 
 	WorkspaceId *string `type:"string" json:",omitempty"`
 }
@@ -179,12 +169,6 @@ func (s BindingForUpdateWorkspaceMemberRoleOutput) GoString() string {
 	return s.String()
 }
 
-// SetAccountId sets the AccountId field's value.
-func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetAccountId(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
-	s.AccountId = &v
-	return s
-}
-
 // SetBindingId sets the BindingId field's value.
 func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetBindingId(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
 	s.BindingId = &v
@@ -194,24 +178,6 @@ func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetBindingId(v string) *Bind
 // SetCreateTime sets the CreateTime field's value.
 func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetCreateTime(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
 	s.CreateTime = &v
-	return s
-}
-
-// SetEmail sets the Email field's value.
-func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetEmail(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
-	s.Email = &v
-	return s
-}
-
-// SetPhone sets the Phone field's value.
-func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetPhone(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
-	s.Phone = &v
-	return s
-}
-
-// SetPreferredUsername sets the PreferredUsername field's value.
-func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetPreferredUsername(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
-	s.PreferredUsername = &v
 	return s
 }
 
@@ -230,12 +196,6 @@ func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetUpdateTime(v string) *Bin
 // SetUserId sets the UserId field's value.
 func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetUserId(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
 	s.UserId = &v
-	return s
-}
-
-// SetUsername sets the Username field's value.
-func (s *BindingForUpdateWorkspaceMemberRoleOutput) SetUsername(v string) *BindingForUpdateWorkspaceMemberRoleOutput {
-	s.Username = &v
 	return s
 }
 

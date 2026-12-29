@@ -297,58 +297,6 @@ func (s *AuthorizerForCreateMCPToolsetInput) SetKeyAuth(v *KeyAuthForCreateMCPTo
 	return s
 }
 
-type ConvertTagForCreateMCPToolsetInput struct {
-	_ struct{} `type:"structure"`
-
-	// Key is a required field
-	Key *string `type:"string" required:"true"`
-
-	Type *string `type:"string"`
-
-	Value *string `type:"string"`
-}
-
-// String returns the string representation
-func (s ConvertTagForCreateMCPToolsetInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertTagForCreateMCPToolsetInput) GoString() string {
-	return s.String()
-}
-
-// Validate inspects the fields of the type to determine if they are valid.
-func (s *ConvertTagForCreateMCPToolsetInput) Validate() error {
-	invalidParams := request.ErrInvalidParams{Context: "ConvertTagForCreateMCPToolsetInput"}
-	if s.Key == nil {
-		invalidParams.Add(request.NewErrParamRequired("Key"))
-	}
-
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	}
-	return nil
-}
-
-// SetKey sets the Key field's value.
-func (s *ConvertTagForCreateMCPToolsetInput) SetKey(v string) *ConvertTagForCreateMCPToolsetInput {
-	s.Key = &v
-	return s
-}
-
-// SetType sets the Type field's value.
-func (s *ConvertTagForCreateMCPToolsetInput) SetType(v string) *ConvertTagForCreateMCPToolsetInput {
-	s.Type = &v
-	return s
-}
-
-// SetValue sets the Value field's value.
-func (s *ConvertTagForCreateMCPToolsetInput) SetValue(v string) *ConvertTagForCreateMCPToolsetInput {
-	s.Value = &v
-	return s
-}
-
 type CreateMCPToolsetInput struct {
 	_ struct{} `type:"structure"`
 
@@ -379,7 +327,7 @@ type CreateMCPToolsetInput struct {
 
 	ProjectName *string `type:"string"`
 
-	Tags []*ConvertTagForCreateMCPToolsetInput `type:"list"`
+	Tags []*TagForCreateMCPToolsetInput `type:"list"`
 
 	WorkspaceId *string `max:"255" type:"string"`
 }
@@ -529,7 +477,7 @@ func (s *CreateMCPToolsetInput) SetProjectName(v string) *CreateMCPToolsetInput 
 }
 
 // SetTags sets the Tags field's value.
-func (s *CreateMCPToolsetInput) SetTags(v []*ConvertTagForCreateMCPToolsetInput) *CreateMCPToolsetInput {
+func (s *CreateMCPToolsetInput) SetTags(v []*TagForCreateMCPToolsetInput) *CreateMCPToolsetInput {
 	s.Tags = v
 	return s
 }
@@ -830,7 +778,7 @@ type MCPServicesMCPToolForCreateMCPToolsetInput struct {
 	// Name is a required field
 	Name *string `type:"string" required:"true"`
 
-	Tags []*string `type:"list"`
+	Tags *TagForCreateMCPToolsetInput `type:"structure"`
 }
 
 // String returns the string representation
@@ -848,6 +796,11 @@ func (s *MCPServicesMCPToolForCreateMCPToolsetInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "MCPServicesMCPToolForCreateMCPToolsetInput"}
 	if s.Name == nil {
 		invalidParams.Add(request.NewErrParamRequired("Name"))
+	}
+	if s.Tags != nil {
+		if err := s.Tags.Validate(); err != nil {
+			invalidParams.AddNested("Tags", err.(request.ErrInvalidParams))
+		}
 	}
 
 	if invalidParams.Len() > 0 {
@@ -869,7 +822,7 @@ func (s *MCPServicesMCPToolForCreateMCPToolsetInput) SetName(v string) *MCPServi
 }
 
 // SetTags sets the Tags field's value.
-func (s *MCPServicesMCPToolForCreateMCPToolsetInput) SetTags(v []*string) *MCPServicesMCPToolForCreateMCPToolsetInput {
+func (s *MCPServicesMCPToolForCreateMCPToolsetInput) SetTags(v *TagForCreateMCPToolsetInput) *MCPServicesMCPToolForCreateMCPToolsetInput {
 	s.Tags = v
 	return s
 }
@@ -924,6 +877,58 @@ func (s *NetworkConfigurationForCreateMCPToolsetInput) SetEnablePublicNetwork(v 
 // SetVpcConfiguration sets the VpcConfiguration field's value.
 func (s *NetworkConfigurationForCreateMCPToolsetInput) SetVpcConfiguration(v *VpcConfigurationForCreateMCPToolsetInput) *NetworkConfigurationForCreateMCPToolsetInput {
 	s.VpcConfiguration = v
+	return s
+}
+
+type TagForCreateMCPToolsetInput struct {
+	_ struct{} `type:"structure"`
+
+	// Key is a required field
+	Key *string `type:"string" required:"true"`
+
+	Type *string `type:"string"`
+
+	Value *string `type:"string"`
+}
+
+// String returns the string representation
+func (s TagForCreateMCPToolsetInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s TagForCreateMCPToolsetInput) GoString() string {
+	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *TagForCreateMCPToolsetInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "TagForCreateMCPToolsetInput"}
+	if s.Key == nil {
+		invalidParams.Add(request.NewErrParamRequired("Key"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForCreateMCPToolsetInput) SetKey(v string) *TagForCreateMCPToolsetInput {
+	s.Key = &v
+	return s
+}
+
+// SetType sets the Type field's value.
+func (s *TagForCreateMCPToolsetInput) SetType(v string) *TagForCreateMCPToolsetInput {
+	s.Type = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *TagForCreateMCPToolsetInput) SetValue(v string) *TagForCreateMCPToolsetInput {
+	s.Value = &v
 	return s
 }
 

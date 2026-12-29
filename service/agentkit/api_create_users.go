@@ -146,7 +146,8 @@ func (c *AGENTKIT) CreateUsersWithContext(ctx volcengine.Context, input *CreateU
 type CreateUsersInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	UserPoolId *string `type:"string" json:",omitempty"`
+	// UserPoolId is a required field
+	UserPoolId *string `type:"string" json:",omitempty" required:"true"`
 
 	Users []*UserForCreateUsersInput `type:"list"`
 }
@@ -159,6 +160,19 @@ func (s CreateUsersInput) String() string {
 // GoString returns the string representation
 func (s CreateUsersInput) GoString() string {
 	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *CreateUsersInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "CreateUsersInput"}
+	if s.UserPoolId == nil {
+		invalidParams.Add(request.NewErrParamRequired("UserPoolId"))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
 }
 
 // SetUserPoolId sets the UserPoolId field's value.
@@ -325,4 +339,10 @@ func (s *UserForCreateUsersInput) SetPhone(v string) *UserForCreateUsersInput {
 func (s *UserForCreateUsersInput) SetPreferredUsername(v string) *UserForCreateUsersInput {
 	s.PreferredUsername = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateUsersInput) MarshalJSON() ([]byte, error) {
+	type plain CreateUsersInput
+	return marshalInputLists(plain(s))
 }

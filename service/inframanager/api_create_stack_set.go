@@ -432,7 +432,7 @@ type OperationPreferencesForCreateStackSetInput struct {
 
 	FailureTolerancePercentage *int32 `max:"100" type:"int32" json:",omitempty"`
 
-	MaxConcurrentCount *int32 `min:"1" max:"100" type:"int32" json:",omitempty"`
+	MaxConcurrentCount *int32 `type:"int32" json:",omitempty"`
 
 	MaxConcurrentPercentage *int32 `min:"1" max:"100" type:"int32" json:",omitempty"`
 
@@ -456,12 +456,6 @@ func (s *OperationPreferencesForCreateStackSetInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "OperationPreferencesForCreateStackSetInput"}
 	if s.FailureTolerancePercentage != nil && *s.FailureTolerancePercentage > 100 {
 		invalidParams.Add(request.NewErrParamMaxValue("FailureTolerancePercentage", 100))
-	}
-	if s.MaxConcurrentCount != nil && *s.MaxConcurrentCount < 1 {
-		invalidParams.Add(request.NewErrParamMinValue("MaxConcurrentCount", 1))
-	}
-	if s.MaxConcurrentCount != nil && *s.MaxConcurrentCount > 100 {
-		invalidParams.Add(request.NewErrParamMaxValue("MaxConcurrentCount", 100))
 	}
 	if s.MaxConcurrentPercentage != nil && *s.MaxConcurrentPercentage < 1 {
 		invalidParams.Add(request.NewErrParamMinValue("MaxConcurrentPercentage", 1))

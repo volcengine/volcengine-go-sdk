@@ -559,6 +559,36 @@ func (s *RateLimitConfigForAttachGatewayConsumerToModelGatewayInput) SetRules(v 
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s AttachGatewayConsumerToModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain AttachGatewayConsumerToModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s AuthzConfigForAttachGatewayConsumerToModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain AuthzConfigForAttachGatewayConsumerToModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ProviderAuthzConfigForAttachGatewayConsumerToModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain ProviderAuthzConfigForAttachGatewayConsumerToModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s RateLimitConfigForAttachGatewayConsumerToModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain RateLimitConfigForAttachGatewayConsumerToModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput) MarshalJSON() ([]byte, error) {
+	type plain UsageLimitConfigForAttachGatewayConsumerToModelGatewayInput
+	return marshalInputLists(plain(s))
+}
+
 type RuleForAttachGatewayConsumerToModelGatewayInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 

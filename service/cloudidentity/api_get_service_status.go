@@ -198,8 +198,6 @@ type InstanceForGetServiceStatusOutput struct {
 
 	InstanceName *string `type:"string" json:",omitempty"`
 
-	InstanceType *string `type:"string" json:",omitempty"`
-
 	Region *string `type:"string" json:",omitempty"`
 
 	Status *string `type:"string" json:",omitempty" enum:"EnumOfStatusForGetServiceStatusOutput"`
@@ -230,12 +228,6 @@ func (s *InstanceForGetServiceStatusOutput) SetInstanceId(v string) *InstanceFor
 // SetInstanceName sets the InstanceName field's value.
 func (s *InstanceForGetServiceStatusOutput) SetInstanceName(v string) *InstanceForGetServiceStatusOutput {
 	s.InstanceName = &v
-	return s
-}
-
-// SetInstanceType sets the InstanceType field's value.
-func (s *InstanceForGetServiceStatusOutput) SetInstanceType(v string) *InstanceForGetServiceStatusOutput {
-	s.InstanceType = &v
 	return s
 }
 

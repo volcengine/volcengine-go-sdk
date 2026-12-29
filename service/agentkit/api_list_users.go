@@ -143,42 +143,10 @@ func (c *AGENTKIT) ListUsersWithContext(ctx volcengine.Context, input *ListUsers
 	return out, req.Send()
 }
 
-type GroupForListUsersOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	GroupId *string `type:"string" json:",omitempty"`
-
-	GroupName *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s GroupForListUsersOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s GroupForListUsersOutput) GoString() string {
-	return s.String()
-}
-
-// SetGroupId sets the GroupId field's value.
-func (s *GroupForListUsersOutput) SetGroupId(v string) *GroupForListUsersOutput {
-	s.GroupId = &v
-	return s
-}
-
-// SetGroupName sets the GroupName field's value.
-func (s *GroupForListUsersOutput) SetGroupName(v string) *GroupForListUsersOutput {
-	s.GroupName = &v
-	return s
-}
-
 type ListUsersInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Email *string `type:"string" json:",omitempty"`
-
-	GroupId *string `type:"string" json:",omitempty"`
 
 	MaxResults *int32 `type:"int32" json:",omitempty"`
 
@@ -204,12 +172,6 @@ func (s ListUsersInput) GoString() string {
 // SetEmail sets the Email field's value.
 func (s *ListUsersInput) SetEmail(v string) *ListUsersInput {
 	s.Email = &v
-	return s
-}
-
-// SetGroupId sets the GroupId field's value.
-func (s *ListUsersInput) SetGroupId(v string) *ListUsersInput {
-	s.GroupId = &v
 	return s
 }
 
@@ -282,8 +244,6 @@ type UserForListUsersOutput struct {
 
 	Email *string `type:"string" json:",omitempty"`
 
-	Groups []*GroupForListUsersOutput `type:"list"`
-
 	Name *string `type:"string" json:",omitempty"`
 
 	Phone *string `type:"string" json:",omitempty"`
@@ -293,8 +253,6 @@ type UserForListUsersOutput struct {
 	UpdatedAt *string `type:"string" json:",omitempty"`
 
 	UserId *string `type:"string" json:",omitempty"`
-
-	WorkspaceIds []*string `type:"list"`
 }
 
 // String returns the string representation
@@ -316,12 +274,6 @@ func (s *UserForListUsersOutput) SetCreatedAt(v string) *UserForListUsersOutput 
 // SetEmail sets the Email field's value.
 func (s *UserForListUsersOutput) SetEmail(v string) *UserForListUsersOutput {
 	s.Email = &v
-	return s
-}
-
-// SetGroups sets the Groups field's value.
-func (s *UserForListUsersOutput) SetGroups(v []*GroupForListUsersOutput) *UserForListUsersOutput {
-	s.Groups = v
 	return s
 }
 
@@ -352,11 +304,5 @@ func (s *UserForListUsersOutput) SetUpdatedAt(v string) *UserForListUsersOutput 
 // SetUserId sets the UserId field's value.
 func (s *UserForListUsersOutput) SetUserId(v string) *UserForListUsersOutput {
 	s.UserId = &v
-	return s
-}
-
-// SetWorkspaceIds sets the WorkspaceIds field's value.
-func (s *UserForListUsersOutput) SetWorkspaceIds(v []*string) *UserForListUsersOutput {
-	s.WorkspaceIds = v
 	return s
 }

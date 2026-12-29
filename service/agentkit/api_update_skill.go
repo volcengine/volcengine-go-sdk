@@ -230,3 +230,9 @@ func (s UpdateSkillOutput) String() string {
 func (s UpdateSkillOutput) GoString() string {
 	return s.String()
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateSkillInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateSkillInput
+	return marshalInputLists(plain(s))
+}

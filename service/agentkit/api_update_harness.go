@@ -145,6 +145,9 @@ func (c *AGENTKIT) UpdateHarnessWithContext(ctx volcengine.Context, input *Updat
 
 type AdditionalFieldsForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -159,6 +162,9 @@ func (s AdditionalFieldsForUpdateHarnessOutput) GoString() string {
 
 type KnowledgeContextForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -173,6 +179,9 @@ func (s KnowledgeContextForUpdateHarnessInput) GoString() string {
 
 type KnowledgeContextForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -187,6 +196,9 @@ func (s KnowledgeContextForUpdateHarnessOutput) GoString() string {
 
 type McpServerForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -201,6 +213,9 @@ func (s McpServerForUpdateHarnessInput) GoString() string {
 
 type McpServerForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -215,6 +230,9 @@ func (s McpServerForUpdateHarnessOutput) GoString() string {
 
 type MetadataForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -227,9 +245,7 @@ func (s MetadataForUpdateHarnessInput) GoString() string {
 	return s.String()
 }
 
-type MetadataForUpdateHarnessOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
+type MetadataForUpdateHarnessOutput map[string]interface{}
 
 // String returns the string representation
 func (s MetadataForUpdateHarnessOutput) String() string {
@@ -243,6 +259,9 @@ func (s MetadataForUpdateHarnessOutput) GoString() string {
 
 type ModelForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -257,6 +276,9 @@ func (s ModelForUpdateHarnessInput) GoString() string {
 
 type ModelForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -271,6 +293,9 @@ func (s ModelForUpdateHarnessOutput) GoString() string {
 
 type MultiAgentForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -285,6 +310,9 @@ func (s MultiAgentForUpdateHarnessInput) GoString() string {
 
 type MultiAgentForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -299,6 +327,9 @@ func (s MultiAgentForUpdateHarnessOutput) GoString() string {
 
 type PayloadForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -313,6 +344,9 @@ func (s PayloadForUpdateHarnessInput) GoString() string {
 
 type PayloadForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -327,6 +361,9 @@ func (s PayloadForUpdateHarnessOutput) GoString() string {
 
 type SkillForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -341,6 +378,9 @@ func (s SkillForUpdateHarnessInput) GoString() string {
 
 type SkillForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -355,6 +395,9 @@ func (s SkillForUpdateHarnessOutput) GoString() string {
 
 type ToolForUpdateHarnessInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -369,6 +412,9 @@ func (s ToolForUpdateHarnessInput) GoString() string {
 
 type ToolForUpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -540,7 +586,7 @@ func (s *UpdateHarnessInput) SetTools(v []*ToolForUpdateHarnessInput) *UpdateHar
 type UpdateHarnessOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	Metadata *response.ResponseMetadata
+	Metadata *response.ResponseMetadata `json:"ResponseMetadata,omitempty"`
 
 	AdditionalFields *AdditionalFieldsForUpdateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -562,7 +608,8 @@ type UpdateHarnessOutput struct {
 
 	McpServers []*McpServerForUpdateHarnessOutput `type:"list"`
 
-	Metadata *MetadataForUpdateHarnessOutput `type:"structure" json:",omitempty"`
+	// ServiceMetadata is Result.Metadata; Metadata above is the platform response.
+	ServiceMetadata *MetadataForUpdateHarnessOutput `type:"structure" json:"Metadata,omitempty"`
 
 	Model *ModelForUpdateHarnessOutput `type:"structure" json:",omitempty"`
 
@@ -663,9 +710,9 @@ func (s *UpdateHarnessOutput) SetMcpServers(v []*McpServerForUpdateHarnessOutput
 	return s
 }
 
-// SetMetadata sets the Metadata field's value.
+// SetMetadata sets business ServiceMetadata (JSON Metadata), not platform Metadata.
 func (s *UpdateHarnessOutput) SetMetadata(v *MetadataForUpdateHarnessOutput) *UpdateHarnessOutput {
-	s.Metadata = v
+	s.ServiceMetadata = v
 	return s
 }
 
@@ -751,4 +798,10 @@ func (s *UpdateHarnessOutput) SetUpdatedAt(v string) *UpdateHarnessOutput {
 func (s *UpdateHarnessOutput) SetWorkspaceId(v string) *UpdateHarnessOutput {
 	s.WorkspaceId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s UpdateHarnessInput) MarshalJSON() ([]byte, error) {
+	type plain UpdateHarnessInput
+	return marshalInputLists(plain(s))
 }

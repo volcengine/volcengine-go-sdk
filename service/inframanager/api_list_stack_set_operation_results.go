@@ -264,12 +264,6 @@ func (s *ListStackSetOperationResultsOutput) SetTotalCount(v int32) *ListStackSe
 type ResultForListStackSetOperationResultsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	DetectionID *string `type:"string" json:",omitempty"`
-
-	DriftStatus *string `type:"string" json:",omitempty"`
-
-	DriftedStackResourceCount *int32 `type:"int32" json:",omitempty"`
-
 	EndedTime *string `type:"string" json:",omitempty"`
 
 	StackInstanceID *string `type:"string" json:",omitempty"`
@@ -293,24 +287,6 @@ func (s ResultForListStackSetOperationResultsOutput) String() string {
 // GoString returns the string representation
 func (s ResultForListStackSetOperationResultsOutput) GoString() string {
 	return s.String()
-}
-
-// SetDetectionID sets the DetectionID field's value.
-func (s *ResultForListStackSetOperationResultsOutput) SetDetectionID(v string) *ResultForListStackSetOperationResultsOutput {
-	s.DetectionID = &v
-	return s
-}
-
-// SetDriftStatus sets the DriftStatus field's value.
-func (s *ResultForListStackSetOperationResultsOutput) SetDriftStatus(v string) *ResultForListStackSetOperationResultsOutput {
-	s.DriftStatus = &v
-	return s
-}
-
-// SetDriftedStackResourceCount sets the DriftedStackResourceCount field's value.
-func (s *ResultForListStackSetOperationResultsOutput) SetDriftedStackResourceCount(v int32) *ResultForListStackSetOperationResultsOutput {
-	s.DriftedStackResourceCount = &v
-	return s
 }
 
 // SetEndedTime sets the EndedTime field's value.

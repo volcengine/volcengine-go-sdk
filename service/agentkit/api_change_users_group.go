@@ -151,7 +151,8 @@ type ChangeUsersGroupInput struct {
 	// UserIds is a required field
 	UserIds []*string `type:"list" required:"true"`
 
-	UserPoolId *string `type:"string"`
+	// UserPoolId is a required field
+	UserPoolId *string `type:"string" required:"true"`
 }
 
 // String returns the string representation
@@ -175,6 +176,9 @@ func (s *ChangeUsersGroupInput) Validate() error {
 	}
 	if s.UserIds == nil {
 		invalidParams.Add(request.NewErrParamRequired("UserIds"))
+	}
+	if s.UserPoolId == nil {
+		invalidParams.Add(request.NewErrParamRequired("UserPoolId"))
 	}
 
 	if invalidParams.Len() > 0 {

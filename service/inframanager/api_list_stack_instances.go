@@ -148,18 +148,6 @@ type InstanceForListStackInstancesOutput struct {
 
 	CreatedTime *string `type:"string" json:",omitempty"`
 
-	DetectionID *string `type:"string" json:",omitempty"`
-
-	DetectionStatus *string `type:"string" json:",omitempty"`
-
-	DetectionStatusReason *string `type:"string" json:",omitempty"`
-
-	DriftStatus *string `type:"string" json:",omitempty"`
-
-	DriftedStackResourceCount *int32 `type:"int32" json:",omitempty"`
-
-	LastDriftCheckTime *string `type:"string" json:",omitempty"`
-
 	StackInstanceID *string `type:"string" json:",omitempty"`
 
 	StackSetID *string `type:"string" json:",omitempty"`
@@ -190,42 +178,6 @@ func (s InstanceForListStackInstancesOutput) GoString() string {
 // SetCreatedTime sets the CreatedTime field's value.
 func (s *InstanceForListStackInstancesOutput) SetCreatedTime(v string) *InstanceForListStackInstancesOutput {
 	s.CreatedTime = &v
-	return s
-}
-
-// SetDetectionID sets the DetectionID field's value.
-func (s *InstanceForListStackInstancesOutput) SetDetectionID(v string) *InstanceForListStackInstancesOutput {
-	s.DetectionID = &v
-	return s
-}
-
-// SetDetectionStatus sets the DetectionStatus field's value.
-func (s *InstanceForListStackInstancesOutput) SetDetectionStatus(v string) *InstanceForListStackInstancesOutput {
-	s.DetectionStatus = &v
-	return s
-}
-
-// SetDetectionStatusReason sets the DetectionStatusReason field's value.
-func (s *InstanceForListStackInstancesOutput) SetDetectionStatusReason(v string) *InstanceForListStackInstancesOutput {
-	s.DetectionStatusReason = &v
-	return s
-}
-
-// SetDriftStatus sets the DriftStatus field's value.
-func (s *InstanceForListStackInstancesOutput) SetDriftStatus(v string) *InstanceForListStackInstancesOutput {
-	s.DriftStatus = &v
-	return s
-}
-
-// SetDriftedStackResourceCount sets the DriftedStackResourceCount field's value.
-func (s *InstanceForListStackInstancesOutput) SetDriftedStackResourceCount(v int32) *InstanceForListStackInstancesOutput {
-	s.DriftedStackResourceCount = &v
-	return s
-}
-
-// SetLastDriftCheckTime sets the LastDriftCheckTime field's value.
-func (s *InstanceForListStackInstancesOutput) SetLastDriftCheckTime(v string) *InstanceForListStackInstancesOutput {
-	s.LastDriftCheckTime = &v
 	return s
 }
 

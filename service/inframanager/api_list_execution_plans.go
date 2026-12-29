@@ -156,8 +156,6 @@ type ExecutionPlanForListExecutionPlansOutput struct {
 
 	ExecutionPlanName *string `type:"string" json:",omitempty"`
 
-	Mode *string `type:"string" json:",omitempty"`
-
 	StackID *string `type:"string" json:",omitempty"`
 
 	Status *string `type:"string" json:",omitempty"`
@@ -204,12 +202,6 @@ func (s *ExecutionPlanForListExecutionPlansOutput) SetExecutionPlanID(v string) 
 // SetExecutionPlanName sets the ExecutionPlanName field's value.
 func (s *ExecutionPlanForListExecutionPlansOutput) SetExecutionPlanName(v string) *ExecutionPlanForListExecutionPlansOutput {
 	s.ExecutionPlanName = &v
-	return s
-}
-
-// SetMode sets the Mode field's value.
-func (s *ExecutionPlanForListExecutionPlansOutput) SetMode(v string) *ExecutionPlanForListExecutionPlansOutput {
-	s.Mode = &v
 	return s
 }
 

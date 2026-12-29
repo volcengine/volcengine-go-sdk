@@ -291,6 +291,12 @@ func (s *ResultForBindGatewayTargetCredentialsOutput) SetResourceType(v string) 
 	return s
 }
 
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s BindGatewayTargetCredentialsInput) MarshalJSON() ([]byte, error) {
+	type plain BindGatewayTargetCredentialsInput
+	return marshalInputLists(plain(s))
+}
+
 // SetSuccess sets the Success field's value.
 func (s *ResultForBindGatewayTargetCredentialsOutput) SetSuccess(v bool) *ResultForBindGatewayTargetCredentialsOutput {
 	s.Success = &v

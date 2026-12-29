@@ -445,6 +445,9 @@ func (s *NetworkSpecForCreateGatewayTargetInput) SetType(v string) *NetworkSpecF
 
 type TargetConfigurationForCreateGatewayTargetInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -455,4 +458,10 @@ func (s TargetConfigurationForCreateGatewayTargetInput) String() string {
 // GoString returns the string representation
 func (s TargetConfigurationForCreateGatewayTargetInput) GoString() string {
 	return s.String()
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateGatewayTargetInput) MarshalJSON() ([]byte, error) {
+	type plain CreateGatewayTargetInput
+	return marshalInputLists(plain(s))
 }

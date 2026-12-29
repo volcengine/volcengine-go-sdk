@@ -150,6 +150,10 @@ type ListOrganizationMembersInput struct {
 
 	NextToken *string `type:"string" json:",omitempty"`
 
+	PageNumber *int32 `type:"int32" json:",omitempty"`
+
+	PageSize *int32 `type:"int32" json:",omitempty"`
+
 	Role *string `type:"string" json:",omitempty"`
 
 	UserId *string `type:"string" json:",omitempty"`
@@ -177,6 +181,18 @@ func (s *ListOrganizationMembersInput) SetNextToken(v string) *ListOrganizationM
 	return s
 }
 
+// SetPageNumber sets the PageNumber field's value.
+func (s *ListOrganizationMembersInput) SetPageNumber(v int32) *ListOrganizationMembersInput {
+	s.PageNumber = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *ListOrganizationMembersInput) SetPageSize(v int32) *ListOrganizationMembersInput {
+	s.PageSize = &v
+	return s
+}
+
 // SetRole sets the Role field's value.
 func (s *ListOrganizationMembersInput) SetRole(v string) *ListOrganizationMembersInput {
 	s.Role = &v
@@ -197,6 +213,12 @@ type ListOrganizationMembersOutput struct {
 	Members []*MemberForListOrganizationMembersOutput `type:"list"`
 
 	NextToken *string `type:"string" json:",omitempty"`
+
+	PageNumber *int32 `type:"int32" json:",omitempty"`
+
+	PageSize *int32 `type:"int32" json:",omitempty"`
+
+	TotalCount *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -218,6 +240,24 @@ func (s *ListOrganizationMembersOutput) SetMembers(v []*MemberForListOrganizatio
 // SetNextToken sets the NextToken field's value.
 func (s *ListOrganizationMembersOutput) SetNextToken(v string) *ListOrganizationMembersOutput {
 	s.NextToken = &v
+	return s
+}
+
+// SetPageNumber sets the PageNumber field's value.
+func (s *ListOrganizationMembersOutput) SetPageNumber(v int32) *ListOrganizationMembersOutput {
+	s.PageNumber = &v
+	return s
+}
+
+// SetPageSize sets the PageSize field's value.
+func (s *ListOrganizationMembersOutput) SetPageSize(v int32) *ListOrganizationMembersOutput {
+	s.PageSize = &v
+	return s
+}
+
+// SetTotalCount sets the TotalCount field's value.
+func (s *ListOrganizationMembersOutput) SetTotalCount(v int32) *ListOrganizationMembersOutput {
+	s.TotalCount = &v
 	return s
 }
 

@@ -341,6 +341,36 @@ func (s *ByteHouseCeSqlTaskParamsForCreateDraftTaskInput) SetEngineConfig(v *Con
 	return s
 }
 
+type ComputeConfigForCreateDraftTaskInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	ComputeGroupName *string `type:"string" json:",omitempty"`
+
+	QueueName *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s ComputeConfigForCreateDraftTaskInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s ComputeConfigForCreateDraftTaskInput) GoString() string {
+	return s.String()
+}
+
+// SetComputeGroupName sets the ComputeGroupName field's value.
+func (s *ComputeConfigForCreateDraftTaskInput) SetComputeGroupName(v string) *ComputeConfigForCreateDraftTaskInput {
+	s.ComputeGroupName = &v
+	return s
+}
+
+// SetQueueName sets the QueueName field's value.
+func (s *ComputeConfigForCreateDraftTaskInput) SetQueueName(v string) *ComputeConfigForCreateDraftTaskInput {
+	s.QueueName = &v
+	return s
+}
+
 type ConvertConvertConvertConvertConvertConvertEngineConfigForCreateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -2554,7 +2584,7 @@ type DailyScheduleWindowForCreateDraftTaskInput struct {
 
 	EndTime *string `type:"string" json:",omitempty"`
 
-	StartTime *string `type:"string" json:",omitempty"`
+	StartTime *string `max:"23" type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -2565,6 +2595,19 @@ func (s DailyScheduleWindowForCreateDraftTaskInput) String() string {
 // GoString returns the string representation
 func (s DailyScheduleWindowForCreateDraftTaskInput) GoString() string {
 	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DailyScheduleWindowForCreateDraftTaskInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DailyScheduleWindowForCreateDraftTaskInput"}
+	if s.StartTime != nil && len(*s.StartTime) > 23 {
+		invalidParams.Add(request.NewErrParamMaxLen("StartTime", 23, *s.StartTime))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
 }
 
 // SetEndTime sets the EndTime field's value.
@@ -3155,7 +3198,7 @@ func (s *EmrServerlessSparkForCreateDraftTaskInput) SetServiceInstanceId(v strin
 type EmrServerlessSparkPythonConfigForCreateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertEngineConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
+	ComputeConfig *ComputeConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -3174,9 +3217,9 @@ func (s EmrServerlessSparkPythonConfigForCreateDraftTaskInput) GoString() string
 	return s.String()
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *EmrServerlessSparkPythonConfigForCreateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForCreateDraftTaskInput) *EmrServerlessSparkPythonConfigForCreateDraftTaskInput {
-	s.EngineConfig = v
+// SetComputeConfig sets the ComputeConfig field's value.
+func (s *EmrServerlessSparkPythonConfigForCreateDraftTaskInput) SetComputeConfig(v *ComputeConfigForCreateDraftTaskInput) *EmrServerlessSparkPythonConfigForCreateDraftTaskInput {
+	s.ComputeConfig = v
 	return s
 }
 
@@ -3398,7 +3441,7 @@ type EmrSparkPythonConfigForCreateDraftTaskInput struct {
 
 	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
 
-	EngineConfig *ConvertEngineConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
+	Engine *EngineForCreateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	SparkConfigs []*SparkConfigForCreateDraftTaskInput `type:"list" json:",omitempty"`
 }
@@ -3435,9 +3478,9 @@ func (s *EmrSparkPythonConfigForCreateDraftTaskInput) SetCpuCores(v float64) *Em
 	return s
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *EmrSparkPythonConfigForCreateDraftTaskInput) SetEngineConfig(v *ConvertEngineConfigForCreateDraftTaskInput) *EmrSparkPythonConfigForCreateDraftTaskInput {
-	s.EngineConfig = v
+// SetEngine sets the Engine field's value.
+func (s *EmrSparkPythonConfigForCreateDraftTaskInput) SetEngine(v *EngineForCreateDraftTaskInput) *EmrSparkPythonConfigForCreateDraftTaskInput {
+	s.Engine = v
 	return s
 }
 
@@ -4238,7 +4281,7 @@ func (s *LasForCreateDraftTaskInput) SetServiceInstanceName(v string) *LasForCre
 type LasSparkPythonConfigForCreateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertConvertEngineConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
+	ComputeConfig *ComputeConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -4255,9 +4298,9 @@ func (s LasSparkPythonConfigForCreateDraftTaskInput) GoString() string {
 	return s.String()
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *LasSparkPythonConfigForCreateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertConvertEngineConfigForCreateDraftTaskInput) *LasSparkPythonConfigForCreateDraftTaskInput {
-	s.EngineConfig = v
+// SetComputeConfig sets the ComputeConfig field's value.
+func (s *LasSparkPythonConfigForCreateDraftTaskInput) SetComputeConfig(v *ComputeConfigForCreateDraftTaskInput) *LasSparkPythonConfigForCreateDraftTaskInput {
+	s.ComputeConfig = v
 	return s
 }
 
@@ -4668,8 +4711,6 @@ type NotebookTaskParamsForCreateDraftTaskInput struct {
 
 	ComputingGroupId *int64 `type:"int64" json:",omitempty"`
 
-	Content *string `type:"string" json:",omitempty"`
-
 	KernelConfig *KernelConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	KernelType *string `type:"string" json:",omitempty"`
@@ -4703,12 +4744,6 @@ func (s *NotebookTaskParamsForCreateDraftTaskInput) Validate() error {
 // SetComputingGroupId sets the ComputingGroupId field's value.
 func (s *NotebookTaskParamsForCreateDraftTaskInput) SetComputingGroupId(v int64) *NotebookTaskParamsForCreateDraftTaskInput {
 	s.ComputingGroupId = &v
-	return s
-}
-
-// SetContent sets the Content field's value.
-func (s *NotebookTaskParamsForCreateDraftTaskInput) SetContent(v string) *NotebookTaskParamsForCreateDraftTaskInput {
-	s.Content = &v
 	return s
 }
 
@@ -5272,9 +5307,9 @@ func (s *QueueForCreateDraftTaskInput) SetQueueName(v string) *QueueForCreateDra
 type RayConfigForCreateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
+	ComputeConfig *ComputeConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertEngineConfigForCreateDraftTaskInput `type:"structure" json:",omitempty"`
+	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -5307,15 +5342,15 @@ func (s *RayConfigForCreateDraftTaskInput) Validate() error {
 	return nil
 }
 
-// SetCpuCores sets the CpuCores field's value.
-func (s *RayConfigForCreateDraftTaskInput) SetCpuCores(v float64) *RayConfigForCreateDraftTaskInput {
-	s.CpuCores = &v
+// SetComputeConfig sets the ComputeConfig field's value.
+func (s *RayConfigForCreateDraftTaskInput) SetComputeConfig(v *ComputeConfigForCreateDraftTaskInput) *RayConfigForCreateDraftTaskInput {
+	s.ComputeConfig = v
 	return s
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *RayConfigForCreateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForCreateDraftTaskInput) *RayConfigForCreateDraftTaskInput {
-	s.EngineConfig = v
+// SetCpuCores sets the CpuCores field's value.
+func (s *RayConfigForCreateDraftTaskInput) SetCpuCores(v float64) *RayConfigForCreateDraftTaskInput {
+	s.CpuCores = &v
 	return s
 }
 
@@ -5550,6 +5585,11 @@ func (s ScheduleConfigForCreateDraftTaskInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *ScheduleConfigForCreateDraftTaskInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ScheduleConfigForCreateDraftTaskInput"}
+	if s.DailyScheduleWindow != nil {
+		if err := s.DailyScheduleWindow.Validate(); err != nil {
+			invalidParams.AddNested("DailyScheduleWindow", err.(request.ErrInvalidParams))
+		}
+	}
 	if s.ScheduleRule != nil {
 		if err := s.ScheduleRule.Validate(); err != nil {
 			invalidParams.AddNested("ScheduleRule", err.(request.ErrInvalidParams))

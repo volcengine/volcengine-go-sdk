@@ -175,6 +175,9 @@ func (s *ChoiceForListSkillEvaluatorVersionsOutput) SetScore(v float64) *ChoiceF
 
 type EnvForListSkillEvaluatorVersionsOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation

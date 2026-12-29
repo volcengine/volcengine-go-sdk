@@ -627,6 +627,9 @@ func (s *EfsMountConfigForListEnvironmentResourcesOutput) SetReadOnly(v bool) *E
 
 type EnvVarsForListEnvironmentResourcesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -641,6 +644,9 @@ func (s EnvVarsForListEnvironmentResourcesOutput) GoString() string {
 
 type EnvironmentForListEnvironmentResourcesOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation

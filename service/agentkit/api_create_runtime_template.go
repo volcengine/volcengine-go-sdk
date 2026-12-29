@@ -485,6 +485,9 @@ func (s *CustomJwtAuthorizerForCreateRuntimeTemplateInput) SetDiscoveryUrl(v str
 
 type EnvsForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -529,6 +532,9 @@ func (s *KeyAuthForCreateRuntimeTemplateInput) SetApiKeyName(v string) *KeyAuthF
 
 type MetaForCreateRuntimeTemplateInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	// Preserve JSON members not enumerated by the generated API schema.
+	JSONValue
 }
 
 // String returns the string representation
@@ -759,4 +765,22 @@ func (s *VpcConfigurationForCreateRuntimeTemplateInput) SetSubnetIds(v []*string
 func (s *VpcConfigurationForCreateRuntimeTemplateInput) SetVpcId(v string) *VpcConfigurationForCreateRuntimeTemplateInput {
 	s.VpcId = &v
 	return s
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CreateRuntimeTemplateInput) MarshalJSON() ([]byte, error) {
+	type plain CreateRuntimeTemplateInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s CustomJwtAuthorizerForCreateRuntimeTemplateInput) MarshalJSON() ([]byte, error) {
+	type plain CustomJwtAuthorizerForCreateRuntimeTemplateInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s VpcConfigurationForCreateRuntimeTemplateInput) MarshalJSON() ([]byte, error) {
+	type plain VpcConfigurationForCreateRuntimeTemplateInput
+	return marshalInputLists(plain(s))
 }

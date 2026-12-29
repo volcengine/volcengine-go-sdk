@@ -361,3 +361,15 @@ func (s *TagForListA2aSpacesOutput) SetValue(v string) *TagForListA2aSpacesOutpu
 	s.Value = &v
 	return s
 }
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s ListA2aSpacesInput) MarshalJSON() ([]byte, error) {
+	type plain ListA2aSpacesInput
+	return marshalInputLists(plain(s))
+}
+
+// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
+func (s TagFilterForListA2aSpacesInput) MarshalJSON() ([]byte, error) {
+	type plain TagFilterForListA2aSpacesInput
+	return marshalInputLists(plain(s))
+}

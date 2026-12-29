@@ -186,52 +186,6 @@ func (s *AuthorizerConfigurationForCreateRuntimeInput) SetKeyAuth(v *KeyAuthForC
 	return s
 }
 
-type ConvertVpcConfigurationForCreateRuntimeInput struct {
-	_ struct{} `type:"structure"`
-
-	EnableSharedInternetAccess *bool `type:"boolean"`
-
-	SecurityGroupIds []*string `type:"list"`
-
-	SubnetIds []*string `type:"list"`
-
-	VpcId *string `type:"string"`
-}
-
-// String returns the string representation
-func (s ConvertVpcConfigurationForCreateRuntimeInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertVpcConfigurationForCreateRuntimeInput) GoString() string {
-	return s.String()
-}
-
-// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
-func (s *ConvertVpcConfigurationForCreateRuntimeInput) SetEnableSharedInternetAccess(v bool) *ConvertVpcConfigurationForCreateRuntimeInput {
-	s.EnableSharedInternetAccess = &v
-	return s
-}
-
-// SetSecurityGroupIds sets the SecurityGroupIds field's value.
-func (s *ConvertVpcConfigurationForCreateRuntimeInput) SetSecurityGroupIds(v []*string) *ConvertVpcConfigurationForCreateRuntimeInput {
-	s.SecurityGroupIds = v
-	return s
-}
-
-// SetSubnetIds sets the SubnetIds field's value.
-func (s *ConvertVpcConfigurationForCreateRuntimeInput) SetSubnetIds(v []*string) *ConvertVpcConfigurationForCreateRuntimeInput {
-	s.SubnetIds = v
-	return s
-}
-
-// SetVpcId sets the VpcId field's value.
-func (s *ConvertVpcConfigurationForCreateRuntimeInput) SetVpcId(v string) *ConvertVpcConfigurationForCreateRuntimeInput {
-	s.VpcId = &v
-	return s
-}
-
 type CreateRuntimeInput struct {
 	_ struct{} `type:"structure"`
 
@@ -330,6 +284,11 @@ func (s *CreateRuntimeInput) Validate() error {
 	if s.AuthorizerConfiguration != nil {
 		if err := s.AuthorizerConfiguration.Validate(); err != nil {
 			invalidParams.AddNested("AuthorizerConfiguration", err.(request.ErrInvalidParams))
+		}
+	}
+	if s.EgressNetworkConfiguration != nil {
+		if err := s.EgressNetworkConfiguration.Validate(); err != nil {
+			invalidParams.AddNested("EgressNetworkConfiguration", err.(request.ErrInvalidParams))
 		}
 	}
 	if s.Envs != nil {
@@ -653,7 +612,7 @@ type EgressNetworkConfigurationForCreateRuntimeInput struct {
 
 	EnablePrivateNetwork *bool `type:"boolean"`
 
-	VpcConfiguration *ConvertVpcConfigurationForCreateRuntimeInput `type:"structure"`
+	VpcConfiguration *VpcConfigurationForCreateRuntimeInput `type:"structure"`
 }
 
 // String returns the string representation
@@ -666,6 +625,21 @@ func (s EgressNetworkConfigurationForCreateRuntimeInput) GoString() string {
 	return s.String()
 }
 
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *EgressNetworkConfigurationForCreateRuntimeInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "EgressNetworkConfigurationForCreateRuntimeInput"}
+	if s.VpcConfiguration != nil {
+		if err := s.VpcConfiguration.Validate(); err != nil {
+			invalidParams.AddNested("VpcConfiguration", err.(request.ErrInvalidParams))
+		}
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
+}
+
 // SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
 func (s *EgressNetworkConfigurationForCreateRuntimeInput) SetEnablePrivateNetwork(v bool) *EgressNetworkConfigurationForCreateRuntimeInput {
 	s.EnablePrivateNetwork = &v
@@ -673,7 +647,7 @@ func (s *EgressNetworkConfigurationForCreateRuntimeInput) SetEnablePrivateNetwor
 }
 
 // SetVpcConfiguration sets the VpcConfiguration field's value.
-func (s *EgressNetworkConfigurationForCreateRuntimeInput) SetVpcConfiguration(v *ConvertVpcConfigurationForCreateRuntimeInput) *EgressNetworkConfigurationForCreateRuntimeInput {
+func (s *EgressNetworkConfigurationForCreateRuntimeInput) SetVpcConfiguration(v *VpcConfigurationForCreateRuntimeInput) *EgressNetworkConfigurationForCreateRuntimeInput {
 	s.VpcConfiguration = v
 	return s
 }

@@ -333,77 +333,33 @@ func (s *ByteHouseCeSqlTaskParamsForUpdateDraftTaskInput) SetCode(v string) *Byt
 	return s
 }
 
-type ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput struct {
+type ComputeConfigForUpdateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	ResourcePoolName *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) GoString() string {
-	return s.String()
-}
-
-// SetResourcePoolName sets the ResourcePoolName field's value.
-func (s *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) SetResourcePoolName(v string) *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput {
-	s.ResourcePoolName = &v
-	return s
-}
-
-type ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
+	ComputeGroupName *string `type:"string" json:",omitempty"`
 
 	QueueName *string `type:"string" json:",omitempty"`
-
-	ServiceInstanceName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
-func (s ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) String() string {
+func (s ComputeConfigForUpdateDraftTaskInput) String() string {
 	return volcengineutil.Prettify(s)
 }
 
 // GoString returns the string representation
-func (s ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) GoString() string {
+func (s ComputeConfigForUpdateDraftTaskInput) GoString() string {
 	return s.String()
+}
+
+// SetComputeGroupName sets the ComputeGroupName field's value.
+func (s *ComputeConfigForUpdateDraftTaskInput) SetComputeGroupName(v string) *ComputeConfigForUpdateDraftTaskInput {
+	s.ComputeGroupName = &v
+	return s
 }
 
 // SetQueueName sets the QueueName field's value.
-func (s *ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) SetQueueName(v string) *ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput {
+func (s *ComputeConfigForUpdateDraftTaskInput) SetQueueName(v string) *ComputeConfigForUpdateDraftTaskInput {
 	s.QueueName = &v
-	return s
-}
-
-// SetServiceInstanceName sets the ServiceInstanceName field's value.
-func (s *ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) SetServiceInstanceName(v string) *ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput {
-	s.ServiceInstanceName = &v
-	return s
-}
-
-type ConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	ClusterId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) GoString() string {
-	return s.String()
-}
-
-// SetClusterId sets the ClusterId field's value.
-func (s *ConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) SetClusterId(v string) *ConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput {
-	s.ClusterId = &v
 	return s
 }
 
@@ -498,9 +454,7 @@ func (s *ConvertConvertConvertConvertConvertFlinkConfigForUpdateDraftTaskInput) 
 type ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EmrServerless *ConvertConvertEmrServerlessForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
-
-	EmrServerlessSpark *ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	ResourcePoolName *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -513,15 +467,9 @@ func (s ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) GoStrin
 	return s.String()
 }
 
-// SetEmrServerless sets the EmrServerless field's value.
-func (s *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) SetEmrServerless(v *ConvertConvertEmrServerlessForUpdateDraftTaskInput) *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput {
-	s.EmrServerless = v
-	return s
-}
-
-// SetEmrServerlessSpark sets the EmrServerlessSpark field's value.
-func (s *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) SetEmrServerlessSpark(v *ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput) *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput {
-	s.EmrServerlessSpark = v
+// SetResourcePoolName sets the ResourcePoolName field's value.
+func (s *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) SetResourcePoolName(v string) *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput {
+	s.ResourcePoolName = &v
 	return s
 }
 
@@ -1129,66 +1077,6 @@ func (s *ConvertConvertConvertSourceSinkForUpdateDraftTaskInput) SetParams(v []*
 // SetType sets the Type field's value.
 func (s *ConvertConvertConvertSourceSinkForUpdateDraftTaskInput) SetType(v string) *ConvertConvertConvertSourceSinkForUpdateDraftTaskInput {
 	s.Type = &v
-	return s
-}
-
-type ConvertConvertEmrServerlessForUpdateDraftTaskInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Queue *QueueForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
-
-	ServiceInstanceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ConvertConvertEmrServerlessForUpdateDraftTaskInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertConvertEmrServerlessForUpdateDraftTaskInput) GoString() string {
-	return s.String()
-}
-
-// SetQueue sets the Queue field's value.
-func (s *ConvertConvertEmrServerlessForUpdateDraftTaskInput) SetQueue(v *QueueForUpdateDraftTaskInput) *ConvertConvertEmrServerlessForUpdateDraftTaskInput {
-	s.Queue = v
-	return s
-}
-
-// SetServiceInstanceId sets the ServiceInstanceId field's value.
-func (s *ConvertConvertEmrServerlessForUpdateDraftTaskInput) SetServiceInstanceId(v string) *ConvertConvertEmrServerlessForUpdateDraftTaskInput {
-	s.ServiceInstanceId = &v
-	return s
-}
-
-type ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Queue *QueueForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
-
-	ServiceInstanceId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput) GoString() string {
-	return s.String()
-}
-
-// SetQueue sets the Queue field's value.
-func (s *ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput) SetQueue(v *QueueForUpdateDraftTaskInput) *ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput {
-	s.Queue = v
-	return s
-}
-
-// SetServiceInstanceId sets the ServiceInstanceId field's value.
-func (s *ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput) SetServiceInstanceId(v string) *ConvertConvertEmrServerlessSparkForUpdateDraftTaskInput {
-	s.ServiceInstanceId = &v
 	return s
 }
 
@@ -2432,7 +2320,7 @@ type DailyScheduleWindowForUpdateDraftTaskInput struct {
 
 	EndTime *string `type:"string" json:",omitempty"`
 
-	StartTime *string `type:"string" json:",omitempty"`
+	StartTime *string `max:"23" type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -2443,6 +2331,19 @@ func (s DailyScheduleWindowForUpdateDraftTaskInput) String() string {
 // GoString returns the string representation
 func (s DailyScheduleWindowForUpdateDraftTaskInput) GoString() string {
 	return s.String()
+}
+
+// Validate inspects the fields of the type to determine if they are valid.
+func (s *DailyScheduleWindowForUpdateDraftTaskInput) Validate() error {
+	invalidParams := request.ErrInvalidParams{Context: "DailyScheduleWindowForUpdateDraftTaskInput"}
+	if s.StartTime != nil && len(*s.StartTime) > 23 {
+		invalidParams.Add(request.NewErrParamMaxLen("StartTime", 23, *s.StartTime))
+	}
+
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	}
+	return nil
 }
 
 // SetEndTime sets the EndTime field's value.
@@ -3017,7 +2918,7 @@ func (s *EmrServerlessSparkForUpdateDraftTaskInput) SetServiceInstanceId(v strin
 type EmrServerlessSparkPythonConfigForUpdateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	ComputeConfig *ComputeConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -3036,9 +2937,9 @@ func (s EmrServerlessSparkPythonConfigForUpdateDraftTaskInput) GoString() string
 	return s.String()
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *EmrServerlessSparkPythonConfigForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *EmrServerlessSparkPythonConfigForUpdateDraftTaskInput {
-	s.EngineConfig = v
+// SetComputeConfig sets the ComputeConfig field's value.
+func (s *EmrServerlessSparkPythonConfigForUpdateDraftTaskInput) SetComputeConfig(v *ComputeConfigForUpdateDraftTaskInput) *EmrServerlessSparkPythonConfigForUpdateDraftTaskInput {
+	s.ComputeConfig = v
 	return s
 }
 
@@ -3252,7 +3153,7 @@ type EmrSparkPythonConfigForUpdateDraftTaskInput struct {
 
 	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	Engine *EngineForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	SparkConfigs []*SparkConfigForUpdateDraftTaskInput `type:"list" json:",omitempty"`
 }
@@ -3289,9 +3190,9 @@ func (s *EmrSparkPythonConfigForUpdateDraftTaskInput) SetCpuCores(v float64) *Em
 	return s
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *EmrSparkPythonConfigForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *EmrSparkPythonConfigForUpdateDraftTaskInput {
-	s.EngineConfig = v
+// SetEngine sets the Engine field's value.
+func (s *EmrSparkPythonConfigForUpdateDraftTaskInput) SetEngine(v *EngineForUpdateDraftTaskInput) *EmrSparkPythonConfigForUpdateDraftTaskInput {
+	s.Engine = v
 	return s
 }
 
@@ -4076,7 +3977,7 @@ func (s *LasForUpdateDraftTaskInput) SetServiceInstanceName(v string) *LasForUpd
 type LasSparkPythonConfigForUpdateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	ComputeConfig *ComputeConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -4093,9 +3994,9 @@ func (s LasSparkPythonConfigForUpdateDraftTaskInput) GoString() string {
 	return s.String()
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *LasSparkPythonConfigForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *LasSparkPythonConfigForUpdateDraftTaskInput {
-	s.EngineConfig = v
+// SetComputeConfig sets the ComputeConfig field's value.
+func (s *LasSparkPythonConfigForUpdateDraftTaskInput) SetComputeConfig(v *ComputeConfigForUpdateDraftTaskInput) *LasSparkPythonConfigForUpdateDraftTaskInput {
+	s.ComputeConfig = v
 	return s
 }
 
@@ -4506,8 +4407,6 @@ type NotebookTaskParamsForUpdateDraftTaskInput struct {
 
 	ComputingGroupId *int64 `type:"int64" json:",omitempty"`
 
-	Content *string `type:"string" json:",omitempty"`
-
 	KernelConfig *KernelConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	KernelType *string `type:"string" json:",omitempty"`
@@ -4541,12 +4440,6 @@ func (s *NotebookTaskParamsForUpdateDraftTaskInput) Validate() error {
 // SetComputingGroupId sets the ComputingGroupId field's value.
 func (s *NotebookTaskParamsForUpdateDraftTaskInput) SetComputingGroupId(v int64) *NotebookTaskParamsForUpdateDraftTaskInput {
 	s.ComputingGroupId = &v
-	return s
-}
-
-// SetContent sets the Content field's value.
-func (s *NotebookTaskParamsForUpdateDraftTaskInput) SetContent(v string) *NotebookTaskParamsForUpdateDraftTaskInput {
-	s.Content = &v
 	return s
 }
 
@@ -5110,9 +5003,9 @@ func (s *QueueForUpdateDraftTaskInput) SetQueueName(v string) *QueueForUpdateDra
 type RayConfigForUpdateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
+	ComputeConfig *ComputeConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	CpuCores *float64 `min:"0.25" max:"16" type:"double" json:",omitempty"`
 
 	ImageUrl *string `type:"string" json:",omitempty"`
 
@@ -5145,15 +5038,15 @@ func (s *RayConfigForUpdateDraftTaskInput) Validate() error {
 	return nil
 }
 
-// SetCpuCores sets the CpuCores field's value.
-func (s *RayConfigForUpdateDraftTaskInput) SetCpuCores(v float64) *RayConfigForUpdateDraftTaskInput {
-	s.CpuCores = &v
+// SetComputeConfig sets the ComputeConfig field's value.
+func (s *RayConfigForUpdateDraftTaskInput) SetComputeConfig(v *ComputeConfigForUpdateDraftTaskInput) *RayConfigForUpdateDraftTaskInput {
+	s.ComputeConfig = v
 	return s
 }
 
-// SetEngineConfig sets the EngineConfig field's value.
-func (s *RayConfigForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *RayConfigForUpdateDraftTaskInput {
-	s.EngineConfig = v
+// SetCpuCores sets the CpuCores field's value.
+func (s *RayConfigForUpdateDraftTaskInput) SetCpuCores(v float64) *RayConfigForUpdateDraftTaskInput {
+	s.CpuCores = &v
 	return s
 }
 
@@ -5388,6 +5281,11 @@ func (s ScheduleConfigForUpdateDraftTaskInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *ScheduleConfigForUpdateDraftTaskInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ScheduleConfigForUpdateDraftTaskInput"}
+	if s.DailyScheduleWindow != nil {
+		if err := s.DailyScheduleWindow.Validate(); err != nil {
+			invalidParams.AddNested("DailyScheduleWindow", err.(request.ErrInvalidParams))
+		}
+	}
 	if s.ScheduleRule != nil {
 		if err := s.ScheduleRule.Validate(); err != nil {
 			invalidParams.AddNested("ScheduleRule", err.(request.ErrInvalidParams))
@@ -5520,7 +5418,7 @@ func (s *ScheduleRuleForUpdateDraftTaskInput) SetWeeklySchedule(v *WeeklySchedul
 type ServerlessFlinkBatchJavaTaskParamsForUpdateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	FlinkConfig *ConvertConvertConvertConvertFlinkConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 }
@@ -5551,7 +5449,7 @@ func (s *ServerlessFlinkBatchJavaTaskParamsForUpdateDraftTaskInput) Validate() e
 }
 
 // SetEngineConfig sets the EngineConfig field's value.
-func (s *ServerlessFlinkBatchJavaTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkBatchJavaTaskParamsForUpdateDraftTaskInput {
+func (s *ServerlessFlinkBatchJavaTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkBatchJavaTaskParamsForUpdateDraftTaskInput {
 	s.EngineConfig = v
 	return s
 }
@@ -5567,7 +5465,7 @@ type ServerlessFlinkBatchSqlTaskParamsForUpdateDraftTaskInput struct {
 
 	Code *string `type:"string" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	FlinkConfigs []*FlinkConfigForUpdateDraftTaskInput `type:"list" json:",omitempty"`
 
@@ -5612,7 +5510,7 @@ func (s *ServerlessFlinkBatchSqlTaskParamsForUpdateDraftTaskInput) SetCode(v str
 }
 
 // SetEngineConfig sets the EngineConfig field's value.
-func (s *ServerlessFlinkBatchSqlTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkBatchSqlTaskParamsForUpdateDraftTaskInput {
+func (s *ServerlessFlinkBatchSqlTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkBatchSqlTaskParamsForUpdateDraftTaskInput {
 	s.EngineConfig = v
 	return s
 }
@@ -5672,7 +5570,7 @@ func (s *ServerlessFlinkForUpdateDraftTaskInput) SetProjectId(v string) *Serverl
 type ServerlessFlinkStreamJavaTaskParamsForUpdateDraftTaskInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EngineConfig *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	FlinkConfig *ConvertConvertConvertConvertConvertFlinkConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
@@ -5727,7 +5625,7 @@ func (s *ServerlessFlinkStreamJavaTaskParamsForUpdateDraftTaskInput) Validate() 
 }
 
 // SetEngineConfig sets the EngineConfig field's value.
-func (s *ServerlessFlinkStreamJavaTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkStreamJavaTaskParamsForUpdateDraftTaskInput {
+func (s *ServerlessFlinkStreamJavaTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkStreamJavaTaskParamsForUpdateDraftTaskInput {
 	s.EngineConfig = v
 	return s
 }
@@ -5759,7 +5657,7 @@ type ServerlessFlinkStreamSqlTaskParamsForUpdateDraftTaskInput struct {
 
 	DataType *string `type:"string" json:",omitempty" enum:"EnumOfDataTypeForUpdateDraftTaskInput"`
 
-	EngineConfig *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
+	EngineConfig *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput `type:"structure" json:",omitempty"`
 
 	FlinkConfigs []*FlinkConfigForUpdateDraftTaskInput `type:"list" json:",omitempty"`
 
@@ -5840,7 +5738,7 @@ func (s *ServerlessFlinkStreamSqlTaskParamsForUpdateDraftTaskInput) SetDataType(
 }
 
 // SetEngineConfig sets the EngineConfig field's value.
-func (s *ServerlessFlinkStreamSqlTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkStreamSqlTaskParamsForUpdateDraftTaskInput {
+func (s *ServerlessFlinkStreamSqlTaskParamsForUpdateDraftTaskInput) SetEngineConfig(v *ConvertConvertConvertConvertEngineConfigForUpdateDraftTaskInput) *ServerlessFlinkStreamSqlTaskParamsForUpdateDraftTaskInput {
 	s.EngineConfig = v
 	return s
 }
