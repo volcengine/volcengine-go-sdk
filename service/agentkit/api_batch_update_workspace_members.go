@@ -310,9 +310,3 @@ func (s *ResultForBatchUpdateWorkspaceMembersOutput) SetStatus(v string) *Result
 	s.Status = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s BatchUpdateWorkspaceMembersInput) MarshalJSON() ([]byte, error) {
-	type plain BatchUpdateWorkspaceMembersInput
-	return marshalInputLists(plain(s))
-}

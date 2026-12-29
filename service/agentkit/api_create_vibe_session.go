@@ -310,9 +310,3 @@ func (s *SkillForCreateVibeSessionInput) SetVersion(v string) *SkillForCreateVib
 	s.Version = &v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CreateVibeSessionInput) MarshalJSON() ([]byte, error) {
-	type plain CreateVibeSessionInput
-	return marshalInputLists(plain(s))
-}

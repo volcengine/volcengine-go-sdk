@@ -246,11 +246,7 @@ func (s *CreateWorkspaceOutput) SetWorkspace(v *WorkspaceForCreateWorkspaceOutpu
 type WorkspaceForCreateWorkspaceOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	CreateTime *string `type:"string" json:",omitempty"`
-
 	Description *string `type:"string" json:",omitempty"`
-
-	InvokeLimit *string `type:"string" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
 
@@ -258,15 +254,7 @@ type WorkspaceForCreateWorkspaceOutput struct {
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
-	Region *string `type:"string" json:",omitempty"`
-
-	Status *string `type:"string" json:",omitempty"`
-
-	UpdateTime *string `type:"string" json:",omitempty"`
-
 	WorkspaceId *string `type:"string" json:",omitempty"`
-
-	WorkspaceType *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -279,21 +267,9 @@ func (s WorkspaceForCreateWorkspaceOutput) GoString() string {
 	return s.String()
 }
 
-// SetCreateTime sets the CreateTime field's value.
-func (s *WorkspaceForCreateWorkspaceOutput) SetCreateTime(v string) *WorkspaceForCreateWorkspaceOutput {
-	s.CreateTime = &v
-	return s
-}
-
 // SetDescription sets the Description field's value.
 func (s *WorkspaceForCreateWorkspaceOutput) SetDescription(v string) *WorkspaceForCreateWorkspaceOutput {
 	s.Description = &v
-	return s
-}
-
-// SetInvokeLimit sets the InvokeLimit field's value.
-func (s *WorkspaceForCreateWorkspaceOutput) SetInvokeLimit(v string) *WorkspaceForCreateWorkspaceOutput {
-	s.InvokeLimit = &v
 	return s
 }
 
@@ -315,32 +291,8 @@ func (s *WorkspaceForCreateWorkspaceOutput) SetProjectName(v string) *WorkspaceF
 	return s
 }
 
-// SetRegion sets the Region field's value.
-func (s *WorkspaceForCreateWorkspaceOutput) SetRegion(v string) *WorkspaceForCreateWorkspaceOutput {
-	s.Region = &v
-	return s
-}
-
-// SetStatus sets the Status field's value.
-func (s *WorkspaceForCreateWorkspaceOutput) SetStatus(v string) *WorkspaceForCreateWorkspaceOutput {
-	s.Status = &v
-	return s
-}
-
-// SetUpdateTime sets the UpdateTime field's value.
-func (s *WorkspaceForCreateWorkspaceOutput) SetUpdateTime(v string) *WorkspaceForCreateWorkspaceOutput {
-	s.UpdateTime = &v
-	return s
-}
-
 // SetWorkspaceId sets the WorkspaceId field's value.
 func (s *WorkspaceForCreateWorkspaceOutput) SetWorkspaceId(v string) *WorkspaceForCreateWorkspaceOutput {
 	s.WorkspaceId = &v
-	return s
-}
-
-// SetWorkspaceType sets the WorkspaceType field's value.
-func (s *WorkspaceForCreateWorkspaceOutput) SetWorkspaceType(v string) *WorkspaceForCreateWorkspaceOutput {
-	s.WorkspaceType = &v
 	return s
 }

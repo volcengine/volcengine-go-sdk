@@ -780,6 +780,8 @@ type VpcConfigurationForGetRuntimeVersionOutput struct {
 
 	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
 
+	SecurityGroupIds []*string `type:"list"`
+
 	SubnetIds []*string `type:"list"`
 
 	VpcId *string `type:"string" json:",omitempty"`
@@ -798,6 +800,12 @@ func (s VpcConfigurationForGetRuntimeVersionOutput) GoString() string {
 // SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
 func (s *VpcConfigurationForGetRuntimeVersionOutput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForGetRuntimeVersionOutput {
 	s.EnableSharedInternetAccess = &v
+	return s
+}
+
+// SetSecurityGroupIds sets the SecurityGroupIds field's value.
+func (s *VpcConfigurationForGetRuntimeVersionOutput) SetSecurityGroupIds(v []*string) *VpcConfigurationForGetRuntimeVersionOutput {
+	s.SecurityGroupIds = v
 	return s
 }
 

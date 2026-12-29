@@ -334,15 +334,3 @@ func (s *TrafficRulesForReleaseRuntimeInput) SetRules(v []*RuleForReleaseRuntime
 	s.Rules = v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s RuleForReleaseRuntimeInput) MarshalJSON() ([]byte, error) {
-	type plain RuleForReleaseRuntimeInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TrafficRulesForReleaseRuntimeInput) MarshalJSON() ([]byte, error) {
-	type plain TrafficRulesForReleaseRuntimeInput
-	return marshalInputLists(plain(s))
-}

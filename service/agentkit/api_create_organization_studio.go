@@ -334,8 +334,9 @@ func (s *CreateOrganizationStudioOutput) SetStudioId(v string) *CreateOrganizati
 type EnvForCreateOrganizationStudioInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
+	Key *string `type:"string" json:",omitempty"`
+
+	Value *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -348,8 +349,22 @@ func (s EnvForCreateOrganizationStudioInput) GoString() string {
 	return s.String()
 }
 
+// SetKey sets the Key field's value.
+func (s *EnvForCreateOrganizationStudioInput) SetKey(v string) *EnvForCreateOrganizationStudioInput {
+	s.Key = &v
+	return s
+}
+
+// SetValue sets the Value field's value.
+func (s *EnvForCreateOrganizationStudioInput) SetValue(v string) *EnvForCreateOrganizationStudioInput {
+	s.Value = &v
+	return s
+}
+
 type TagForCreateOrganizationStudioInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
+
+	Key *string `type:"string" json:",omitempty"`
 
 	Value *string `type:"string" json:",omitempty"`
 }
@@ -362,6 +377,12 @@ func (s TagForCreateOrganizationStudioInput) String() string {
 // GoString returns the string representation
 func (s TagForCreateOrganizationStudioInput) GoString() string {
 	return s.String()
+}
+
+// SetKey sets the Key field's value.
+func (s *TagForCreateOrganizationStudioInput) SetKey(v string) *TagForCreateOrganizationStudioInput {
+	s.Key = &v
+	return s
 }
 
 // SetValue sets the Value field's value.
@@ -444,16 +465,4 @@ func (s *VpcConfigurationForCreateOrganizationStudioInput) SetSubnetIds(v []*str
 func (s *VpcConfigurationForCreateOrganizationStudioInput) SetVpcId(v string) *VpcConfigurationForCreateOrganizationStudioInput {
 	s.VpcId = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CreateOrganizationStudioInput) MarshalJSON() ([]byte, error) {
-	type plain CreateOrganizationStudioInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s VpcConfigurationForCreateOrganizationStudioInput) MarshalJSON() ([]byte, error) {
-	type plain VpcConfigurationForCreateOrganizationStudioInput
-	return marshalInputLists(plain(s))
 }

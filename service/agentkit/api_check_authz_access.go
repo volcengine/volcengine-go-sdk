@@ -578,15 +578,3 @@ func (s *ReferenceForCheckAuthzAccessInput) SetParents(v []*ParentForCheckAuthzA
 	s.Parents = v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CheckAuthzAccessInput) MarshalJSON() ([]byte, error) {
-	type plain CheckAuthzAccessInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ReferenceForCheckAuthzAccessInput) MarshalJSON() ([]byte, error) {
-	type plain ReferenceForCheckAuthzAccessInput
-	return marshalInputLists(plain(s))
-}

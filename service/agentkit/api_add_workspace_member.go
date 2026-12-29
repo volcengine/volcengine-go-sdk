@@ -230,15 +230,25 @@ func (s *AddWorkspaceMemberOutput) SetBinding(v *BindingForAddWorkspaceMemberOut
 type BindingForAddWorkspaceMemberOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	AccountId *string `type:"string" json:",omitempty"`
+
 	BindingId *string `type:"string" json:",omitempty"`
 
 	CreateTime *string `type:"string" json:",omitempty"`
+
+	Email *string `type:"string" json:",omitempty"`
+
+	Phone *string `type:"string" json:",omitempty"`
+
+	PreferredUsername *string `type:"string" json:",omitempty"`
 
 	Role *string `type:"string" json:",omitempty"`
 
 	UpdateTime *string `type:"string" json:",omitempty"`
 
 	UserId *string `type:"string" json:",omitempty"`
+
+	Username *string `type:"string" json:",omitempty"`
 
 	WorkspaceId *string `type:"string" json:",omitempty"`
 }
@@ -253,6 +263,12 @@ func (s BindingForAddWorkspaceMemberOutput) GoString() string {
 	return s.String()
 }
 
+// SetAccountId sets the AccountId field's value.
+func (s *BindingForAddWorkspaceMemberOutput) SetAccountId(v string) *BindingForAddWorkspaceMemberOutput {
+	s.AccountId = &v
+	return s
+}
+
 // SetBindingId sets the BindingId field's value.
 func (s *BindingForAddWorkspaceMemberOutput) SetBindingId(v string) *BindingForAddWorkspaceMemberOutput {
 	s.BindingId = &v
@@ -262,6 +278,24 @@ func (s *BindingForAddWorkspaceMemberOutput) SetBindingId(v string) *BindingForA
 // SetCreateTime sets the CreateTime field's value.
 func (s *BindingForAddWorkspaceMemberOutput) SetCreateTime(v string) *BindingForAddWorkspaceMemberOutput {
 	s.CreateTime = &v
+	return s
+}
+
+// SetEmail sets the Email field's value.
+func (s *BindingForAddWorkspaceMemberOutput) SetEmail(v string) *BindingForAddWorkspaceMemberOutput {
+	s.Email = &v
+	return s
+}
+
+// SetPhone sets the Phone field's value.
+func (s *BindingForAddWorkspaceMemberOutput) SetPhone(v string) *BindingForAddWorkspaceMemberOutput {
+	s.Phone = &v
+	return s
+}
+
+// SetPreferredUsername sets the PreferredUsername field's value.
+func (s *BindingForAddWorkspaceMemberOutput) SetPreferredUsername(v string) *BindingForAddWorkspaceMemberOutput {
+	s.PreferredUsername = &v
 	return s
 }
 
@@ -280,6 +314,12 @@ func (s *BindingForAddWorkspaceMemberOutput) SetUpdateTime(v string) *BindingFor
 // SetUserId sets the UserId field's value.
 func (s *BindingForAddWorkspaceMemberOutput) SetUserId(v string) *BindingForAddWorkspaceMemberOutput {
 	s.UserId = &v
+	return s
+}
+
+// SetUsername sets the Username field's value.
+func (s *BindingForAddWorkspaceMemberOutput) SetUsername(v string) *BindingForAddWorkspaceMemberOutput {
+	s.Username = &v
 	return s
 }
 

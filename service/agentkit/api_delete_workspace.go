@@ -184,8 +184,6 @@ type DeleteWorkspaceOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	Deleted *bool `type:"boolean" json:",omitempty"`
-
 	WorkspaceId *string `type:"string" json:",omitempty"`
 }
 
@@ -197,12 +195,6 @@ func (s DeleteWorkspaceOutput) String() string {
 // GoString returns the string representation
 func (s DeleteWorkspaceOutput) GoString() string {
 	return s.String()
-}
-
-// SetDeleted sets the Deleted field's value.
-func (s *DeleteWorkspaceOutput) SetDeleted(v bool) *DeleteWorkspaceOutput {
-	s.Deleted = &v
-	return s
 }
 
 // SetWorkspaceId sets the WorkspaceId field's value.

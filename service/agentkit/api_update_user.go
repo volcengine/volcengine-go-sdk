@@ -146,13 +146,13 @@ func (c *AGENTKIT) UpdateUserWithContext(ctx volcengine.Context, input *UpdateUs
 type UpdateUserInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	EmailValue *string `type:"string" json:"Email.Value,omitempty"`
+	Email *string `type:"string" json:",omitempty"`
 
-	NameValue *string `type:"string" json:"Name.Value,omitempty"`
+	Name *string `type:"string" json:",omitempty"`
 
-	PhoneValue *string `type:"string" json:"Phone.Value,omitempty"`
+	Phone *string `type:"string" json:",omitempty"`
 
-	PreferredUsernameValue *string `type:"string" json:"PreferredUsername.Value,omitempty"`
+	PreferredUsername *string `type:"string" json:",omitempty"`
 
 	// UserId is a required field
 	UserId *string `type:"string" json:",omitempty" required:"true"`
@@ -183,27 +183,27 @@ func (s *UpdateUserInput) Validate() error {
 	return nil
 }
 
-// SetEmailValue sets the EmailValue field's value.
-func (s *UpdateUserInput) SetEmailValue(v string) *UpdateUserInput {
-	s.EmailValue = &v
+// SetEmail sets the Email field's value.
+func (s *UpdateUserInput) SetEmail(v string) *UpdateUserInput {
+	s.Email = &v
 	return s
 }
 
-// SetNameValue sets the NameValue field's value.
-func (s *UpdateUserInput) SetNameValue(v string) *UpdateUserInput {
-	s.NameValue = &v
+// SetName sets the Name field's value.
+func (s *UpdateUserInput) SetName(v string) *UpdateUserInput {
+	s.Name = &v
 	return s
 }
 
-// SetPhoneValue sets the PhoneValue field's value.
-func (s *UpdateUserInput) SetPhoneValue(v string) *UpdateUserInput {
-	s.PhoneValue = &v
+// SetPhone sets the Phone field's value.
+func (s *UpdateUserInput) SetPhone(v string) *UpdateUserInput {
+	s.Phone = &v
 	return s
 }
 
-// SetPreferredUsernameValue sets the PreferredUsernameValue field's value.
-func (s *UpdateUserInput) SetPreferredUsernameValue(v string) *UpdateUserInput {
-	s.PreferredUsernameValue = &v
+// SetPreferredUsername sets the PreferredUsername field's value.
+func (s *UpdateUserInput) SetPreferredUsername(v string) *UpdateUserInput {
+	s.PreferredUsername = &v
 	return s
 }
 

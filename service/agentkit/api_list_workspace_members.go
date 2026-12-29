@@ -254,10 +254,6 @@ type ListWorkspaceMembersInput struct {
 
 	NextToken *string `type:"string" json:",omitempty"`
 
-	PageNumber *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
 	Role *string `type:"string" json:",omitempty"`
 
 	UserId *string `type:"string" json:",omitempty"`
@@ -309,18 +305,6 @@ func (s *ListWorkspaceMembersInput) SetNextToken(v string) *ListWorkspaceMembers
 	return s
 }
 
-// SetPageNumber sets the PageNumber field's value.
-func (s *ListWorkspaceMembersInput) SetPageNumber(v int32) *ListWorkspaceMembersInput {
-	s.PageNumber = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListWorkspaceMembersInput) SetPageSize(v int32) *ListWorkspaceMembersInput {
-	s.PageSize = &v
-	return s
-}
-
 // SetRole sets the Role field's value.
 func (s *ListWorkspaceMembersInput) SetRole(v string) *ListWorkspaceMembersInput {
 	s.Role = &v
@@ -353,12 +337,6 @@ type ListWorkspaceMembersOutput struct {
 	Bindings []*BindingForListWorkspaceMembersOutput `type:"list"`
 
 	NextToken *string `type:"string" json:",omitempty"`
-
-	PageNumber *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
-	TotalCount *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -380,23 +358,5 @@ func (s *ListWorkspaceMembersOutput) SetBindings(v []*BindingForListWorkspaceMem
 // SetNextToken sets the NextToken field's value.
 func (s *ListWorkspaceMembersOutput) SetNextToken(v string) *ListWorkspaceMembersOutput {
 	s.NextToken = &v
-	return s
-}
-
-// SetPageNumber sets the PageNumber field's value.
-func (s *ListWorkspaceMembersOutput) SetPageNumber(v int32) *ListWorkspaceMembersOutput {
-	s.PageNumber = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListWorkspaceMembersOutput) SetPageSize(v int32) *ListWorkspaceMembersOutput {
-	s.PageSize = &v
-	return s
-}
-
-// SetTotalCount sets the TotalCount field's value.
-func (s *ListWorkspaceMembersOutput) SetTotalCount(v int32) *ListWorkspaceMembersOutput {
-	s.TotalCount = &v
 	return s
 }

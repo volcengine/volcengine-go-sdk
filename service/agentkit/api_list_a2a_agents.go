@@ -453,21 +453,3 @@ func (s *TagFilterForListA2aAgentsInput) SetValues(v []*string) *TagFilterForLis
 	s.Values = v
 	return s
 }
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s FilterForListA2aAgentsInput) MarshalJSON() ([]byte, error) {
-	type plain FilterForListA2aAgentsInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s ListA2aAgentsInput) MarshalJSON() ([]byte, error) {
-	type plain ListA2aAgentsInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TagFilterForListA2aAgentsInput) MarshalJSON() ([]byte, error) {
-	type plain TagFilterForListA2aAgentsInput
-	return marshalInputLists(plain(s))
-}

@@ -203,8 +203,7 @@ type ImportUsersInput struct {
 	// ContentType is a required field
 	ContentType *string `type:"string" json:",omitempty" required:"true"`
 
-	// UserPoolId is a required field
-	UserPoolId *string `type:"string" json:",omitempty" required:"true"`
+	UserPoolId *string `type:"string" json:",omitempty"`
 
 	// UsersBase64 is a required field
 	UsersBase64 *string `type:"string" json:",omitempty" required:"true"`
@@ -225,9 +224,6 @@ func (s *ImportUsersInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "ImportUsersInput"}
 	if s.ContentType == nil {
 		invalidParams.Add(request.NewErrParamRequired("ContentType"))
-	}
-	if s.UserPoolId == nil {
-		invalidParams.Add(request.NewErrParamRequired("UserPoolId"))
 	}
 	if s.UsersBase64 == nil {
 		invalidParams.Add(request.NewErrParamRequired("UsersBase64"))

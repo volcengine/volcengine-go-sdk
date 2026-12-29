@@ -298,8 +298,6 @@ func (s *LogSpecForUpdateOrganizationOutput) SetTopicId(v string) *LogSpecForUpd
 type OrgGatewayConfigForUpdateOrganizationInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
-	ConfigRecorded *bool `type:"boolean" json:",omitempty"`
-
 	EnablePrivateNetwork *bool `type:"boolean" json:",omitempty"`
 
 	EnablePublicNetwork *bool `type:"boolean" json:",omitempty"`
@@ -327,12 +325,6 @@ func (s OrgGatewayConfigForUpdateOrganizationInput) String() string {
 // GoString returns the string representation
 func (s OrgGatewayConfigForUpdateOrganizationInput) GoString() string {
 	return s.String()
-}
-
-// SetConfigRecorded sets the ConfigRecorded field's value.
-func (s *OrgGatewayConfigForUpdateOrganizationInput) SetConfigRecorded(v bool) *OrgGatewayConfigForUpdateOrganizationInput {
-	s.ConfigRecorded = &v
-	return s
 }
 
 // SetEnablePrivateNetwork sets the EnablePrivateNetwork field's value.
@@ -779,10 +771,4 @@ func (s UpdateOrganizationOutput) GoString() string {
 func (s *UpdateOrganizationOutput) SetOrganization(v *OrganizationForUpdateOrganizationOutput) *UpdateOrganizationOutput {
 	s.Organization = v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s OrgGatewayConfigForUpdateOrganizationInput) MarshalJSON() ([]byte, error) {
-	type plain OrgGatewayConfigForUpdateOrganizationInput
-	return marshalInputLists(plain(s))
 }

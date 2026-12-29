@@ -261,10 +261,6 @@ type ListWorkspacesInput struct {
 	// OrgId is a required field
 	OrgId *string `type:"string" json:",omitempty" required:"true"`
 
-	PageNumber *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
 	ProjectName *string `type:"string" json:",omitempty"`
 
 	Status *string `type:"string" json:",omitempty"`
@@ -313,18 +309,6 @@ func (s *ListWorkspacesInput) SetOrgId(v string) *ListWorkspacesInput {
 	return s
 }
 
-// SetPageNumber sets the PageNumber field's value.
-func (s *ListWorkspacesInput) SetPageNumber(v int32) *ListWorkspacesInput {
-	s.PageNumber = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListWorkspacesInput) SetPageSize(v int32) *ListWorkspacesInput {
-	s.PageSize = &v
-	return s
-}
-
 // SetProjectName sets the ProjectName field's value.
 func (s *ListWorkspacesInput) SetProjectName(v string) *ListWorkspacesInput {
 	s.ProjectName = &v
@@ -350,12 +334,6 @@ type ListWorkspacesOutput struct {
 
 	NextToken *string `type:"string" json:",omitempty"`
 
-	PageNumber *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
-	TotalCount *int32 `type:"int32" json:",omitempty"`
-
 	Workspaces []*WorkspaceForListWorkspacesOutput `type:"list"`
 }
 
@@ -372,24 +350,6 @@ func (s ListWorkspacesOutput) GoString() string {
 // SetNextToken sets the NextToken field's value.
 func (s *ListWorkspacesOutput) SetNextToken(v string) *ListWorkspacesOutput {
 	s.NextToken = &v
-	return s
-}
-
-// SetPageNumber sets the PageNumber field's value.
-func (s *ListWorkspacesOutput) SetPageNumber(v int32) *ListWorkspacesOutput {
-	s.PageNumber = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListWorkspacesOutput) SetPageSize(v int32) *ListWorkspacesOutput {
-	s.PageSize = &v
-	return s
-}
-
-// SetTotalCount sets the TotalCount field's value.
-func (s *ListWorkspacesOutput) SetTotalCount(v int32) *ListWorkspacesOutput {
-	s.TotalCount = &v
 	return s
 }
 

@@ -735,9 +735,6 @@ func (s *EfsMountConfigForCreateEnvironmentWithImageBuildInput) SetReadOnly(v bo
 
 type EnvVarsForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -752,9 +749,6 @@ func (s EnvVarsForCreateEnvironmentWithImageBuildInput) GoString() string {
 
 type EnvironmentForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -859,9 +853,6 @@ func (s *LifecycleForCreateEnvironmentWithImageBuildInput) SetPreUp(v *PreUpForC
 
 type MetadataForCreateEnvironmentWithImageBuildInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
-
-	// Preserve JSON members not enumerated by the generated API schema.
-	JSONValue
 }
 
 // String returns the string representation
@@ -1402,46 +1393,4 @@ func (s *VpcConfigurationForCreateEnvironmentWithImageBuildInput) SetSubnetIds(v
 func (s *VpcConfigurationForCreateEnvironmentWithImageBuildInput) SetVpcId(v string) *VpcConfigurationForCreateEnvironmentWithImageBuildInput {
 	s.VpcId = &v
 	return s
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s AgentKitForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
-	type plain AgentKitForCreateEnvironmentWithImageBuildInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s CustomJwtAuthorizerForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
-	type plain CustomJwtAuthorizerForCreateEnvironmentWithImageBuildInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s DnsConfigForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
-	type plain DnsConfigForCreateEnvironmentWithImageBuildInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s PackagesForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
-	type plain PackagesForCreateEnvironmentWithImageBuildInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s StorageForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
-	type plain StorageForCreateEnvironmentWithImageBuildInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s TosMountConfigForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
-	type plain TosMountConfigForCreateEnvironmentWithImageBuildInput
-	return marshalInputLists(plain(s))
-}
-
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s VpcConfigurationForCreateEnvironmentWithImageBuildInput) MarshalJSON() ([]byte, error) {
-	type plain VpcConfigurationForCreateEnvironmentWithImageBuildInput
-	return marshalInputLists(plain(s))
 }

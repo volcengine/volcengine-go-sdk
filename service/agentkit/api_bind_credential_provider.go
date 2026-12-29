@@ -257,12 +257,6 @@ func (s *PrincipalForBindCredentialProviderInput) SetType(v string) *PrincipalFo
 	return s
 }
 
-// MarshalJSON omits unset optional arrays and preserves explicit [] for clearing.
-func (s BindCredentialProviderInput) MarshalJSON() ([]byte, error) {
-	type plain BindCredentialProviderInput
-	return marshalInputLists(plain(s))
-}
-
 type PrincipalForBindCredentialProviderOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 

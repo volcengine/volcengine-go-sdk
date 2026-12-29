@@ -265,8 +265,6 @@ type StudioForDeleteOrganizationStudioOutput struct {
 	StudioId *string `type:"string" json:",omitempty"`
 
 	UpdatedAt *string `type:"string" json:",omitempty"`
-
-	VpcConfiguration *VpcConfigurationForDeleteOrganizationStudioOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -342,49 +340,5 @@ func (s *StudioForDeleteOrganizationStudioOutput) SetStudioId(v string) *StudioF
 // SetUpdatedAt sets the UpdatedAt field's value.
 func (s *StudioForDeleteOrganizationStudioOutput) SetUpdatedAt(v string) *StudioForDeleteOrganizationStudioOutput {
 	s.UpdatedAt = &v
-	return s
-}
-
-// SetVpcConfiguration sets the VpcConfiguration field's value.
-func (s *StudioForDeleteOrganizationStudioOutput) SetVpcConfiguration(v *VpcConfigurationForDeleteOrganizationStudioOutput) *StudioForDeleteOrganizationStudioOutput {
-	s.VpcConfiguration = v
-	return s
-}
-
-type VpcConfigurationForDeleteOrganizationStudioOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	EnableSharedInternetAccess *bool `type:"boolean" json:",omitempty"`
-
-	SubnetIds []*string `type:"list"`
-
-	VpcId *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s VpcConfigurationForDeleteOrganizationStudioOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s VpcConfigurationForDeleteOrganizationStudioOutput) GoString() string {
-	return s.String()
-}
-
-// SetEnableSharedInternetAccess sets the EnableSharedInternetAccess field's value.
-func (s *VpcConfigurationForDeleteOrganizationStudioOutput) SetEnableSharedInternetAccess(v bool) *VpcConfigurationForDeleteOrganizationStudioOutput {
-	s.EnableSharedInternetAccess = &v
-	return s
-}
-
-// SetSubnetIds sets the SubnetIds field's value.
-func (s *VpcConfigurationForDeleteOrganizationStudioOutput) SetSubnetIds(v []*string) *VpcConfigurationForDeleteOrganizationStudioOutput {
-	s.SubnetIds = v
-	return s
-}
-
-// SetVpcId sets the VpcId field's value.
-func (s *VpcConfigurationForDeleteOrganizationStudioOutput) SetVpcId(v string) *VpcConfigurationForDeleteOrganizationStudioOutput {
-	s.VpcId = &v
 	return s
 }
