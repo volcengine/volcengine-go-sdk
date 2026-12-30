@@ -141,28 +141,6 @@ func (c *AGENTKIT) CreateSessionWithContext(ctx volcengine.Context, input *Creat
 	return out, req.Send()
 }
 
-type AllowEgressAccessForCreateSessionInput struct {
-	_ struct{} `type:"structure"`
-
-	Value *bool `type:"boolean"`
-}
-
-// String returns the string representation
-func (s AllowEgressAccessForCreateSessionInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s AllowEgressAccessForCreateSessionInput) GoString() string {
-	return s.String()
-}
-
-// SetValue sets the Value field's value.
-func (s *AllowEgressAccessForCreateSessionInput) SetValue(v bool) *AllowEgressAccessForCreateSessionInput {
-	s.Value = &v
-	return s
-}
-
 type AllowPortForCreateSessionInput struct {
 	_ struct{} `type:"structure"`
 
@@ -652,7 +630,7 @@ type HttpProxyForCreateSessionInput struct {
 
 	Address *string `type:"string"`
 
-	Headers []*HttpProxyHeaderForCreateSessionInput `type:"list"`
+	Headers *string `type:"string"`
 
 	Mode *string `type:"string"`
 }
@@ -674,44 +652,14 @@ func (s *HttpProxyForCreateSessionInput) SetAddress(v string) *HttpProxyForCreat
 }
 
 // SetHeaders sets the Headers field's value.
-func (s *HttpProxyForCreateSessionInput) SetHeaders(v []*HttpProxyHeaderForCreateSessionInput) *HttpProxyForCreateSessionInput {
-	s.Headers = v
+func (s *HttpProxyForCreateSessionInput) SetHeaders(v string) *HttpProxyForCreateSessionInput {
+	s.Headers = &v
 	return s
 }
 
 // SetMode sets the Mode field's value.
 func (s *HttpProxyForCreateSessionInput) SetMode(v string) *HttpProxyForCreateSessionInput {
 	s.Mode = &v
-	return s
-}
-
-type HttpProxyHeaderForCreateSessionInput struct {
-	_ struct{} `type:"structure"`
-
-	Key *string `type:"string"`
-
-	Value *string `type:"string"`
-}
-
-// String returns the string representation
-func (s HttpProxyHeaderForCreateSessionInput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s HttpProxyHeaderForCreateSessionInput) GoString() string {
-	return s.String()
-}
-
-// SetKey sets the Key field's value.
-func (s *HttpProxyHeaderForCreateSessionInput) SetKey(v string) *HttpProxyHeaderForCreateSessionInput {
-	s.Key = &v
-	return s
-}
-
-// SetValue sets the Value field's value.
-func (s *HttpProxyHeaderForCreateSessionInput) SetValue(v string) *HttpProxyHeaderForCreateSessionInput {
-	s.Value = &v
 	return s
 }
 
@@ -830,7 +778,7 @@ func (s *MetadataForCreateSessionInput) SetValue(v string) *MetadataForCreateSes
 type NetworkRulesForCreateSessionInput struct {
 	_ struct{} `type:"structure"`
 
-	AllowEgressAccess *AllowEgressAccessForCreateSessionInput `type:"structure"`
+	AllowEgressAccess *bool `type:"boolean"`
 
 	EgressDomainRules *EgressDomainRulesForCreateSessionInput `type:"structure"`
 
@@ -838,7 +786,7 @@ type NetworkRulesForCreateSessionInput struct {
 
 	HttpProxy *HttpProxyForCreateSessionInput `type:"structure"`
 
-	MaxEgressCps *int32 `type:"int32"`
+	MaxEgressCps *int64 `type:"int64"`
 }
 
 // String returns the string representation
@@ -852,8 +800,8 @@ func (s NetworkRulesForCreateSessionInput) GoString() string {
 }
 
 // SetAllowEgressAccess sets the AllowEgressAccess field's value.
-func (s *NetworkRulesForCreateSessionInput) SetAllowEgressAccess(v *AllowEgressAccessForCreateSessionInput) *NetworkRulesForCreateSessionInput {
-	s.AllowEgressAccess = v
+func (s *NetworkRulesForCreateSessionInput) SetAllowEgressAccess(v bool) *NetworkRulesForCreateSessionInput {
+	s.AllowEgressAccess = &v
 	return s
 }
 
@@ -876,7 +824,7 @@ func (s *NetworkRulesForCreateSessionInput) SetHttpProxy(v *HttpProxyForCreateSe
 }
 
 // SetMaxEgressCps sets the MaxEgressCps field's value.
-func (s *NetworkRulesForCreateSessionInput) SetMaxEgressCps(v int32) *NetworkRulesForCreateSessionInput {
+func (s *NetworkRulesForCreateSessionInput) SetMaxEgressCps(v int64) *NetworkRulesForCreateSessionInput {
 	s.MaxEgressCps = &v
 	return s
 }
