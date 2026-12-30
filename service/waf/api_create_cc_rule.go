@@ -279,10 +279,11 @@ type CreateCCRuleInput struct {
 
 	PathThreshold *int32 `type:"int32" json:",omitempty"`
 
+	Priority *int32 `type:"int32" json:",omitempty"`
+
 	ProjectName *string `type:"string" json:",omitempty"`
 
-	// RulePriority is a required field
-	RulePriority *int32 `type:"int32" json:",omitempty" required:"true"`
+	RulePriority *int32 `type:"int32" json:",omitempty"`
 
 	RuleTag *string `type:"string" json:",omitempty"`
 
@@ -329,9 +330,6 @@ func (s *CreateCCRuleInput) Validate() error {
 	}
 	if s.Name == nil {
 		invalidParams.Add(request.NewErrParamRequired("Name"))
-	}
-	if s.RulePriority == nil {
-		invalidParams.Add(request.NewErrParamRequired("RulePriority"))
 	}
 	if s.Url == nil {
 		invalidParams.Add(request.NewErrParamRequired("Url"))
@@ -424,6 +422,12 @@ func (s *CreateCCRuleInput) SetName(v string) *CreateCCRuleInput {
 // SetPathThreshold sets the PathThreshold field's value.
 func (s *CreateCCRuleInput) SetPathThreshold(v int32) *CreateCCRuleInput {
 	s.PathThreshold = &v
+	return s
+}
+
+// SetPriority sets the Priority field's value.
+func (s *CreateCCRuleInput) SetPriority(v int32) *CreateCCRuleInput {
+	s.Priority = &v
 	return s
 }
 

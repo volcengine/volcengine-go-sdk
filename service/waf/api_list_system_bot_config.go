@@ -163,6 +163,8 @@ type DataForListSystemBotConfigOutput struct {
 	SubRules []*SubRuleForListSystemBotConfigOutput `type:"list" json:",omitempty"`
 
 	VerificationExemptionTime *int32 `type:"int32" json:",omitempty"`
+
+	WBAAvailable *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -229,6 +231,12 @@ func (s *DataForListSystemBotConfigOutput) SetVerificationExemptionTime(v int32)
 	return s
 }
 
+// SetWBAAvailable sets the WBAAvailable field's value.
+func (s *DataForListSystemBotConfigOutput) SetWBAAvailable(v bool) *DataForListSystemBotConfigOutput {
+	s.WBAAvailable = &v
+	return s
+}
+
 type FilerByRuleMatchForListSystemBotConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -269,10 +277,6 @@ type ListSystemBotConfigInput struct {
 	IPMatch *bool `type:"boolean" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
-
-	Page *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
@@ -315,18 +319,6 @@ func (s *ListSystemBotConfigInput) SetName(v string) *ListSystemBotConfigInput {
 	return s
 }
 
-// SetPage sets the Page field's value.
-func (s *ListSystemBotConfigInput) SetPage(v int32) *ListSystemBotConfigInput {
-	s.Page = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListSystemBotConfigInput) SetPageSize(v int32) *ListSystemBotConfigInput {
-	s.PageSize = &v
-	return s
-}
-
 // SetProjectName sets the ProjectName field's value.
 func (s *ListSystemBotConfigInput) SetProjectName(v string) *ListSystemBotConfigInput {
 	s.ProjectName = &v
@@ -350,17 +342,9 @@ type ListSystemBotConfigOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	Count *int32 `type:"int32" json:",omitempty"`
-
-	CurrentPage *int32 `type:"int32" json:",omitempty"`
-
 	Data []*DataForListSystemBotConfigOutput `type:"list" json:",omitempty"`
 
 	LastUpdateTime *string `type:"string" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
-	TotalCount *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -373,18 +357,6 @@ func (s ListSystemBotConfigOutput) GoString() string {
 	return s.String()
 }
 
-// SetCount sets the Count field's value.
-func (s *ListSystemBotConfigOutput) SetCount(v int32) *ListSystemBotConfigOutput {
-	s.Count = &v
-	return s
-}
-
-// SetCurrentPage sets the CurrentPage field's value.
-func (s *ListSystemBotConfigOutput) SetCurrentPage(v int32) *ListSystemBotConfigOutput {
-	s.CurrentPage = &v
-	return s
-}
-
 // SetData sets the Data field's value.
 func (s *ListSystemBotConfigOutput) SetData(v []*DataForListSystemBotConfigOutput) *ListSystemBotConfigOutput {
 	s.Data = v
@@ -394,18 +366,6 @@ func (s *ListSystemBotConfigOutput) SetData(v []*DataForListSystemBotConfigOutpu
 // SetLastUpdateTime sets the LastUpdateTime field's value.
 func (s *ListSystemBotConfigOutput) SetLastUpdateTime(v string) *ListSystemBotConfigOutput {
 	s.LastUpdateTime = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListSystemBotConfigOutput) SetPageSize(v int32) *ListSystemBotConfigOutput {
-	s.PageSize = &v
-	return s
-}
-
-// SetTotalCount sets the TotalCount field's value.
-func (s *ListSystemBotConfigOutput) SetTotalCount(v int32) *ListSystemBotConfigOutput {
-	s.TotalCount = &v
 	return s
 }
 
@@ -427,6 +387,8 @@ type SubRuleForListSystemBotConfigOutput struct {
 	RuleTag *string `type:"string" json:",omitempty"`
 
 	VerificationExemptionTime *int32 `type:"int32" json:",omitempty"`
+
+	WBAAvailable *bool `type:"boolean" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -484,5 +446,11 @@ func (s *SubRuleForListSystemBotConfigOutput) SetRuleTag(v string) *SubRuleForLi
 // SetVerificationExemptionTime sets the VerificationExemptionTime field's value.
 func (s *SubRuleForListSystemBotConfigOutput) SetVerificationExemptionTime(v int32) *SubRuleForListSystemBotConfigOutput {
 	s.VerificationExemptionTime = &v
+	return s
+}
+
+// SetWBAAvailable sets the WBAAvailable field's value.
+func (s *SubRuleForListSystemBotConfigOutput) SetWBAAvailable(v bool) *SubRuleForListSystemBotConfigOutput {
+	s.WBAAvailable = &v
 	return s
 }

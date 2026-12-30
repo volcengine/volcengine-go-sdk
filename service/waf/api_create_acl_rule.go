@@ -255,6 +255,8 @@ type CreateAclRuleInput struct {
 
 	Advanced *int32 `type:"int32" json:",omitempty"`
 
+	CustomResponsePageID *string `type:"string" json:",omitempty"`
+
 	Description *string `type:"string" json:",omitempty"`
 
 	// Enable is a required field
@@ -282,6 +284,8 @@ type CreateAclRuleInput struct {
 	Name *string `type:"string" json:",omitempty" required:"true"`
 
 	PermitFeature []*string `type:"list" json:",omitempty"`
+
+	Priority *int32 `min:"1" max:"99" type:"int32" json:",omitempty"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
 
@@ -319,6 +323,12 @@ func (s *CreateAclRuleInput) Validate() error {
 	if s.Name == nil {
 		invalidParams.Add(request.NewErrParamRequired("Name"))
 	}
+	if s.Priority != nil && *s.Priority < 1 {
+		invalidParams.Add(request.NewErrParamMinValue("Priority", 1))
+	}
+	if s.Priority != nil && *s.Priority > 99 {
+		invalidParams.Add(request.NewErrParamMaxValue("Priority", 99))
+	}
 	if s.Url == nil {
 		invalidParams.Add(request.NewErrParamRequired("Url"))
 	}
@@ -350,6 +360,12 @@ func (s *CreateAclRuleInput) SetAction(v string) *CreateAclRuleInput {
 // SetAdvanced sets the Advanced field's value.
 func (s *CreateAclRuleInput) SetAdvanced(v int32) *CreateAclRuleInput {
 	s.Advanced = &v
+	return s
+}
+
+// SetCustomResponsePageID sets the CustomResponsePageID field's value.
+func (s *CreateAclRuleInput) SetCustomResponsePageID(v string) *CreateAclRuleInput {
+	s.CustomResponsePageID = &v
 	return s
 }
 
@@ -425,6 +441,12 @@ func (s *CreateAclRuleInput) SetPermitFeature(v []*string) *CreateAclRuleInput {
 	return s
 }
 
+// SetPriority sets the Priority field's value.
+func (s *CreateAclRuleInput) SetPriority(v int32) *CreateAclRuleInput {
+	s.Priority = &v
+	return s
+}
+
 // SetProjectName sets the ProjectName field's value.
 func (s *CreateAclRuleInput) SetProjectName(v string) *CreateAclRuleInput {
 	s.ProjectName = &v
@@ -449,12 +471,6 @@ type CreateAclRuleOutput struct {
 	Metadata *response.ResponseMetadata
 
 	Id *int32 `type:"int32" json:",omitempty"`
-
-	PageInfo *PageInfoForCreateAclRuleOutput `type:"structure" json:",omitempty"`
-
-	ResponseMetadata *ResponseMetadataForCreateAclRuleOutput `type:"structure" json:",omitempty"`
-
-	Result *ResultForCreateAclRuleOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -469,168 +485,6 @@ func (s CreateAclRuleOutput) GoString() string {
 
 // SetId sets the Id field's value.
 func (s *CreateAclRuleOutput) SetId(v int32) *CreateAclRuleOutput {
-	s.Id = &v
-	return s
-}
-
-// SetPageInfo sets the PageInfo field's value.
-func (s *CreateAclRuleOutput) SetPageInfo(v *PageInfoForCreateAclRuleOutput) *CreateAclRuleOutput {
-	s.PageInfo = v
-	return s
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *CreateAclRuleOutput) SetResponseMetadata(v *ResponseMetadataForCreateAclRuleOutput) *CreateAclRuleOutput {
-	s.ResponseMetadata = v
-	return s
-}
-
-// SetResult sets the Result field's value.
-func (s *CreateAclRuleOutput) SetResult(v *ResultForCreateAclRuleOutput) *CreateAclRuleOutput {
-	s.Result = v
-	return s
-}
-
-type ErrorForCreateAclRuleOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForCreateAclRuleOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForCreateAclRuleOutput) GoString() string {
-	return s.String()
-}
-
-type PageInfoForCreateAclRuleOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Count *int32 `type:"int32" json:",omitempty"`
-
-	CurrentPage *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
-	TotalCount *int32 `type:"int32" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s PageInfoForCreateAclRuleOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s PageInfoForCreateAclRuleOutput) GoString() string {
-	return s.String()
-}
-
-// SetCount sets the Count field's value.
-func (s *PageInfoForCreateAclRuleOutput) SetCount(v int32) *PageInfoForCreateAclRuleOutput {
-	s.Count = &v
-	return s
-}
-
-// SetCurrentPage sets the CurrentPage field's value.
-func (s *PageInfoForCreateAclRuleOutput) SetCurrentPage(v int32) *PageInfoForCreateAclRuleOutput {
-	s.CurrentPage = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *PageInfoForCreateAclRuleOutput) SetPageSize(v int32) *PageInfoForCreateAclRuleOutput {
-	s.PageSize = &v
-	return s
-}
-
-// SetTotalCount sets the TotalCount field's value.
-func (s *PageInfoForCreateAclRuleOutput) SetTotalCount(v int32) *PageInfoForCreateAclRuleOutput {
-	s.TotalCount = &v
-	return s
-}
-
-type ResponseMetadataForCreateAclRuleOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForCreateAclRuleOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForCreateAclRuleOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForCreateAclRuleOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForCreateAclRuleOutput) SetAction(v string) *ResponseMetadataForCreateAclRuleOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForCreateAclRuleOutput) SetError(v *ErrorForCreateAclRuleOutput) *ResponseMetadataForCreateAclRuleOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForCreateAclRuleOutput) SetRegion(v string) *ResponseMetadataForCreateAclRuleOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForCreateAclRuleOutput) SetRequestId(v string) *ResponseMetadataForCreateAclRuleOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForCreateAclRuleOutput) SetService(v string) *ResponseMetadataForCreateAclRuleOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForCreateAclRuleOutput) SetVersion(v string) *ResponseMetadataForCreateAclRuleOutput {
-	s.Version = &v
-	return s
-}
-
-type ResultForCreateAclRuleOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Id *int32 `type:"int32" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResultForCreateAclRuleOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResultForCreateAclRuleOutput) GoString() string {
-	return s.String()
-}
-
-// SetId sets the Id field's value.
-func (s *ResultForCreateAclRuleOutput) SetId(v int32) *ResultForCreateAclRuleOutput {
 	s.Id = &v
 	return s
 }

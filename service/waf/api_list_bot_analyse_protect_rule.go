@@ -458,8 +458,6 @@ type ListBotAnalyseProtectRuleOutput struct {
 
 	Data []*DataForListBotAnalyseProtectRuleOutput `type:"list" json:",omitempty"`
 
-	PageNumber *int32 `type:"int32" json:",omitempty"`
-
 	PageSize *int32 `type:"int32" json:",omitempty"`
 
 	TotalCount *int32 `type:"int32" json:",omitempty"`
@@ -490,12 +488,6 @@ func (s *ListBotAnalyseProtectRuleOutput) SetCurrentPage(v int32) *ListBotAnalys
 // SetData sets the Data field's value.
 func (s *ListBotAnalyseProtectRuleOutput) SetData(v []*DataForListBotAnalyseProtectRuleOutput) *ListBotAnalyseProtectRuleOutput {
 	s.Data = v
-	return s
-}
-
-// SetPageNumber sets the PageNumber field's value.
-func (s *ListBotAnalyseProtectRuleOutput) SetPageNumber(v int32) *ListBotAnalyseProtectRuleOutput {
-	s.PageNumber = &v
 	return s
 }
 
@@ -540,7 +532,7 @@ type RuleForListBotAnalyseProtectRuleOutput struct {
 
 	Name *string `type:"string" json:",omitempty"`
 
-	PassRatio *float64 `type:"double" json:",omitempty"`
+	PassRatio *float32 `type:"float" json:",omitempty"`
 
 	Path *string `type:"string" json:",omitempty"`
 
@@ -650,7 +642,7 @@ func (s *RuleForListBotAnalyseProtectRuleOutput) SetName(v string) *RuleForListB
 }
 
 // SetPassRatio sets the PassRatio field's value.
-func (s *RuleForListBotAnalyseProtectRuleOutput) SetPassRatio(v float64) *RuleForListBotAnalyseProtectRuleOutput {
+func (s *RuleForListBotAnalyseProtectRuleOutput) SetPassRatio(v float32) *RuleForListBotAnalyseProtectRuleOutput {
 	s.PassRatio = &v
 	return s
 }

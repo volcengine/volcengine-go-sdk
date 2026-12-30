@@ -149,8 +149,7 @@ type UpdateVulWhiteFieldInput struct {
 	// Enable is a required field
 	Enable *int32 `type:"int32" json:",omitempty" required:"true"`
 
-	// FieldArea is a required field
-	FieldArea *string `type:"string" json:",omitempty" required:"true"`
+	FieldArea *string `type:"string" json:",omitempty" enum:"EnumOfFieldAreaForUpdateVulWhiteFieldInput"`
 
 	FieldList *string `type:"string" json:",omitempty"`
 
@@ -167,6 +166,8 @@ type UpdateVulWhiteFieldInput struct {
 	Name *string `type:"string" json:",omitempty" required:"true"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
+
+	RuleIDList []*string `type:"list" json:",omitempty"`
 
 	WAFInstanceID *string `type:"string" json:",omitempty"`
 }
@@ -186,9 +187,6 @@ func (s *UpdateVulWhiteFieldInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "UpdateVulWhiteFieldInput"}
 	if s.Enable == nil {
 		invalidParams.Add(request.NewErrParamRequired("Enable"))
-	}
-	if s.FieldArea == nil {
-		invalidParams.Add(request.NewErrParamRequired("FieldArea"))
 	}
 	if s.ID == nil {
 		invalidParams.Add(request.NewErrParamRequired("ID"))
@@ -257,6 +255,12 @@ func (s *UpdateVulWhiteFieldInput) SetProjectName(v string) *UpdateVulWhiteField
 	return s
 }
 
+// SetRuleIDList sets the RuleIDList field's value.
+func (s *UpdateVulWhiteFieldInput) SetRuleIDList(v []*string) *UpdateVulWhiteFieldInput {
+	s.RuleIDList = v
+	return s
+}
+
 // SetWAFInstanceID sets the WAFInstanceID field's value.
 func (s *UpdateVulWhiteFieldInput) SetWAFInstanceID(v string) *UpdateVulWhiteFieldInput {
 	s.WAFInstanceID = &v
@@ -278,3 +282,32 @@ func (s UpdateVulWhiteFieldOutput) String() string {
 func (s UpdateVulWhiteFieldOutput) GoString() string {
 	return s.String()
 }
+
+const (
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputUrl is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputUrl = "url"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputArgs is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputArgs = "args"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputHeaders is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputHeaders = "headers"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputCookies is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputCookies = "cookies"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputBodydetail is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputBodydetail = "bodydetail"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputBodyparam is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputBodyparam = "bodyparam"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputBody is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputBody = "body"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputBodyjson is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputBodyjson = "bodyjson"
+
+	// EnumOfFieldAreaForUpdateVulWhiteFieldInputBodyxml is a EnumOfFieldAreaForUpdateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForUpdateVulWhiteFieldInputBodyxml = "bodyxml"
+)

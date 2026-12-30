@@ -178,6 +178,8 @@ type AccurateRuleForUpdateAllowRuleInput struct {
 
 	HttpObj *string `type:"string" json:",omitempty"`
 
+	Id *int32 `type:"int32" json:",omitempty"`
+
 	ObjType *int32 `type:"int32" json:",omitempty"`
 
 	Opretar *int32 `type:"int32" json:",omitempty"`
@@ -200,6 +202,12 @@ func (s AccurateRuleForUpdateAllowRuleInput) GoString() string {
 // SetHttpObj sets the HttpObj field's value.
 func (s *AccurateRuleForUpdateAllowRuleInput) SetHttpObj(v string) *AccurateRuleForUpdateAllowRuleInput {
 	s.HttpObj = &v
+	return s
+}
+
+// SetId sets the Id field's value.
+func (s *AccurateRuleForUpdateAllowRuleInput) SetId(v int32) *AccurateRuleForUpdateAllowRuleInput {
+	s.Id = &v
 	return s
 }
 

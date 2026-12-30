@@ -324,7 +324,7 @@ type UpdateBotAnalyseProtectRuleInput struct {
 	// RulePriority is a required field
 	RulePriority *int32 `type:"int32" json:",omitempty" required:"true"`
 
-	SingleProportion *float64 `type:"double" json:",omitempty"`
+	SingleProportion *float32 `type:"float" json:",omitempty"`
 
 	SingleThreshold *int32 `type:"int32" json:",omitempty"`
 
@@ -486,7 +486,7 @@ func (s *UpdateBotAnalyseProtectRuleInput) SetRulePriority(v int32) *UpdateBotAn
 }
 
 // SetSingleProportion sets the SingleProportion field's value.
-func (s *UpdateBotAnalyseProtectRuleInput) SetSingleProportion(v float64) *UpdateBotAnalyseProtectRuleInput {
+func (s *UpdateBotAnalyseProtectRuleInput) SetSingleProportion(v float32) *UpdateBotAnalyseProtectRuleInput {
 	s.SingleProportion = &v
 	return s
 }

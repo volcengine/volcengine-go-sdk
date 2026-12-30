@@ -254,10 +254,6 @@ type ListBotAnalyseProtectRulePriorityAvailableInput struct {
 	// Host is a required field
 	Host *string `type:"string" json:",omitempty" required:"true"`
 
-	Page *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
 	// Path is a required field
 	Path *string `type:"string" json:",omitempty" required:"true"`
 
@@ -313,18 +309,6 @@ func (s *ListBotAnalyseProtectRulePriorityAvailableInput) SetHost(v string) *Lis
 	return s
 }
 
-// SetPage sets the Page field's value.
-func (s *ListBotAnalyseProtectRulePriorityAvailableInput) SetPage(v int32) *ListBotAnalyseProtectRulePriorityAvailableInput {
-	s.Page = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListBotAnalyseProtectRulePriorityAvailableInput) SetPageSize(v int32) *ListBotAnalyseProtectRulePriorityAvailableInput {
-	s.PageSize = &v
-	return s
-}
-
 // SetPath sets the Path field's value.
 func (s *ListBotAnalyseProtectRulePriorityAvailableInput) SetPath(v string) *ListBotAnalyseProtectRulePriorityAvailableInput {
 	s.Path = &v
@@ -348,15 +332,7 @@ type ListBotAnalyseProtectRulePriorityAvailableOutput struct {
 
 	Metadata *response.ResponseMetadata
 
-	Count *int32 `type:"int32" json:",omitempty"`
-
-	CurrentPage *int32 `type:"int32" json:",omitempty"`
-
-	PageSize *int32 `type:"int32" json:",omitempty"`
-
 	RulePriority []*int32 `type:"list" json:",omitempty"`
-
-	TotalCount *int32 `type:"int32" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -369,33 +345,9 @@ func (s ListBotAnalyseProtectRulePriorityAvailableOutput) GoString() string {
 	return s.String()
 }
 
-// SetCount sets the Count field's value.
-func (s *ListBotAnalyseProtectRulePriorityAvailableOutput) SetCount(v int32) *ListBotAnalyseProtectRulePriorityAvailableOutput {
-	s.Count = &v
-	return s
-}
-
-// SetCurrentPage sets the CurrentPage field's value.
-func (s *ListBotAnalyseProtectRulePriorityAvailableOutput) SetCurrentPage(v int32) *ListBotAnalyseProtectRulePriorityAvailableOutput {
-	s.CurrentPage = &v
-	return s
-}
-
-// SetPageSize sets the PageSize field's value.
-func (s *ListBotAnalyseProtectRulePriorityAvailableOutput) SetPageSize(v int32) *ListBotAnalyseProtectRulePriorityAvailableOutput {
-	s.PageSize = &v
-	return s
-}
-
 // SetRulePriority sets the RulePriority field's value.
 func (s *ListBotAnalyseProtectRulePriorityAvailableOutput) SetRulePriority(v []*int32) *ListBotAnalyseProtectRulePriorityAvailableOutput {
 	s.RulePriority = v
-	return s
-}
-
-// SetTotalCount sets the TotalCount field's value.
-func (s *ListBotAnalyseProtectRulePriorityAvailableOutput) SetTotalCount(v int32) *ListBotAnalyseProtectRulePriorityAvailableOutput {
-	s.TotalCount = &v
 	return s
 }
 
