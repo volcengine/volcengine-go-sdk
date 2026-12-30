@@ -570,7 +570,7 @@ func TestCreateSessionNetworkRulesPreserved(t *testing.T) {
 	}
 	// CreateSession uses flattened GET query parameters in this SDK.
 	want := map[string]string{
-		"AllowEgressAccess.Value":            "true",
+		"AllowEgressAccess":                  "true",
 		"EgressDomainRules.Allow.1":          "fixture",
 		"EgressDomainRules.Deny.1":           "fixture",
 		"EgressDomainRules.Policy":           "fixture",
@@ -580,8 +580,7 @@ func TestCreateSessionNetworkRulesPreserved(t *testing.T) {
 		"EgressIPRules.Deny.1.Ports.1.Port":  "1",
 		"EgressIPRules.Policy":               "fixture",
 		"HttpProxy.Address":                  "fixture",
-		"HttpProxy.Headers.1.Key":            "fixture",
-		"HttpProxy.Headers.1.Value":          "fixture",
+		"HttpProxy.Headers":                  "fixture",
 		"HttpProxy.Mode":                     "fixture",
 		"MaxEgressCps":                       "1",
 	}
@@ -967,5 +966,171 @@ func verifyQueryLeaves(t *testing.T, value reflect.Value, prefix string, query u
 		if query.Get(prefix) != text {
 			t.Fatalf("GET %s lost: %q; want %q", prefix, query.Get(prefix), text)
 		}
+	}
+}
+
+// The TOP change defines Headers as an Object. This generated GET SDK accepts
+// its JSON text, so verify the actual query after signing and sending instead
+// of treating a successful Go JSON marshal as sufficient evidence.
+func TestCreateSession3456NetworkRulesHTTP(t *testing.T) {
+	headers := map[string]string{"X-Example": "中文&=+ \"quoted\"", "X-Empty": ""}
+	headersJSON, err := json.Marshal(headers)
+	if err != nil {
+		t.Fatal(err)
+	}
+	full := &NetworkRulesForCreateSessionInput{}
+	rulesJSON := `{"AllowEgressAccess":false,"MaxEgressCps":4294967295,"EgressDomainRules":{"Policy":"DenyOverrides","Allow":["api.example.com","中文.example"],"Deny":["blocked.example.com"]},"EgressIPRules":{"Policy":"AllowOverrides","Allow":[{"Cidrs":["192.0.2.10/32"],"Ports":[{"Protocol":"TCP","Port":443,"EndPort":443}]}],"Deny":[{"Cidrs":["198.51.100.20/32"],"Ports":[{"Protocol":"UDP","Port":53,"EndPort":53}]}]}}`
+	if err := json.Unmarshal([]byte(rulesJSON), full); err != nil {
+		t.Fatal(err)
+	}
+	full.SetHttpProxy((&HttpProxyForCreateSessionInput{}).
+		SetAddress("http://proxy.example.com:3128").SetMode("TCP-80-443").SetHeaders(string(headersJSON)))
+	cases := []struct {
+		name  string
+		rules *NetworkRulesForCreateSessionInput
+	}{
+		{"network_rules_omitted", nil},
+		{"empty_rules", &NetworkRulesForCreateSessionInput{}},
+		{"egress_false", (&NetworkRulesForCreateSessionInput{}).SetAllowEgressAccess(false)},
+		{"egress_true", (&NetworkRulesForCreateSessionInput{}).SetAllowEgressAccess(true)},
+		{"cps_zero", (&NetworkRulesForCreateSessionInput{}).SetMaxEgressCps(0)},
+		{"cps_int32_max", (&NetworkRulesForCreateSessionInput{}).SetMaxEgressCps(2147483647)},
+		{"cps_above_int32", (&NetworkRulesForCreateSessionInput{}).SetMaxEgressCps(2147483648)},
+		{"cps_uint32_max", (&NetworkRulesForCreateSessionInput{}).SetMaxEgressCps(4294967295)},
+		{"proxy_headers_omitted", (&NetworkRulesForCreateSessionInput{}).
+			SetHttpProxy((&HttpProxyForCreateSessionInput{}).SetAddress("http://proxy.example.com:3128"))},
+		{"proxy_headers_empty_object", (&NetworkRulesForCreateSessionInput{}).
+			SetHttpProxy((&HttpProxyForCreateSessionInput{}).SetAddress("http://proxy.example.com:3128").SetHeaders("{}"))},
+		{"proxy_headers_special_characters", (&NetworkRulesForCreateSessionInput{}).
+			SetHttpProxy((&HttpProxyForCreateSessionInput{}).SetAddress("http://proxy.example.com:3128").SetHeaders(string(headersJSON)))},
+		{"full_network_rules", full},
+	}
+	for _, tc := range cases {
+		for _, status := range []int{http.StatusOK, http.StatusBadRequest} {
+			state := "success"
+			if status != http.StatusOK {
+				state = "error400"
+			}
+			t.Run(tc.name+"/"+state, func(t *testing.T) {
+				input := (&CreateSessionInput{}).SetToolId("fixture-tool").SetTtl(1800).
+					SetTtlUnit("second").SetUserSessionId("fixture-session").SetNetworkRules(tc.rules)
+				meta := map[string]interface{}{"RequestId": "create-session-fixture-request",
+					"Action": "CreateSession", "Version": "2025-10-30"}
+				if status != http.StatusOK {
+					meta["Error"] = map[string]interface{}{"Code": "InvalidParameter", "Message": "fixture invalid network rules"}
+				}
+				result := map[string]interface{}{"SessionId": "fixture-session",
+					"UserSessionId": "fixture-session", "Endpoint": "https://session.example.com",
+					"InternalEndpoint": "https://session.internal.example.com"}
+				reply, err := json.Marshal(map[string]interface{}{"ResponseMetadata": meta, "Result": result})
+				if err != nil {
+					t.Fatal(err)
+				}
+				sent := make(chan []byte, 1)
+				server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					body, err := ioutil.ReadAll(r.Body)
+					if err != nil {
+						t.Error(err)
+					}
+					sent <- body
+					if r.Method != "GET" || len(body) != 0 || r.URL.Query().Get("Action") != "CreateSession" ||
+						r.URL.Query().Get("Version") != "2025-10-30" || r.Header.Get("Authorization") == "" {
+						t.Errorf("method, route, signature or GET body changed: %s", r.URL.RawQuery)
+					}
+					verifyQueryLeaves(t, reflect.ValueOf(input), "", r.URL.Query())
+					query := r.URL.Query()
+					if len(query["NetworkRules.AllowEgressAccess.Value"]) != 0 {
+						t.Error("obsolete nested AllowEgressAccess.Value emitted")
+					}
+					for key := range query {
+						if strings.HasPrefix(key, "NetworkRules.HttpProxy.Headers.") {
+							t.Errorf("obsolete header array emitted: %s", key)
+						}
+					}
+					if tc.rules == nil {
+						for key := range query {
+							if strings.HasPrefix(key, "NetworkRules.") {
+								t.Errorf("omitted NetworkRules emitted: %s", key)
+							}
+						}
+					} else {
+						if tc.rules.AllowEgressAccess == nil && len(query["NetworkRules.AllowEgressAccess"]) != 0 {
+							t.Error("unset AllowEgressAccess emitted")
+						}
+						if tc.rules.MaxEgressCps == nil && len(query["NetworkRules.MaxEgressCps"]) != 0 {
+							t.Error("unset MaxEgressCps emitted")
+						}
+						if proxy := tc.rules.HttpProxy; proxy != nil {
+							if proxy.Headers == nil {
+								if len(query["NetworkRules.HttpProxy.Headers"]) != 0 {
+									t.Error("unset proxy Headers emitted")
+								}
+							} else {
+								// No double JSON quoting or loss of &, =, +, Unicode.
+								var decoded map[string]string
+								if err := json.Unmarshal([]byte(query.Get("NetworkRules.HttpProxy.Headers")), &decoded); err != nil {
+									t.Errorf("Headers JSON object text changed: %v", err)
+								}
+								want := map[string]string{}
+								if *proxy.Headers != "{}" {
+									want = headers
+								}
+								if !reflect.DeepEqual(decoded, want) {
+									t.Errorf("proxy header members changed: %#v", decoded)
+								}
+							}
+						}
+					}
+					w.Header().Set("Content-Type", "application/json")
+					w.WriteHeader(status)
+					w.Write(reply)
+				}))
+				defer server.Close()
+				req, out := testClient(server.URL).CreateSessionRequest(input)
+				err = req.Send()
+				if status == http.StatusOK {
+					if err != nil {
+						t.Fatal(err)
+					}
+					if out.Metadata == nil || out.Metadata.RequestId != "create-session-fixture-request" ||
+						out.SessionId == nil || *out.SessionId != "fixture-session" ||
+						out.Endpoint == nil || *out.Endpoint != "https://session.example.com" ||
+						out.InternalEndpoint == nil || *out.InternalEndpoint != "https://session.internal.example.com" {
+						t.Fatalf("CreateSession response fields lost: %+v", out)
+					}
+				} else {
+					failure, ok := err.(volcengineerr.RequestFailure)
+					if !ok || failure.Code() != "InvalidParameter" || failure.Message() != "fixture invalid network rules" ||
+						failure.StatusCode() != status || failure.RequestID() != "create-session-fixture-request" {
+						t.Fatalf("CreateSession error contract changed: %v", err)
+					}
+				}
+				logJSONEvidence(t, req, <-sent, reply, out)
+			})
+		}
+	}
+}
+
+// Older nested boolean/header array JSON no longer matches the generated Go
+// model. These are decoding checks, not claims about cloud-side validation.
+func TestCreateSession3456ModelBoundaries(t *testing.T) {
+	for _, raw := range []string{
+		`{"NetworkRules":{"AllowEgressAccess":{"Value":false}}}`,
+		`{"NetworkRules":{"HttpProxy":{"Headers":[{"Key":"X-Example","Value":"sample"}]}}}`,
+		`{"NetworkRules":{"HttpProxy":{"Headers":{"X-Example":"sample"}}}}`,
+	} {
+		t.Run(raw, func(t *testing.T) {
+			if err := json.Unmarshal([]byte(raw), &CreateSessionInput{}); err == nil {
+				t.Fatal("expected obsolete/direct-object JSON to be rejected by the GET SDK model")
+			}
+		})
+	}
+	var input CreateSessionInput
+	if err := json.Unmarshal([]byte(`{"NetworkRules":{"AllowEgressAccess":false,"MaxEgressCps":4294967295,"HttpProxy":{"Headers":"{\"X-Example\":\"sample\"}"}}}`), &input); err != nil {
+		t.Fatal(err)
+	}
+	if input.NetworkRules.AllowEgressAccess == nil || *input.NetworkRules.AllowEgressAccess ||
+		input.NetworkRules.MaxEgressCps == nil || *input.NetworkRules.MaxEgressCps != 4294967295 {
+		t.Fatalf("boolean or int64 input lost: %+v", input.NetworkRules)
 	}
 }
