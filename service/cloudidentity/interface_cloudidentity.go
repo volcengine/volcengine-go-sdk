@@ -70,6 +70,30 @@ type CLOUDIDENTITYAPI interface {
 	CreateAccountAssignmentWithContext(volcengine.Context, *CreateAccountAssignmentInput, ...request.Option) (*CreateAccountAssignmentOutput, error)
 	CreateAccountAssignmentRequest(*CreateAccountAssignmentInput) (*request.Request, *CreateAccountAssignmentOutput)
 
+	CreateApplicationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateApplicationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateApplicationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateApplication(*CreateApplicationInput) (*CreateApplicationOutput, error)
+	CreateApplicationWithContext(volcengine.Context, *CreateApplicationInput, ...request.Option) (*CreateApplicationOutput, error)
+	CreateApplicationRequest(*CreateApplicationInput) (*request.Request, *CreateApplicationOutput)
+
+	CreateApplicationAssignmentCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateApplicationAssignmentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateApplicationAssignmentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateApplicationAssignment(*CreateApplicationAssignmentInput) (*CreateApplicationAssignmentOutput, error)
+	CreateApplicationAssignmentWithContext(volcengine.Context, *CreateApplicationAssignmentInput, ...request.Option) (*CreateApplicationAssignmentOutput, error)
+	CreateApplicationAssignmentRequest(*CreateApplicationAssignmentInput) (*request.Request, *CreateApplicationAssignmentOutput)
+
+	CreateApplicationSecretCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateApplicationSecretCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateApplicationSecretCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateApplicationSecret(*CreateApplicationSecretInput) (*CreateApplicationSecretOutput, error)
+	CreateApplicationSecretWithContext(volcengine.Context, *CreateApplicationSecretInput, ...request.Option) (*CreateApplicationSecretOutput, error)
+	CreateApplicationSecretRequest(*CreateApplicationSecretInput) (*request.Request, *CreateApplicationSecretOutput)
+
 	CreateExternalSAMLIdentityProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateExternalSAMLIdentityProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateExternalSAMLIdentityProviderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -102,6 +126,14 @@ type CLOUDIDENTITYAPI interface {
 	CreateSCIMServerCredentialWithContext(volcengine.Context, *CreateSCIMServerCredentialInput, ...request.Option) (*CreateSCIMServerCredentialOutput, error)
 	CreateSCIMServerCredentialRequest(*CreateSCIMServerCredentialInput) (*request.Request, *CreateSCIMServerCredentialOutput)
 
+	CreateTrustedTokenIssuerCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateTrustedTokenIssuerCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateTrustedTokenIssuerCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateTrustedTokenIssuer(*CreateTrustedTokenIssuerInput) (*CreateTrustedTokenIssuerOutput, error)
+	CreateTrustedTokenIssuerWithContext(volcengine.Context, *CreateTrustedTokenIssuerInput, ...request.Option) (*CreateTrustedTokenIssuerOutput, error)
+	CreateTrustedTokenIssuerRequest(*CreateTrustedTokenIssuerInput) (*request.Request, *CreateTrustedTokenIssuerOutput)
+
 	CreateUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateUserCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -126,6 +158,38 @@ type CLOUDIDENTITYAPI interface {
 	DeleteAccountAssignmentWithContext(volcengine.Context, *DeleteAccountAssignmentInput, ...request.Option) (*DeleteAccountAssignmentOutput, error)
 	DeleteAccountAssignmentRequest(*DeleteAccountAssignmentInput) (*request.Request, *DeleteAccountAssignmentOutput)
 
+	DeleteApplicationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteApplicationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteApplicationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteApplication(*DeleteApplicationInput) (*DeleteApplicationOutput, error)
+	DeleteApplicationWithContext(volcengine.Context, *DeleteApplicationInput, ...request.Option) (*DeleteApplicationOutput, error)
+	DeleteApplicationRequest(*DeleteApplicationInput) (*request.Request, *DeleteApplicationOutput)
+
+	DeleteApplicationAssignmentCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteApplicationAssignmentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteApplicationAssignmentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteApplicationAssignment(*DeleteApplicationAssignmentInput) (*DeleteApplicationAssignmentOutput, error)
+	DeleteApplicationAssignmentWithContext(volcengine.Context, *DeleteApplicationAssignmentInput, ...request.Option) (*DeleteApplicationAssignmentOutput, error)
+	DeleteApplicationAssignmentRequest(*DeleteApplicationAssignmentInput) (*request.Request, *DeleteApplicationAssignmentOutput)
+
+	DeleteApplicationGrantCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteApplicationGrantCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteApplicationGrantCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteApplicationGrant(*DeleteApplicationGrantInput) (*DeleteApplicationGrantOutput, error)
+	DeleteApplicationGrantWithContext(volcengine.Context, *DeleteApplicationGrantInput, ...request.Option) (*DeleteApplicationGrantOutput, error)
+	DeleteApplicationGrantRequest(*DeleteApplicationGrantInput) (*request.Request, *DeleteApplicationGrantOutput)
+
+	DeleteApplicationSecretCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteApplicationSecretCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteApplicationSecretCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteApplicationSecret(*DeleteApplicationSecretInput) (*DeleteApplicationSecretOutput, error)
+	DeleteApplicationSecretWithContext(volcengine.Context, *DeleteApplicationSecretInput, ...request.Option) (*DeleteApplicationSecretOutput, error)
+	DeleteApplicationSecretRequest(*DeleteApplicationSecretInput) (*request.Request, *DeleteApplicationSecretOutput)
+
 	DeleteGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeleteGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -149,6 +213,14 @@ type CLOUDIDENTITYAPI interface {
 	DeleteSCIMServerCredential(*DeleteSCIMServerCredentialInput) (*DeleteSCIMServerCredentialOutput, error)
 	DeleteSCIMServerCredentialWithContext(volcengine.Context, *DeleteSCIMServerCredentialInput, ...request.Option) (*DeleteSCIMServerCredentialOutput, error)
 	DeleteSCIMServerCredentialRequest(*DeleteSCIMServerCredentialInput) (*request.Request, *DeleteSCIMServerCredentialOutput)
+
+	DeleteTrustedTokenIssuerCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteTrustedTokenIssuerCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteTrustedTokenIssuerCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteTrustedTokenIssuer(*DeleteTrustedTokenIssuerInput) (*DeleteTrustedTokenIssuerOutput, error)
+	DeleteTrustedTokenIssuerWithContext(volcengine.Context, *DeleteTrustedTokenIssuerInput, ...request.Option) (*DeleteTrustedTokenIssuerOutput, error)
+	DeleteTrustedTokenIssuerRequest(*DeleteTrustedTokenIssuerInput) (*request.Request, *DeleteTrustedTokenIssuerOutput)
 
 	DeleteUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -222,6 +294,30 @@ type CLOUDIDENTITYAPI interface {
 	EnableServiceWithContext(volcengine.Context, *EnableServiceInput, ...request.Option) (*EnableServiceOutput, error)
 	EnableServiceRequest(*EnableServiceInput) (*request.Request, *EnableServiceOutput)
 
+	GetApplicationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetApplicationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetApplicationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetApplication(*GetApplicationInput) (*GetApplicationOutput, error)
+	GetApplicationWithContext(volcengine.Context, *GetApplicationInput, ...request.Option) (*GetApplicationOutput, error)
+	GetApplicationRequest(*GetApplicationInput) (*request.Request, *GetApplicationOutput)
+
+	GetApplicationAssignmentCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetApplicationAssignmentCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetApplicationAssignmentCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetApplicationAssignment(*GetApplicationAssignmentInput) (*GetApplicationAssignmentOutput, error)
+	GetApplicationAssignmentWithContext(volcengine.Context, *GetApplicationAssignmentInput, ...request.Option) (*GetApplicationAssignmentOutput, error)
+	GetApplicationAssignmentRequest(*GetApplicationAssignmentInput) (*request.Request, *GetApplicationAssignmentOutput)
+
+	GetApplicationGrantCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetApplicationGrantCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetApplicationGrantCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetApplicationGrant(*GetApplicationGrantInput) (*GetApplicationGrantOutput, error)
+	GetApplicationGrantWithContext(volcengine.Context, *GetApplicationGrantInput, ...request.Option) (*GetApplicationGrantOutput, error)
+	GetApplicationGrantRequest(*GetApplicationGrantInput) (*request.Request, *GetApplicationGrantOutput)
+
 	GetExternalSAMLIdentityProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetExternalSAMLIdentityProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetExternalSAMLIdentityProviderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -238,6 +334,30 @@ type CLOUDIDENTITYAPI interface {
 	GetGroupWithContext(volcengine.Context, *GetGroupInput, ...request.Option) (*GetGroupOutput, error)
 	GetGroupRequest(*GetGroupInput) (*request.Request, *GetGroupOutput)
 
+	GetLoginPreferenceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetLoginPreferenceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetLoginPreferenceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetLoginPreference(*GetLoginPreferenceInput) (*GetLoginPreferenceOutput, error)
+	GetLoginPreferenceWithContext(volcengine.Context, *GetLoginPreferenceInput, ...request.Option) (*GetLoginPreferenceOutput, error)
+	GetLoginPreferenceRequest(*GetLoginPreferenceInput) (*request.Request, *GetLoginPreferenceOutput)
+
+	GetMFASettingsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetMFASettingsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetMFASettingsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetMFASettings(*GetMFASettingsInput) (*GetMFASettingsOutput, error)
+	GetMFASettingsWithContext(volcengine.Context, *GetMFASettingsInput, ...request.Option) (*GetMFASettingsOutput, error)
+	GetMFASettingsRequest(*GetMFASettingsInput) (*request.Request, *GetMFASettingsOutput)
+
+	GetPasswordPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetPasswordPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetPasswordPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetPasswordPolicy(*GetPasswordPolicyInput) (*GetPasswordPolicyOutput, error)
+	GetPasswordPolicyWithContext(volcengine.Context, *GetPasswordPolicyInput, ...request.Option) (*GetPasswordPolicyOutput, error)
+	GetPasswordPolicyRequest(*GetPasswordPolicyInput) (*request.Request, *GetPasswordPolicyOutput)
+
 	GetPermissionSetCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetPermissionSetCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetPermissionSetCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -253,6 +373,14 @@ type CLOUDIDENTITYAPI interface {
 	GetPortalLoginConfig(*GetPortalLoginConfigInput) (*GetPortalLoginConfigOutput, error)
 	GetPortalLoginConfigWithContext(volcengine.Context, *GetPortalLoginConfigInput, ...request.Option) (*GetPortalLoginConfigOutput, error)
 	GetPortalLoginConfigRequest(*GetPortalLoginConfigInput) (*request.Request, *GetPortalLoginConfigOutput)
+
+	GetRoleCredentialsConfigurationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetRoleCredentialsConfigurationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetRoleCredentialsConfigurationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetRoleCredentialsConfiguration(*GetRoleCredentialsConfigurationInput) (*GetRoleCredentialsConfigurationOutput, error)
+	GetRoleCredentialsConfigurationWithContext(volcengine.Context, *GetRoleCredentialsConfigurationInput, ...request.Option) (*GetRoleCredentialsConfigurationOutput, error)
+	GetRoleCredentialsConfigurationRequest(*GetRoleCredentialsConfigurationInput) (*request.Request, *GetRoleCredentialsConfigurationOutput)
 
 	GetSAMLServiceProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetSAMLServiceProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -278,6 +406,14 @@ type CLOUDIDENTITYAPI interface {
 	GetTaskStatusWithContext(volcengine.Context, *GetTaskStatusInput, ...request.Option) (*GetTaskStatusOutput, error)
 	GetTaskStatusRequest(*GetTaskStatusInput) (*request.Request, *GetTaskStatusOutput)
 
+	GetTrustedTokenIssuerCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetTrustedTokenIssuerCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetTrustedTokenIssuerCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetTrustedTokenIssuer(*GetTrustedTokenIssuerInput) (*GetTrustedTokenIssuerOutput, error)
+	GetTrustedTokenIssuerWithContext(volcengine.Context, *GetTrustedTokenIssuerInput, ...request.Option) (*GetTrustedTokenIssuerOutput, error)
+	GetTrustedTokenIssuerRequest(*GetTrustedTokenIssuerInput) (*request.Request, *GetTrustedTokenIssuerOutput)
+
 	GetUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetUserCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -301,6 +437,38 @@ type CLOUDIDENTITYAPI interface {
 	ListAccountAssignments(*ListAccountAssignmentsInput) (*ListAccountAssignmentsOutput, error)
 	ListAccountAssignmentsWithContext(volcengine.Context, *ListAccountAssignmentsInput, ...request.Option) (*ListAccountAssignmentsOutput, error)
 	ListAccountAssignmentsRequest(*ListAccountAssignmentsInput) (*request.Request, *ListAccountAssignmentsOutput)
+
+	ListApplicationAssignmentsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListApplicationAssignmentsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListApplicationAssignmentsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListApplicationAssignments(*ListApplicationAssignmentsInput) (*ListApplicationAssignmentsOutput, error)
+	ListApplicationAssignmentsWithContext(volcengine.Context, *ListApplicationAssignmentsInput, ...request.Option) (*ListApplicationAssignmentsOutput, error)
+	ListApplicationAssignmentsRequest(*ListApplicationAssignmentsInput) (*request.Request, *ListApplicationAssignmentsOutput)
+
+	ListApplicationGrantsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListApplicationGrantsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListApplicationGrantsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListApplicationGrants(*ListApplicationGrantsInput) (*ListApplicationGrantsOutput, error)
+	ListApplicationGrantsWithContext(volcengine.Context, *ListApplicationGrantsInput, ...request.Option) (*ListApplicationGrantsOutput, error)
+	ListApplicationGrantsRequest(*ListApplicationGrantsInput) (*request.Request, *ListApplicationGrantsOutput)
+
+	ListApplicationSecretsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListApplicationSecretsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListApplicationSecretsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListApplicationSecrets(*ListApplicationSecretsInput) (*ListApplicationSecretsOutput, error)
+	ListApplicationSecretsWithContext(volcengine.Context, *ListApplicationSecretsInput, ...request.Option) (*ListApplicationSecretsOutput, error)
+	ListApplicationSecretsRequest(*ListApplicationSecretsInput) (*request.Request, *ListApplicationSecretsOutput)
+
+	ListApplicationsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListApplicationsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListApplicationsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListApplications(*ListApplicationsInput) (*ListApplicationsOutput, error)
+	ListApplicationsWithContext(volcengine.Context, *ListApplicationsInput, ...request.Option) (*ListApplicationsOutput, error)
+	ListApplicationsRequest(*ListApplicationsInput) (*request.Request, *ListApplicationsOutput)
 
 	ListGroupMembersCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListGroupMembersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -366,6 +534,14 @@ type CLOUDIDENTITYAPI interface {
 	ListTasksWithContext(volcengine.Context, *ListTasksInput, ...request.Option) (*ListTasksOutput, error)
 	ListTasksRequest(*ListTasksInput) (*request.Request, *ListTasksOutput)
 
+	ListTrustedTokenIssuersCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListTrustedTokenIssuersCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListTrustedTokenIssuersCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListTrustedTokenIssuers(*ListTrustedTokenIssuersInput) (*ListTrustedTokenIssuersOutput, error)
+	ListTrustedTokenIssuersWithContext(volcengine.Context, *ListTrustedTokenIssuersInput, ...request.Option) (*ListTrustedTokenIssuersOutput, error)
+	ListTrustedTokenIssuersRequest(*ListTrustedTokenIssuersInput) (*request.Request, *ListTrustedTokenIssuersOutput)
+
 	ListUserProvisioningEventsCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListUserProvisioningEventsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ListUserProvisioningEventsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -397,6 +573,14 @@ type CLOUDIDENTITYAPI interface {
 	ProvisionPermissionSet(*ProvisionPermissionSetInput) (*ProvisionPermissionSetOutput, error)
 	ProvisionPermissionSetWithContext(volcengine.Context, *ProvisionPermissionSetInput, ...request.Option) (*ProvisionPermissionSetOutput, error)
 	ProvisionPermissionSetRequest(*ProvisionPermissionSetInput) (*request.Request, *ProvisionPermissionSetOutput)
+
+	PutApplicationGrantCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	PutApplicationGrantCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	PutApplicationGrantCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	PutApplicationGrant(*PutApplicationGrantInput) (*PutApplicationGrantOutput, error)
+	PutApplicationGrantWithContext(volcengine.Context, *PutApplicationGrantInput, ...request.Option) (*PutApplicationGrantOutput, error)
+	PutApplicationGrantRequest(*PutApplicationGrantInput) (*request.Request, *PutApplicationGrantOutput)
 
 	RemovePermissionPolicyFromPermissionSetCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	RemovePermissionPolicyFromPermissionSetCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -430,6 +614,14 @@ type CLOUDIDENTITYAPI interface {
 	RetryUserProvisioningEventWithContext(volcengine.Context, *RetryUserProvisioningEventInput, ...request.Option) (*RetryUserProvisioningEventOutput, error)
 	RetryUserProvisioningEventRequest(*RetryUserProvisioningEventInput) (*request.Request, *RetryUserProvisioningEventOutput)
 
+	UpdateApplicationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateApplicationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateApplicationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateApplication(*UpdateApplicationInput) (*UpdateApplicationOutput, error)
+	UpdateApplicationWithContext(volcengine.Context, *UpdateApplicationInput, ...request.Option) (*UpdateApplicationOutput, error)
+	UpdateApplicationRequest(*UpdateApplicationInput) (*request.Request, *UpdateApplicationOutput)
+
 	UpdateGroupCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateGroupCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdateGroupCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -454,6 +646,30 @@ type CLOUDIDENTITYAPI interface {
 	UpdateInstanceNameWithContext(volcengine.Context, *UpdateInstanceNameInput, ...request.Option) (*UpdateInstanceNameOutput, error)
 	UpdateInstanceNameRequest(*UpdateInstanceNameInput) (*request.Request, *UpdateInstanceNameOutput)
 
+	UpdateLoginPreferenceCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateLoginPreferenceCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateLoginPreferenceCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateLoginPreference(*UpdateLoginPreferenceInput) (*UpdateLoginPreferenceOutput, error)
+	UpdateLoginPreferenceWithContext(volcengine.Context, *UpdateLoginPreferenceInput, ...request.Option) (*UpdateLoginPreferenceOutput, error)
+	UpdateLoginPreferenceRequest(*UpdateLoginPreferenceInput) (*request.Request, *UpdateLoginPreferenceOutput)
+
+	UpdateMFASettingsCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateMFASettingsCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateMFASettingsCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateMFASettings(*UpdateMFASettingsInput) (*UpdateMFASettingsOutput, error)
+	UpdateMFASettingsWithContext(volcengine.Context, *UpdateMFASettingsInput, ...request.Option) (*UpdateMFASettingsOutput, error)
+	UpdateMFASettingsRequest(*UpdateMFASettingsInput) (*request.Request, *UpdateMFASettingsOutput)
+
+	UpdatePasswordPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdatePasswordPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdatePasswordPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdatePasswordPolicy(*UpdatePasswordPolicyInput) (*UpdatePasswordPolicyOutput, error)
+	UpdatePasswordPolicyWithContext(volcengine.Context, *UpdatePasswordPolicyInput, ...request.Option) (*UpdatePasswordPolicyOutput, error)
+	UpdatePasswordPolicyRequest(*UpdatePasswordPolicyInput) (*request.Request, *UpdatePasswordPolicyOutput)
+
 	UpdatePermissionSetCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdatePermissionSetCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	UpdatePermissionSetCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -461,6 +677,38 @@ type CLOUDIDENTITYAPI interface {
 	UpdatePermissionSet(*UpdatePermissionSetInput) (*UpdatePermissionSetOutput, error)
 	UpdatePermissionSetWithContext(volcengine.Context, *UpdatePermissionSetInput, ...request.Option) (*UpdatePermissionSetOutput, error)
 	UpdatePermissionSetRequest(*UpdatePermissionSetInput) (*request.Request, *UpdatePermissionSetOutput)
+
+	UpdatePortalLoginConfigCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdatePortalLoginConfigCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdatePortalLoginConfigCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdatePortalLoginConfig(*UpdatePortalLoginConfigInput) (*UpdatePortalLoginConfigOutput, error)
+	UpdatePortalLoginConfigWithContext(volcengine.Context, *UpdatePortalLoginConfigInput, ...request.Option) (*UpdatePortalLoginConfigOutput, error)
+	UpdatePortalLoginConfigRequest(*UpdatePortalLoginConfigInput) (*request.Request, *UpdatePortalLoginConfigOutput)
+
+	UpdateRoleCredentialsConfigurationCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateRoleCredentialsConfigurationCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateRoleCredentialsConfigurationCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateRoleCredentialsConfiguration(*UpdateRoleCredentialsConfigurationInput) (*UpdateRoleCredentialsConfigurationOutput, error)
+	UpdateRoleCredentialsConfigurationWithContext(volcengine.Context, *UpdateRoleCredentialsConfigurationInput, ...request.Option) (*UpdateRoleCredentialsConfigurationOutput, error)
+	UpdateRoleCredentialsConfigurationRequest(*UpdateRoleCredentialsConfigurationInput) (*request.Request, *UpdateRoleCredentialsConfigurationOutput)
+
+	UpdateSAMLServiceProviderCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateSAMLServiceProviderCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateSAMLServiceProviderCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateSAMLServiceProvider(*UpdateSAMLServiceProviderInput) (*UpdateSAMLServiceProviderOutput, error)
+	UpdateSAMLServiceProviderWithContext(volcengine.Context, *UpdateSAMLServiceProviderInput, ...request.Option) (*UpdateSAMLServiceProviderOutput, error)
+	UpdateSAMLServiceProviderRequest(*UpdateSAMLServiceProviderInput) (*request.Request, *UpdateSAMLServiceProviderOutput)
+
+	UpdateTrustedTokenIssuerCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateTrustedTokenIssuerCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateTrustedTokenIssuerCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateTrustedTokenIssuer(*UpdateTrustedTokenIssuerInput) (*UpdateTrustedTokenIssuerOutput, error)
+	UpdateTrustedTokenIssuerWithContext(volcengine.Context, *UpdateTrustedTokenIssuerInput, ...request.Option) (*UpdateTrustedTokenIssuerOutput, error)
+	UpdateTrustedTokenIssuerRequest(*UpdateTrustedTokenIssuerInput) (*request.Request, *UpdateTrustedTokenIssuerOutput)
 
 	UpdateUserCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateUserCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)

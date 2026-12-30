@@ -143,6 +143,52 @@ func (c *CP) CreateTriggerWithContext(ctx volcengine.Context, input *CreateTrigg
 	return out, req.Send()
 }
 
+type BranchInfoForCreateTriggerInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CommitID *string `type:"string" json:",omitempty"`
+
+	IsDeleted *bool `type:"boolean" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	Status *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s BranchInfoForCreateTriggerInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s BranchInfoForCreateTriggerInput) GoString() string {
+	return s.String()
+}
+
+// SetCommitID sets the CommitID field's value.
+func (s *BranchInfoForCreateTriggerInput) SetCommitID(v string) *BranchInfoForCreateTriggerInput {
+	s.CommitID = &v
+	return s
+}
+
+// SetIsDeleted sets the IsDeleted field's value.
+func (s *BranchInfoForCreateTriggerInput) SetIsDeleted(v bool) *BranchInfoForCreateTriggerInput {
+	s.IsDeleted = &v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *BranchInfoForCreateTriggerInput) SetName(v string) *BranchInfoForCreateTriggerInput {
+	s.Name = &v
+	return s
+}
+
+// SetStatus sets the Status field's value.
+func (s *BranchInfoForCreateTriggerInput) SetStatus(v string) *BranchInfoForCreateTriggerInput {
+	s.Status = &v
+	return s
+}
+
 type CRForCreateTriggerInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -264,6 +310,8 @@ type CreateTriggerInput struct {
 
 	Resources []*ResourceForCreateTriggerInput `type:"list" json:",omitempty"`
 
+	Sources []*SourceForCreateTriggerInput `type:"list" json:",omitempty"`
+
 	// Type is a required field
 	Type *string `type:"string" json:",omitempty" required:"true" enum:"EnumOfTypeForCreateTriggerInput"`
 
@@ -336,6 +384,12 @@ func (s *CreateTriggerInput) SetPipelineId(v string) *CreateTriggerInput {
 // SetResources sets the Resources field's value.
 func (s *CreateTriggerInput) SetResources(v []*ResourceForCreateTriggerInput) *CreateTriggerInput {
 	s.Resources = v
+	return s
+}
+
+// SetSources sets the Sources field's value.
+func (s *CreateTriggerInput) SetSources(v []*SourceForCreateTriggerInput) *CreateTriggerInput {
+	s.Sources = v
 	return s
 }
 
@@ -514,6 +568,52 @@ func (s ScheduleForCreateTriggerInput) GoString() string {
 // SetScheduleConfig sets the ScheduleConfig field's value.
 func (s *ScheduleForCreateTriggerInput) SetScheduleConfig(v string) *ScheduleForCreateTriggerInput {
 	s.ScheduleConfig = &v
+	return s
+}
+
+type SourceForCreateTriggerInput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	BranchInfos []*BranchInfoForCreateTriggerInput `type:"list" json:",omitempty"`
+
+	CreateRelease *bool `type:"boolean" json:",omitempty"`
+
+	Reference *string `type:"string" json:",omitempty"`
+
+	SourceName *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s SourceForCreateTriggerInput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s SourceForCreateTriggerInput) GoString() string {
+	return s.String()
+}
+
+// SetBranchInfos sets the BranchInfos field's value.
+func (s *SourceForCreateTriggerInput) SetBranchInfos(v []*BranchInfoForCreateTriggerInput) *SourceForCreateTriggerInput {
+	s.BranchInfos = v
+	return s
+}
+
+// SetCreateRelease sets the CreateRelease field's value.
+func (s *SourceForCreateTriggerInput) SetCreateRelease(v bool) *SourceForCreateTriggerInput {
+	s.CreateRelease = &v
+	return s
+}
+
+// SetReference sets the Reference field's value.
+func (s *SourceForCreateTriggerInput) SetReference(v string) *SourceForCreateTriggerInput {
+	s.Reference = &v
+	return s
+}
+
+// SetSourceName sets the SourceName field's value.
+func (s *SourceForCreateTriggerInput) SetSourceName(v string) *SourceForCreateTriggerInput {
+	s.SourceName = &v
 	return s
 }
 

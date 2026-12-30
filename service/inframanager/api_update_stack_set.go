@@ -296,6 +296,8 @@ type UpdateStackSetInput struct {
 
 	TemplateVersion *int64 `min:"1" type:"int64" json:",omitempty"`
 
+	UsePreviousVariables *bool `type:"boolean" json:",omitempty"`
+
 	Variables []*VariableForUpdateStackSetInput `type:"list"`
 }
 
@@ -451,6 +453,12 @@ func (s *UpdateStackSetInput) SetTemplateURL(v string) *UpdateStackSetInput {
 // SetTemplateVersion sets the TemplateVersion field's value.
 func (s *UpdateStackSetInput) SetTemplateVersion(v int64) *UpdateStackSetInput {
 	s.TemplateVersion = &v
+	return s
+}
+
+// SetUsePreviousVariables sets the UsePreviousVariables field's value.
+func (s *UpdateStackSetInput) SetUsePreviousVariables(v bool) *UpdateStackSetInput {
+	s.UsePreviousVariables = &v
 	return s
 }
 
