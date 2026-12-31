@@ -310,6 +310,38 @@ type FWCENTERAPI interface {
 	DescribeVpcsWithContext(volcengine.Context, *DescribeVpcsInput, ...request.Option) (*DescribeVpcsOutput, error)
 	DescribeVpcsRequest(*DescribeVpcsInput) (*request.Request, *DescribeVpcsOutput)
 
+	DownloadAddressBookCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DownloadAddressBookCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DownloadAddressBookCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DownloadAddressBook(*DownloadAddressBookInput) (*DownloadAddressBookOutput, error)
+	DownloadAddressBookWithContext(volcengine.Context, *DownloadAddressBookInput, ...request.Option) (*DownloadAddressBookOutput, error)
+	DownloadAddressBookRequest(*DownloadAddressBookInput) (*request.Request, *DownloadAddressBookOutput)
+
+	DownloadControlPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DownloadControlPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DownloadControlPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DownloadControlPolicy(*DownloadControlPolicyInput) (*DownloadControlPolicyOutput, error)
+	DownloadControlPolicyWithContext(volcengine.Context, *DownloadControlPolicyInput, ...request.Option) (*DownloadControlPolicyOutput, error)
+	DownloadControlPolicyRequest(*DownloadControlPolicyInput) (*request.Request, *DownloadControlPolicyOutput)
+
+	DownloadNatControlPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DownloadNatControlPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DownloadNatControlPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DownloadNatControlPolicy(*DownloadNatControlPolicyInput) (*DownloadNatControlPolicyOutput, error)
+	DownloadNatControlPolicyWithContext(volcengine.Context, *DownloadNatControlPolicyInput, ...request.Option) (*DownloadNatControlPolicyOutput, error)
+	DownloadNatControlPolicyRequest(*DownloadNatControlPolicyInput) (*request.Request, *DownloadNatControlPolicyOutput)
+
+	DownloadVpcControlPolicyCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DownloadVpcControlPolicyCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DownloadVpcControlPolicyCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DownloadVpcControlPolicy(*DownloadVpcControlPolicyInput) (*DownloadVpcControlPolicyOutput, error)
+	DownloadVpcControlPolicyWithContext(volcengine.Context, *DownloadVpcControlPolicyInput, ...request.Option) (*DownloadVpcControlPolicyOutput, error)
+	DownloadVpcControlPolicyRequest(*DownloadVpcControlPolicyInput) (*request.Request, *DownloadVpcControlPolicyOutput)
+
 	GetIpsConfigCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetIpsConfigCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetIpsConfigCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -357,6 +389,14 @@ type FWCENTERAPI interface {
 	ListFwInstance(*ListFwInstanceInput) (*ListFwInstanceOutput, error)
 	ListFwInstanceWithContext(volcengine.Context, *ListFwInstanceInput, ...request.Option) (*ListFwInstanceOutput, error)
 	ListFwInstanceRequest(*ListFwInstanceInput) (*request.Request, *ListFwInstanceOutput)
+
+	ListIpsLogCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListIpsLogCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListIpsLogCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListIpsLog(*ListIpsLogInput) (*ListIpsLogOutput, error)
+	ListIpsLogWithContext(volcengine.Context, *ListIpsLogInput, ...request.Option) (*ListIpsLogOutput, error)
+	ListIpsLogRequest(*ListIpsLogInput) (*request.Request, *ListIpsLogOutput)
 
 	ModifyAddressBookCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ModifyAddressBookCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
