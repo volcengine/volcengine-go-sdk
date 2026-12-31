@@ -284,6 +284,8 @@ type DescribeInstancesOutput struct {
 
 	Metadata *response.ResponseMetadata
 
+	Instances []*InstanceForDescribeInstancesOutput `type:"list" json:",omitempty"`
+
 	Total *int32 `type:"int32" json:",omitempty"`
 }
 
@@ -297,8 +299,216 @@ func (s DescribeInstancesOutput) GoString() string {
 	return s.String()
 }
 
+// SetInstances sets the Instances field's value.
+func (s *DescribeInstancesOutput) SetInstances(v []*InstanceForDescribeInstancesOutput) *DescribeInstancesOutput {
+	s.Instances = v
+	return s
+}
+
 // SetTotal sets the Total field's value.
 func (s *DescribeInstancesOutput) SetTotal(v int32) *DescribeInstancesOutput {
 	s.Total = &v
+	return s
+}
+
+type InstanceForDescribeInstancesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AccountId *string `type:"string" json:",omitempty"`
+
+	ControlMode *string `type:"string" json:",omitempty"`
+
+	CreateTime *string `type:"string" json:",omitempty"`
+
+	DiagAnomStatus *string `type:"string" json:",omitempty"`
+
+	InstanceId *string `type:"string" json:",omitempty"`
+
+	InstanceInspectionInfo *InstanceInspectionInfoForDescribeInstancesOutput `type:"structure" json:",omitempty"`
+
+	InstanceName *string `type:"string" json:",omitempty"`
+
+	InstanceSpec *InstanceSpecForDescribeInstancesOutput `type:"structure" json:",omitempty"`
+
+	InstanceStatus *string `type:"string" json:",omitempty"`
+
+	InstanceType *string `type:"string" json:",omitempty"`
+
+	ProjectName *string `type:"string" json:",omitempty"`
+
+	RegionId *string `type:"string" json:",omitempty"`
+
+	SecurityRuleId *string `type:"string" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s InstanceForDescribeInstancesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InstanceForDescribeInstancesOutput) GoString() string {
+	return s.String()
+}
+
+// SetAccountId sets the AccountId field's value.
+func (s *InstanceForDescribeInstancesOutput) SetAccountId(v string) *InstanceForDescribeInstancesOutput {
+	s.AccountId = &v
+	return s
+}
+
+// SetControlMode sets the ControlMode field's value.
+func (s *InstanceForDescribeInstancesOutput) SetControlMode(v string) *InstanceForDescribeInstancesOutput {
+	s.ControlMode = &v
+	return s
+}
+
+// SetCreateTime sets the CreateTime field's value.
+func (s *InstanceForDescribeInstancesOutput) SetCreateTime(v string) *InstanceForDescribeInstancesOutput {
+	s.CreateTime = &v
+	return s
+}
+
+// SetDiagAnomStatus sets the DiagAnomStatus field's value.
+func (s *InstanceForDescribeInstancesOutput) SetDiagAnomStatus(v string) *InstanceForDescribeInstancesOutput {
+	s.DiagAnomStatus = &v
+	return s
+}
+
+// SetInstanceId sets the InstanceId field's value.
+func (s *InstanceForDescribeInstancesOutput) SetInstanceId(v string) *InstanceForDescribeInstancesOutput {
+	s.InstanceId = &v
+	return s
+}
+
+// SetInstanceInspectionInfo sets the InstanceInspectionInfo field's value.
+func (s *InstanceForDescribeInstancesOutput) SetInstanceInspectionInfo(v *InstanceInspectionInfoForDescribeInstancesOutput) *InstanceForDescribeInstancesOutput {
+	s.InstanceInspectionInfo = v
+	return s
+}
+
+// SetInstanceName sets the InstanceName field's value.
+func (s *InstanceForDescribeInstancesOutput) SetInstanceName(v string) *InstanceForDescribeInstancesOutput {
+	s.InstanceName = &v
+	return s
+}
+
+// SetInstanceSpec sets the InstanceSpec field's value.
+func (s *InstanceForDescribeInstancesOutput) SetInstanceSpec(v *InstanceSpecForDescribeInstancesOutput) *InstanceForDescribeInstancesOutput {
+	s.InstanceSpec = v
+	return s
+}
+
+// SetInstanceStatus sets the InstanceStatus field's value.
+func (s *InstanceForDescribeInstancesOutput) SetInstanceStatus(v string) *InstanceForDescribeInstancesOutput {
+	s.InstanceStatus = &v
+	return s
+}
+
+// SetInstanceType sets the InstanceType field's value.
+func (s *InstanceForDescribeInstancesOutput) SetInstanceType(v string) *InstanceForDescribeInstancesOutput {
+	s.InstanceType = &v
+	return s
+}
+
+// SetProjectName sets the ProjectName field's value.
+func (s *InstanceForDescribeInstancesOutput) SetProjectName(v string) *InstanceForDescribeInstancesOutput {
+	s.ProjectName = &v
+	return s
+}
+
+// SetRegionId sets the RegionId field's value.
+func (s *InstanceForDescribeInstancesOutput) SetRegionId(v string) *InstanceForDescribeInstancesOutput {
+	s.RegionId = &v
+	return s
+}
+
+// SetSecurityRuleId sets the SecurityRuleId field's value.
+func (s *InstanceForDescribeInstancesOutput) SetSecurityRuleId(v string) *InstanceForDescribeInstancesOutput {
+	s.SecurityRuleId = &v
+	return s
+}
+
+type InstanceInspectionInfoForDescribeInstancesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	InspectionExecEndTime *int32 `type:"int32" json:",omitempty"`
+
+	InspectionExecStartTime *int32 `type:"int32" json:",omitempty"`
+
+	IsInspectionOpen *bool `type:"boolean" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s InstanceInspectionInfoForDescribeInstancesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InstanceInspectionInfoForDescribeInstancesOutput) GoString() string {
+	return s.String()
+}
+
+// SetInspectionExecEndTime sets the InspectionExecEndTime field's value.
+func (s *InstanceInspectionInfoForDescribeInstancesOutput) SetInspectionExecEndTime(v int32) *InstanceInspectionInfoForDescribeInstancesOutput {
+	s.InspectionExecEndTime = &v
+	return s
+}
+
+// SetInspectionExecStartTime sets the InspectionExecStartTime field's value.
+func (s *InstanceInspectionInfoForDescribeInstancesOutput) SetInspectionExecStartTime(v int32) *InstanceInspectionInfoForDescribeInstancesOutput {
+	s.InspectionExecStartTime = &v
+	return s
+}
+
+// SetIsInspectionOpen sets the IsInspectionOpen field's value.
+func (s *InstanceInspectionInfoForDescribeInstancesOutput) SetIsInspectionOpen(v bool) *InstanceInspectionInfoForDescribeInstancesOutput {
+	s.IsInspectionOpen = &v
+	return s
+}
+
+type InstanceSpecForDescribeInstancesOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	CpuNum *int32 `type:"int32" json:",omitempty"`
+
+	MemInGiB *float64 `type:"double" json:",omitempty"`
+
+	NodeNumber *int32 `type:"int32" json:",omitempty"`
+
+	ShardNumber *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s InstanceSpecForDescribeInstancesOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s InstanceSpecForDescribeInstancesOutput) GoString() string {
+	return s.String()
+}
+
+// SetCpuNum sets the CpuNum field's value.
+func (s *InstanceSpecForDescribeInstancesOutput) SetCpuNum(v int32) *InstanceSpecForDescribeInstancesOutput {
+	s.CpuNum = &v
+	return s
+}
+
+// SetMemInGiB sets the MemInGiB field's value.
+func (s *InstanceSpecForDescribeInstancesOutput) SetMemInGiB(v float64) *InstanceSpecForDescribeInstancesOutput {
+	s.MemInGiB = &v
+	return s
+}
+
+// SetNodeNumber sets the NodeNumber field's value.
+func (s *InstanceSpecForDescribeInstancesOutput) SetNodeNumber(v int32) *InstanceSpecForDescribeInstancesOutput {
+	s.NodeNumber = &v
+	return s
+}
+
+// SetShardNumber sets the ShardNumber field's value.
+func (s *InstanceSpecForDescribeInstancesOutput) SetShardNumber(v int32) *InstanceSpecForDescribeInstancesOutput {
+	s.ShardNumber = &v
 	return s
 }

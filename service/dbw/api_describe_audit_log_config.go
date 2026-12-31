@@ -146,6 +146,8 @@ func (c *DBW) DescribeAuditLogConfigWithContext(ctx volcengine.Context, input *D
 type DescribeAuditLogConfigInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
+	ComponentType *string `type:"string" json:",omitempty"`
+
 	// InstanceId is a required field
 	InstanceId *string `type:"string" json:",omitempty" required:"true"`
 
@@ -177,6 +179,12 @@ func (s *DescribeAuditLogConfigInput) Validate() error {
 		return invalidParams
 	}
 	return nil
+}
+
+// SetComponentType sets the ComponentType field's value.
+func (s *DescribeAuditLogConfigInput) SetComponentType(v string) *DescribeAuditLogConfigInput {
+	s.ComponentType = &v
+	return s
 }
 
 // SetInstanceId sets the InstanceId field's value.

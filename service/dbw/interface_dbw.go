@@ -158,6 +158,22 @@ type DBWAPI interface {
 	DescribeWorkflowWithContext(volcengine.Context, *DescribeWorkflowInput, ...request.Option) (*DescribeWorkflowOutput, error)
 	DescribeWorkflowRequest(*DescribeWorkflowInput) (*request.Request, *DescribeWorkflowOutput)
 
+	DisableInstanceManagementCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DisableInstanceManagementCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DisableInstanceManagementCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DisableInstanceManagement(*DisableInstanceManagementInput) (*DisableInstanceManagementOutput, error)
+	DisableInstanceManagementWithContext(volcengine.Context, *DisableInstanceManagementInput, ...request.Option) (*DisableInstanceManagementOutput, error)
+	DisableInstanceManagementRequest(*DisableInstanceManagementInput) (*request.Request, *DisableInstanceManagementOutput)
+
+	EnableInstanceManagementCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	EnableInstanceManagementCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	EnableInstanceManagementCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	EnableInstanceManagement(*EnableInstanceManagementInput) (*EnableInstanceManagementOutput, error)
+	EnableInstanceManagementWithContext(volcengine.Context, *EnableInstanceManagementInput, ...request.Option) (*EnableInstanceManagementOutput, error)
+	EnableInstanceManagementRequest(*EnableInstanceManagementInput) (*request.Request, *EnableInstanceManagementOutput)
+
 	ExecuteSQLCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ExecuteSQLCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	ExecuteSQLCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -245,6 +261,14 @@ type DBWAPI interface {
 	SlowQueryAdviceTaskHistoryApi(*SlowQueryAdviceTaskHistoryApiInput) (*SlowQueryAdviceTaskHistoryApiOutput, error)
 	SlowQueryAdviceTaskHistoryApiWithContext(volcengine.Context, *SlowQueryAdviceTaskHistoryApiInput, ...request.Option) (*SlowQueryAdviceTaskHistoryApiOutput, error)
 	SlowQueryAdviceTaskHistoryApiRequest(*SlowQueryAdviceTaskHistoryApiInput) (*request.Request, *SlowQueryAdviceTaskHistoryApiOutput)
+
+	UpdateInstanceManagementConfigCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateInstanceManagementConfigCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateInstanceManagementConfigCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateInstanceManagementConfig(*UpdateInstanceManagementConfigInput) (*UpdateInstanceManagementConfigOutput, error)
+	UpdateInstanceManagementConfigWithContext(volcengine.Context, *UpdateInstanceManagementConfigInput, ...request.Option) (*UpdateInstanceManagementConfigOutput, error)
+	UpdateInstanceManagementConfigRequest(*UpdateInstanceManagementConfigInput) (*request.Request, *UpdateInstanceManagementConfigOutput)
 }
 
 var _ DBWAPI = (*DBW)(nil)
