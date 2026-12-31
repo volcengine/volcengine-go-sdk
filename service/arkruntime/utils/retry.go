@@ -45,7 +45,7 @@ func Retry(ctx context.Context,
 		nbRetries := numRetriesSincePushback + 1
 		sleepSeconds := math.Min(rp.InitialBackoff.Seconds()*math.Pow(2.0, float64(nbRetries)), rp.MaxBackoff.Seconds())
 		jitter := 1.0 - 0.25*rand.Float64()
-		dur := time.Duration(sleepSeconds*jitter) * time.Second
+		dur := time.Duration(sleepSeconds * jitter * float64(time.Second))
 
 		t := time.NewTimer(dur)
 		select {
