@@ -143,6 +143,52 @@ func (c *WAF) ListCCRuleWithContext(ctx volcengine.Context, input *ListCCRuleInp
 	return out, req.Send()
 }
 
+type AccurateGroupForListCCRuleOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AccurateGroupPriority *int32 `type:"int32" json:",omitempty"`
+
+	AccurateRules []*AccurateRuleForListCCRuleOutput `type:"list" json:",omitempty"`
+
+	Id *int32 `type:"int32" json:",omitempty"`
+
+	Logic *int32 `type:"int32" json:",omitempty"`
+}
+
+// String returns the string representation
+func (s AccurateGroupForListCCRuleOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s AccurateGroupForListCCRuleOutput) GoString() string {
+	return s.String()
+}
+
+// SetAccurateGroupPriority sets the AccurateGroupPriority field's value.
+func (s *AccurateGroupForListCCRuleOutput) SetAccurateGroupPriority(v int32) *AccurateGroupForListCCRuleOutput {
+	s.AccurateGroupPriority = &v
+	return s
+}
+
+// SetAccurateRules sets the AccurateRules field's value.
+func (s *AccurateGroupForListCCRuleOutput) SetAccurateRules(v []*AccurateRuleForListCCRuleOutput) *AccurateGroupForListCCRuleOutput {
+	s.AccurateRules = v
+	return s
+}
+
+// SetId sets the Id field's value.
+func (s *AccurateGroupForListCCRuleOutput) SetId(v int32) *AccurateGroupForListCCRuleOutput {
+	s.Id = &v
+	return s
+}
+
+// SetLogic sets the Logic field's value.
+func (s *AccurateGroupForListCCRuleOutput) SetLogic(v int32) *AccurateGroupForListCCRuleOutput {
+	s.Logic = &v
+	return s
+}
+
 type AccurateRuleForListCCRuleOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -194,232 +240,6 @@ func (s *AccurateRuleForListCCRuleOutput) SetProperty(v int32) *AccurateRuleForL
 // SetValueString sets the ValueString field's value.
 func (s *AccurateRuleForListCCRuleOutput) SetValueString(v string) *AccurateRuleForListCCRuleOutput {
 	s.ValueString = &v
-	return s
-}
-
-type ConvertGroupForListCCRuleOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	AccurateRules []*AccurateRuleForListCCRuleOutput `type:"list" json:",omitempty"`
-
-	Logic *int32 `type:"int32" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ConvertGroupForListCCRuleOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertGroupForListCCRuleOutput) GoString() string {
-	return s.String()
-}
-
-// SetAccurateRules sets the AccurateRules field's value.
-func (s *ConvertGroupForListCCRuleOutput) SetAccurateRules(v []*AccurateRuleForListCCRuleOutput) *ConvertGroupForListCCRuleOutput {
-	s.AccurateRules = v
-	return s
-}
-
-// SetLogic sets the Logic field's value.
-func (s *ConvertGroupForListCCRuleOutput) SetLogic(v int32) *ConvertGroupForListCCRuleOutput {
-	s.Logic = &v
-	return s
-}
-
-type ConvertRuleForListCCRuleOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	AccurateGroup *ConvertGroupForListCCRuleOutput `type:"structure" json:",omitempty"`
-
-	AccurateGroupPriority *int32 `type:"int32" json:",omitempty"`
-
-	CCType *int32 `type:"int32" json:",omitempty"`
-
-	CountTime *int32 `type:"int32" json:",omitempty"`
-
-	CronConfs []*CronConfForListCCRuleOutput `type:"list" json:",omitempty"`
-
-	CronEnable *int32 `type:"int32" json:",omitempty"`
-
-	EffectTime *int32 `type:"int32" json:",omitempty"`
-
-	Enable *int32 `type:"int32" json:",omitempty"`
-
-	ExemptionTime *int32 `type:"int32" json:",omitempty"`
-
-	Field *string `type:"string" json:",omitempty"`
-
-	Host *string `type:"string" json:",omitempty"`
-
-	Id *int32 `type:"int32" json:",omitempty"`
-
-	Name *string `type:"string" json:",omitempty"`
-
-	PathThreshold *int32 `type:"int32" json:",omitempty"`
-
-	RulePriority *int32 `type:"int32" json:",omitempty"`
-
-	RuleTag *string `type:"string" json:",omitempty"`
-
-	SingleThreshold *int32 `type:"int32" json:",omitempty"`
-
-	UpdateTime *string `type:"string" json:",omitempty"`
-
-	Url *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ConvertRuleForListCCRuleOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertRuleForListCCRuleOutput) GoString() string {
-	return s.String()
-}
-
-// SetAccurateGroup sets the AccurateGroup field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetAccurateGroup(v *ConvertGroupForListCCRuleOutput) *ConvertRuleForListCCRuleOutput {
-	s.AccurateGroup = v
-	return s
-}
-
-// SetAccurateGroupPriority sets the AccurateGroupPriority field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetAccurateGroupPriority(v int32) *ConvertRuleForListCCRuleOutput {
-	s.AccurateGroupPriority = &v
-	return s
-}
-
-// SetCCType sets the CCType field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetCCType(v int32) *ConvertRuleForListCCRuleOutput {
-	s.CCType = &v
-	return s
-}
-
-// SetCountTime sets the CountTime field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetCountTime(v int32) *ConvertRuleForListCCRuleOutput {
-	s.CountTime = &v
-	return s
-}
-
-// SetCronConfs sets the CronConfs field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetCronConfs(v []*CronConfForListCCRuleOutput) *ConvertRuleForListCCRuleOutput {
-	s.CronConfs = v
-	return s
-}
-
-// SetCronEnable sets the CronEnable field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetCronEnable(v int32) *ConvertRuleForListCCRuleOutput {
-	s.CronEnable = &v
-	return s
-}
-
-// SetEffectTime sets the EffectTime field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetEffectTime(v int32) *ConvertRuleForListCCRuleOutput {
-	s.EffectTime = &v
-	return s
-}
-
-// SetEnable sets the Enable field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetEnable(v int32) *ConvertRuleForListCCRuleOutput {
-	s.Enable = &v
-	return s
-}
-
-// SetExemptionTime sets the ExemptionTime field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetExemptionTime(v int32) *ConvertRuleForListCCRuleOutput {
-	s.ExemptionTime = &v
-	return s
-}
-
-// SetField sets the Field field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetField(v string) *ConvertRuleForListCCRuleOutput {
-	s.Field = &v
-	return s
-}
-
-// SetHost sets the Host field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetHost(v string) *ConvertRuleForListCCRuleOutput {
-	s.Host = &v
-	return s
-}
-
-// SetId sets the Id field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetId(v int32) *ConvertRuleForListCCRuleOutput {
-	s.Id = &v
-	return s
-}
-
-// SetName sets the Name field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetName(v string) *ConvertRuleForListCCRuleOutput {
-	s.Name = &v
-	return s
-}
-
-// SetPathThreshold sets the PathThreshold field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetPathThreshold(v int32) *ConvertRuleForListCCRuleOutput {
-	s.PathThreshold = &v
-	return s
-}
-
-// SetRulePriority sets the RulePriority field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetRulePriority(v int32) *ConvertRuleForListCCRuleOutput {
-	s.RulePriority = &v
-	return s
-}
-
-// SetRuleTag sets the RuleTag field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetRuleTag(v string) *ConvertRuleForListCCRuleOutput {
-	s.RuleTag = &v
-	return s
-}
-
-// SetSingleThreshold sets the SingleThreshold field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetSingleThreshold(v int32) *ConvertRuleForListCCRuleOutput {
-	s.SingleThreshold = &v
-	return s
-}
-
-// SetUpdateTime sets the UpdateTime field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetUpdateTime(v string) *ConvertRuleForListCCRuleOutput {
-	s.UpdateTime = &v
-	return s
-}
-
-// SetUrl sets the Url field's value.
-func (s *ConvertRuleForListCCRuleOutput) SetUrl(v string) *ConvertRuleForListCCRuleOutput {
-	s.Url = &v
-	return s
-}
-
-type ConvertRuleGroupForListCCRuleOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Group *ConvertGroupForListCCRuleOutput `type:"structure" json:",omitempty"`
-
-	Rules []*ConvertRuleForListCCRuleOutput `type:"list" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ConvertRuleGroupForListCCRuleOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ConvertRuleGroupForListCCRuleOutput) GoString() string {
-	return s.String()
-}
-
-// SetGroup sets the Group field's value.
-func (s *ConvertRuleGroupForListCCRuleOutput) SetGroup(v *ConvertGroupForListCCRuleOutput) *ConvertRuleGroupForListCCRuleOutput {
-	s.Group = v
-	return s
-}
-
-// SetRules sets the Rules field's value.
-func (s *ConvertRuleGroupForListCCRuleOutput) SetRules(v []*ConvertRuleForListCCRuleOutput) *ConvertRuleGroupForListCCRuleOutput {
-	s.Rules = v
 	return s
 }
 
@@ -569,6 +389,8 @@ type ListCCRuleInput struct {
 	// Host is a required field
 	Host *string `type:"string" json:",omitempty" required:"true"`
 
+	OrderByPriority *string `type:"string" json:",omitempty" enum:"EnumOfOrderByPriorityForListCCRuleInput"`
+
 	Page *int32 `type:"int32" json:",omitempty"`
 
 	PageSize *int32 `type:"int32" json:",omitempty"`
@@ -581,7 +403,11 @@ type ListCCRuleInput struct {
 
 	RuleTag *string `type:"string" json:",omitempty"`
 
+	TimeOrderBy *string `type:"string" json:",omitempty" enum:"EnumOfTimeOrderByForListCCRuleInput"`
+
 	Url *string `type:"string" json:",omitempty"`
+
+	ViewMode *string `type:"string" json:",omitempty" enum:"EnumOfViewModeForListCCRuleInput"`
 
 	WAFInstanceID *string `type:"string" json:",omitempty"`
 }
@@ -621,6 +447,12 @@ func (s *ListCCRuleInput) SetHost(v string) *ListCCRuleInput {
 	return s
 }
 
+// SetOrderByPriority sets the OrderByPriority field's value.
+func (s *ListCCRuleInput) SetOrderByPriority(v string) *ListCCRuleInput {
+	s.OrderByPriority = &v
+	return s
+}
+
 // SetPage sets the Page field's value.
 func (s *ListCCRuleInput) SetPage(v int32) *ListCCRuleInput {
 	s.Page = &v
@@ -657,9 +489,21 @@ func (s *ListCCRuleInput) SetRuleTag(v string) *ListCCRuleInput {
 	return s
 }
 
+// SetTimeOrderBy sets the TimeOrderBy field's value.
+func (s *ListCCRuleInput) SetTimeOrderBy(v string) *ListCCRuleInput {
+	s.TimeOrderBy = &v
+	return s
+}
+
 // SetUrl sets the Url field's value.
 func (s *ListCCRuleInput) SetUrl(v string) *ListCCRuleInput {
 	s.Url = &v
+	return s
+}
+
+// SetViewMode sets the ViewMode field's value.
+func (s *ListCCRuleInput) SetViewMode(v string) *ListCCRuleInput {
+	s.ViewMode = &v
 	return s
 }
 
@@ -674,23 +518,21 @@ type ListCCRuleOutput struct {
 
 	Metadata *response.ResponseMetadata
 
+	CanCreateRuleCount *int32 `type:"int32" json:",omitempty"`
+
 	Count *int32 `type:"int32" json:",omitempty"`
+
+	CurrentDomainRuleCount *int32 `type:"int32" json:",omitempty"`
 
 	CurrentPage *int32 `type:"int32" json:",omitempty"`
 
 	Data []*DataForListCCRuleOutput `type:"list" json:",omitempty"`
 
-	EnableCount *int32 `type:"int32" json:",omitempty"`
-
-	InsertTime *string `type:"string" json:",omitempty"`
-
 	PageSize *int32 `type:"int32" json:",omitempty"`
 
-	RuleGroup []*ConvertRuleGroupForListCCRuleOutput `type:"list" json:",omitempty"`
+	PriorityRules []*PriorityRuleForListCCRuleOutput `type:"list" json:",omitempty"`
 
 	TotalCount *int32 `type:"int32" json:",omitempty"`
-
-	Url *string `type:"string" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -703,9 +545,21 @@ func (s ListCCRuleOutput) GoString() string {
 	return s.String()
 }
 
+// SetCanCreateRuleCount sets the CanCreateRuleCount field's value.
+func (s *ListCCRuleOutput) SetCanCreateRuleCount(v int32) *ListCCRuleOutput {
+	s.CanCreateRuleCount = &v
+	return s
+}
+
 // SetCount sets the Count field's value.
 func (s *ListCCRuleOutput) SetCount(v int32) *ListCCRuleOutput {
 	s.Count = &v
+	return s
+}
+
+// SetCurrentDomainRuleCount sets the CurrentDomainRuleCount field's value.
+func (s *ListCCRuleOutput) SetCurrentDomainRuleCount(v int32) *ListCCRuleOutput {
+	s.CurrentDomainRuleCount = &v
 	return s
 }
 
@@ -721,27 +575,15 @@ func (s *ListCCRuleOutput) SetData(v []*DataForListCCRuleOutput) *ListCCRuleOutp
 	return s
 }
 
-// SetEnableCount sets the EnableCount field's value.
-func (s *ListCCRuleOutput) SetEnableCount(v int32) *ListCCRuleOutput {
-	s.EnableCount = &v
-	return s
-}
-
-// SetInsertTime sets the InsertTime field's value.
-func (s *ListCCRuleOutput) SetInsertTime(v string) *ListCCRuleOutput {
-	s.InsertTime = &v
-	return s
-}
-
 // SetPageSize sets the PageSize field's value.
 func (s *ListCCRuleOutput) SetPageSize(v int32) *ListCCRuleOutput {
 	s.PageSize = &v
 	return s
 }
 
-// SetRuleGroup sets the RuleGroup field's value.
-func (s *ListCCRuleOutput) SetRuleGroup(v []*ConvertRuleGroupForListCCRuleOutput) *ListCCRuleOutput {
-	s.RuleGroup = v
+// SetPriorityRules sets the PriorityRules field's value.
+func (s *ListCCRuleOutput) SetPriorityRules(v []*PriorityRuleForListCCRuleOutput) *ListCCRuleOutput {
+	s.PriorityRules = v
 	return s
 }
 
@@ -751,9 +593,273 @@ func (s *ListCCRuleOutput) SetTotalCount(v int32) *ListCCRuleOutput {
 	return s
 }
 
+type PriorityRuleForListCCRuleOutput struct {
+	_ struct{} `type:"structure" json:",omitempty"`
+
+	AccurateGroup *AccurateGroupForListCCRuleOutput `type:"structure" json:",omitempty"`
+
+	AccurateGroupPriority *int32 `type:"int32" json:",omitempty"`
+
+	ActionWeight *int32 `type:"int32" json:",omitempty"`
+
+	CCType *int32 `type:"int32" json:",omitempty"`
+
+	CountTime *int32 `type:"int32" json:",omitempty"`
+
+	CronConfs []*CronConfForListCCRuleOutput `type:"list" json:",omitempty"`
+
+	CronEnable *int32 `type:"int32" json:",omitempty"`
+
+	CustomResponsePageID *string `type:"string" json:",omitempty"`
+
+	EffectTime *int32 `type:"int32" json:",omitempty"`
+
+	Enable *int32 `type:"int32" json:",omitempty"`
+
+	ExemptionTime *int32 `type:"int32" json:",omitempty"`
+
+	Field *string `type:"string" json:",omitempty"`
+
+	GroupID *int32 `type:"int32" json:",omitempty"`
+
+	Host *string `type:"string" json:",omitempty"`
+
+	Id *int32 `type:"int32" json:",omitempty"`
+
+	LegacyAccurateGroupPriority *int32 `type:"int32" json:",omitempty"`
+
+	LegacyCCLevel *int32 `type:"int32" json:",omitempty"`
+
+	LegacyGroupIDLevel *int32 `type:"int32" json:",omitempty"`
+
+	LegacyRulePriority *int32 `type:"int32" json:",omitempty"`
+
+	Name *string `type:"string" json:",omitempty"`
+
+	PathThreshold *int32 `type:"int32" json:",omitempty"`
+
+	Priority *int32 `type:"int32" json:",omitempty"`
+
+	PrioritySortIndex *int32 `type:"int32" json:",omitempty"`
+
+	RulePriority *int32 `type:"int32" json:",omitempty"`
+
+	RuleTag *string `type:"string" json:",omitempty"`
+
+	SingleThreshold *int32 `type:"int32" json:",omitempty"`
+
+	UpdateTime *string `type:"string" json:",omitempty"`
+
+	Url *string `type:"string" json:",omitempty"`
+
+	WSCdnByteThreshold *int32 `type:"int32" json:",omitempty"`
+
+	WSCdnEnable *int32 `type:"int32" json:",omitempty"`
+
+	WSCdnFrameThreshold *int32 `type:"int32" json:",omitempty"`
+
+	WSCdnUnit *string `type:"string" json:",omitempty" enum:"EnumOfWSCdnUnitForListCCRuleOutput"`
+}
+
+// String returns the string representation
+func (s PriorityRuleForListCCRuleOutput) String() string {
+	return volcengineutil.Prettify(s)
+}
+
+// GoString returns the string representation
+func (s PriorityRuleForListCCRuleOutput) GoString() string {
+	return s.String()
+}
+
+// SetAccurateGroup sets the AccurateGroup field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetAccurateGroup(v *AccurateGroupForListCCRuleOutput) *PriorityRuleForListCCRuleOutput {
+	s.AccurateGroup = v
+	return s
+}
+
+// SetAccurateGroupPriority sets the AccurateGroupPriority field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetAccurateGroupPriority(v int32) *PriorityRuleForListCCRuleOutput {
+	s.AccurateGroupPriority = &v
+	return s
+}
+
+// SetActionWeight sets the ActionWeight field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetActionWeight(v int32) *PriorityRuleForListCCRuleOutput {
+	s.ActionWeight = &v
+	return s
+}
+
+// SetCCType sets the CCType field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetCCType(v int32) *PriorityRuleForListCCRuleOutput {
+	s.CCType = &v
+	return s
+}
+
+// SetCountTime sets the CountTime field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetCountTime(v int32) *PriorityRuleForListCCRuleOutput {
+	s.CountTime = &v
+	return s
+}
+
+// SetCronConfs sets the CronConfs field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetCronConfs(v []*CronConfForListCCRuleOutput) *PriorityRuleForListCCRuleOutput {
+	s.CronConfs = v
+	return s
+}
+
+// SetCronEnable sets the CronEnable field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetCronEnable(v int32) *PriorityRuleForListCCRuleOutput {
+	s.CronEnable = &v
+	return s
+}
+
+// SetCustomResponsePageID sets the CustomResponsePageID field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetCustomResponsePageID(v string) *PriorityRuleForListCCRuleOutput {
+	s.CustomResponsePageID = &v
+	return s
+}
+
+// SetEffectTime sets the EffectTime field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetEffectTime(v int32) *PriorityRuleForListCCRuleOutput {
+	s.EffectTime = &v
+	return s
+}
+
+// SetEnable sets the Enable field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetEnable(v int32) *PriorityRuleForListCCRuleOutput {
+	s.Enable = &v
+	return s
+}
+
+// SetExemptionTime sets the ExemptionTime field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetExemptionTime(v int32) *PriorityRuleForListCCRuleOutput {
+	s.ExemptionTime = &v
+	return s
+}
+
+// SetField sets the Field field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetField(v string) *PriorityRuleForListCCRuleOutput {
+	s.Field = &v
+	return s
+}
+
+// SetGroupID sets the GroupID field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetGroupID(v int32) *PriorityRuleForListCCRuleOutput {
+	s.GroupID = &v
+	return s
+}
+
+// SetHost sets the Host field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetHost(v string) *PriorityRuleForListCCRuleOutput {
+	s.Host = &v
+	return s
+}
+
+// SetId sets the Id field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetId(v int32) *PriorityRuleForListCCRuleOutput {
+	s.Id = &v
+	return s
+}
+
+// SetLegacyAccurateGroupPriority sets the LegacyAccurateGroupPriority field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetLegacyAccurateGroupPriority(v int32) *PriorityRuleForListCCRuleOutput {
+	s.LegacyAccurateGroupPriority = &v
+	return s
+}
+
+// SetLegacyCCLevel sets the LegacyCCLevel field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetLegacyCCLevel(v int32) *PriorityRuleForListCCRuleOutput {
+	s.LegacyCCLevel = &v
+	return s
+}
+
+// SetLegacyGroupIDLevel sets the LegacyGroupIDLevel field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetLegacyGroupIDLevel(v int32) *PriorityRuleForListCCRuleOutput {
+	s.LegacyGroupIDLevel = &v
+	return s
+}
+
+// SetLegacyRulePriority sets the LegacyRulePriority field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetLegacyRulePriority(v int32) *PriorityRuleForListCCRuleOutput {
+	s.LegacyRulePriority = &v
+	return s
+}
+
+// SetName sets the Name field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetName(v string) *PriorityRuleForListCCRuleOutput {
+	s.Name = &v
+	return s
+}
+
+// SetPathThreshold sets the PathThreshold field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetPathThreshold(v int32) *PriorityRuleForListCCRuleOutput {
+	s.PathThreshold = &v
+	return s
+}
+
+// SetPriority sets the Priority field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetPriority(v int32) *PriorityRuleForListCCRuleOutput {
+	s.Priority = &v
+	return s
+}
+
+// SetPrioritySortIndex sets the PrioritySortIndex field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetPrioritySortIndex(v int32) *PriorityRuleForListCCRuleOutput {
+	s.PrioritySortIndex = &v
+	return s
+}
+
+// SetRulePriority sets the RulePriority field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetRulePriority(v int32) *PriorityRuleForListCCRuleOutput {
+	s.RulePriority = &v
+	return s
+}
+
+// SetRuleTag sets the RuleTag field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetRuleTag(v string) *PriorityRuleForListCCRuleOutput {
+	s.RuleTag = &v
+	return s
+}
+
+// SetSingleThreshold sets the SingleThreshold field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetSingleThreshold(v int32) *PriorityRuleForListCCRuleOutput {
+	s.SingleThreshold = &v
+	return s
+}
+
+// SetUpdateTime sets the UpdateTime field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetUpdateTime(v string) *PriorityRuleForListCCRuleOutput {
+	s.UpdateTime = &v
+	return s
+}
+
 // SetUrl sets the Url field's value.
-func (s *ListCCRuleOutput) SetUrl(v string) *ListCCRuleOutput {
+func (s *PriorityRuleForListCCRuleOutput) SetUrl(v string) *PriorityRuleForListCCRuleOutput {
 	s.Url = &v
+	return s
+}
+
+// SetWSCdnByteThreshold sets the WSCdnByteThreshold field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetWSCdnByteThreshold(v int32) *PriorityRuleForListCCRuleOutput {
+	s.WSCdnByteThreshold = &v
+	return s
+}
+
+// SetWSCdnEnable sets the WSCdnEnable field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetWSCdnEnable(v int32) *PriorityRuleForListCCRuleOutput {
+	s.WSCdnEnable = &v
+	return s
+}
+
+// SetWSCdnFrameThreshold sets the WSCdnFrameThreshold field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetWSCdnFrameThreshold(v int32) *PriorityRuleForListCCRuleOutput {
+	s.WSCdnFrameThreshold = &v
+	return s
+}
+
+// SetWSCdnUnit sets the WSCdnUnit field's value.
+func (s *PriorityRuleForListCCRuleOutput) SetWSCdnUnit(v string) *PriorityRuleForListCCRuleOutput {
+	s.WSCdnUnit = &v
 	return s
 }
 
@@ -789,6 +895,8 @@ type RuleForListCCRuleOutput struct {
 	Name *string `type:"string" json:",omitempty"`
 
 	PathThreshold *int32 `type:"int32" json:",omitempty"`
+
+	Priority *int32 `type:"int32" json:",omitempty"`
 
 	RulePriority *int32 `type:"int32" json:",omitempty"`
 
@@ -909,6 +1017,12 @@ func (s *RuleForListCCRuleOutput) SetPathThreshold(v int32) *RuleForListCCRuleOu
 	return s
 }
 
+// SetPriority sets the Priority field's value.
+func (s *RuleForListCCRuleOutput) SetPriority(v int32) *RuleForListCCRuleOutput {
+	s.Priority = &v
+	return s
+}
+
 // SetRulePriority sets the RulePriority field's value.
 func (s *RuleForListCCRuleOutput) SetRulePriority(v int32) *RuleForListCCRuleOutput {
 	s.RulePriority = &v
@@ -994,11 +1108,35 @@ func (s *RuleGroupForListCCRuleOutput) SetRules(v []*RuleForListCCRuleOutput) *R
 }
 
 const (
+	// EnumOfOrderByPriorityForListCCRuleInputAsc is a EnumOfOrderByPriorityForListCCRuleInput enum value
+	EnumOfOrderByPriorityForListCCRuleInputAsc = "ASC"
+
+	// EnumOfOrderByPriorityForListCCRuleInputDesc is a EnumOfOrderByPriorityForListCCRuleInput enum value
+	EnumOfOrderByPriorityForListCCRuleInputDesc = "DESC"
+)
+
+const (
 	// EnumOfPathOrderByForListCCRuleInputAsc is a EnumOfPathOrderByForListCCRuleInput enum value
 	EnumOfPathOrderByForListCCRuleInputAsc = "ASC"
 
 	// EnumOfPathOrderByForListCCRuleInputDesc is a EnumOfPathOrderByForListCCRuleInput enum value
 	EnumOfPathOrderByForListCCRuleInputDesc = "DESC"
+)
+
+const (
+	// EnumOfTimeOrderByForListCCRuleInputAsc is a EnumOfTimeOrderByForListCCRuleInput enum value
+	EnumOfTimeOrderByForListCCRuleInputAsc = "ASC"
+
+	// EnumOfTimeOrderByForListCCRuleInputDesc is a EnumOfTimeOrderByForListCCRuleInput enum value
+	EnumOfTimeOrderByForListCCRuleInputDesc = "DESC"
+)
+
+const (
+	// EnumOfViewModeForListCCRuleInputGroupLegacy is a EnumOfViewModeForListCCRuleInput enum value
+	EnumOfViewModeForListCCRuleInputGroupLegacy = "group_legacy"
+
+	// EnumOfViewModeForListCCRuleInputPriorityFlat is a EnumOfViewModeForListCCRuleInput enum value
+	EnumOfViewModeForListCCRuleInputPriorityFlat = "priority_flat"
 )
 
 const (

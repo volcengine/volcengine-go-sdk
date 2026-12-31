@@ -148,7 +148,7 @@ type DataForListVulWhiteFieldOutput struct {
 
 	Enable *int32 `type:"int32" json:",omitempty"`
 
-	FieldArea *string `type:"string" json:",omitempty"`
+	FieldArea *string `type:"string" json:",omitempty" enum:"EnumOfFieldAreaForListVulWhiteFieldOutput"`
 
 	FieldList *string `type:"string" json:",omitempty"`
 
@@ -161,6 +161,8 @@ type DataForListVulWhiteFieldOutput struct {
 	ID *int32 `type:"int32" json:",omitempty"`
 
 	Name *string `type:"string" json:",omitempty"`
+
+	RuleIDList []*string `type:"list" json:",omitempty"`
 
 	RuleTag *string `type:"string" json:",omitempty"`
 
@@ -225,6 +227,12 @@ func (s *DataForListVulWhiteFieldOutput) SetName(v string) *DataForListVulWhiteF
 	return s
 }
 
+// SetRuleIDList sets the RuleIDList field's value.
+func (s *DataForListVulWhiteFieldOutput) SetRuleIDList(v []*string) *DataForListVulWhiteFieldOutput {
+	s.RuleIDList = v
+	return s
+}
+
 // SetRuleTag sets the RuleTag field's value.
 func (s *DataForListVulWhiteFieldOutput) SetRuleTag(v string) *DataForListVulWhiteFieldOutput {
 	s.RuleTag = &v
@@ -251,6 +259,8 @@ type ListVulWhiteFieldInput struct {
 	PageSize *int32 `type:"int32" json:",omitempty"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
+
+	RuleIDList []*string `type:"list" json:",omitempty"`
 
 	RuleTag *string `type:"string" json:",omitempty"`
 
@@ -300,6 +310,12 @@ func (s *ListVulWhiteFieldInput) SetPageSize(v int32) *ListVulWhiteFieldInput {
 // SetProjectName sets the ProjectName field's value.
 func (s *ListVulWhiteFieldInput) SetProjectName(v string) *ListVulWhiteFieldInput {
 	s.ProjectName = &v
+	return s
+}
+
+// SetRuleIDList sets the RuleIDList field's value.
+func (s *ListVulWhiteFieldInput) SetRuleIDList(v []*string) *ListVulWhiteFieldInput {
+	s.RuleIDList = v
 	return s
 }
 
@@ -370,3 +386,32 @@ func (s *ListVulWhiteFieldOutput) SetTotalCount(v int32) *ListVulWhiteFieldOutpu
 	s.TotalCount = &v
 	return s
 }
+
+const (
+	// EnumOfFieldAreaForListVulWhiteFieldOutputUrl is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputUrl = "url"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputArgs is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputArgs = "args"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputHeaders is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputHeaders = "headers"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputCookies is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputCookies = "cookies"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputBodydetail is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputBodydetail = "bodydetail"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputBodyparam is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputBodyparam = "bodyparam"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputBody is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputBody = "body"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputBodyjson is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputBodyjson = "bodyjson"
+
+	// EnumOfFieldAreaForListVulWhiteFieldOutputBodyxml is a EnumOfFieldAreaForListVulWhiteFieldOutput enum value
+	EnumOfFieldAreaForListVulWhiteFieldOutputBodyxml = "bodyxml"
+)

@@ -408,10 +408,6 @@ type ListCustomBotConfigOutput struct {
 
 	Data []*DataForListCustomBotConfigOutput `type:"list" json:",omitempty"`
 
-	Page *int32 `type:"int32" json:",omitempty"`
-
-	PageNumber *int32 `type:"int32" json:",omitempty"`
-
 	PageSize *int32 `type:"int32" json:",omitempty"`
 
 	TotalCount *int32 `type:"int32" json:",omitempty"`
@@ -442,18 +438,6 @@ func (s *ListCustomBotConfigOutput) SetCurrentPage(v int32) *ListCustomBotConfig
 // SetData sets the Data field's value.
 func (s *ListCustomBotConfigOutput) SetData(v []*DataForListCustomBotConfigOutput) *ListCustomBotConfigOutput {
 	s.Data = v
-	return s
-}
-
-// SetPage sets the Page field's value.
-func (s *ListCustomBotConfigOutput) SetPage(v int32) *ListCustomBotConfigOutput {
-	s.Page = &v
-	return s
-}
-
-// SetPageNumber sets the PageNumber field's value.
-func (s *ListCustomBotConfigOutput) SetPageNumber(v int32) *ListCustomBotConfigOutput {
-	s.PageNumber = &v
 	return s
 }
 

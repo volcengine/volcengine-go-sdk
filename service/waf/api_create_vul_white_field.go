@@ -148,8 +148,7 @@ type CreateVulWhiteFieldInput struct {
 
 	Enable *int32 `type:"int32" json:",omitempty"`
 
-	// FieldArea is a required field
-	FieldArea *string `type:"string" json:",omitempty" required:"true"`
+	FieldArea *string `type:"string" json:",omitempty" enum:"EnumOfFieldAreaForCreateVulWhiteFieldInput"`
 
 	FieldList *string `type:"string" json:",omitempty"`
 
@@ -163,6 +162,8 @@ type CreateVulWhiteFieldInput struct {
 	Name *string `type:"string" json:",omitempty" required:"true"`
 
 	ProjectName *string `type:"string" json:",omitempty"`
+
+	RuleIDList []*string `type:"list" json:",omitempty"`
 
 	WAFInstanceID *string `type:"string" json:",omitempty"`
 }
@@ -180,9 +181,6 @@ func (s CreateVulWhiteFieldInput) GoString() string {
 // Validate inspects the fields of the type to determine if they are valid.
 func (s *CreateVulWhiteFieldInput) Validate() error {
 	invalidParams := request.ErrInvalidParams{Context: "CreateVulWhiteFieldInput"}
-	if s.FieldArea == nil {
-		invalidParams.Add(request.NewErrParamRequired("FieldArea"))
-	}
 	if s.Name == nil {
 		invalidParams.Add(request.NewErrParamRequired("Name"))
 	}
@@ -241,6 +239,12 @@ func (s *CreateVulWhiteFieldInput) SetProjectName(v string) *CreateVulWhiteField
 	return s
 }
 
+// SetRuleIDList sets the RuleIDList field's value.
+func (s *CreateVulWhiteFieldInput) SetRuleIDList(v []*string) *CreateVulWhiteFieldInput {
+	s.RuleIDList = v
+	return s
+}
+
 // SetWAFInstanceID sets the WAFInstanceID field's value.
 func (s *CreateVulWhiteFieldInput) SetWAFInstanceID(v string) *CreateVulWhiteFieldInput {
 	s.WAFInstanceID = &v
@@ -251,6 +255,8 @@ type CreateVulWhiteFieldOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
+
+	IDList []*int32 `type:"list" json:",omitempty"`
 
 	Id *int32 `type:"int32" json:",omitempty"`
 }
@@ -265,8 +271,43 @@ func (s CreateVulWhiteFieldOutput) GoString() string {
 	return s.String()
 }
 
+// SetIDList sets the IDList field's value.
+func (s *CreateVulWhiteFieldOutput) SetIDList(v []*int32) *CreateVulWhiteFieldOutput {
+	s.IDList = v
+	return s
+}
+
 // SetId sets the Id field's value.
 func (s *CreateVulWhiteFieldOutput) SetId(v int32) *CreateVulWhiteFieldOutput {
 	s.Id = &v
 	return s
 }
+
+const (
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputUrl is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputUrl = "url"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputArgs is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputArgs = "args"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputHeaders is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputHeaders = "headers"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputCookies is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputCookies = "cookies"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputBodydetail is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputBodydetail = "bodydetail"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputBodyparam is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputBodyparam = "bodyparam"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputBody is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputBody = "body"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputBodyjson is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputBodyjson = "bodyjson"
+
+	// EnumOfFieldAreaForCreateVulWhiteFieldInputBodyxml is a EnumOfFieldAreaForCreateVulWhiteFieldInput enum value
+	EnumOfFieldAreaForCreateVulWhiteFieldInputBodyxml = "bodyxml"
+)

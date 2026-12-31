@@ -227,82 +227,6 @@ func (s *AccurateRuleForUpdateCustomPageInput) SetValueString(v string) *Accurat
 	return s
 }
 
-type ErrorForUpdateCustomPageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ErrorForUpdateCustomPageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ErrorForUpdateCustomPageOutput) GoString() string {
-	return s.String()
-}
-
-type ResponseMetadataForUpdateCustomPageOutput struct {
-	_ struct{} `type:"structure" json:",omitempty"`
-
-	Action *string `type:"string" json:",omitempty"`
-
-	Error *ErrorForUpdateCustomPageOutput `type:"structure" json:",omitempty"`
-
-	Region *string `type:"string" json:",omitempty"`
-
-	RequestId *string `type:"string" json:",omitempty"`
-
-	Service *string `type:"string" json:",omitempty"`
-
-	Version *string `type:"string" json:",omitempty"`
-}
-
-// String returns the string representation
-func (s ResponseMetadataForUpdateCustomPageOutput) String() string {
-	return volcengineutil.Prettify(s)
-}
-
-// GoString returns the string representation
-func (s ResponseMetadataForUpdateCustomPageOutput) GoString() string {
-	return s.String()
-}
-
-// SetAction sets the Action field's value.
-func (s *ResponseMetadataForUpdateCustomPageOutput) SetAction(v string) *ResponseMetadataForUpdateCustomPageOutput {
-	s.Action = &v
-	return s
-}
-
-// SetError sets the Error field's value.
-func (s *ResponseMetadataForUpdateCustomPageOutput) SetError(v *ErrorForUpdateCustomPageOutput) *ResponseMetadataForUpdateCustomPageOutput {
-	s.Error = v
-	return s
-}
-
-// SetRegion sets the Region field's value.
-func (s *ResponseMetadataForUpdateCustomPageOutput) SetRegion(v string) *ResponseMetadataForUpdateCustomPageOutput {
-	s.Region = &v
-	return s
-}
-
-// SetRequestId sets the RequestId field's value.
-func (s *ResponseMetadataForUpdateCustomPageOutput) SetRequestId(v string) *ResponseMetadataForUpdateCustomPageOutput {
-	s.RequestId = &v
-	return s
-}
-
-// SetService sets the Service field's value.
-func (s *ResponseMetadataForUpdateCustomPageOutput) SetService(v string) *ResponseMetadataForUpdateCustomPageOutput {
-	s.Service = &v
-	return s
-}
-
-// SetVersion sets the Version field's value.
-func (s *ResponseMetadataForUpdateCustomPageOutput) SetVersion(v string) *ResponseMetadataForUpdateCustomPageOutput {
-	s.Version = &v
-	return s
-}
-
 type UpdateCustomPageInput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
@@ -341,11 +265,11 @@ type UpdateCustomPageInput struct {
 	// Policy is a required field
 	Policy *int32 `type:"int32" json:",omitempty" required:"true"`
 
-	PrefixSwitch *int32 `type:"int32" json:",omitempty"`
-
 	ProjectName *string `type:"string" json:",omitempty"`
 
 	RedirectUrl *string `type:"string" json:",omitempty"`
+
+	Render *int32 `type:"int32" json:",omitempty"`
 
 	// Url is a required field
 	Url *string `type:"string" json:",omitempty" required:"true"`
@@ -481,12 +405,6 @@ func (s *UpdateCustomPageInput) SetPolicy(v int32) *UpdateCustomPageInput {
 	return s
 }
 
-// SetPrefixSwitch sets the PrefixSwitch field's value.
-func (s *UpdateCustomPageInput) SetPrefixSwitch(v int32) *UpdateCustomPageInput {
-	s.PrefixSwitch = &v
-	return s
-}
-
 // SetProjectName sets the ProjectName field's value.
 func (s *UpdateCustomPageInput) SetProjectName(v string) *UpdateCustomPageInput {
 	s.ProjectName = &v
@@ -496,6 +414,12 @@ func (s *UpdateCustomPageInput) SetProjectName(v string) *UpdateCustomPageInput 
 // SetRedirectUrl sets the RedirectUrl field's value.
 func (s *UpdateCustomPageInput) SetRedirectUrl(v string) *UpdateCustomPageInput {
 	s.RedirectUrl = &v
+	return s
+}
+
+// SetRender sets the Render field's value.
+func (s *UpdateCustomPageInput) SetRender(v int32) *UpdateCustomPageInput {
+	s.Render = &v
 	return s
 }
 
@@ -515,8 +439,6 @@ type UpdateCustomPageOutput struct {
 	_ struct{} `type:"structure" json:",omitempty"`
 
 	Metadata *response.ResponseMetadata
-
-	ResponseMetadata *ResponseMetadataForUpdateCustomPageOutput `type:"structure" json:",omitempty"`
 }
 
 // String returns the string representation
@@ -527,10 +449,4 @@ func (s UpdateCustomPageOutput) String() string {
 // GoString returns the string representation
 func (s UpdateCustomPageOutput) GoString() string {
 	return s.String()
-}
-
-// SetResponseMetadata sets the ResponseMetadata field's value.
-func (s *UpdateCustomPageOutput) SetResponseMetadata(v *ResponseMetadataForUpdateCustomPageOutput) *UpdateCustomPageOutput {
-	s.ResponseMetadata = v
-	return s
 }

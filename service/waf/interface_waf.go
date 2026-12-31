@@ -158,6 +158,14 @@ type WAFAPI interface {
 	CreateCustomPageWithContext(volcengine.Context, *CreateCustomPageInput, ...request.Option) (*CreateCustomPageOutput, error)
 	CreateCustomPageRequest(*CreateCustomPageInput) (*request.Request, *CreateCustomPageOutput)
 
+	CreateCustomResponsePageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	CreateCustomResponsePageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	CreateCustomResponsePageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	CreateCustomResponsePage(*CreateCustomResponsePageInput) (*CreateCustomResponsePageOutput, error)
+	CreateCustomResponsePageWithContext(volcengine.Context, *CreateCustomResponsePageInput, ...request.Option) (*CreateCustomResponsePageOutput, error)
+	CreateCustomResponsePageRequest(*CreateCustomResponsePageInput) (*request.Request, *CreateCustomResponsePageOutput)
+
 	CreateDomainCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	CreateDomainCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	CreateDomainCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -246,6 +254,14 @@ type WAFAPI interface {
 	DeleteCustomPageWithContext(volcengine.Context, *DeleteCustomPageInput, ...request.Option) (*DeleteCustomPageOutput, error)
 	DeleteCustomPageRequest(*DeleteCustomPageInput) (*request.Request, *DeleteCustomPageOutput)
 
+	DeleteCustomResponsePageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	DeleteCustomResponsePageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	DeleteCustomResponsePageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	DeleteCustomResponsePage(*DeleteCustomResponsePageInput) (*DeleteCustomResponsePageOutput, error)
+	DeleteCustomResponsePageWithContext(volcengine.Context, *DeleteCustomResponsePageInput, ...request.Option) (*DeleteCustomResponsePageOutput, error)
+	DeleteCustomResponsePageRequest(*DeleteCustomResponsePageInput) (*request.Request, *DeleteCustomResponsePageOutput)
+
 	DeleteDomainCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	DeleteDomainCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	DeleteDomainCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -318,6 +334,14 @@ type WAFAPI interface {
 	DeleteWafServiceCertificateWithContext(volcengine.Context, *DeleteWafServiceCertificateInput, ...request.Option) (*DeleteWafServiceCertificateOutput, error)
 	DeleteWafServiceCertificateRequest(*DeleteWafServiceCertificateInput) (*request.Request, *DeleteWafServiceCertificateOutput)
 
+	GetCustomResponsePageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetCustomResponsePageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetCustomResponsePageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetCustomResponsePage(*GetCustomResponsePageInput) (*GetCustomResponsePageOutput, error)
+	GetCustomResponsePageWithContext(volcengine.Context, *GetCustomResponsePageInput, ...request.Option) (*GetCustomResponsePageOutput, error)
+	GetCustomResponsePageRequest(*GetCustomResponsePageInput) (*request.Request, *GetCustomResponsePageOutput)
+
 	GetDomainInfoCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetDomainInfoCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
 	GetDomainInfoCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
@@ -341,6 +365,14 @@ type WAFAPI interface {
 	GetReqQPSAnalysis(*GetReqQPSAnalysisInput) (*GetReqQPSAnalysisOutput, error)
 	GetReqQPSAnalysisWithContext(volcengine.Context, *GetReqQPSAnalysisInput, ...request.Option) (*GetReqQPSAnalysisOutput, error)
 	GetReqQPSAnalysisRequest(*GetReqQPSAnalysisInput) (*request.Request, *GetReqQPSAnalysisOutput)
+
+	GetSystemPageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	GetSystemPageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	GetSystemPageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	GetSystemPage(*GetSystemPageInput) (*GetSystemPageOutput, error)
+	GetSystemPageWithContext(volcengine.Context, *GetSystemPageInput, ...request.Option) (*GetSystemPageOutput, error)
+	GetSystemPageRequest(*GetSystemPageInput) (*request.Request, *GetSystemPageOutput)
 
 	GetTLSConfigCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	GetTLSConfigCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -445,6 +477,14 @@ type WAFAPI interface {
 	ListCustomPage(*ListCustomPageInput) (*ListCustomPageOutput, error)
 	ListCustomPageWithContext(volcengine.Context, *ListCustomPageInput, ...request.Option) (*ListCustomPageOutput, error)
 	ListCustomPageRequest(*ListCustomPageInput) (*request.Request, *ListCustomPageOutput)
+
+	ListCustomResponsePagesCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	ListCustomResponsePagesCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	ListCustomResponsePagesCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	ListCustomResponsePages(*ListCustomResponsePagesInput) (*ListCustomResponsePagesOutput, error)
+	ListCustomResponsePagesWithContext(volcengine.Context, *ListCustomResponsePagesInput, ...request.Option) (*ListCustomResponsePagesOutput, error)
+	ListCustomResponsePagesRequest(*ListCustomResponsePagesInput) (*request.Request, *ListCustomResponsePagesOutput)
 
 	ListDomainCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	ListDomainCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
@@ -685,6 +725,14 @@ type WAFAPI interface {
 	UpdateCustomPage(*UpdateCustomPageInput) (*UpdateCustomPageOutput, error)
 	UpdateCustomPageWithContext(volcengine.Context, *UpdateCustomPageInput, ...request.Option) (*UpdateCustomPageOutput, error)
 	UpdateCustomPageRequest(*UpdateCustomPageInput) (*request.Request, *UpdateCustomPageOutput)
+
+	UpdateCustomResponsePageCommon(*map[string]interface{}) (*map[string]interface{}, error)
+	UpdateCustomResponsePageCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
+	UpdateCustomResponsePageCommonRequest(*map[string]interface{}) (*request.Request, *map[string]interface{})
+
+	UpdateCustomResponsePage(*UpdateCustomResponsePageInput) (*UpdateCustomResponsePageOutput, error)
+	UpdateCustomResponsePageWithContext(volcengine.Context, *UpdateCustomResponsePageInput, ...request.Option) (*UpdateCustomResponsePageOutput, error)
+	UpdateCustomResponsePageRequest(*UpdateCustomResponsePageInput) (*request.Request, *UpdateCustomResponsePageOutput)
 
 	UpdateCustomSystemVulRuleCommon(*map[string]interface{}) (*map[string]interface{}, error)
 	UpdateCustomSystemVulRuleCommonWithContext(volcengine.Context, *map[string]interface{}, ...request.Option) (*map[string]interface{}, error)
